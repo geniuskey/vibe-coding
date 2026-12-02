@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-keep-in=".sty, .th-stage, .tri">
 <head>
   <meta charset="UTF-8" />
   <!-- Google tag (gtag.js) — 슬라이드 안 미리보기(?preview)는 집계하지 않음 -->
@@ -98,7 +98,8 @@
 
     /* ---------- 머리말 ---------- */
     .top { padding-top: 22px; padding-bottom: 18px; }
-    .top-row { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .top-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .top-row .push { margin-left: auto; }
     .pillbtn {
       display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 999px;
       background: rgba(20,22,44,.85); border: 1px solid rgba(155,130,255,.5); color: #E6D9FF;
@@ -641,8 +642,10 @@
     .car-s small { font: 700 .62rem var(--mono); opacity: .8; }
     .car-s b { font-size: 1.05rem; }
     .car-s span { font-size: .74rem; opacity: .9; }
+    /* @keep-colors — 예시는 테마와 상관없이 원래 색 */
     .car-nav { position: absolute; top: 55px; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(0,0,0,.45); color: #fff; transform: translateY(-50%); }
     .car-nav:hover { background: rgba(0,0,0,.7); }
+    /* @end-keep */
     .car-nav.prev { left: 6px; }
     .car-nav.next { right: 6px; }
     .car-nav i[data-i] { width: 15px; height: 15px; }
@@ -989,6 +992,7 @@
     .th-ctl .sw-row { max-width: none; gap: 12px; }
     .th-note { text-align: left; }
     .th-seg { flex-wrap: wrap; }
+    /* @keep-colors — 예시는 테마와 상관없이 원래 색 */
     .th-stage { width: 300px; max-width: 100%; padding: 18px; border-radius: 14px; background: var(--x-bg); font-family: var(--x-font); transition: background .25s; }
     .th-card { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: var(--x-rc); background: var(--x-card); color: var(--x-fg); box-shadow: var(--x-sh); border: var(--x-cb); transition: background .25s, color .25s, border-radius .25s; }
     .th-title { font-size: var(--x-ts); font-weight: var(--x-tw); letter-spacing: -.01em; }
@@ -1059,19 +1063,80 @@
     .sty-neon small { font: 700 .58rem var(--mono); letter-spacing: .1em; color: #5BFFE0; }
     .sty-neon b { font-size: 1.2rem; color: #fff; text-shadow: 0 0 14px rgba(91,255,224,.6); }
     .neon-b { align-self: flex-start; margin-top: 8px; padding: 6px 12px; border-radius: 8px; border: 1px solid #5BFFE0; background: rgba(91,255,224,.12); color: #5BFFE0; font: 700 .72rem var(--mono); }
+    /* @end-keep */
+    html[data-theme="light"] .av.av-more { color: #3B2F78; }
+    html[data-theme="light"] :is(.sty-glass, .sty-bento, .sty-neon) { color: #fff; }
+
+    /* ---------- PRINCIPLES · UX WRITING (전/후 비교) ---------- */
+    .pw { width: 100%; max-width: 220px; min-height: 112px; display: flex; flex-direction: column; justify-content: center; gap: 5px; padding: 12px 14px; border-radius: 12px; background: #141A2E; border: 1px solid rgba(255,255,255,.1); font-size: .8rem; line-height: 1.4; color: var(--fg-dim); }
+    .pw > * { transition: margin .3s, font-size .3s, border-radius .3s, background .3s; }
+    .pw-al i, .wr-b { display: inline-block; align-self: flex-start; padding: 4px 10px; border-radius: 7px; background: var(--ac); color: #12082E; font-style: normal; font-size: .72rem; font-weight: 700; }
+    [data-v="x"] .pw-al b { margin-left: 34px; }
+    [data-v="x"] .pw-al span:nth-of-type(2) { margin-left: 62px; }
+    [data-v="x"] .pw-al i { margin-left: 118px; }
+    .pw-px u { display: block; height: 14px; border-radius: 4px; border: 1px solid rgba(255,255,255,.28); }
+    [data-v="x"] .pw-px { gap: 10px; }
+    [data-v="o"] .pw-px { gap: 2px; }
+    [data-v="o"] .pw-px span:nth-of-type(2) { margin-top: 20px; }
+    .pw-ct b { font-weight: 400; }
+    .pw-ct em { font-style: normal; }
+    [data-v="o"] .pw-ct span { color: var(--fg-mute); }
+    [data-v="o"] .pw-ct b { font-size: 1.8rem; font-weight: 800; line-height: 1.1; color: #fff; }
+    [data-v="o"] .pw-ct em { color: var(--ok); font-weight: 700; }
+    .pw-rp { flex-direction: row; align-items: stretch; justify-content: stretch; }
+    .pw-rp i { flex: 1; display: grid; place-items: center; border-radius: 10px; border: 1px solid rgba(155,130,255,.5); background: rgba(155,130,255,.14); font-style: normal; font-weight: 700; }
+    [data-v="x"] .pw-rp i:nth-child(1) { border-radius: 0; border-width: 3px; }
+    [data-v="x"] .pw-rp i:nth-child(2) { border-radius: 26px; background: rgba(255,212,107,.3); border-color: transparent; font-size: 1.1rem; }
+    [data-v="x"] .pw-rp i:nth-child(3) { background: rgba(43,234,208,.22); border-style: dashed; font-weight: 400; }
+    .wr { min-height: 96px; }
+    .wr b { color: var(--ac2-hi); text-decoration: underline; text-underline-offset: 3px; }
+    .wr-x { color: var(--fg-mute); }
+    .wr-x .wr-b { background: rgba(255,255,255,.14); color: var(--fg-soft); }
+    .wr-b.d { margin-top: 6px; background: #FF8A96; color: #3A0710; }
+    [data-v="x"] .wr-o, [data-v="o"] .wr-x { display: none; }
+
+    /* ---------- 표: 일괄 작업 · 행 높이 · 고정 헤더 ---------- */
+    .bg { width: 100%; max-width: 480px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.12); background: #141A2E; }
+    .bg-bar { display: flex; align-items: center; gap: 12px; padding: 8px 12px; font-size: .78rem; opacity: .4; transition: opacity .2s, background .2s; }
+    .bg-bar span:first-of-type { margin-left: auto; }
+    .bg-bar.on { opacity: 1; background: rgba(155,130,255,.22); }
+    .bg-wrap { height: 150px; overflow: auto; }
+    .bg table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .8rem; }
+    .bg th { position: sticky; top: 0; z-index: 1; padding: 7px 10px; text-align: left; background: #1E2440; border-bottom: 1px solid var(--line); }
+    .bg td { padding: 10px; border-bottom: 1px solid rgba(255,255,255,.07); transition: padding .2s; }
+    .bg .n { text-align: right; font-variant-numeric: tabular-nums; }
+    [data-d="compact"] .bg td { padding: 3px 10px; }
+    .bg input { display: block; accent-color: var(--ac); }
+
+    /* ---------- 라이트 / 다크 / 시스템 ---------- */
+    /* @keep-colors — 예시는 테마와 상관없이 원래 색 */
+    .tri { --t-bg: #F3F5FA; --t-sf: #FFFFFF; --t-on: #14161F; --t-on2: #5A6072; --t-pri: #4F46E5; --t-onpri: #FFFFFF; --t-bd: #E1E5EE;
+      width: 100%; max-width: 360px; padding: 16px; border-radius: 14px; background: var(--t-bg); transition: background .25s; }
+    .tri-c { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px; border-radius: 12px; background: var(--t-sf); border: 1px solid var(--t-bd); color: var(--t-on); }
+    .tri-c span { font-size: .78rem; color: var(--t-on2); }
+    .tri-c i { margin-top: 6px; padding: 5px 13px; border-radius: 8px; background: var(--t-pri); color: var(--t-onpri); font-style: normal; font-size: .78rem; font-weight: 700; }
+    [data-m="dark"] .tri { --t-bg: #121520; --t-sf: #1E2333; --t-on: #F1F3FA; --t-on2: #A9B1C7; --t-pri: #A5A0FF; --t-onpri: #15122E; --t-bd: #2C3347; }
+    @media (prefers-color-scheme: dark) {
+      [data-m="system"] .tri { --t-bg: #121520; --t-sf: #1E2333; --t-on: #F1F3FA; --t-on2: #A9B1C7; --t-pri: #A5A0FF; --t-onpri: #15122E; --t-bd: #2C3347; }
+    }
+    /* @end-keep */
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
       .spin, .spin-s, .dots i, .shim { animation-duration: 1.2s !important; animation-iteration-count: infinite !important; }
     }
   </style>
+  <link rel="stylesheet" href="../assets/deck.css">
+  <!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+  <script src="../assets/theme.js"></script>
 </head>
 <body>
 
 <header class="wrap top">
   <div class="top-row">
     <a class="pillbtn" href="index.html">← 슬라이드로 돌아가기</a>
-    <a class="pillbtn" href="index.html#/s-template">화면 주문서 템플릿 ↗</a>
+    <a class="pillbtn push" href="index.html#/s-template">화면 주문서 템플릿 ↗</a>
+    <div data-toolbar></div>
   </div>
   <p class="kick">바이브 코더를 위한 UI/UX 용어 사전 · 부록</p>
   <h1>단어 말고 <span class="grad">모양으로 찾는</span> UI 치트시트</h1>
@@ -1863,6 +1928,20 @@
         <div class="meta"><span class="tm"><button class="term" data-r="tree">tree view</button><em>접히는 계층 목록</em></span></div>
       </div>
 
+      <div class="t w2" data-k="표 일괄 작업 선택 행 높이 밀도 고정 헤더 데이터 그리드">
+        <div class="demo" data-d="comfortable">
+          <div class="bg" id="bgDemo">
+            <div class="bg-bar" data-r="bulk" aria-live="polite"><b>0개 선택됨</b><span>내보내기</span><span>삭제</span></div>
+            <div class="bg-wrap" tabindex="0" aria-label="스크롤되는 예시 표">
+              <table><thead data-r="stickyhead"><tr><th></th><th>Lot</th><th>상태</th><th class="n">수율</th><th></th></tr></thead><tbody data-r="density"></tbody></table>
+            </div>
+          </div>
+          <div class="seg" data-attr="d"><button class="on" data-v="comfortable">넓게</button><button data-v="compact">촘촘히</button></div>
+          <p class="hint">행을 체크하면 작업 줄이 켜지고, 스크롤해도 제목 줄이 남습니다</p>
+        </div>
+        <div class="meta"><span class="tm"><button class="term" data-r="bulk">bulk action</button><em>선택한 행 한꺼번에</em></span><span class="tm"><button class="term" data-r="stickyhead">sticky header</button><em>고정된 제목 줄</em></span><span class="tm"><button class="term" data-r="density">row density</button><em>행 높이</em></span><span class="tm"><button class="term" data-r="rowact">row action</button><em>한 줄 메뉴</em></span></div>
+      </div>
+
     </div>
   </section>
 
@@ -2013,6 +2092,50 @@
     </div>
   </section>
 
+  <!-- ============ UX WRITING ============ -->
+  <section class="grp" id="writing" aria-labelledby="h-writing">
+    <div class="grp-h"><span class="tag">UX WRITING</span><h2 id="h-writing">화면에 쓰는 문구</h2><a class="to" href="index.html#/s-copy">슬라이드로 ↗</a></div>
+    <div class="tiles">
+
+      <div class="t" data-k="버튼 이름 문구 라벨">
+        <div class="demo" data-v="x">
+          <div class="pw wr" data-r="label"><div class="wr-x"><i class="wr-b">확인</i></div><div class="wr-o"><i class="wr-b">리포트 저장</i></div></div>
+          <div class="seg" data-attr="v"><button class="on" data-v="x">전</button><button data-v="o">후</button></div>
+          <p class="hint">버튼은 “대상 + 동작”</p>
+        </div>
+        <div class="meta"><span class="tm"><button class="term" data-r="label">button label</button><em>버튼 문구</em></span><span class="tm"><button class="term" data-r="label">microcopy</button><em>화면 속 짧은 문구</em></span></div>
+      </div>
+
+      <div class="t" data-k="에러 오류 메시지 실패 문구">
+        <div class="demo" data-v="x">
+          <div class="pw wr" data-r="errmsg"><div class="wr-x">오류가 발생했습니다 (500)</div><div class="wr-o">저장하지 못했어요. 입력한 내용은 그대로 있습니다. <b>다시 시도</b></div></div>
+          <div class="seg" data-attr="v"><button class="on" data-v="x">전</button><button data-v="o">후</button></div>
+          <p class="hint">무슨 일 → 지금 상태 → 할 일</p>
+        </div>
+        <div class="meta"><span class="tm"><button class="term" data-r="errmsg">error message</button><em>에러 문구</em></span></div>
+      </div>
+
+      <div class="t" data-k="확인 삭제 문구 되돌리기">
+        <div class="demo" data-v="x">
+          <div class="pw wr" data-r="confirm"><div class="wr-x">정말 하시겠습니까? <i class="wr-b">예</i></div><div class="wr-o">리포트 3건을 삭제할까요? 되돌릴 수 없어요. <i class="wr-b d">3건 삭제</i></div></div>
+          <div class="seg" data-attr="v"><button class="on" data-v="x">전</button><button data-v="o">후</button></div>
+          <p class="hint">무엇을 몇 개, 되돌릴 수 있는지</p>
+        </div>
+        <div class="meta"><span class="tm"><button class="term" data-r="confirm">confirmation</button><em>확인 문구</em></span></div>
+      </div>
+
+      <div class="t" data-k="완료 실행 취소 되돌리기 undo 성공">
+        <div class="demo" data-v="x">
+          <div class="pw wr" data-r="undo"><div class="wr-x">성공</div><div class="wr-o">주간보고를 보관했어요. <b>되돌리기</b></div></div>
+          <div class="seg" data-attr="v"><button class="on" data-v="x">전</button><button data-v="o">후</button></div>
+          <p class="hint">가벼운 작업은 확인 창보다 되돌리기</p>
+        </div>
+        <div class="meta"><span class="tm"><button class="term" data-r="undo">undo</button><em>되돌리기</em></span><span class="tm"><button class="term" data-r="undo">success message</button><em>완료 문구</em></span></div>
+      </div>
+
+    </div>
+  </section>
+
   <!-- ============ PRO PARTS ============ -->
   <section class="grp" id="pro" aria-labelledby="h-pro">
     <div class="grp-h"><span class="tag">PRO PARTS</span><h2 id="h-pro">한 수 위 부품</h2><a class="to" href="index.html?full#/s-pro">슬라이드로 ↗</a></div>
@@ -2132,6 +2255,50 @@
           <span class="tm"><button class="term" data-r="error">error</button><em>실패</em></span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- ============ PRINCIPLES ============ -->
+  <section class="grp" id="principle" aria-labelledby="h-principle">
+    <div class="grp-h"><span class="tag">PRINCIPLES</span><h2 id="h-principle">정돈돼 보이는 배치</h2><a class="to" href="index.html#/s-principle">슬라이드로 ↗</a></div>
+    <div class="tiles">
+
+      <div class="t" data-k="정렬 시작선 맞추기 어수선">
+        <div class="demo" data-v="x">
+          <div class="pw pw-al" data-r="alignment"><b>주간 리포트</b><span>A라인 98.2%</span><span>B라인 96.7%</span><i>열기</i></div>
+          <div class="seg" data-attr="v"><button class="on" data-v="x">전</button><button data-v="o">후</button></div>
+          <p class="hint">“왼쪽 시작선을 하나로 맞춰줘”</p>
+        </div>
+        <div class="meta"><span class="tm"><button class="term" data-r="alignment">alignment</button><em>시작선 맞추기</em></span></div>
+      </div>
+
+      <div class="t" data-k="근접 간격 묶기 라벨 짝">
+        <div class="demo" data-v="x">
+          <div class="pw pw-px" data-r="proximity"><span>장비 이름</span><u></u><span>담당자</span><u></u></div>
+          <div class="seg" data-attr="v"><button class="on" data-v="x">전</button><button data-v="o">후</button></div>
+          <p class="hint">“짝은 붙이고, 항목끼리는 띄워줘”</p>
+        </div>
+        <div class="meta"><span class="tm"><button class="term" data-r="proximity">proximity</button><em>짝은 가까이</em></span></div>
+      </div>
+
+      <div class="t" data-k="대비 강조 크게">
+        <div class="demo" data-v="x">
+          <div class="pw pw-ct" data-r="emphasis"><span>이번 주 수율</span><b>98.2%</b><em>▲ 1.4%p</em></div>
+          <div class="seg" data-attr="v"><button class="on" data-v="x">전</button><button data-v="o">후</button></div>
+          <p class="hint">“숫자만 키우고 나머지는 흐리게”</p>
+        </div>
+        <div class="meta"><span class="tm"><button class="term" data-r="emphasis">emphasis</button><em>하나만 강조</em></span><span class="tm"><button class="term" data-r="emphasis">visual weight</button><em>눈에 띄는 정도</em></span></div>
+      </div>
+
+      <div class="t" data-k="반복 일관성 통일 같은 모양">
+        <div class="demo" data-v="x">
+          <div class="pw pw-rp" data-r="consistency"><i>A</i><i>B</i><i>C</i></div>
+          <div class="seg" data-attr="v"><button class="on" data-v="x">전</button><button data-v="o">후</button></div>
+          <p class="hint">“카드 모양을 전부 똑같이 맞춰줘”</p>
+        </div>
+        <div class="meta"><span class="tm"><button class="term" data-r="consistency">consistency</button><em>같은 역할은 같은 모양</em></span><span class="tm"><button class="term" data-r="consistency">repetition</button><em>반복</em></span></div>
+      </div>
+
     </div>
   </section>
 
@@ -2400,6 +2567,15 @@
         <div class="meta"><span class="tm"><button class="term">dark + neon glow</button><em>이 발표 자료의 스타일</em></span></div>
       </div>
 
+      <div class="t w2" data-k="라이트 다크 시스템 테마 전환 설정 역할 색 surface">
+        <div class="demo" data-m="light">
+          <div class="tri" data-r="surface"><div class="tri-c" data-r="surface"><b data-r="onsurface">주간 리포트</b><span data-r="onsurface">글자 · 면 · 버튼에 각각 새 색</span><i data-r="tprimary">열기</i></div></div>
+          <div class="seg" data-attr="m" data-r="system"><button class="on" data-v="light">라이트</button><button data-v="dark">다크</button><button data-v="system">시스템</button></div>
+          <p class="hint">시스템을 고르면 이 기기의 설정을 따릅니다</p>
+        </div>
+        <div class="meta"><span class="tm"><button class="term" data-r="system">prefers-color-scheme</button><em>기기 설정 따르기</em></span><span class="tm"><button class="term" data-r="system">theme toggle</button><em>테마 전환</em></span><span class="tm"><button class="term" data-r="surface">color token</button><em>역할별 색 이름</em></span></div>
+      </div>
+
     </div>
   </section>
 
@@ -2445,6 +2621,7 @@
 
 <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
 
+<script src="../assets/deck.js"></script>
 <script>
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -2567,6 +2744,20 @@
     t.addEventListener('focusin', (e) => { const el = e.target.closest('.term[data-r]'); if (el) set(el); });
     t.addEventListener('focusout', () => set(null));
   });
+
+  // ===== 표: 행 선택 → 일괄 작업 줄 =====
+  (() => {
+    const box = $('#bgDemo');
+    if (!box) return;
+    const rows = [['A-113', '정상', 98.2], ['A-114', '확인 중', 96.7], ['A-115', '불량', 81.4], ['A-116', '정상', 97.9], ['A-117', '정상', 99.1], ['A-118', '확인 중', 95.3]];
+    $('tbody', box).innerHTML = rows.map(([lot, st, y]) =>
+      `<tr><td><input type="checkbox" aria-label="${lot} 선택"></td><td>${lot}</td><td>${st}</td><td class="n">${y.toFixed(1)}%</td><td class="n" data-r="rowact">⋯</td></tr>`).join('');
+    box.addEventListener('change', () => {
+      const n = $$('input:checked', box).length;
+      $('.bg-bar b', box).textContent = n + '개 선택됨';
+      $('.bg-bar', box).classList.toggle('on', n > 0);
+    });
+  })();
 
   // ===== 공용 컨트롤 =====
   $$('.seg').forEach((seg) => {

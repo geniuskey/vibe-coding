@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-keep-in=".uic, .rsp-frame">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
@@ -142,105 +142,6 @@
 
     .reveal a { color: #5BFFE0 !important; }
 
-    /* Toolbar — fixed top-right */
-    .dl-toolbar {
-      position: fixed;
-      top: 16px; right: 16px;
-      z-index: 9999;
-      display: flex;
-      gap: 8px;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      text-decoration: none !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      white-space: nowrap;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .dl-btn:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-      background: rgba(124, 92, 255, 0.4);
-      border-color: rgba(91, 255, 224, 0.7);
-    }
-    .dl-btn:focus-visible,
-    .transition-select:focus-visible {
-      opacity: 1;
-      outline: 2px solid #5BFFE0;
-      outline-offset: 2px;
-    }
-    .transition-select {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .transition-select:hover { opacity: 1; transform: translateY(-2px); }
-    .transition-select option { background: #14162C; color: #E1D9FF; }
-    #tocSelect { width: 340px; max-width: 340px; }
-    @media (max-width: 760px) {
-      .dl-toolbar { top: 8px; right: 8px; left: 8px; gap: 6px; justify-content: flex-end; }
-      #tocSelect { flex: 1 1 auto; width: auto; min-width: 0; max-width: 340px; text-overflow: ellipsis; }
-      .dl-toolbar .dl-btn { flex: none; padding: 7px 11px; }
-      .dl-toolbar .dl-btn > span:not([aria-hidden]) {
-        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-      }
-      .dl-toolbar .dl-btn > span[aria-hidden] { font-size: 0.95rem; }
-    }
-    /* 전체화면을 못 쓰는 브라우저(iOS Safari 등)에서는 버튼을 숨긴다 */
-    .no-fullscreen #fullscreenBtn { display: none; }
-
-    .reveal .slide-number {
-      color: #E6D9FF;
-      right: auto;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      background: rgba(20, 22, 44, 0.6);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left,
-    .reveal .controls[data-controls-layout="edges"] .navigate-right {
-      top: auto;
-      bottom: 8px;
-      margin-top: 0;
-    }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 20px; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 20px; }
-    .reveal .controls .controls-arrow { opacity: 0.55; transition: opacity 0.3s ease; }
-    .reveal .controls .controls-arrow:hover { opacity: 1; }
-    .reveal .progress { color: #B5A1FF; }
 
     /* utility */
     .reveal .accent  { color: #B5A1FF !important; }
@@ -495,6 +396,7 @@
          밝은 표면(.uic)을 얹고 그 안에서 진짜 위젯을 그린다.
        ================================================================== */
 
+    /* @keep-colors — 예시 화면은 테마와 상관없이 원래 색 */
     /* ---- 밝은 UI 캔버스 (표본의 무대) ---- */
     .uic {
       --s: #FFFFFF;          /* surface */
@@ -518,6 +420,8 @@
     .uic, .uic * { color: var(--on) !important; text-shadow: none !important; }
     .uic *, .uic *::before, .uic *::after { box-sizing: border-box; }
     .uic .u-dim { color: var(--on2) !important; }
+
+    /* @end-keep */
 
     /* ---- 표본 그리드: [실물] + [이름] + [한 줄 설명] ---- */
     .spec-grid { display: grid; gap: .7rem; }
@@ -549,6 +453,7 @@
     .spec .sp-desc { font-size: .92rem; line-height: 1.45; color: #C6CDDD !important; margin: 0; }
     .spec.tight > .uic { min-height: 58px; }
 
+    /* @keep-colors — 예시 화면은 테마와 상관없이 원래 색 */
     /* ---- 진짜 위젯들 (밝은 캔버스 안) ---- */
     .uic .btn {
       font: 700 .92rem/1 'Pretendard', system-ui, sans-serif;
@@ -730,6 +635,8 @@
     .uic .emptyx { text-align: center; color: var(--on2) !important; font-size: .8rem; font-weight: 600; }
     .uic .emptyx .eic { font-size: 1.5rem; display: block; margin-bottom: .2rem; }
 
+    /* @end-keep */
+
     /* ---- 와이어프레임 (화면 골격 해부) ---- */
     .wire {
       --wl: rgba(155,130,255,0.55);
@@ -877,6 +784,7 @@
     }
     .th-demo .trow { display: flex; gap: .4rem; align-items: center; }
 
+    /* @keep-colors — 예시 화면은 테마와 상관없이 원래 색 */
     /* 머티리얼: 각지지 않은 큰 라운드, 앱바 색면, 그림자(elevation), 대문자 라벨 */
     .uic.mat { --pri: #6750A4; --rad: 16px; }
     .uic.mat .tbar { background: #6750A4; color: #fff !important; border-radius: 0; margin: -.8rem -.85rem 0; padding: .6em .85em; }
@@ -911,6 +819,8 @@
     .uic.flu .cardx { border-radius: 6px; border-color: #E1E1E1; box-shadow: 0 1px 2px rgba(0,0,0,.14); }
     .uic.flu input[type="text"] { border-radius: 4px; border-bottom: 2px solid #0F6CBD; }
 
+    /* @end-keep */
+
     /* ---- 상태 표 ---- */
     .states { display: grid; grid-template-columns: repeat(4, 1fr); gap: .6rem; }
     .state {
@@ -919,6 +829,7 @@
     }
     .state .snm { font-family: 'JetBrains Mono', monospace; font-size: .78rem; font-weight: 800; color: #7DFFDF !important; }
     .state .sko { font-size: .86rem; font-weight: 700; color: #FFFFFF !important; }
+    /* @keep-colors — 예시 화면은 테마와 상관없이 원래 색 */
     .btn-demo {
       font: 700 .86rem 'Pretendard', system-ui, sans-serif; padding: .5em 1em; border-radius: 9px;
       background: #4F46E5; color: #fff !important; border: 1px solid transparent;
@@ -930,6 +841,7 @@
     .btn-demo.ok { background: #0E9488; }
     .btn-demo.err { background: #B91C1C; }
     .btn-demo .spinx { width: .9rem; height: .9rem; border-radius: 50%; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; animation: spinx 1s linear infinite; }
+    /* @end-keep */
     .state[data-hk] { cursor: pointer; }
     .live-row {
       display: flex; align-items: center; gap: 1.1rem; margin-top: .9rem; padding: .65rem 1.1rem;
@@ -999,6 +911,7 @@
       background: #0A0D18; padding: .6rem .8rem .5rem; transition: border-color .3s ease, box-shadow .3s ease;
     }
     .rsp-stage { height: 132px; display: flex; justify-content: center; }
+    /* @keep-colors — 예시 화면은 테마와 상관없이 원래 색 */
     .rsp-frame {
       --w: 72%; width: var(--w); height: 100%; border-radius: 9px; overflow: hidden;
       background: #F4F6FB; border: 2px solid #3A4160; display: flex; flex-direction: column;
@@ -1018,6 +931,7 @@
     .rsp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
     .rsp-grid i { height: 38px; border-radius: 5px; background: #fff; border: 1px solid #D8DCE7; box-shadow: 0 2px 5px -3px rgba(0,0,0,.3); }
     .rsp-tab { display: none; height: 16px; flex: 0 0 auto; border-top: 1px solid #CDD2E0; background: #fff; align-items: center; justify-content: space-around; font-size: .5rem; }
+    /* @end-keep */
     .rsp-cap { text-align: center; margin-top: .4rem; font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 700; color: #7DFFDF !important; }
     .rsp-cap::after { content: "💻 1024–1440px — 3열 · 고정 사이드바"; }
     .rsp[data-hl-key="bp-m"] .rsp-frame { --w: 22%; }
@@ -1231,6 +1145,7 @@
       .rsp-frame, .rsp-side, .rsp-main, .rail-nav { transition: none; }
     }
 
+    /* @keep-colors — 예시 화면은 테마와 상관없이 원래 색 */
     /* ---- 화면 종류(pages): 밝은 미니 와이어프레임 ---- */
     .spec > .uic.pg-stage { padding: .45rem .5rem; min-height: 0; }
     .pg-wf {
@@ -1298,6 +1213,8 @@
       border-radius: 4px; background: #F4F5FA; border: 1px solid #D8DCE7;
     }
     .pg-hr { display: block; height: 1px; background: #D8DCE7; }
+
+    /* @end-keep */
 
     /* ---- 랜딩 페이지 해부: 세로로 쌓인 와이어 + 폴드 선 ---- */
     .lp-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 1.6rem; align-items: center; }
@@ -1399,6 +1316,7 @@
     }
     .ty-nums > .ty-tag { align-self: flex-start; }
 
+    /* @keep-colors — 예시 화면은 테마와 상관없이 원래 색 */
     /* ---- 지목하는 법: 주석 달린 가짜 스크린샷 ---- */
     .uic.ref-shot { padding: 0; background: #F4F6FB; }
     .ref-win { height: 22px; display: flex; align-items: center; gap: 5px; padding: 0 9px; background: #E3E6F0; border-bottom: 1px solid #CDD2E0; }
@@ -1460,6 +1378,8 @@
     .uic .ref-dt-tip .c { color: #1A1AA6 !important; }
     .uic .ref-dt-tip .s { color: #6B7280 !important; margin-left: 7px; }
 
+    /* @end-keep */
+
     /* 프롬프트 안의 지목어와 ASCII 스케치 */
     .ref-t { border-radius: 4px; }
     .ref-ascii {
@@ -1468,6 +1388,7 @@
       background: rgba(125,255,223,.06);
     }
 
+    /* @keep-colors — 예시 화면은 테마와 상관없이 원래 색 */
     /* ---- 대시보드 해부: 밝은 목업(필터 바 · KPI · 차트 3종) + 이름 목록 ---- */
     .db-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.3rem; align-items: center; }
     .uic.db-dash { background: #F3F5FA; padding: .6rem .7rem; display: flex; flex-direction: column; gap: .45rem; }
@@ -1557,6 +1478,7 @@
     .uic .db-legend.db-dl { display: grid; grid-template-columns: auto auto; gap: .1rem .45rem; font-size: .5rem; }
     .db-dl span { display: inline-flex; align-items: center; gap: .25em; }
 
+    /* @end-keep */
     .db-pick { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .88rem; }
     .reveal .db-pick > span {
       padding: .26em .7em; border-radius: 999px; white-space: nowrap;
@@ -1573,6 +1495,7 @@
     .anat.db-anat .ar .an { font-size: .94rem; }
     .anat.db-anat .ar .ad { font-size: .84rem; line-height: 1.4; }
 
+    /* @keep-colors — 예시 화면은 테마와 상관없이 원래 색 */
     /* ---- 스타일 키워드: 같은 카드를 여섯 스타일로 ---- */
     .spec > .uic.sty-stage { min-height: 88px; padding: .55rem .7rem; }
     .sty-c { display: flex; flex-direction: column; gap: .1rem; padding: .4rem .75rem .45rem; min-width: 9.6rem; text-align: left; }
@@ -1858,24 +1781,161 @@
     .uic .ix-mbtn { padding: .12em .6em; border-radius: 999px; background: #FFFFFF; border: 1px solid var(--line); font-size: .56rem; font-weight: 800; color: var(--pri) !important; }
     .uic .ix-mcap { margin-top: 1px; font: 800 .54rem/1 'JetBrains Mono', 'Pretendard', monospace; color: var(--on2) !important; }
 
+    /* @end-keep */
+
+    /* @keep-colors — 예시 화면은 테마와 상관없이 원래 색 */
+    /* ---- 배치의 원리 (pr-): 같은 내용, 배치만 다른 전/후 한 쌍 ---- */
+    .pr-pair > .uic.pr-m {
+      position: relative; flex: 1 1 0; min-width: 0; min-height: 0; height: 132px; padding: 1.5rem .75rem .6rem;
+      display: flex; flex-direction: column; align-items: stretch; justify-content: center; flex-wrap: nowrap; gap: .3rem;
+      text-align: left; font-size: .82rem; line-height: 1.3;
+      border: 0; border-radius: 10px; box-shadow: none;
+    }
+    .uic.pr-m > .pr-t {
+      position: absolute; top: .4rem; left: .6rem; font: 800 .6rem/1 'JetBrains Mono', 'Pretendard', monospace; letter-spacing: .04em;
+    }
+    .uic.pr-m > .pr-t.x { color: #DC2626 !important; }
+    .uic.pr-m > .pr-t.o { color: #0E7C70 !important; }
+    .uic.pr-m b { font-weight: 800; }
+    .uic.pr-m .pr-btn { align-self: flex-start; padding: .32em .8em; border-radius: 7px; background: var(--pri); color: #fff !important; font-size: .64rem; font-weight: 800; }
+    .uic.pr-m .pr-in { height: 13px; border: 1px solid var(--line); border-radius: 4px; background: #fff; }
+    .uic.pr-m .pr-row { display: flex; justify-content: space-between; gap: .5rem; font-variant-numeric: tabular-nums; }
+    .uic.pr-m .pr-big { font-size: 1.7rem; font-weight: 800; line-height: 1.1; letter-spacing: -.03em; }
+    .uic.pr-m .pr-up { font-weight: 700; color: #15803D !important; }
+    .uic.pr-m .pr-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .35rem; height: 100%; }
+    .uic.pr-m .pr-cards i { display: flex; align-items: center; justify-content: center; font-style: normal; font-size: .62rem; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; background: #F8F9FC; }
+    .uic.pr-m .pr-cards.mess i:nth-child(1) { border-radius: 0; border: 2px solid #14161F; }
+    .uic.pr-m .pr-cards.mess i:nth-child(2) { border-radius: 18px; background: #FDE68A; border: 0; font-size: .78rem; }
+    .uic.pr-m .pr-cards.mess i:nth-child(3) { border-radius: 6px; background: #DBEAFE; box-shadow: 0 6px 10px -3px rgba(0,0,0,.45); font-weight: 500; }
+
+    /* ---- 데이터 표 해부 (tg-) ---- */
+    .uic.tg { padding: .7rem .8rem .55rem; display: flex; flex-direction: column; gap: .45rem; font-size: .8rem; }
+    .uic .tg-bar { display: flex; align-items: center; gap: .4rem; min-height: 32px; }
+    .uic .tg-search { flex: 1; max-width: 190px; padding: .4em .7em; border: 1px solid var(--line); border-radius: 8px; color: #7B8399 !important; font-size: .74rem; }
+    .uic .tg-den { margin-left: auto; }
+    .uic .tg-den button { border: 0; background: none; padding: .35em .7em; border-radius: 7px; font: 700 .72rem 'Pretendard', sans-serif; cursor: pointer; }
+    .uic .tg-den button.on { background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.18); }
+    .uic .tg-bulk { display: flex; align-items: center; gap: .6rem; padding: .35rem .7rem; border-radius: 9px; background: #EEF2FF; border: 1px solid #C7D2FE; font-size: .76rem; font-weight: 700; visibility: hidden; }
+    .uic .tg-bulk.on { visibility: visible; }
+    .uic .tg-bulk b { color: var(--pri) !important; }
+    .uic .tg-bulk span:last-child { margin-left: auto; color: #B91C1C !important; }
+    .uic .tg-wrap { height: 222px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+    .uic table.tg-t { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; font-size: .78rem; }
+    .uic table.tg-t th {
+      position: sticky; top: 0; z-index: 1; padding: .5em .6em; background: #F1F3F8; border-bottom: 1px solid var(--line);
+      text-align: left; font-weight: 800; white-space: nowrap;
+    }
+    .uic table.tg-t th button { border: 0; padding: 0; background: none; font: inherit; cursor: pointer; }
+    .uic table.tg-t td { padding: .62em .6em; border: 0; border-bottom: 1px solid #EDEFF5; transition: padding .2s ease; }
+    .uic .tg-wrap.dense table.tg-t td { padding-top: .22em; padding-bottom: .22em; }
+    .uic table.tg-t tr.sel td { background: #F5F6FF; }
+    .uic table.tg-t .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .uic table.tg-t input { display: block; width: 15px; height: 15px; }
+    .uic .tg-st { display: inline-block; padding: .1em .6em; border-radius: 999px; font-size: .68rem; font-weight: 800; white-space: nowrap; }
+    .uic .tg-st.ok { background: #DCFCE7; color: #166534 !important; }
+    .uic .tg-st.wait { background: #FEF3C7; color: #92400E !important; }
+    .uic .tg-st.ng { background: #FEE2E2; color: #991B1B !important; }
+    .uic .tg-act { padding: 0 .4em; border-radius: 5px; font-weight: 800; }
+    .uic .tg-foot { display: flex; justify-content: space-between; font-size: .7rem; color: var(--on2) !important; }
+
+    /* ---- UX 라이팅 (cp-) ---- */
+    .spec > .uic.cp { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: .4rem; min-height: 104px; padding: .6rem .7rem; text-align: left; }
+    .uic .cp-x, .uic .cp-o { display: flex; align-items: center; gap: .5rem; min-height: 34px; font-size: .78rem; font-weight: 600; line-height: 1.35; }
+    .uic .cp-x::before, .uic .cp-o::before { flex: none; width: 1.3rem; font-weight: 900; text-align: center; }
+    .uic .cp-x::before { content: "✕"; color: #DC2626; }
+    .uic .cp-o::before { content: "○"; color: #0E7C70; }
+    .uic .cp-x, .uic .cp-x * { color: #6B7280 !important; }
+    .uic .cp-x { padding-bottom: .4rem; border-bottom: 1px dashed var(--line); }
+    .uic .cp .btn, .uic.cp .btn { padding: .48em .85em; font-size: .74rem; }
+    .uic .cp-x .btn { background: #E5E7EB; }
+    .uic.cp u { color: var(--pri) !important; font-weight: 800; text-underline-offset: 2px; }
+
+    /* ---- 다크 모드 (dk-): 라이트 원본 · 단순 반전 · 다크로 다시 설계 ---- */
+    .uic.dk { padding: .9rem; transition: none; }
+    .uic.dk.l { background: #F3F5FA; }
+    .uic.dk.inv { background: #F3F5FA; filter: invert(1); }
+    .uic.dk.d { background: #121520; }
+    .uic .dk-c { width: 100%; padding: .75rem .8rem; border-radius: 12px; background: #FFFFFF; box-shadow: 0 8px 18px -6px rgba(20,22,40,.45); text-align: left; }
+    .uic .dk-pic { height: 78px; border-radius: 8px; background: radial-gradient(circle at 74% 34%, #FFF3B0 0 13%, transparent 14%), linear-gradient(160deg, transparent 56%, #3F7D4E 57%), linear-gradient(#7CC4F5, #D8F0FF); }
+    .uic .dk-h { margin-top: .5rem; font-size: .9rem; font-weight: 800; }
+    .uic .dk-p { margin-top: .1rem; font-size: .72rem; color: #5A6072 !important; }
+    .uic .dk-b { display: inline-block; margin-top: .5rem; padding: .4em .9em; border-radius: 8px; background: #4F46E5; color: #fff !important; font-size: .74rem; font-weight: 800; }
+    .uic.dk.d .dk-c { background: #1E2333; box-shadow: none; border: 1px solid #2C3347; }
+    .uic.dk.d .dk-pic { filter: brightness(.86); }
+    .uic.dk.d .dk-h { color: #F1F3FA !important; }
+    .uic.dk.d .dk-p { color: #A9B1C7 !important; }
+    .uic.dk.d .dk-b { background: #A5A0FF; color: #15122E !important; }
+    /* @end-keep */
+
+    .pr-pair { display: flex; gap: .5rem; }
+    .spec .sp-say { margin: 0; font-size: .86rem; line-height: 1.4; color: #A8FFEE !important; }
+    .spec .sp-say::before { content: "💬 "; }
+    .tg-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 1.2rem; align-items: center; }
+    .anat.tg-anat { gap: .2rem; }
+    .anat.tg-anat .ar { grid-template-columns: 8.4rem 1fr; padding: .32rem .55rem; align-items: center; }
+    .anat.tg-anat .ar .an { font-size: .95rem; }
+    .anat.tg-anat .ar .ad { font-size: .88rem; line-height: 1.38; }
+    .dk-cap { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-size: 1.02rem; font-weight: 800; color: #FFFFFF !important; }
+    .dk-cap small { font-size: .84rem; font-weight: 600; color: #B8BFD0 !important; }
+    .dk-try {
+      padding: .3em .9em; border-radius: 999px; border: 1px solid rgba(43,234,208,.7); background: rgba(15,60,55,.6);
+      color: #C5FFF5; font: 700 .95rem 'Pretendard', sans-serif; cursor: pointer;
+    }
+    .dk-try:hover { border-color: #7DFFDF; }
+    .dk-try:focus-visible, .ck button:focus-visible, .qz button:focus-visible { outline: 2px solid #7DFFDF; outline-offset: 2px; }
+
+    /* ---- 완성 전 점검표 (ck-) ---- */
+    .ck { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem .7rem; }
+    .ck button {
+      display: grid; grid-template-columns: 1.7rem 1fr; gap: .7rem; align-items: center; padding: .5rem .8rem;
+      border: 1px solid rgba(155,130,255,.4); border-radius: 12px; background: rgba(42,33,80,.3);
+      font-family: inherit; text-align: left; cursor: pointer; transition: border-color .2s ease, background-color .2s ease;
+    }
+    .ck button:hover { border-color: rgba(155,130,255,.9); }
+    .ck .bx { width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 7px; border: 2px solid rgba(190,200,224,.6); font-size: .95rem; font-weight: 900; color: transparent !important; }
+    .ck b { display: block; font-size: 1.04rem; color: #FFFFFF !important; }
+    .ck small { display: block; font-size: .88rem; line-height: 1.35; color: #C6CDDD !important; }
+    .ck button[aria-pressed="true"] { border-color: rgba(43,234,208,.8); background: rgba(15,60,55,.5); }
+    .ck button[aria-pressed="true"] .bx { border-color: #2BEAD0; background: #2BEAD0; color: #06231F !important; }
+    .reveal .ck-sum { margin: .6rem 0 0; font-size: 1.02rem; color: #C6CDDD !important; }
+
+    /* ---- 이름 맞히기 (qz-) ---- */
+    .qz { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; align-items: center; }
+    .qz-stage {
+      height: 300px; padding: 1.4rem; display: grid; place-items: center; overflow: hidden;
+      border: 1px solid rgba(155,130,255,.45); border-radius: 18px; background: rgba(42,33,80,.3);
+    }
+    .qz-stage > .uic { width: 250px; min-height: 96px; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: .5rem; zoom: 1.45; pointer-events: none; }
+    .qz-head { display: flex; justify-content: space-between; margin-bottom: .6rem; font: 700 1rem 'JetBrains Mono', 'Pretendard', monospace; color: #C6CDDD !important; }
+    .qz-opts { display: grid; grid-template-columns: 1fr 1fr; gap: .55rem; }
+    .qz-opts button {
+      min-height: 62px; padding: .5rem .8rem; border: 1.5px solid rgba(155,130,255,.5); border-radius: 12px;
+      background: rgba(20,22,44,.6); color: #FFFFFF; font: 700 1.12rem 'Pretendard', sans-serif; cursor: pointer;
+    }
+    .qz-opts button:hover:enabled { border-color: #7DFFDF; }
+    .qz-opts button:disabled { cursor: default; opacity: .55; }
+    .qz-opts button.right { opacity: 1; border-color: #2BEAD0; background: rgba(15,60,55,.8); color: #C5FFF5; }
+    .qz-opts button.wrong { opacity: 1; border-color: #FF7A95; background: rgba(80,25,45,.7); color: #FFD7DF; }
+    .reveal .qz-msg { min-height: 5.4rem; margin: .8rem 0 .5rem; font-size: 1.08rem; line-height: 1.5; color: #E2E6F0 !important; }
+    .qz-next { padding: .5em 1.3em; border: 0; border-radius: 999px; background: #2BEAD0; color: #06231F; font: 800 1.02rem 'Pretendard', sans-serif; cursor: pointer; }
+    .qz-next[hidden] { display: none; }
+
+    html[data-theme="light"] .uic { border-color: #DDE0EC; box-shadow: 0 18px 36px -24px rgba(40,32,90,.4); }
+    html[data-theme="light"] :is(.spec, .pr-pair) > .uic { border: 1px solid #E4E6F0; box-shadow: none; }
+    html[data-theme="light"] .btn-demo.foc { outline-color: #0E9488; }
+    html[data-theme="light"] .btn-demo.dis { background: #DDE1EC; color: #7B8399 !important; }
+
     @media (prefers-reduced-motion: reduce) {
       .spec:hover .uic .ix-lift, .spec:hover .uic .ix-sw-row, .uic .ix-caret { animation: none; }
       .uic .ix-file, .uic .ix-drop { transition: none; }
     }
   </style>
   <link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
-
-<div class="dl-toolbar">
-  <select id="tocSelect" class="transition-select" aria-label="목차 — 슬라이드로 바로 이동" title="목차 — 슬라이드로 바로 이동"></select>
-  <a class="dl-btn" href="../prompt/index.html" title="함께 보기: AI에게 일 시키는 법 — 프롬프트 엔지니어링">
-    <span aria-hidden="true">↗</span><span>프롬프트 세미나</span>
-  </a>
-  <button id="fullscreenBtn" class="dl-btn" title="전체화면 전환 (F)">
-    <span aria-hidden="true">⛶</span><span>FULL</span>
-  </button>
-</div>
 
 <div class="reveal">
   <div class="slides">
@@ -1945,7 +2005,7 @@
       </div>
     </section>
 
-    <section>
+    <section style="--fit: 1.16">
       <div class="vfill">
         <div class="chip">WHY</div>
         <h2>AI는 잘하는데, <span class="accent3">주문이</span> 안 된다</h2>
@@ -1990,7 +2050,7 @@
     </section>
 
     <!-- ============= 4. 레이아웃 ① 화면을 담는 그릇 ============= -->
-    <section id="s-layout">
+    <section id="s-layout" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">LAYOUT 1/3</div>
         <h2>화면은 <span class="accent2">뷰포트 · 컨테이너 · 그리드</span>로 나눈다</h2>
@@ -2031,7 +2091,7 @@
     </section>
 
     <!-- ============= 5. 레이아웃 ② 박스 모델 ============= -->
-    <section>
+    <section style="--fit: 1.28">
       <div class="vfill">
         <div class="chip">LAYOUT 2/3</div>
         <h2>안쪽은 padding, 바깥은 <span class="accent2">margin</span> — 박스 모델</h2>
@@ -2074,7 +2134,7 @@
     </section>
 
     <!-- ============= 6. 레이아웃 ③ 붙이고 쌓는 말 ============= -->
-    <section>
+    <section style="--fit: 1.1">
       <div class="vfill">
         <div class="chip">LAYOUT 3/3</div>
         <h2>겹치고 넘치는 증상에는 <span class="accent2">이름이 있다</span></h2>
@@ -2121,7 +2181,7 @@
     </section>
 
     <!-- ============= 7. 화면 골격 해부 (인터랙티브) ============= -->
-    <section id="s-skeleton">
+    <section id="s-skeleton" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">ANATOMY</div>
         <h2>화면 골격은 <span class="accent2">칸마다 이름이 있다</span></h2>
@@ -2160,7 +2220,7 @@
     </section>
 
     <!-- ============= 8. 사이드바 3형제 + 바텀 내비 ============= -->
-    <section>
+    <section style="--fit: 1.16">
       <div class="vfill">
         <div class="chip">NAVIGATION</div>
         <h2>사이드바는 <span class="accent2">펼침 · 레일 · 드로어</span> 중에서 고른다</h2>
@@ -2231,7 +2291,7 @@
     </section>
 
     <!-- ============= 9. 디바이스 용어 (베젤 · 노치 · 세이프 에어리어) ============= -->
-    <section id="s-device" data-depth="extra">
+    <section id="s-device" data-depth="extra" style="--fit: 1.06">
       <div class="vfill">
         <div class="chip">DEVICE</div>
         <h2>폰 화면은 <span class="accent2">세이프 에어리어</span> 안에 그린다</h2>
@@ -2590,7 +2650,7 @@
     </section>
 
     <!-- ============= 13. 엘리먼트 ① 누르는 것 ============= -->
-    <section id="s-buttons">
+    <section id="s-buttons" style="--fit: 1.22">
       <div class="vfill">
         <div class="chip">ELEMENTS 1/6 · 누르는 것</div>
         <h2>버튼은 중요도로 고른다 — <span class="accent2">주 버튼은 하나</span></h2>
@@ -2637,7 +2697,7 @@
     </section>
 
     <!-- ============= 14. 엘리먼트 ② 입력하는 것 ============= -->
-    <section id="s-form">
+    <section id="s-form" style="--fit: 1.14">
       <div class="vfill">
         <div class="chip">ELEMENTS 2/6 · 입력하는 것</div>
         <h2>입력 부품은 <span class="accent2">고를 수 있는 개수</span>로 고른다</h2>
@@ -2725,7 +2785,7 @@
     </section>
 
     <!-- ============= 15. 엘리먼트 ③ 이동하는 것 ============= -->
-    <section id="s-navigation">
+    <section id="s-navigation" style="--fit: 1.12">
       <div class="vfill">
         <div class="chip">ELEMENTS 3/6 · 이동하는 것</div>
         <h2>탭은 다른 내용, 세그먼티드는 <span class="accent2">다른 보기</span></h2>
@@ -2771,7 +2831,7 @@
     </section>
 
     <!-- ============= 16. 엘리먼트 ④ 보여주는 것 ============= -->
-    <section id="s-content">
+    <section id="s-content" style="--fit: 1.14">
       <div class="vfill">
         <div class="chip">ELEMENTS 4/6 · 보여주는 것</div>
         <h2>내용을 담는 그릇 — <span class="accent2">카드 · 리스트 · 표</span></h2>
@@ -2841,8 +2901,52 @@
       </aside>
     </section>
 
+    <!-- ============= 데이터 표 해부 ============= -->
+    <section id="s-table" data-depth="extra">
+      <div class="vfill">
+        <div class="chip">DATA GRID</div>
+        <h2>업무 화면의 중심은 표 — <span class="accent2">표에도 부위 이름</span>이 있다</h2>
+        <div class="tg-grid" data-peek-root data-peek-id="datagrid" data-peek-w="620">
+          <div class="uic tg" id="tg">
+            <div class="tg-bar">
+              <span class="tg-search" data-hk="tg-filter">🔍 Lot 검색</span><span class="chipx" data-hk="tg-filter">상태: 전체 ⌄</span>
+              <span class="segc tg-den" data-hk="tg-density"><button type="button" class="on" data-d="">넓게</button><button type="button" data-d="dense">촘촘히</button></span>
+            </div>
+            <div class="tg-bulk" data-hk="tg-bulk" aria-live="polite"><span><b id="tg-n">0</b>개 선택됨</span><span>내보내기</span><span>삭제</span></div>
+            <div class="tg-wrap" tabindex="0" aria-label="스크롤되는 예시 표">
+              <table class="tg-t">
+                <thead><tr data-hk="tg-sticky"><th><input type="checkbox" data-hk="tg-select" aria-label="모두 선택" /></th><th>Lot</th><th>상태</th><th class="num"><button type="button" id="tg-sort" data-hk="tg-sorthead">수율 ↓</button></th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <div class="tg-foot" data-hk="tg-foot"><span>전체 128건 중 1–8</span><span>‹ 1 / 16 ›</span></div>
+          </div>
+          <div class="anat tg-anat">
+            <div class="ar" data-hl="tg-filter"><div class="an">툴바<em>table toolbar</em></div><div class="ad">표 위의 검색·필터 줄.</div></div>
+            <div class="ar" data-hl="tg-density"><div class="an">행 밀도<em>density</em></div><div class="ad">줄 높이. 많이 봐야 하면 compact.</div></div>
+            <div class="ar" data-hl="tg-bulk tg-select"><div class="an">일괄 작업<em>bulk action</em></div><div class="ad">체크하면 나타나는 작업 줄. 직접 골라 보세요.</div></div>
+            <div class="ar" data-hl="tg-sticky"><div class="an">고정 헤더<em>sticky header</em></div><div class="ad">스크롤해도 제목 줄이 남습니다.</div></div>
+            <div class="ar" data-hl="tg-sorthead"><div class="an">열 정렬<em>column sort</em></div><div class="ad">제목을 누르면 순서가 바뀝니다.</div></div>
+            <div class="ar" data-hl="tg-badge"><div class="an">상태 배지<em>status badge</em></div><div class="ad">색만 쓰지 말고 글자도 함께.</div></div>
+            <div class="ar" data-hl="tg-num"><div class="an">숫자 열<em>numeric column</em></div><div class="ad">우측 정렬 + <span class="mono">tabular-nums</span>.</div></div>
+            <div class="ar" data-hl="tg-rowact"><div class="an">행 메뉴<em>row action</em></div><div class="ad">한 줄에만 하는 작업은 ⋯ 안에.</div></div>
+            <div class="ar" data-hl="tg-foot"><div class="an">페이지 정보<em>pagination</em></div><div class="ad">전체 몇 건 중 어디인지.</div></div>
+          </div>
+        </div>
+        <div class="prompt-card mini good" style="margin-top:.8rem;">
+          <div class="pc-label">표 주문서</div>
+          <pre class="code">Lot 목록을 데이터 그리드로. sticky header, 수율 열 정렬, 숫자는 우측 정렬, 상태는 배지로.
+행을 체크하면 bulk action 바(내보내기·삭제)를 띄우고, 행 밀도는 기본/compact 중에 고르게 해줘.</pre>
+        </div>
+      </div>
+      <aside class="notes">
+        체크박스를 두 개 누르면 일괄 작업 줄이 나오고, 표를 스크롤하면 헤더가 남는 것을 직접 보여 준다.
+        엑셀을 웹 도구로 옮기는 팀이라면 이 장의 주문서를 그대로 쓰면 된다. 값은 모두 가상 데이터.
+      </aside>
+    </section>
+
     <!-- ============= 17. 엘리먼트 ⑤ 끼어드는 것 ============= -->
-    <section id="s-overlay">
+    <section id="s-overlay" style="--fit: 1.12">
       <div class="vfill">
         <div class="chip">ELEMENTS 5/6 · 끼어드는 것 (오버레이)</div>
         <h2>막아야 하면 <span class="accent2">모달</span>, 알리기만 하면 <span class="accent2">토스트</span></h2>
@@ -2903,7 +3007,7 @@
     </section>
 
     <!-- ============= 18. 엘리먼트 ⑥ 기다림과 빈칸 ============= -->
-    <section id="s-waiting">
+    <section id="s-waiting" style="--fit: 1.28">
       <div class="vfill">
         <div class="chip">ELEMENTS 6/6 · 기다림과 빈칸</div>
         <h2>초보 화면과 <span class="accent2">프로 화면</span>의 차이는 여기서 갈린다</h2>
@@ -2943,6 +3047,55 @@
       <aside class="notes">
         이 세미나에서 실무 효용이 가장 큰 슬라이드. "해피 패스만 만들어진다"는 AI의 기본 습성과
         그 처방(로딩/빈/에러 3종 요구)을 반드시 말로 강조.
+      </aside>
+    </section>
+
+    <!-- ============= UX 라이팅 ============= -->
+    <section id="s-copy">
+      <div class="vfill">
+        <div class="chip">UX WRITING · MICROCOPY</div>
+        <h2>문구도 부품이다 — <span class="accent2">다음에 할 일</span>이 보이게</h2>
+        <div class="spec-grid c3">
+          <div class="spec" data-hk="cp-button">
+            <div class="uic cp"><div class="cp-x"><span class="btn">확인</span></div><div class="cp-o"><span class="btn">리포트 저장</span></div></div>
+            <div class="sp-name">버튼<span class="sp-en">button label</span></div>
+            <p class="sp-desc"><b>대상 + 동작</b>으로. 버튼만 읽어도 결과를 알 수 있게 씁니다.</p>
+          </div>
+          <div class="spec" data-hk="cp-error">
+            <div class="uic cp"><div class="cp-x">오류가 발생했습니다 (500)</div><div class="cp-o"><span>저장하지 못했어요. 입력한 내용은 그대로 있습니다. <u>다시 시도</u></span></div></div>
+            <div class="sp-name">에러 메시지<span class="sp-en">error message</span></div>
+            <p class="sp-desc"><b>무슨 일 → 지금 상태 → 할 일</b> 순서. 사용자를 탓하지 않습니다.</p>
+          </div>
+          <div class="spec" data-hk="cp-confirm">
+            <div class="uic cp"><div class="cp-x"><span>정말 하시겠습니까?</span><span class="btn">예</span></div><div class="cp-o"><span>리포트 3건을 삭제할까요? 되돌릴 수 없어요.</span><span class="btn dest" style="flex:none;">3건 삭제</span></div></div>
+            <div class="sp-name">확인 창<span class="sp-en">confirmation</span></div>
+            <p class="sp-desc"><b>무엇을 몇 개, 되돌릴 수 있는지.</b> 예/아니오 대신 동작을 씁니다.</p>
+          </div>
+          <div class="spec" data-hk="cp-empty">
+            <div class="uic cp"><div class="cp-x">데이터 없음</div><div class="cp-o"><span>아직 등록한 Lot이 없어요. <u>CSV 올리기</u></span></div></div>
+            <div class="sp-name">빈 화면<span class="sp-en">empty state copy</span></div>
+            <p class="sp-desc">비어 있는 <b>이유와 첫 행동</b>. 검색 결과 0건과는 문구가 달라야 합니다.</p>
+          </div>
+          <div class="spec" data-hk="cp-helper">
+            <div class="uic cp"><div class="cp-x">잘못된 형식입니다</div><div class="cp-o"><span>영문 1자 + 숫자 3자로 입력하세요. 예: A-113</span></div></div>
+            <div class="sp-name">입력 도움말<span class="sp-en">helper text</span></div>
+            <p class="sp-desc"><b>규칙과 예시</b>를 틀리기 전에. placeholder는 입력하면 사라집니다.</p>
+          </div>
+          <div class="spec" data-hk="cp-undo">
+            <div class="uic cp"><div class="cp-x">성공</div><div class="cp-o"><span class="toastx">주간보고를 보관했어요 <b>되돌리기</b></span></div></div>
+            <div class="sp-name">완료 알림<span class="sp-en">success · undo</span></div>
+            <p class="sp-desc"><b>무엇이 끝났는지 + 되돌리기.</b> 가벼운 작업이면 확인 창보다 낫습니다.</p>
+          </div>
+        </div>
+        <div class="prompt-card mini good" style="margin-top:.7rem;">
+          <div class="pc-label">문구만 따로 다듬기</div>
+          <pre class="code">화면의 모든 문구를 [위치 · 지금 · 제안] 표로 정리해줘. 버튼은 '대상+동작',
+에러는 '무슨 일 → 지금 상태 → 할 일', 말투는 '~해요'로 통일. 내가 확인한 뒤에 반영해줘.</pre>
+        </div>
+      </div>
+      <aside class="notes">
+        기능은 한 줄도 안 바뀌는데 문의가 줄어드는 작업이라고 소개한다.
+        에러 문구의 "입력한 내용은 그대로 있습니다"는 실제로 보존될 때만 써야 한다 — 문구보다 동작이 먼저다.
       </aside>
     </section>
 
@@ -3187,7 +3340,7 @@
     </section>
 
     <!-- ============= 22. 컴포넌트 상태 ============= -->
-    <section id="s-states">
+    <section id="s-states" style="--fit: 1.16">
       <div class="vfill">
         <div class="chip">STATES</div>
         <h2>버튼 하나에 <span class="accent2">상태가 여덟</span> 개 있다</h2>
@@ -3225,8 +3378,58 @@
       </aside>
     </section>
 
+    <!-- ============= 배치의 원리 — 정렬 · 근접 · 대비 · 반복 ============= -->
+    <section id="s-principle">
+      <div class="vfill">
+        <div class="chip">PRINCIPLES</div>
+        <h2>어수선해 보이면 <span class="accent2">정렬 · 근접 · 대비 · 반복</span>부터</h2>
+        <div class="spec-grid c2">
+          <div class="spec" data-hk="pr-align">
+            <div class="pr-pair">
+              <div class="uic pr-m"><span class="pr-t x">전</span><b style="margin-left:1.6rem;">주간 리포트</b><span style="margin-left:.3rem;">A라인 수율 98.2%</span><span style="align-self:center;">B라인 수율 96.7%</span><span class="pr-btn" style="align-self:flex-end;">열기</span></div>
+              <div class="uic pr-m"><span class="pr-t o">후</span><b>주간 리포트</b><span class="pr-row"><span>A라인 수율</span><span>98.2%</span></span><span class="pr-row"><span>B라인 수율</span><span>96.7%</span></span><span class="pr-btn">열기</span></div>
+            </div>
+            <div class="sp-name">정렬<span class="sp-en">alignment</span></div>
+            <p class="sp-desc">시작선을 하나로 맞춥니다. 글자는 왼쪽, 숫자는 오른쪽에.</p>
+            <p class="sp-say">"왼쪽 시작선을 하나로 맞추고 숫자 열만 우측 정렬해줘"</p>
+          </div>
+          <div class="spec" data-hk="pr-prox">
+            <div class="pr-pair">
+              <div class="uic pr-m" style="gap:.5rem;"><span class="pr-t x">전</span><span>장비 이름</span><span class="pr-in"></span><span>담당자</span><span class="pr-in"></span></div>
+              <div class="uic pr-m" style="gap:.1rem;"><span class="pr-t o">후</span><span>장비 이름</span><span class="pr-in"></span><span style="margin-top:1.35rem;">담당자</span><span class="pr-in"></span></div>
+            </div>
+            <div class="sp-name">근접<span class="sp-en">proximity</span></div>
+            <p class="sp-desc">짝은 붙이고 남은 띄웁니다. 선을 긋기 전에 간격부터 바꿔 보세요.</p>
+            <p class="sp-say">"라벨과 입력칸은 4px, 항목끼리는 20px 띄워줘"</p>
+          </div>
+          <div class="spec" data-hk="pr-contrast">
+            <div class="pr-pair">
+              <div class="uic pr-m"><span class="pr-t x">전</span><span>이번 주 수율</span><span>98.2%</span><span>지난주보다 +1.4%p</span></div>
+              <div class="uic pr-m"><span class="pr-t o">후</span><span class="u-dim">이번 주 수율</span><span class="pr-big">98.2%</span><span class="pr-up">▲ 1.4%p</span></div>
+            </div>
+            <div class="sp-name">대비<span class="sp-en">contrast · emphasis</span></div>
+            <p class="sp-desc">제일 중요한 하나만 확 다르게. 다 강조하면 아무것도 안 보입니다.</p>
+            <p class="sp-say">"수율 숫자만 2배로 키우고 나머지는 흐리게 해줘"</p>
+          </div>
+          <div class="spec" data-hk="pr-repeat">
+            <div class="pr-pair">
+              <div class="uic pr-m"><span class="pr-t x">전</span><span class="pr-cards mess"><i>A라인</i><i>B라인</i><i>C라인</i></span></div>
+              <div class="uic pr-m"><span class="pr-t o">후</span><span class="pr-cards"><i>A라인</i><i>B라인</i><i>C라인</i></span></div>
+            </div>
+            <div class="sp-name">반복<span class="sp-en">repetition · consistency</span></div>
+            <p class="sp-desc">같은 역할이면 모양도 같게. 다르게 생기면 뜻도 다르다고 읽습니다.</p>
+            <p class="sp-say">"카드는 라운드·테두리·여백을 전부 똑같이 맞춰줘"</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        네 쌍 모두 내용은 같고 배치만 다르다. "전"을 먼저 보여 주고 뭐가 불편한지 물어본 뒤 원리의 이름을 알려 준다.
+        "좀 정돈해줘" 대신 네 단어 중 하나를 고르게 하는 것이 이 장의 목표.
+      </aside>
+    </section>
+
     <!-- ============= 23. 디자인 토큰 ============= -->
-    <section id="s-tokens">
+    <section id="s-tokens" style="--fit: 1.26">
       <div class="vfill">
         <div class="chip">DESIGN TOKENS</div>
         <h2>취향을 <span class="accent2">숫자</span>로 바꾸는 말 — 디자인 토큰</h2>
@@ -3433,7 +3636,7 @@
     </section>
 
     <!-- ============= 26. 테마란 — 같은 화면, 세 표정 ============= -->
-    <section id="s-theme">
+    <section id="s-theme" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">THEME</div>
         <h2>테마 — <span class="grad">같은 화면, 다른 표정</span></h2>
@@ -3580,6 +3783,53 @@
       </aside>
     </section>
 
+    <!-- ============= 라이트 / 다크 모드 ============= -->
+    <section id="s-dark" data-depth="extra">
+      <div class="vfill">
+        <div class="chip">LIGHT / DARK</div>
+        <h2>다크 모드는 <span class="accent3">색 반전</span>이 아니라 <span class="accent2">역할별 재설계</span>다</h2>
+        <div class="spec-grid c3">
+          <div class="spec" data-hk="dk-light">
+            <div class="dk-cap">라이트 <small>원본</small></div>
+            <div class="uic dk l"><div class="dk-c"><div class="dk-pic"></div><div class="dk-h">현장 점검 사진</div><div class="dk-p">공정기술팀 · 오늘</div><span class="dk-b">열기</span></div></div>
+          </div>
+          <div class="spec" data-hk="dk-inv">
+            <div class="dk-cap">✕ 그냥 반전 <small>사진이 망가짐</small></div>
+            <div class="uic dk inv"><div class="dk-c"><div class="dk-pic"></div><div class="dk-h">현장 점검 사진</div><div class="dk-p">공정기술팀 · 오늘</div><span class="dk-b">열기</span></div></div>
+          </div>
+          <div class="spec" data-hk="dk-dark">
+            <div class="dk-cap">○ 다크로 설계 <small>역할마다 새 색</small></div>
+            <div class="uic dk d"><div class="dk-c" data-hk="dk-surface"><div class="dk-pic" data-hk="dk-pic"></div><div class="dk-h" data-hk="dk-text">현장 점검 사진</div><div class="dk-p" data-hk="dk-text">공정기술팀 · 오늘</div><span class="dk-b" data-hk="dk-pri">열기</span></div></div>
+          </div>
+        </div>
+        <div class="grid-2" style="gap:.7rem; margin-top:.8rem; align-items:start;">
+          <div class="anat tg-anat">
+            <div class="ar" data-hl="dk-surface"><div class="an">면<em>surface</em></div><div class="ad">순검정보다 짙은 남회색. 높이는 그림자 대신 <b>더 밝은 면</b>으로.</div></div>
+            <div class="ar" data-hl="dk-text"><div class="an">글자<em>on-surface</em></div><div class="ad">제목과 보조 글자를 나누고 본문 <b>대비 4.5:1</b> 이상.</div></div>
+          </div>
+          <div class="anat tg-anat">
+            <div class="ar" data-hl="dk-pri"><div class="an">강조색<em>primary</em></div><div class="ad">같은 색상을 <b>더 밝게</b>. 위에 얹는 글자색도 함께 바꿉니다.</div></div>
+            <div class="ar" data-hl="dk-pic"><div class="an">사진<em>image</em></div><div class="ad">반전 금지. 눈부시면 밝기만 살짝 낮춥니다.</div></div>
+          </div>
+        </div>
+        <div class="prompt-card mini good" style="margin-top:.7rem;">
+          <div class="pc-label">테마 전환 주문서</div>
+          <pre class="code">색은 surface / on-surface / primary 같은 역할 토큰으로 정리하고, 라이트·다크 값을 따로 정해줘.
+설정은 라이트 / 다크 / 시스템(prefers-color-scheme) 세 가지. 고른 값은 저장하고,
+새로고침할 때 다른 테마가 번쩍이지 않게 해줘. 두 테마 모두 대비 4.5:1을 확인해줘.</pre>
+        </div>
+        <p class="tiny" style="margin:.5rem 0 0; font-size:1rem; color:#B8BFD0 !important;">
+          지금 바로 확인 — <button type="button" class="dk-try" id="dk-try">이 덱의 테마 바꾸기 (T)</button>
+          글자와 면은 새 색을 쓰고, 위의 예시 화면은 원래 색을 지킵니다.
+        </p>
+      </div>
+      <aside class="notes">
+        가운데 카드에서 사진과 강조색이 어떻게 망가졌는지 먼저 묻는다. 그다음 오른쪽 카드의 네 부위를 짚는다.
+        "이 덱의 테마 바꾸기"를 눌러 직접 보여 준다. 이 덱은 기본이 다크이고 라이트 색은 역할에 따라 자동으로 계산한다(assets/theme.js).
+        시스템 설정은 따라가지 않으므로, 프롬프트의 세 가지 설정을 모두 구현한 예는 아니다.
+      </aside>
+    </section>
+
     <!-- ============= 29. 스타일 키워드 ============= -->
     <section id="s-style">
       <div class="vfill">
@@ -3651,7 +3901,7 @@
     </section>
 
     <!-- ============= 30. 색과 움직임 ============= -->
-    <section id="s-motion" data-depth="extra">
+    <section id="s-motion" data-depth="extra" style="--fit: 1.08">
       <div class="vfill">
         <div class="chip">COLOR &amp; MOTION</div>
         <h2>색은 <span class="accent2">역할</span>로, 움직임은 <span class="accent2">시간</span>으로 말한다</h2>
@@ -3696,7 +3946,7 @@
     </section>
 
     <!-- ============= 31. 접근성 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.2">
       <div class="vfill">
         <div class="chip">ACCESSIBILITY · a11y</div>
         <h2>모두가 쓸 수 있게 — <span class="accent2">여섯 단어</span></h2>
@@ -3754,7 +4004,7 @@
     </section>
 
     <!-- ============= 32. UX 용어 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.18">
       <div class="vfill">
         <div class="chip">UX</div>
         <h2>UI가 아니라 <span class="accent2">UX</span>를 말하는 단어</h2>
@@ -3782,12 +4032,12 @@
       </div>
       <aside class="notes">
         "와이어프레임부터"는 바이브 코딩에서 가장 비용을 아끼는 습관 — 여기서 강하게 권할 것.
-        해피 패스 이야기는 18번 슬라이드(로딩/빈/에러)와 짝을 이룬다.
+        해피 패스 이야기는 "초보 화면과 프로 화면" 장(로딩/빈/에러)과 짝을 이룬다.
       </aside>
     </section>
 
     <!-- ============= 33. 이름을 모를 때 지목하는 법 ============= -->
-    <section id="s-point">
+    <section id="s-point" style="--fit: 1.14">
       <div class="vfill">
         <div class="chip">NO NAME? POINT IT</div>
         <h2>이름이 생각 안 날 때 — <span class="accent2">지목하는 법</span></h2>
@@ -3841,7 +4091,7 @@
     </section>
 
     <!-- ============= 34. 번역기 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">TRANSLATOR</div>
         <h2>"이쁘게 해줘"를 <span class="accent2">번역</span>하면</h2>
@@ -3913,6 +4163,36 @@
       </aside>
     </section>
 
+    <!-- ============= 완성 전 점검 ============= -->
+    <section id="s-check" style="--fit: 1.1">
+      <div class="vfill">
+        <div class="chip">BEFORE YOU SHIP</div>
+        <h2>"다 됐어요"를 믿기 전에 — <span class="accent2">화면 점검 8가지</span></h2>
+        <div class="ck" id="ck">
+          <button type="button" aria-pressed="false"><span class="bx">✓</span><span><b>긴 글자 · 0건 · 1,000건</b><small>실제처럼 들쭉날쭉한 데이터에도 안 깨진다</small></span></button>
+          <button type="button" aria-pressed="false"><span class="bx">✓</span><span><b>375 · 768 · 1440px</b><small>세 폭 모두 가로 스크롤이 없다</small></span></button>
+          <button type="button" aria-pressed="false"><span class="bx">✓</span><span><b>로딩 · 빈 화면 · 에러</b><small>느리거나 실패해도 다음 할 일이 보인다</small></span></button>
+          <button type="button" aria-pressed="false"><span class="bx">✓</span><span><b>키보드만으로 끝까지</b><small>Tab 위치가 보이고, 모달은 Esc로 닫힌다</small></span></button>
+          <button type="button" aria-pressed="false"><span class="bx">✓</span><span><b>글자 대비 4.5:1</b><small>라이트와 다크 모두, 색만으로 구분하지 않는다</small></span></button>
+          <button type="button" aria-pressed="false"><span class="bx">✓</span><span><b>손가락으로 누르기</b><small>누르는 영역은 44px, hover에만 숨긴 기능이 없다</small></span></button>
+          <button type="button" aria-pressed="false"><span class="bx">✓</span><span><b>실수해도 괜찮다</b><small>삭제는 확인하거나 되돌릴 수 있고, 두 번 저장되지 않는다</small></span></button>
+          <button type="button" aria-pressed="false"><span class="bx">✓</span><span><b>5초 안에 할 일이 보인다</b><small>주 버튼은 하나, 문구만 읽어도 결과를 안다</small></span></button>
+        </div>
+        <p class="ck-sum" id="ck-sum" aria-live="polite">내 화면을 떠올리며 눌러 보세요 — 0 / 8</p>
+        <div class="prompt-card mini good" style="margin-top:.6rem;">
+          <div class="pc-label">AI에게 점검시키기 — 고치기 전에 목록부터</div>
+          <pre class="code">브라우저로 직접 열어 점검해줘. 375·768·1440px에서 스크린샷을 찍고, 긴 텍스트·0건·실패 상황을
+만들어 봐. 마우스 없이 Tab·Enter·Esc만으로도 써 보고, 라이트·다크의 글자 대비도 확인해줘.
+아직 고치지 말고 [위치 · 증상 · 심각도 · 확인 방법] 표로 보여줘. 직접 확인하지 못한 항목은 못 했다고 적어줘.</pre>
+        </div>
+        <p class="tiny" style="margin:.4rem 0 0; font-size:1rem; color:#B8BFD0 !important;">AI 점검은 출발점입니다. 마지막에는 실제 사용자 한 명이 써 보는 모습을 지켜보세요 · <a href="../verification/">결과를 검증하는 법 →</a></p>
+      </div>
+      <aside class="notes">
+        각자 최근에 만든 화면을 떠올리며 여덟 칸을 눌러 보게 한다. 대부분 세 개를 넘기지 못한다.
+        "직접 확인하지 못한 항목은 못 했다고 적어줘"가 핵심 — 이 문장이 없으면 전부 통과했다고 답하기 쉽다.
+      </aside>
+    </section>
+
     <!-- ============= 37. 치트시트 ============= -->
     <section data-depth="extra">
       <div class="vfill">
@@ -3935,8 +4215,12 @@
           <div class="cg"><h4>TOKENS</h4><p><b class="pk" data-peek="sp8">spacing 8의 배수</b> · <b class="pk" data-peek="rad12">radius</b> 12px · <b class="pk" data-peek="elevation">elevation/shadow</b> 높이 · <b class="pk" data-peek="typescale">type scale</b> 글자 단계 · <b>primary/surface/on-surface</b> 색 역할 · <b>semantic</b> 의미색</p></div>
           <div class="cg"><h4>TYPE · MEDIA</h4><p><b class="pk" data-peek="ty-leading">line-height 1.6</b> 행간 · <b class="pk" data-peek="ty-weight">weight 400/700</b> 굵기 · <b class="pk" data-peek="ty-tracking">letter-spacing</b> 자간 · <b class="pk" data-peek="ty-truncate">line-clamp</b> 말줄임 · <b class="pk" data-peek="ty-hier">hierarchy</b> 위계 · <b class="pk" data-peek="ty-num">tabular-nums</b> 숫자 · <b class="pk" data-peek="md-ratio">aspect ratio</b> 16:9 · <b class="pk" data-peek="md-cover">object-fit cover</b> 잘라 채움 · <b class="pk" data-peek="md-iconset">icon set</b> Lucide · <b class="pk" data-peek="md-favicon">favicon</b> 탭 아이콘</p></div>
           <div class="cg"><h4>THEME</h4><p><b class="pk" data-peek="mat">Material 3</b> 구글·안드로이드 · <b class="pk" data-peek="cup">Cupertino/HIG</b> 애플 · <b class="pk" data-peek="flu">Fluent</b> MS·Office · <b class="pk" data-peek="tailwind shadcn">Tailwind + shadcn/ui</b> 웹 기본값 · <b class="pk" data-peek="antd">Ant/MUI</b> 기업용 · <b class="pk" data-peek="dark">dark mode</b> 밝기 축 · 스타일 <b class="pk" data-peek="sty-minimal">minimal</b> · <b class="pk" data-peek="sty-glass">glass</b> · <b class="pk" data-peek="sty-neu">neumorphism</b> · <b class="pk" data-peek="sty-brutal">brutalism</b> · <b class="pk" data-peek="sty-bento">bento</b></p></div>
+          <div class="cg"><h4>PRINCIPLES</h4><p><b class="pk" data-peek="pr-align">alignment</b> 시작선 맞추기 · <b class="pk" data-peek="pr-prox">proximity</b> 짝은 가까이 · <b class="pk" data-peek="pr-contrast">contrast</b> 하나만 강조 · <b class="pk" data-peek="pr-repeat">repetition</b> 같은 건 같게</p></div>
+          <div class="cg"><h4>DATA GRID</h4><p><b class="pk" data-peek="datagrid">sticky header</b> 고정 헤더 · <b>column sort</b> 열 정렬 · <b>bulk action</b> 일괄 작업 · <b>density</b> 행 높이 · <b>row action</b> 행 메뉴</p></div>
+          <div class="cg"><h4>UX WRITING</h4><p><b class="pk" data-peek="cp-button">button label</b> 대상+동작 · <b class="pk" data-peek="cp-error">error message</b> 상태+할 일 · <b class="pk" data-peek="cp-helper">helper text</b> 규칙+예시 · <b class="pk" data-peek="cp-undo">undo</b> 되돌리기</p></div>
+          <div class="cg"><h4>LIGHT / DARK</h4><p><b class="pk" data-peek="dk-light">surface</b> 면 · <b class="pk" data-peek="dk-dark">on-surface</b> 면 위의 글자 · <b>prefers-color-scheme</b> 시스템 설정 · <b>4.5:1</b> 본문 대비</p></div>
         </div>
-        <p class="tiny center" style="margin-top:.6rem; color:#9BA6C0 !important;">
+        <p class="tiny center" style="margin:.5rem 0 0; font-size:1rem; color:#9BA6C0 !important;">
           <span class="pk" style="cursor:default;">점선</span> 단어에 올리면 실물 미리보기, 클릭하면 그 장으로 — 복습용으로 쓰세요.
           <b class="accent2">다음 장</b>에는 이 단어들을 <em>직접 눌러 보는</em> 웹 페이지가 있습니다.
         </p>
@@ -3947,7 +4231,7 @@
     </section>
 
     <!-- ============= 38. 비주얼 치트시트 (웹 페이지) ============= -->
-    <section>
+    <section style="--fit: 1.18">
       <div class="vfill">
         <div class="chip">CHEAT SHEET · LIVE</div>
         <h2>단어 말고 <span class="accent2">모양으로</span> 찾는 치트시트</h2>
@@ -3958,7 +4242,7 @@
               이름이 기억나지 않을 때는 모양으로 먼저 찾으세요.
             </p>
             <ul class="cs-feat">
-              <li class="autoshow fade-left"><span class="ic">👀</span><div><b>16묶음 · 108개 부품이 진짜로 움직임</b><small>드로어를 열고, 모달을 띄우고, 토스트를 울려본다</small></div></li>
+              <li class="autoshow fade-left"><span class="ic">👀</span><div><b>18묶음 · 118개 부품이 진짜로 움직임</b><small>드로어를 열고, 모달을 띄우고, 토스트를 울려본다</small></div></li>
               <li class="autoshow fade-left"><span class="ic">📋</span><div><b>이름을 누르면 복사</b><small>200여 개 용어를 그대로 프롬프트에 붙여넣기</small></div></li>
               <li class="autoshow fade-left"><span class="ic">⌘</span><div><b>Ctrl / ⌘ + K 로 바로 찾기</b><small>“드로어”를 치면 그 부품으로 점프</small></div></li>
               <li class="autoshow fade-left"><span class="ic">↩</span><div><b>묶음마다 이 슬라이드로 연결</b><small>헷갈리면 해당 장으로 돌아와 복습</small></div></li>
@@ -3978,8 +4262,30 @@
       </aside>
     </section>
 
+    <!-- ============= 이름 맞히기 ============= -->
+    <section id="s-quiz" style="--fit: 1.24">
+      <div class="vfill">
+        <div class="chip">QUIZ</div>
+        <h2>이 부품, <span class="accent2">뭐라고 부를까요?</span></h2>
+        <div class="qz" id="qz">
+          <div class="qz-stage" id="qz-stage" aria-hidden="true"></div>
+          <div>
+            <div class="qz-head"><span id="qz-no"></span><span id="qz-score"></span></div>
+            <p class="small" id="qz-hint" style="margin:0 0 .7rem;"></p>
+            <div class="qz-opts" id="qz-opts"></div>
+            <p class="qz-msg" id="qz-msg" aria-live="polite"></p>
+            <button type="button" class="qz-next" id="qz-next" hidden></button>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        앞에서 나온 실물 8개를 그대로 다시 보여 준다. 발표할 때는 손을 들어 고르게 하고 설명을 읽는다.
+        이름이 헷갈려도 괜찮다 — 설명의 링크로 해당 장을 다시 보면 된다.
+      </aside>
+    </section>
+
     <!-- ============= 마무리 — 3줄 요약 + 다음 단계 ============= -->
-    <section id="s-wrap">
+    <section id="s-wrap" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">WRAP-UP</div>
         <h2>이제 <span class="grad">지목할 수</span> 있습니다 — 이름 · 숫자 · 예외</h2>
@@ -4018,6 +4324,8 @@
 <script src="../vendor/reveal/reveal.js"></script>
 <!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
 <script src="../assets/core.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 <script>
   Reveal.initialize({
@@ -4065,42 +4373,6 @@
         setTimeout(() => { btn.textContent = '복사'; }, 1600);
       });
       card.appendChild(btn);
-    });
-  })();
-
-  // ===== 목차 드롭다운 =====
-  (function () {
-    const sel = document.getElementById('tocSelect');
-    if (!sel) return;
-    const slides = Array.from(document.querySelectorAll('.reveal .slides > section'));
-    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-    // <br/>는 textContent 에서 사라져 단어가 붙는다 — 공백으로 바꿔 읽는다
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const label = clean(h ? brText(h) : '') || ('페이지 ' + (i + 1));
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + label;
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => {
-      const i = Number(sel.value);
-      if (!Number.isNaN(i)) Reveal.slide(i);
-      sel.blur();
-    });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-
-  // ===== 전체화면 =====
-  (function () {
-    const fsBtn = document.getElementById('fullscreenBtn');
-    if (!fsBtn) return;
-    if (!document.fullscreenEnabled) { document.documentElement.classList.add('no-fullscreen'); return; }
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
     });
   })();
 
@@ -4488,6 +4760,151 @@
         set(Number(s.getAttribute('aria-valuenow')) + d);
       });
     });
+  })();
+
+  // ===== 버튼에 초점이 있을 때 Space·Enter 가 슬라이드를 넘기지 않게 =====
+  document.querySelectorAll('#tg, #ck, #qz, #dk-try').forEach((box) => {
+    box.addEventListener('keydown', (e) => {
+      if ((e.key === ' ' || e.key === 'Enter') && e.target.closest('button, input, a')) e.stopPropagation();
+    });
+  });
+
+  // ===== 데이터 표: 선택 → 일괄 작업 줄 · 정렬 · 밀도 =====
+  (function () {
+    const root = document.getElementById('tg');
+    if (!root) return;
+    const rows = [['A-113', 'ok', 98.2], ['A-114', 'wait', 96.7], ['A-115', 'ng', 81.4], ['A-116', 'ok', 97.9],
+      ['A-117', 'ok', 99.1], ['A-118', 'wait', 95.3], ['A-119', 'ok', 98.8], ['A-120', 'ng', 78.6]];
+    const LABEL = { ok: '정상', wait: '확인 중', ng: '불량' };
+    const body = root.querySelector('tbody');
+    const all = root.querySelector('thead input');
+    const wrap = root.querySelector('.tg-wrap');
+    const sort = root.querySelector('#tg-sort');
+    const picked = new Set();
+    let desc = true;
+    function render() {
+      body.innerHTML = rows.slice().sort((a, b) => (desc ? b[2] - a[2] : a[2] - b[2])).map(([lot, st, y]) =>
+        `<tr class="${picked.has(lot) ? 'sel' : ''}"><td><input type="checkbox" data-hk="tg-select" data-lot="${lot}" aria-label="${lot} 선택" ${picked.has(lot) ? 'checked' : ''}></td>` +
+        `<td>${lot}</td><td><span class="tg-st ${st}" data-hk="tg-badge">${LABEL[st]}</span></td>` +
+        `<td class="num"><span data-hk="tg-num">${y.toFixed(1)}%</span></td><td class="num"><span class="tg-act" data-hk="tg-rowact">⋯</span></td></tr>`).join('');
+      sync();
+    }
+    function sync() {
+      root.querySelector('#tg-n').textContent = picked.size;
+      root.querySelector('.tg-bulk').classList.toggle('on', picked.size > 0);
+      all.checked = picked.size === rows.length;
+      all.indeterminate = picked.size > 0 && picked.size < rows.length;
+    }
+    body.addEventListener('change', (e) => {
+      const lot = e.target.dataset.lot;
+      if (!lot) return;
+      picked[e.target.checked ? 'add' : 'delete'](lot);
+      e.target.closest('tr').classList.toggle('sel', e.target.checked);
+      sync();
+    });
+    all.addEventListener('change', () => {
+      rows.forEach(([lot]) => picked[all.checked ? 'add' : 'delete'](lot));
+      render();
+    });
+    sort.addEventListener('click', () => { desc = !desc; sort.textContent = '수율 ' + (desc ? '↓' : '↑'); render(); });
+    root.querySelector('.tg-den').addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      root.querySelectorAll('.tg-den button').forEach((x) => x.classList.toggle('on', x === b));
+      wrap.classList.toggle('dense', b.dataset.d === 'dense');
+    });
+    picked.add('A-115'); picked.add('A-120');
+    render();
+  })();
+
+  // ===== 이 덱의 테마 바꾸기 =====
+  (function () {
+    const b = document.getElementById('dk-try');
+    if (b) b.addEventListener('click', () => VibeTheme.toggle());
+  })();
+
+  // ===== 완성 전 점검표 =====
+  (function () {
+    const box = document.getElementById('ck');
+    if (!box) return;
+    const sum = document.getElementById('ck-sum');
+    box.addEventListener('click', (e) => {
+      const b = e.target.closest('button');
+      if (!b) return;
+      b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+      const n = box.querySelectorAll('[aria-pressed="true"]').length;
+      sum.textContent = n === 8 ? '8 / 8 — 이제 실제 사용자에게 보여 줄 차례입니다'
+        : `${n} / 8 — 비어 있는 칸이 다음 프롬프트입니다`;
+    });
+  })();
+
+  // ===== 이름 맞히기 — 앞 장의 표본을 그대로 복제해서 낸다 =====
+  (function () {
+    const root = document.getElementById('qz');
+    if (!root) return;
+    const QUIZ = [
+      { k: 'skeleton', hint: '내용을 불러오는 동안 보입니다.', a: ['스켈레톤', '스피너', '프로그레스 바', '엠프티 스테이트'], why: '내용이 들어올 자리를 <b>회색 뼈대</b>로 먼저 그립니다. 빙글빙글 돌면 스피너입니다.', to: 's-waiting' },
+      { k: 'segmented', hint: '같은 데이터를 다른 방식으로 볼 때 씁니다.', a: ['세그먼티드 컨트롤', '탭', '스테퍼', '스위치'], why: '같은 내용의 <b>보기 방식</b>만 바꿉니다. 내용 자체가 바뀌면 탭입니다.', to: 's-navigation' },
+      { k: 'toast', hint: '잠깐 떴다가 저절로 사라집니다.', a: ['토스트', '배너', '모달', '툴팁'], why: '<b>잠깐 떴다 사라지는</b> 알림입니다. 닫을 때까지 남으면 배너, 답할 때까지 막으면 모달입니다.', to: 's-overlay' },
+      { k: 'sheet', hint: '주로 폰 화면에서 씁니다.', a: ['바텀 시트', '드로어', '모달', '아코디언'], why: '화면 <b>아래에서</b> 올라옵니다. 옆에서 밀려 나오면 드로어입니다.', to: 's-overlay' },
+      { k: 'breadcrumb', hint: '지금 어디에 있는지 알려 줍니다.', a: ['브레드크럼', '페이지네이션', '스테퍼', '탭'], why: '상위 화면부터 이어지는 <b>현재 경로</b>입니다. 누르면 윗단계로 돌아갑니다.', to: 's-navigation' },
+      { k: 'fab', hint: '화면 위에 떠 있습니다.', a: ['FAB', '고스트 버튼', '배지', '칩'], why: '대표 동작 하나를 담아 <b>화면 위에 띄운</b> 플로팅 액션 버튼입니다.', to: 's-buttons' },
+      { k: 'accordion', hint: '자주 묻는 질문에서 자주 보입니다.', a: ['아코디언', '드롭다운', '탭', '툴팁'], why: '제목을 누르면 <b>그 자리에서</b> 내용이 펼쳐집니다. 위에 겹쳐 뜨면 드롭다운입니다.', to: 's-content' },
+      { k: 'stepper', hint: '순서가 있는 작업에 씁니다.', a: ['스테퍼', '프로그레스 바', '페이지네이션', '캐러셀'], why: '전체 <b>단계와 지금 위치</b>를 보여 줍니다. 끝난 비율만 보이면 프로그레스 바입니다.', to: 's-navigation' },
+    ].filter((q) => document.querySelector(`.reveal .slides .spec[data-hk~="${q.k}"] > .uic`));
+    const el = (id) => document.getElementById('qz-' + id);
+    const shuffle = (list) => {
+      const a = list.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    };
+    let order = [], at = 0, score = 0;
+
+    function show() {
+      const q = order[at];
+      const demo = document.querySelector(`.reveal .slides .spec[data-hk~="${q.k}"] > .uic`).cloneNode(true);
+      // 복제본이 설명↔그림 연결·미리보기의 대상이 되지 않게 표식을 뗀다
+      [demo, ...demo.querySelectorAll('*')].forEach((n) => {
+        n.removeAttribute('data-hk'); n.removeAttribute('tabindex'); n.classList.remove('hl-on');
+      });
+      demo.inert = true;
+      el('stage').replaceChildren(demo);
+      el('no').textContent = `${at + 1} / ${order.length}`;
+      el('score').textContent = `맞힌 문제 ${score}`;
+      el('hint').textContent = q.hint;
+      el('msg').textContent = '';
+      el('next').hidden = true;
+      el('opts').replaceChildren(...shuffle(q.a).map((name) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = name;
+        b.addEventListener('click', () => answer(b, q));
+        return b;
+      }));
+    }
+    function answer(btn, q) {
+      const ok = btn.textContent === q.a[0];
+      if (ok) score++;
+      el('opts').querySelectorAll('button').forEach((b) => {
+        b.disabled = true;
+        if (b.textContent === q.a[0]) b.classList.add('right');
+      });
+      if (!ok) btn.classList.add('wrong');
+      el('score').textContent = `맞힌 문제 ${score}`;
+      const last = at === order.length - 1;
+      el('msg').innerHTML = `${ok ? '✅ 정답!' : `정답은 <b>${q.a[0]}</b>입니다.`} ${q.why} <a href="#/${q.to}">다시 보기 →</a>` +
+        (last ? `<br><b>${order.length}문제 중 ${score}개</b>를 맞혔습니다.` : '');
+      el('next').textContent = last ? '처음부터 다시' : '다음 문제 →';
+      el('next').hidden = false;
+      el('next').focus({ preventScroll: true });
+    }
+    function start() { order = shuffle(QUIZ); at = 0; score = 0; show(); }
+    el('next').addEventListener('click', () => {
+      if (at === order.length - 1) start();
+      else { at++; show(); }
+      el('opts').querySelector('button').focus({ preventScroll: true });
+    });
+    if (QUIZ.length) start();
   })();
 
   // ===== 상태: 진짜 버튼 ↔ 상태 카드 =====
