@@ -144,105 +144,6 @@
     .reveal section p, .reveal section li { word-break: keep-all; overflow-wrap: break-word; }
     .reveal p.tiny { font-size: 1rem; }
 
-    /* Toolbar — fixed top-right */
-    .dl-toolbar {
-      position: fixed;
-      top: 16px; right: 16px;
-      z-index: 9999;
-      display: flex;
-      gap: 8px;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      text-decoration: none !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      white-space: nowrap;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .dl-btn:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-      background: rgba(124, 92, 255, 0.4);
-      border-color: rgba(91, 255, 224, 0.7);
-    }
-    .dl-btn:focus-visible,
-    .transition-select:focus-visible {
-      opacity: 1;
-      outline: 2px solid #5BFFE0;
-      outline-offset: 2px;
-    }
-    .transition-select {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .transition-select:hover { opacity: 1; transform: translateY(-2px); }
-    .transition-select option { background: #14162C; color: #E1D9FF; }
-    #tocSelect { width: 340px; max-width: 340px; }
-    @media (max-width: 760px) {
-      .dl-toolbar { top: 8px; right: 8px; left: 8px; gap: 6px; justify-content: flex-end; }
-      #tocSelect { flex: 1 1 auto; width: auto; min-width: 0; max-width: 340px; text-overflow: ellipsis; }
-      .dl-toolbar .dl-btn { flex: none; padding: 7px 11px; }
-      .dl-toolbar .dl-btn > span:not([aria-hidden]) {
-        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-      }
-      .dl-toolbar .dl-btn > span[aria-hidden] { font-size: 0.95rem; }
-    }
-    /* 전체화면을 못 쓰는 브라우저(iOS Safari 등)에서는 버튼을 숨긴다 */
-    .no-fullscreen #fullscreenBtn { display: none; }
-
-    .reveal .slide-number {
-      color: #E6D9FF;
-      right: auto;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      background: rgba(20, 22, 44, 0.6);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left,
-    .reveal .controls[data-controls-layout="edges"] .navigate-right {
-      top: auto;
-      bottom: 8px;
-      margin-top: 0;
-    }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 20px; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 20px; }
-    .reveal .controls .controls-arrow { opacity: 0.55; transition: opacity 0.3s ease; }
-    .reveal .controls .controls-arrow:hover { opacity: 1; }
-    .reveal .progress { color: #B5A1FF; }
 
     /* utility */
     .reveal .accent  { color: #B5A1FF !important; }
@@ -638,8 +539,9 @@
     .mock * { text-shadow: none !important; }
     .mock .mk-page {
       position: absolute; right: .9rem; bottom: .7rem;
-      font-family: 'JetBrains Mono', monospace; font-size: .62rem;
+      font-family: 'JetBrains Mono', monospace; font-size: .75rem;
     }
+    /* @keep-colors — 전/후 예시 화면은 테마가 바뀌어도 같은 색으로 비교한다 */
     .mock.plain {
       background: #FFFFFF;
       border: 1px solid #C9CDD6;
@@ -664,12 +566,12 @@
     }
     .mock.vibe .mk-chip {
       align-self: flex-start;
-      font-family: 'JetBrains Mono', monospace; font-size: .6rem; font-weight: 700; letter-spacing: .06em;
+      font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700; letter-spacing: .06em;
       background: #2A2150; border: 1px solid rgba(155,130,255,0.8); border-radius: 5px;
-      padding: .25em .7em; color: #E1D9FF !important; margin-bottom: .55rem;
+      padding: .25em .7em; color: #E1D9FF !important; margin-bottom: .8rem;
     }
     .mock.vibe .mk-t {
-      font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: .8rem;
+      font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.1rem;
       color: #FFFFFF !important;
     }
     .mock.vibe .mk-t .g {
@@ -680,12 +582,13 @@
     .mock.vibe .mk-card {
       border: 1px solid rgba(155,130,255,0.45); border-radius: 10px;
       background: linear-gradient(160deg, rgba(40,30,80,0.55), rgba(20,50,60,0.4));
-      padding: .55rem .6rem; display: flex; flex-direction: column; gap: .2rem;
+      padding: .8rem .7rem; display: flex; flex-direction: column; gap: .2rem;
     }
-    .mock.vibe .mk-card .ic { font-size: 1rem; }
-    .mock.vibe .mk-card b { font-size: .72rem; color: #FFFFFF !important; }
-    .mock.vibe .mk-card small { font-size: .6rem; line-height: 1.45; color: #B8BFD0 !important; }
+    .mock.vibe .mk-card .ic { font-size: 1.5rem; }
+    .mock.vibe .mk-card b { font-size: 1rem; color: #FFFFFF !important; }
+    .mock.vibe .mk-card small { font-size: .88rem; word-break: keep-all; line-height: 1.45; color: #B8BFD0 !important; }
     .mock.vibe .mk-page { color: #9BA6C0 !important; background: rgba(20,22,44,0.7); border-radius: 999px; padding: 2px 8px; }
+    /* @end-keep */
     .mock-cap {
       display: flex; align-items: center; justify-content: center; gap: .5rem;
       margin-top: .7rem; font-size: 1.05rem; font-weight: 700;
@@ -712,23 +615,16 @@
   </style>
 
   <link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
-
-<div class="dl-toolbar">
-  <select id="tocSelect" class="transition-select" aria-label="목차 — 슬라이드로 바로 이동" title="목차 — 슬라이드로 바로 이동"></select>
-  <a class="dl-btn" href="../#board" title="시리즈 홈: 막혔을 때 펼쳐 보는 처방전">
-    <span aria-hidden="true">↖</span><span>시리즈 홈</span>
-  </a>
-  <button id="fullscreenBtn" class="dl-btn" title="전체화면 전환 (F)">
-    <span aria-hidden="true">⛶</span><span>FULL</span>
-  </button>
-</div>
 
 <div class="reveal">
   <div class="slides">
 
-    <!-- ============= 1. 타이틀 ============= -->
+    <!-- ============= 타이틀 ============= -->
     <section>
       <div class="vfill">
         <div class="grid-2" style="align-items:center; gap:3rem;">
@@ -770,12 +666,12 @@
       </aside>
     </section>
 
-    <!-- ============= 2. 훅: 시간이 어디로 새나 ============= -->
+    <!-- ============= 훅: 시간이 어디로 새나 ============= -->
     <!-- ============= 3분 요약 (핵심 모드 전용 — assets/core.js) ============= -->
     <section class="tldr" data-depth="summary">
       <div class="chip">3분 요약 · TL;DR</div>
       <h2>결론부터 — 이 세 줄이면 됩니다</h2>
-      <p class="tldr-lede">발표 준비 시간은 꾸미기와 막판 수정으로 샙니다. 디자인은 AI에게, 시간은 내용에 쓰세요.</p>
+      <p class="tldr-lede">회사 서식이 정해진 보고는 PPT로, 형식을 내가 정하는 발표는 HTML 슬라이드로 만듭니다. 꾸미기는 AI에게 맡기고 시간은 내용에 쓰세요.</p>
       <ol class="tldr-points">
         <li><span class="n">1</span><div><strong>형용사 대신 레퍼런스 파일 하나 — "이 덱처럼 만들어줘"</strong><span class="sub">색·글자 크기·부품을 AI가 견본에서 그대로 뽑아 갑니다.</span></div></li>
         <li><span class="n">2</span><div><strong>피드백은 장 번호 + 증상으로, 확인은 AI가 스크린샷으로</strong><span class="sub">"3번 장 제목이 두 줄로 넘침" — 2~4바퀴면 충분합니다.</span></div></li>
@@ -799,9 +695,9 @@
       </div>
     </section>
 
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">WHY</div>
+        <div class="chip">왜</div>
         <h2>발표 준비 시간은 <span class="accent3">꾸미기와 막판 수정</span>에서 샙니다</h2>
         <div class="grid-3" style="margin-top:.8rem;">
           <div class="card autoshow fade-up">
@@ -818,7 +714,7 @@
           </div>
         </div>
         <p class="autoshow fade-up" style="margin-top:1.4rem; font-size:1.6rem;">
-          꾸미기와 수정은 <em>AI가 가장 잘하는 종류의 일</em>입니다 — 사람은 내용만 붙들면 됩니다.
+          꾸미기와 수정은 <em>AI에게 맡기기 좋은 일</em>입니다 — 사람은 내용에 시간을 씁니다.
         </p>
       </div>
       <aside class="notes">
@@ -827,19 +723,19 @@
       </aside>
     </section>
 
-    <!-- ============= 3. 왜 HTML 슬라이드인가 ============= -->
-    <section data-depth="extra">
+    <!-- ============= 왜 HTML 슬라이드인가 ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">WHY HTML</div>
+        <div class="chip">왜 HTML인가</div>
         <h2>AI와 일하기엔 <span class="grad">HTML 슬라이드</span>가 편합니다</h2>
         <div class="grid-2" style="gap:1.2rem; margin-top:.6rem; align-items:stretch;">
           <div class="card autoshow fade-up">
-            <h3>📝 텍스트 = AI의 모국어</h3>
+            <h3>📝 텍스트라서 AI가 고치기 쉽다</h3>
             <p>PPT 파일은 AI가 직접 읽고 고치기 까다롭지만, HTML은 <b class="accent2">통째로 읽고 통째로 고칩니다</b>. "전부 다크 테마로" 한 마디면 됩니다.</p>
           </div>
           <div class="card autoshow fade-up">
             <h3>🌿 git으로 버전 관리</h3>
-            <p>모든 수정이 diff로 남고, 언제든 롤백. <span class="mono tiny">발표자료_최종_진짜최종_v3.pptx</span>와 작별합니다.</p>
+            <p>무엇이 바뀌었는지 남고, 언제든 되돌립니다. <span class="mono tiny">발표자료_최종_진짜최종_v3.pptx</span>와 작별합니다.</p>
           </div>
           <div class="card autoshow fade-up">
             <h3>🔗 링크 하나로 공유</h3>
@@ -852,16 +748,54 @@
         </div>
       </div>
       <aside class="notes">
-        핵심은 첫 카드 — "AI가 결과물을 직접 만들고 직접 고칠 수 있는 포맷"이라는 점.
-        나머지 셋은 따라오는 보너스.
+        첫 카드를 강조합니다 — AI가 직접 만들고 직접 고칠 수 있는 형식이라는 점입니다. 나머지 셋은 덤입니다.
+        "그럼 PPT는 버리나요?"라는 질문이 나오면 다음 장으로 넘깁니다.
       </aside>
     </section>
 
-    <!-- ============= 4. reveal.js ============= -->
-    <section data-depth="extra">
+    <!-- ============= 정직한 비교: PPT가 답일 때 ============= -->
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">TOOL</div>
-        <h2><span class="mono accent2">reveal.js</span> — 파일 하나가 발표자료 한 벌</h2>
+        <div class="chip">먼저 고르기 · PPT와 HTML</div>
+        <h2>결재·보고는 <span class="accent4">PPT</span>, 세미나 발표는 <span class="accent2">HTML</span>로 만듭니다</h2>
+        <table class="rules" style="margin-top:.6rem;">
+          <thead>
+            <tr><th>상황</th><th>추천</th><th>이유</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>회사 표준 서식 · 결재/보고용</td>
+              <td><span class="pill amber">PPT 유지</span></td>
+              <td>서식이 곧 규칙 — 갱신은 <a href="../agent-skills/">weekly-ppt 스킬</a>에 맡깁니다</td>
+            </tr>
+            <tr>
+              <td>받는 사람이 직접 편집해야 함</td>
+              <td><span class="pill amber">PPT 유지</span></td>
+              <td>상대가 쓰는 도구로 고칠 수 있어야 합니다</td>
+            </tr>
+            <tr>
+              <td>기술 세미나 · 스터디 · 데모 발표</td>
+              <td><span class="pill green">HTML 슬라이드 ✓</span></td>
+              <td>형식을 내가 정합니다 — 오늘 다루는 경우</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small autoshow fade-up" style="margin-top:1.2rem; color:#B8BFD0 !important;">
+          <b class="accent2">HTML 슬라이드</b>는 브라우저로 여는 발표자료입니다. 글자로 된 파일이라 AI가 통째로 읽고 고칩니다.<br/>
+          오늘은 <span class="mono">reveal.js</span>라는 도구로 만듭니다.
+        </p>
+      </div>
+      <aside class="notes">
+        "다음 발표는 이 표의 어느 줄인가요?" 하고 손을 들게 합니다. PPT를 쓰지 말자는 이야기로 들리지 않게 합니다.
+        첫째·둘째 줄이면 agent-skills 덱의 weekly-ppt 예제를 안내하고, 셋째 줄에 해당하는 사람은 이어지는 다섯 단계를 따라옵니다.
+      </aside>
+    </section>
+
+    <!-- ============= reveal.js ============= -->
+    <section data-depth="extra" style="--fit: 1.2">
+      <div class="vfill">
+        <div class="chip">도구</div>
+        <h2><span class="mono accent2">reveal.js</span> — 파일 하나로 발표자료를 시작합니다</h2>
         <div class="grid-2" style="gap:2rem; margin-top:.4rem; align-items:start;">
           <div>
             <p class="small" style="margin-bottom:.8rem;">
@@ -877,66 +811,30 @@
           </div>
           <div>
             <pre class="ftree"><span class="dir">my-talk/</span>
-└─ <span class="hl">index.html</span>   <span class="note">← 스타일·내용·스크립트 전부 이 안에</span>
+├─ <span class="hl">index.html</span>    <span class="note">← 내용·스타일은 모두 이 안에</span>
+└─ <span class="fl">vendor/</span>       <span class="note">← 발표 확정본: reveal.js를 내려받아</span>
+                  <span class="note">오프라인에서도 열리게</span>
 
-<span class="note">빌드 없음 · 서버 없음 · 더블클릭으로 열림</span>
-<span class="note">이 시리즈의 모든 덱이 이 구조</span></pre>
+<span class="note">빌드 없음 · 더블클릭으로 열림</span></pre>
             <p class="small" style="margin-top:.9rem; color:#B8BFD0 !important;">
-              문법을 <em>외울 필요는 없습니다</em> — 어차피 쓰는 건 AI니까요.
-              "reveal.js로 만들어줘"라는 단어만 기억하면 됩니다.
+              문법은 <em>외우지 않아도 됩니다</em> — "reveal.js로 만들어줘"만 기억하세요.
+              이 시리즈는 덱이 여러 벌이라 툴바·테마만 공용 파일로 나눠 씁니다. 한 벌이라면 파일 하나로 충분합니다.
             </p>
           </div>
         </div>
       </div>
       <aside class="notes">
-        reveal.js는 도구 이름 하나만 기억시키면 충분. 문법 설명에 시간 쓰지 말 것 —
-        "AI가 다 안다"가 바이브 코딩의 전제.
+        도구 이름 하나만 기억시킵니다. 문법 설명에 시간을 쓰지 않습니다.
+        reveal.js 본체는 index.html이 불러오는 별도 파일입니다. 처음엔 인터넷 주소(CDN)로 불러오고, 발표 확정본은 내려받아 vendor/에 둡니다 — 발표장 인터넷이 끊겨도 열립니다.
+        추천하는 방식(파일 하나)과 이 시리즈의 방식(공용 파일)이 다르다는 점을 짚습니다. 이유는 뒤의 "사례" 장에 있습니다.
       </aside>
     </section>
 
-    <!-- ============= 5. 정직한 비교: PPT가 답일 때 ============= -->
-    <section data-depth="extra">
+    <!-- ============= 로드맵: 5레벨 사다리 ============= -->
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">HONESTY</div>
-        <h2>결재·보고용 서식이면 <span class="accent4">PPT가 맞습니다</span></h2>
-        <table class="rules" style="margin-top:.6rem;">
-          <thead>
-            <tr><th>상황</th><th>추천</th><th>이유</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>회사 표준 서식 · 결재/보고용</td>
-              <td><span class="pill amber">PPT 유지</span></td>
-              <td>서식이 곧 규칙 — 대신 <a href="../agent-skills/">win32com 스킬로 자동화</a></td>
-            </tr>
-            <tr>
-              <td>받는 사람이 직접 편집해야 함</td>
-              <td><span class="pill amber">PPT 유지</span></td>
-              <td>상대의 도구를 존중 — 파일로 주고받는 문화</td>
-            </tr>
-            <tr>
-              <td>기술 세미나 · 스터디 · 데모 발표</td>
-              <td><span class="pill green">HTML 슬라이드 ✓</span></td>
-              <td>내가 형식의 주인 — 오늘 이야기의 무대</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="small autoshow fade-up" style="margin-top:1.2rem; color:#B8BFD0 !important;">
-          어느 도구가 옳다는 얘기가 아닙니다. <b class="accent2">형식을 내가 정할 수 있는 발표</b>라면
-          HTML이 AI와 함께 일하기 훨씬 쉽다는 얘기입니다.
-        </p>
-      </div>
-      <aside class="notes">
-        PPT 전면 부정으로 들리지 않게 선을 그어주기. 사내 표준 PPT 자동화는
-        agent-skills 세미나(weekly-ppt 스킬)에서 다뤘음을 링크.
-      </aside>
-    </section>
-
-    <!-- ============= 6. 로드맵: 5레벨 사다리 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">ROADMAP</div>
-        <h2>5레벨 — 오를수록 <span class="grad">한 줄 요청의 바닥</span>이 올라갑니다</h2>
+        <div class="chip">지도 · 5단계</div>
+        <h2>다섯 단계 — 오를수록 <span class="grad">결과가 덜 들쭉날쭉합니다</span></h2>
         <div class="lv-wrap" style="margin-top:.5rem;">
           <div class="lv-steps">
             <button class="lv-step" data-lv="0"><span class="n">LV.0</span><span>그냥 시켜보기<small>"슬라이드 만들어줘" 한 줄</small></span></button>
@@ -948,26 +846,26 @@
           <div class="lv-stage">
             <h3 id="lv-title">LV.0 — 그냥 시켜보기</h3>
             <p class="lv-desc" id="lv-desc">…</p>
-            <div class="lv-meter q"><span class="lm-label">품질의 바닥</span><div class="bar"><div class="fill" id="lv-q"></div></div><b id="lv-qv">–</b></div>
+            <div class="lv-meter q"><span class="lm-label">최저 품질</span><div class="bar"><div class="fill" id="lv-q"></div></div><b id="lv-qv">–</b></div>
             <div class="lv-meter r"><span class="lm-label">재사용 범위</span><div class="bar"><div class="fill" id="lv-r"></div></div><b id="lv-rv">–</b></div>
           </div>
         </div>
         <p class="tiny center" style="margin-top:.8rem; color:#9BA6C0 !important;">레벨을 눌러 보세요 · 막대는 상대 비교용 그림입니다</p>
       </div>
       <aside class="notes">
-        오늘의 지도. 레벨이 오를수록 올라가는 건 최고점이 아니라 바닥입니다.
-        AI 결과물의 문제는 운 나쁜 날의 결과가 너무 못하다는 것 — 그 바닥을 끌어올리는 게 목적입니다.
+        오늘의 지도. 단계가 오를수록 올라가는 건 최고 품질이 아니라 최저 품질입니다 — 가장 안 나온 날의 결과가 나아집니다.
+        버튼을 차례로 눌러 보이고 "지금 나는 몇 단계인가요?" 하고 묻습니다.
         LV.0~2가 이 덱의 본론이고, LV.3~4는 요약 후 agent-skills 덱으로 넘깁니다.
       </aside>
     </section>
 
-    <!-- ============= 7. LV0: 그냥 시켜보기 ============= -->
-    <section>
+    <!-- ============= LV0: 그냥 시켜보기 ============= -->
+    <section style="--fit: 1.24">
       <div class="vfill">
         <div class="ex-head">
           <span class="ex-num">LV.0</span>
           <h2>일단 한 줄로 시켜 봅니다</h2>
-          <span class="pill">난이도 없음</span>
+          <span class="pill">준비물 없음</span>
         </div>
         <div class="grid-2" style="gap:2rem; align-items:start;">
           <div>
@@ -978,7 +876,7 @@
             </div>
             <p class="small" style="color:#B8BFD0 !important; margin-top:.7rem;">
               이게 전부입니다. 몇 분이면 브라우저로 열리는 HTML 파일이 나옵니다.
-              <b class="accent2">시작은 이렇게</b> — 완벽한 프롬프트를 고민하며 미루는 것보다 훨씬 낫습니다.
+              <b class="accent2">시작은 이렇게</b> — 프롬프트를 고민하느라 미루지 않아도 됩니다.
             </p>
           </div>
           <div class="demo-term" data-demo="naive" style="height:340px;">
@@ -992,13 +890,13 @@
         </div>
       </div>
       <aside class="notes">
-        데모 터미널 자동 재생. LV0을 무시하지 말 것 — 백지 공포를 없애주는 건 이 단계.
-        다만 결과물의 "모양"은 다음 슬라이드에서 정직하게 보여준다.
+        데모 터미널은 자동으로 재생됩니다(가상 예시). LV.0도 쓸모가 있습니다 — 빈 화면에서 벗어나게 해 줍니다.
+        "이렇게 만들면 어떤 모양이 나올까요?" 하고 물은 뒤 다음 장의 결과를 보여 줍니다.
       </aside>
     </section>
 
-    <!-- ============= 8. LV0 결과의 한계 ============= -->
-    <section>
+    <!-- ============= LV0 결과의 한계 ============= -->
+    <section style="--fit: 1.28">
       <div class="vfill">
         <div class="ex-head">
           <span class="ex-num">LV.0</span>
@@ -1016,20 +914,20 @@
               </ul>
               <span class="mk-page">3 / 10</span>
             </div>
-            <div class="mock-cap"><span class="pill pink">LV.0 결과</span> 어디서 본 듯한 "기본값의 맛"</div>
+            <div class="mock-cap"><span class="pill pink">LV.0 결과</span> 어디서 본 듯한 화면 (설명용 예시)</div>
           </div>
           <div class="stack" style="gap:.8rem;">
             <div class="card bad autoshow fade-right">
-              <h3>😐 평균으로의 회귀</h3>
-              <p>기준을 안 주면 AI는 인터넷의 <b>평균적인 슬라이드</b>를 그립니다. 무난하지만 아무 인상도 없는.</p>
+              <h3>😐 평균적인 모양</h3>
+              <p>기준이 없으면 <b>흔히 보는 슬라이드</b>가 나옵니다. 무난하지만 인상이 남지 않습니다.</p>
             </div>
             <div class="card bad autoshow fade-right">
-              <h3>🎲 복불복 스타일</h3>
-              <p>오늘은 파란 테마, 내일은 흰 배경 — 시킬 때마다 다른 모양. <b>재현이 안 됩니다</b>.</p>
+              <h3>🎲 매번 다른 모양</h3>
+              <p>오늘은 파란 테마, 내일은 흰 배경. 마음에 들어도 <b>똑같이 다시 만들기 어렵습니다</b>.</p>
             </div>
             <div class="card good autoshow fade-right">
-              <h3>🙂 그래도 인정할 것</h3>
-              <p>백지에서 초안까지 <b class="accent2">몇 분</b>. 구조와 문구의 출발점으로는 이미 쓸 만합니다.</p>
+              <h3>🙂 그래도 좋은 점</h3>
+              <p>초안까지 <b class="accent2">몇 분</b>이면 됩니다. 구조와 문구의 출발점으로 쓸 만합니다.</p>
             </div>
           </div>
         </div>
@@ -1040,8 +938,8 @@
       </aside>
     </section>
 
-    <!-- ============= 9. LV1: 아이디어 ============= -->
-    <section>
+    <!-- ============= LV1: 아이디어 ============= -->
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="ex-head">
           <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
@@ -1069,17 +967,133 @@
         </p>
       </div>
       <aside class="notes">
-        오늘 하나만 가져간다면 이 장입니다. 예시 하나가 긴 지시문보다 강하다는 원리 — 프롬프트 덱의 "예시로 보여 주기"와 같습니다.
+        오늘 하나만 가져간다면 이 장입니다. 예시 하나가 긴 지시문보다 강합니다 — 프롬프트 덱의 "예시로 보여 주기"와 같은 원리입니다.
+        "여러분이 생각하는 모던한 화면은 무슨 색인가요?" 하고 물으면 답이 갈립니다. 그다음 장에서 전후를 비교합니다.
       </aside>
     </section>
 
-    <!-- ============= 10. LV1: 실전 프롬프트 ============= -->
-    <section>
+    <!-- ============= LV1: Before / After ============= -->
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="ex-head">
           <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
-          <h2>앵커링 프롬프트 — 그대로 복사해 씁니다</h2>
-                  </div>
+          <h2>기준 파일 하나로 <span class="accent2">모양이 이렇게 달라집니다</span></h2>
+        </div>
+        <div class="grid-2" style="gap:2.2rem; margin-top:.4rem; align-items:start;">
+          <div class="autoshow fade-left">
+            <div class="mock plain" aria-label="레퍼런스 없이 만든 슬라이드 목업">
+              <div class="mk-t">바이브 코딩 입문</div>
+              <ul>
+                <li>바이브 코딩이란 무엇인가?</li>
+                <li>장점: 생산성 향상</li>
+                <li>단점: 검증 필요</li>
+                <li>결론 및 제언</li>
+              </ul>
+              <span class="mk-page">3 / 10</span>
+            </div>
+            <div class="mock-cap"><span class="pill pink">전</span> 레퍼런스 없음</div>
+          </div>
+          <div class="autoshow fade-right">
+            <div class="mock vibe" aria-label="레퍼런스를 주고 만든 슬라이드 목업">
+              <span class="mk-chip">INTRO · VIBE CODING</span>
+              <div class="mk-t">바이브 코딩, <span class="g">왜 지금인가</span></div>
+              <div class="mk-cards">
+                <div class="mk-card"><span class="ic">⚡</span><b>속도</b><small>초안 2분, 수정은 말 한마디</small></div>
+                <div class="mk-card"><span class="ic">🧭</span><b>방향은 내가</b><small>코드는 AI, 판단은 사람</small></div>
+                <div class="mk-card"><span class="ic">🛡️</span><b>안전망</b><small>git + 검증 루프</small></div>
+              </div>
+              <span class="mk-page">3 / 15</span>
+            </div>
+            <div class="mock-cap"><span class="pill green">후</span> reference.html 첨부</div>
+          </div>
+        </div>
+        <p class="small center autoshow fade-up" style="margin-top:.9rem; color:#B8BFD0 !important;">
+          같은 주제에 <b class="accent2">"reference.html처럼"</b>을 더했습니다 · 이해를 돕는 예시 화면이며 실제 생성 결과는 아닙니다.
+        </p>
+      </div>
+      <aside class="notes">
+        설명용 예시 화면입니다. 실제 발표에서는 같은 주제로 직접 만든 전후 화면으로 바꾸면 더 좋습니다.
+        "두 화면에서 달라진 것 세 가지를 찾아보세요" 하고 묻습니다 — 색, 글자, 카드가 나옵니다.
+      </aside>
+    </section>
+
+    <!-- ============= LV1: AI가 뽑아가는 것 ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
+          <h2>레퍼런스 하나에서 AI는 <span class="grad">다섯 가지</span>를 가져갑니다</h2>
+        </div>
+        <div class="grid-3" style="margin-top:.4rem; gap:1.1rem;">
+          <div class="card autoshow zoom-in">
+            <h3>🎨 색</h3>
+            <p class="small">배경색·강조색처럼 이름을 붙여 둔 색 목록을 그대로 씁니다.</p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3>🔤 글자</h3>
+            <p class="small">제목과 본문의 크기 비율, 자간, 굵기를 따릅니다.</p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3>🧩 부품</h3>
+            <p class="small">카드, 칩, 코드 상자, 인용구 같은 부품을 다시 씁니다.</p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3>🎬 움직임</h3>
+            <p class="small">등장 효과와 장 넘김, 강조하는 순서를 따릅니다.</p>
+          </div>
+          <div class="card autoshow zoom-in">
+            <h3>📐 장 구성</h3>
+            <p class="small">칩 → 제목 → 본문 순서와 한 장에 담는 <b>글의 양</b>을 따릅니다.</p>
+          </div>
+          <div class="card good autoshow zoom-in">
+            <h3>= 디자인 시스템</h3>
+            <p class="small">이 다섯 가지를 묶어 부르는 말입니다. 함께 따라가면 <b class="accent2">같은 시리즈</b>로 보입니다.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        "레퍼런스를 주면 무엇이 달라지나요?"에 답하는 장입니다. 지금 보는 덱도 시리즈의 앞선 덱에서 이 다섯 가지를 물려받았습니다.
+        "그럼 어떤 파일을 줘야 할까요?"로 다음 장에 넘깁니다.
+      </aside>
+    </section>
+
+    <!-- ============= LV1: 레퍼런스 구하기 ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
+          <h2>레퍼런스는 <span class="accent2">마음에 든 덱 하나를 통째로</span></h2>
+        </div>
+        <div class="stack" style="gap:.8rem; margin-top:.4rem;">
+          <div class="card autoshow fade-up">
+            <h3>1️⃣ 마음에 든 덱 "한 개"면 충분합니다</h3>
+            <p>여러 개를 주면 스타일이 섞여 어느 쪽도 아닌 결과가 나옵니다. 제일 만족했던 <b class="accent2">하나만</b> 고르세요.</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <h3>2️⃣ 통째로 주세요 — 스타일은 대개 <span class="mono">&lt;head&gt;</span>에 있습니다</h3>
+            <p>예쁜 부분만 잘라 주면 색과 부품의 정의가 빠집니다. <b class="accent2">파일 전체</b>를 주세요. 스타일이 다른 파일에 나뉘어 있으면 그 파일도 함께 줍니다.</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>3️⃣ 없으면 시작용 템플릿을 쓰세요</h3>
+            <p><a href="https://github.com/geniuskey/vibe-coding/blob/main/agent-skills/skills/slide-deck/template.html">slide-deck/template.html</a> —
+            내용과 스타일이 파일 하나에 들어 있습니다. <span class="mono tiny">reference.html</span>로 이름을 바꿔 쓰고,
+            "회사 CI 색으로 팔레트만 바꿔줘"라고 덧붙입니다.</p>
+          </div>
+        </div>
+      </div>
+      <aside class="notes">
+        "마음에 들었던 발표자료 파일이 지금 있나요?" 하고 묻습니다. 없으면 셋째 카드의 템플릿을 받게 합니다.
+        이 시리즈의 덱은 공용 파일(assets/)과 방문 통계 코드를 함께 쓰므로 index.html만 복사해 쓰지 않도록 안내합니다. 파일이 준비되면 다음 장의 프롬프트를 씁니다.
+      </aside>
+    </section>
+
+    <!-- ============= LV1: 실전 프롬프트 ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="ex-head">
+          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
+          <h2>이 프롬프트에 <span class="accent2">주제만 바꿔</span> 넣습니다</h2>
+        </div>
         <div class="prompt-card">
           <div class="pc-label">PROMPT — 레퍼런스 앵커링</div>
           <pre class="code">reference.html은 내가 가장 만족했던 발표자료야.
@@ -1097,132 +1111,18 @@
           </p>
           <p class="small" style="color:#B8BFD0 !important; margin:0;">
             <b class="accent2">왜 "이상"인가</b> — 목표를 레퍼런스 "동일"로 잡으면 축소 복사가 나오기 쉽습니다.
-            상향 목표가 디테일을 지켜줍니다.
+            목표를 높게 잡아 세부를 덜 빠뜨리게 합니다.
           </p>
         </div>
       </div>
       <aside class="notes">
-        복사 버튼 시연. 요점 3개: ①그대로 따를 것 ②구성 문법도 ③이상을 목표로.
-        특히 "디자인 시스템"이라는 단어가 색·폰트·컴포넌트를 묶어서 전달해준다.
+        복사 버튼을 시연합니다. 짚을 곳은 셋 — ① 디자인을 그대로 ② 장 구성도 ③ 레퍼런스 이상.
+        "디자인 시스템"은 색·폰트·카드 같은 부품을 한꺼번에 가리키는 말입니다. 첫 결과가 나오면 다음 장의 방법으로 다듬습니다.
       </aside>
     </section>
 
-    <!-- ============= 11. LV1: AI가 뽑아가는 것 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
-          <h2>레퍼런스 한 장에서 AI는 <span class="grad">디자인 시스템</span>을 배웁니다</h2>
-        </div>
-        <div class="grid-3" style="margin-top:.4rem; gap:1.1rem;">
-          <div class="card autoshow zoom-in">
-            <h3>🎨 색 토큰</h3>
-            <p class="small"><span class="mono tiny">--bg-0 · --accent…</span> CSS 변수로 정의된 팔레트를 그대로 이식합니다.</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>🔤 타이포 스케일</h3>
-            <p class="small">제목/본문 크기 비율, 자간, 굵기 체계 — "글자가 주는 인상"의 정체.</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>🧩 컴포넌트</h3>
-            <p class="small">카드, 칩, 코드블록, 인용구… 재사용 부품을 통째로 배웁니다.</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>🎬 연출</h3>
-            <p class="small">등장 애니메이션, 전환 효과, 강조 타이밍 — 발표의 리듬감.</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>📐 슬라이드 문법</h3>
-            <p class="small">칩 → 제목 → 본문 밀도, 한 장당 정보량 같은 <b>구성 습관</b>까지.</p>
-          </div>
-          <div class="card good autoshow zoom-in">
-            <h3>= 디자인 시스템</h3>
-            <p class="small">이 다섯 개가 함께 복제되면 결과물이 <b class="accent2">"같은 시리즈"</b>로 보입니다.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        "레퍼런스를 주면 뭐가 좋아지는데?"에 대한 해부. 지금 보고 있는 이 덱도
-        시리즈의 앞선 덱에서 이 다섯 가지를 상속받았다.
-      </aside>
-    </section>
-
-    <!-- ============= 12. LV1: Before / After ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
-          <h2>늘어난 건 한 줄, <span class="accent2">달라진 건 전부</span>입니다</h2>
-        </div>
-        <div class="grid-2" style="gap:2.2rem; margin-top:.4rem; align-items:start;">
-          <div class="autoshow fade-left">
-            <div class="mock plain" aria-label="레퍼런스 없이 만든 슬라이드 목업">
-              <div class="mk-t">바이브 코딩 입문</div>
-              <ul>
-                <li>바이브 코딩이란 무엇인가?</li>
-                <li>장점: 생산성 향상</li>
-                <li>단점: 검증 필요</li>
-                <li>결론 및 제언</li>
-              </ul>
-              <span class="mk-page">3 / 10</span>
-            </div>
-            <div class="mock-cap"><span class="pill pink">BEFORE</span> 레퍼런스 없음</div>
-          </div>
-          <div class="autoshow fade-right">
-            <div class="mock vibe" aria-label="레퍼런스를 주고 만든 슬라이드 목업">
-              <span class="mk-chip">INTRO · VIBE CODING</span>
-              <div class="mk-t">바이브 코딩, <span class="g">왜 지금인가</span></div>
-              <div class="mk-cards">
-                <div class="mk-card"><span class="ic">⚡</span><b>속도</b><small>초안 2분, 수정은 말 한마디</small></div>
-                <div class="mk-card"><span class="ic">🧭</span><b>방향은 내가</b><small>코드는 AI, 판단은 사람</small></div>
-                <div class="mk-card"><span class="ic">🛡️</span><b>안전망</b><small>git + 검증 루프</small></div>
-              </div>
-              <span class="mk-page">3 / 15</span>
-            </div>
-            <div class="mock-cap"><span class="pill green">AFTER</span> reference.html 첨부</div>
-          </div>
-        </div>
-        <p class="small center autoshow fade-up" style="margin-top:.9rem; color:#B8BFD0 !important;">
-          프롬프트에 늘어난 것은 <b class="accent2">단 한 줄</b> — "reference.html처럼".
-        </p>
-      </div>
-      <aside class="notes">
-        비교 목업. 실제 발표에선 진짜 생성 결과 스크린샷으로 교체해도 좋다.
-        메시지: 노력의 증가분(한 줄) 대비 품질의 증가분이 비대칭적으로 크다.
-      </aside>
-    </section>
-
-    <!-- ============= 13. LV1: 레퍼런스 구하기 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
-          <h2>레퍼런스는 <span class="accent2">마음에 든 덱 하나를 통째로</span></h2>
-        </div>
-        <div class="stack" style="gap:.8rem; margin-top:.4rem;">
-          <div class="card autoshow fade-up">
-            <h3>1️⃣ 마음에 든 덱 "한 개"면 충분합니다</h3>
-            <p>여러 개를 주면 스타일이 섞여 어느 쪽도 아닌 결과가 나옵니다. 제일 만족했던 <b class="accent2">하나만</b> 고르세요.</p>
-          </div>
-          <div class="card autoshow fade-up">
-            <h3>2️⃣ 통째로 주세요 — 스타일은 <span class="mono">&lt;head&gt;</span>에 삽니다</h3>
-            <p>"예쁜 부분만" 발췌하면 색 토큰과 컴포넌트 정의가 잘려나갑니다. 파일 전체가 곧 명세입니다.</p>
-          </div>
-          <div class="card good autoshow fade-up">
-            <h3>3️⃣ 없으면 이 시리즈를 가져가세요</h3>
-            <p><a href="https://github.com/geniuskey/vibe-coding">github.com/geniuskey/vibe-coding</a> —
-            아무 폴더의 <span class="mono tiny">index.html</span>이나 레퍼런스로 쓰셔도 됩니다.
-            "회사 CI 색으로 팔레트만 바꿔줘"라고 덧붙이면 됩니다.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        실용 팁 3개. 마지막 카드에서 저장소 주소 공유 — 오늘 당장 써볼 수 있는 출발점을 손에 쥐여준다.
-      </aside>
-    </section>
-
-    <!-- ============= 14. LV2: 피드백 잘하기 ============= -->
-    <section>
+    <!-- ============= LV2: 피드백 잘하기 ============= -->
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="ex-head">
           <span class="ex-num" style="background:var(--accent-3);">LV.2</span>
@@ -1253,8 +1153,8 @@
       </aside>
     </section>
 
-    <!-- ============= 15. LV2: 스스로 보게 하라 ============= -->
-    <section>
+    <!-- ============= LV2: 스스로 보게 하라 ============= -->
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="ex-head">
           <span class="ex-num" style="background:var(--accent-3);">LV.2</span>
@@ -1276,7 +1176,7 @@
               이 시리즈의 덱도 같은 방식으로 검사합니다 — 에이전트가 Playwright로 덱을 띄워 전 장을 찍어 봅니다.
             </p>
           </div>
-          <div class="demo-term" data-demo="selfcheck" style="height:360px;">
+          <div class="demo-term" data-demo="selfcheck" style="height:420px;">
             <div class="dt-bar">
               <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
               <span class="dt-title">claude — self-check loop</span>
@@ -1287,13 +1187,12 @@
         </div>
       </div>
       <aside class="notes">
-        LV.2의 정점 — 확인하는 주체를 사람에서 에이전트로 옮깁니다.
-        사람은 마지막에 한 번만 봅니다. 화면을 여는 도구(Playwright 등)가 없으면 스크린샷을 직접 붙여넣는 방식으로 돌아갑니다.
+        1차 검사는 에이전트에게 맡기고, 사람은 마지막에 전체를 한 번 봅니다. 화면을 여는 도구(Playwright 등)가 없으면 앞 장처럼 스크린샷을 직접 붙여넣습니다. "이 검사를 매번 말해야 할까요?"로 다음 장에 잇습니다.
       </aside>
     </section>
 
-    <!-- ============= 16. LV3–4: 파일로 굳히기 (요약) ============= -->
-    <section>
+    <!-- ============= LV3–4: 파일로 굳히기 (요약) ============= -->
+    <section style="--fit: 1.28">
       <div class="vfill">
         <div class="ex-head">
           <span class="ex-num" style="background:linear-gradient(120deg, var(--accent-4), var(--accent-2)); color:#241C05 !important;">LV.3–4</span>
@@ -1332,8 +1231,8 @@
       </aside>
     </section>
 
-    <!-- ============= 17. LV4: slide-deck 실물 + 데모 ============= -->
-    <section>
+    <!-- ============= LV4: slide-deck 실물 + 데모 ============= -->
+    <section style="--fit: 1.12">
       <div class="vfill">
         <div class="ex-head">
           <span class="ex-num" style="background:linear-gradient(120deg, var(--accent), var(--accent-2));">LV.4</span>
@@ -1350,8 +1249,9 @@
 3. 내용 채우기 — 본문 6줄 이하, 제목 한 줄
 4. 브라우저로 전 장 검사, 문제는 스스로 고침
 <span class="kw">## 하지 말 것</span>
-- 팔레트 밖의 새 색 · 외부 CDN 의존</pre>
-          <div class="demo-term" data-demo="skill" style="height:400px;">
+- 팔레트 밖의 새 색 · 외부 폰트 CDN
+- 발표 확정본에 reveal.js CDN 링크 남기기</pre>
+          <div class="demo-term" data-demo="skill" style="height:465px;">
             <div class="dt-bar">
               <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
               <span class="dt-title">claude — any project</span>
@@ -1367,64 +1267,45 @@
       </div>
       <aside class="notes">
         오늘의 배포물입니다. 끝나고 바로 가져다 쓸 수 있는 실물 스킬이 저장소에 있습니다.
-        오른쪽 데모: LV.0과 똑같은 한 줄 요청이지만, 뒤에서 템플릿 복사 → 규칙 적용 → 자가 검사까지 돕니다. 같은 입력, 다른 바닥.
+        오른쪽 데모: LV.0과 똑같은 한 줄 요청이지만, 뒤에서 템플릿 복사 → 규칙 적용 → 자가 검사까지 돕니다. 같은 한 줄에서 출발점이 달라집니다.
       </aside>
     </section>
 
-    <!-- ============= 18. 메타: 이 덱이 증거 ============= -->
-    <section data-depth="extra">
+    <!-- ============= 메타: 이 덱이 증거 ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">META</div>
-        <h2>이 덱도 <span class="grad">같은 사다리</span>로 만들었습니다</h2>
+        <div class="chip">사례 · 이 시리즈</div>
+        <h2>이 시리즈도 <span class="grad">반복될 때마다 파일로</span> 옮겼습니다</h2>
         <div class="flow" style="margin-top:1rem;">
-          <div class="fstep autoshow fade-up"><span class="ic">🧱</span><b>intro 덱</b><small>루프를 돌려 완성</small></div>
+          <div class="fstep autoshow fade-up"><span class="ic">🧱</span><b>intro 덱</b><small>다듬어 완성 → 레퍼런스로</small></div>
           <span class="farr">▶</span>
-          <div class="fstep autoshow fade-up"><span class="ic">⚓</span><b>레퍼런스가 됨</b><small>이후 덱들의 품질 기준</small></div>
+          <div class="fstep autoshow fade-up"><span class="ic">📚</span><b>다른 덱들</b><small>레퍼런스의 디자인을 따름</small></div>
           <span class="farr">▶</span>
-          <div class="fstep autoshow fade-up"><span class="ic">📚</span><b>시리즈 전체가 상속</b><small>같은 디자인 시스템으로</small></div>
+          <div class="fstep autoshow fade-up"><span class="ic">🧬</span><b>slide-deck 스킬</b><small>템플릿과 규칙을 한 폴더로</small></div>
           <span class="farr">▶</span>
-          <div class="fstep autoshow fade-up"><span class="ic">🧬</span><b>스킬로 포장</b><small>slide-deck 스킬 배포</small></div>
+          <div class="fstep autoshow fade-up"><span class="ic">🧰</span><b>공용 파일</b><small>툴바·테마를 assets/ 한 곳에</small></div>
         </div>
         <p class="quote autoshow fade-up" style="margin-top:1.5rem;">
-          사람이 쓴 것은 <b class="accent2">주제와 피드백</b>입니다.<br/>
-          색과 애니메이션 코드는 AI가 레퍼런스를 보고 썼습니다.
+          사람은 <b class="accent2">주제와 피드백</b>을 주고, 색과 애니메이션 코드는 AI가 레퍼런스를 보고 썼습니다.
+        </p>
+        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
+          덱마다 복사해 두면 메뉴 이름과 위치가 조금씩 달라집니다. 그래서 여러 벌이 된 뒤에 공용 파일로 모았습니다.
+          <b class="accent2">한 벌만 만든다면 파일 하나로 시작하세요.</b>
         </p>
       </div>
       <aside class="notes">
-        지금 보는 발표자료 자체가 방법론의 산출물입니다. 저장소 커밋 이력이 실제 증거입니다.
+        오른쪽 위 툴바를 눌러 보입니다 — 모든 덱이 같은 공용 파일(assets/deck.js·deck.css·theme.js)을 씁니다. 저장소 커밋 이력에서 과정을 볼 수 있습니다.
+        처음부터 공용 파일을 만들 필요는 없다는 점을 강조하고, 다음 장에서 직접 시작합니다.
       </aside>
     </section>
 
-
-    <!-- ============= 27. 오늘의 3가지 ============= -->
-    <section>
-      <div class="vfill center">
-        <div class="chip">TAKEAWAY</div>
-        <h2 style="font-size:3rem;">세 문장만 기억하세요 — <span class="grad">실물 · 루프 · 파일</span></h2>
-        <div class="flow" style="width:100%; max-width:1000px; margin:1.4rem auto 0; text-align:left;">
-          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">⚓</span><b>실물 레퍼런스를 줘라</b><small>형용사 대신 만족했던 파일 하나</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">🔁</span><b>루프를 돌려라</b><small>장 번호 + 증상으로, 확인은 AI가 스크린샷으로</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">🧬</span><b>반복되면 파일로</b><small>규칙은 CLAUDE.md, 절차는 slide-deck 스킬</small></div>
-        </div>
-        <p class="small autoshow fade-up" style="margin-top:1.6rem; color:#B8BFD0 !important;">
-          슬라이드만의 이야기가 아닙니다 — <em>모든 반복 업무</em>에 같은 사다리가 통합니다.
-        </p>
-      </div>
-      <aside class="notes">
-        3줄 요약. 마지막 문장으로 일반화 — 문서 작성, 리포트, 코드 리뷰 등
-        어디에나 같은 사다리(레퍼런스→루프→고착화)가 성립.
-      </aside>
-    </section>
-
-    <!-- ============= 28. 스타터 킷 ============= -->
-    <section>
+    <!-- ============= 스타터 킷 ============= -->
+    <section style="--fit: 1.28">
       <div class="vfill">
-        <div class="chip">STARTER KIT</div>
+        <div class="chip">해 보기</div>
         <h2>다음 발표는 <span class="accent2">이 프롬프트 하나</span>로 시작합니다</h2>
         <div class="prompt-card">
-          <div class="pc-label">MASTER PROMPT — 이대로 시작하세요</div>
+          <div class="pc-label">레퍼런스(LV.1) + 스스로 검사(LV.2) + 슬라이드 규칙(LV.3)</div>
           <pre class="code">reference.html은 내가 만족한 발표자료 실물이야. 새 주제 "◯◯◯"로
 reveal.js 슬라이드를 만들어줘. 15장 내외, 목차부터 먼저 보여줘.
 - reference.html의 디자인 시스템(색·폰트·컴포넌트·애니메이션)을 그대로 따를 것
@@ -1433,28 +1314,35 @@ reveal.js 슬라이드를 만들어줘. 15장 내외, 목차부터 먼저 보여
         </div>
         <div class="grid-2" style="gap:1.5rem; margin-top:.8rem;">
           <pre class="ftree" style="font-size:.98rem;"><span class="note"># 레퍼런스가 없다면</span>
-<span class="fl">git clone github.com/geniuskey/vibe-coding</span>
-<span class="fl">→ 아무 덱의 index.html이나 reference로</span></pre>
+<span class="fl">agent-skills/skills/slide-deck/template.html</span>
+<span class="fl">→ reference.html로 이름을 바꿔 사용</span></pre>
           <pre class="ftree" style="font-size:.98rem;"><span class="note"># 스킬로 굳히려면</span>
 <span class="fl">agent-skills/skills/slide-deck/ 를</span>
 <span class="fl">내 프로젝트 .claude/skills/ 로 복사</span></pre>
         </div>
       </div>
       <aside class="notes">
-        프롬프트·레퍼런스·스킬 세 가지를 손에 쥐여 주고 끝냅니다. 복사 버튼을 안내합니다.
+        앞의 앵커링 프롬프트에 목차 확인·글의 양·자가 검사를 더한 완성본입니다. 복사 버튼을 안내합니다.
         해 볼 것: 다음 주 발표 주제 하나로 이 프롬프트를 돌리고, 장 번호 + 증상 피드백을 두 바퀴 돌려 봅니다.
       </aside>
     </section>
 
-    <!-- ============= 29. Q&A ============= -->
-    <section>
+    <!-- ============= 정리 + Q&A ============= -->
+    <section style="--fit: 1.3">
       <div class="vfill center">
-        <div class="chip">WRAP-UP</div>
-        <h2 style="font-size:3.1rem;">다음 발표자료는<br/><span class="grad">내용만 고민</span>하세요</h2>
-        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
-          꾸미기는 AI가, 기준은 레퍼런스가, 일관성은 스킬이 지킵니다.
+        <div class="chip">마무리</div>
+        <h2 style="font-size:3rem;">세 가지만 기억하세요 — <span class="grad">실물 · 루프 · 파일</span></h2>
+        <div class="flow" style="width:100%; max-width:1000px; margin:1.2rem auto 0; text-align:left;">
+          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">⚓</span><b>실물 하나를 줍니다</b><small>형용사 대신 만족했던 파일 하나</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">🔁</span><b>2~4바퀴 다듬습니다</b><small>장 번호 + 증상으로, 확인은 AI가 스크린샷으로</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">🧬</span><b>반복되면 파일로 옮깁니다</b><small>규칙은 CLAUDE.md, 절차는 slide-deck 스킬</small></div>
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:1.4rem; color:#B8BFD0 !important;">
+          꾸미기에 쓰던 시간은 <em>내용</em>에 쓰세요.
         </p>
-        <h3 class="autoshow fade-up" style="margin-top:1.6rem;">감사합니다 — Q&amp;A 🙋</h3>
+        <h3 class="autoshow fade-up" style="margin-top:1.2rem;">감사합니다 — Q&amp;A 🙋</h3>
         <p class="tiny autoshow fade-up" style="color:#9BA6C0 !important; margin-top:1rem;">
           함께 보기:
           <a href="../prompt/">AI에게 일 시키는 법</a> ·
@@ -1464,8 +1352,8 @@ reveal.js 슬라이드를 만들어줘. 15장 내외, 목차부터 먼저 보여
         </p>
       </div>
       <aside class="notes">
-        마무리와 Q&amp;A. 실시간 질문은 발표 서버(npm run dev)에서만 동작합니다.
-        당부: 다음 발표 준비를 LV.0으로라도 시작해 봅니다 — 사다리는 오르면서 생깁니다.
+        보고서나 문서처럼 반복되는 다른 업무에도 같은 순서(실물 → 다듬기 → 파일)를 쓸 수 있다고 넓혀 줍니다.
+        당부: 다음 발표 준비를 LV.0으로라도 시작해 봅니다. 실시간 질문은 발표 서버(npm run dev)에서만 동작합니다.
       </aside>
     </section>
 
@@ -1475,6 +1363,8 @@ reveal.js 슬라이드를 만들어줘. 15장 내외, 목차부터 먼저 보여
 <script src="../vendor/reveal/reveal.js"></script>
 <!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
 <script src="../assets/core.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 <script>
   Reveal.initialize({
@@ -1522,42 +1412,6 @@ reveal.js 슬라이드를 만들어줘. 15장 내외, 목차부터 먼저 보여
         setTimeout(() => { btn.textContent = '복사'; }, 1600);
       });
       card.appendChild(btn);
-    });
-  })();
-
-  // ===== 목차 드롭다운 =====
-  (function () {
-    const sel = document.getElementById('tocSelect');
-    if (!sel) return;
-    const slides = Array.from(document.querySelectorAll('.reveal .slides > section'));
-    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-    // <br/>는 textContent 에서 사라져 단어가 붙는다 — 공백으로 바꿔 읽는다
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const label = clean(h ? brText(h) : '') || ('페이지 ' + (i + 1));
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + label;
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => {
-      const i = Number(sel.value);
-      if (!Number.isNaN(i)) Reveal.slide(i);
-      sel.blur();
-    });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-
-  // ===== 전체화면 =====
-  (function () {
-    const fsBtn = document.getElementById('fullscreenBtn');
-    if (!fsBtn) return;
-    if (!document.fullscreenEnabled) { document.documentElement.classList.add('no-fullscreen'); return; }
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
     });
   })();
 
@@ -1681,8 +1535,8 @@ reveal.js 슬라이드를 만들어줘. 15장 내외, 목차부터 먼저 보여
         ['o', '  screenshot: slide-01.png … slide-15.png ✓'],
         ['a', '검사 결과 3건 발견 — 수정합니다.'],
         ['o', '  ⚠ slide 7: 제목 2줄로 넘침 → 문구 축약'],
-        ['o', '  ⚠ slide 9: 카드 3개 높이 불일치 → align-items 수정'],
-        ['o', '  ⚠ slide 12: 회색 글자 대비 3.2:1 → #B8BFD0 로 상향'],
+        ['o', '  ⚠ slide 9: 카드 3개 높이 다름 → 높이 맞춤'],
+        ['o', '  ⚠ slide 12: 회색 글자가 흐림 → 더 밝은 색으로'],
         ['a', '수정 후 재캡처해서 확인했습니다.'],
         ['o', '  re-check: 15/15 slides PASS ✓', 'ok'],
         ['a', '이제 사람 눈은 마지막 확인만 하면 됩니다.'],
@@ -1697,7 +1551,7 @@ reveal.js 슬라이드를 만들어줘. 15장 내외, 목차부터 먼저 보여
         ['o', '  write: 15 slides | 컴포넌트: card·flow·quote 재사용'],
         ['a', '스킬의 검증 절차에 따라 스스로 검사합니다.'],
         ['o', '  self-check: 15/15 PASS · 넘침 0건 ✓', 'ok'],
-        ['a', '완성 — 레퍼런스 수준이 기본값이 됐습니다. 내용 피드백만 주세요.'],
+        ['a', '완성했습니다. 열어서 내용을 확인해 주세요.'],
       ],
     };
 

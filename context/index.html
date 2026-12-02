@@ -151,105 +151,6 @@
 
     .reveal a { color: #5BFFE0 !important; }
 
-    /* Toolbar — fixed top-right */
-    .dl-toolbar {
-      position: fixed;
-      top: 16px; right: 16px;
-      z-index: 9999;
-      display: flex;
-      gap: 8px;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      text-decoration: none !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      white-space: nowrap;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .dl-btn:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-      background: rgba(124, 92, 255, 0.4);
-      border-color: rgba(91, 255, 224, 0.7);
-    }
-    .dl-btn:focus-visible,
-    .transition-select:focus-visible {
-      opacity: 1;
-      outline: 2px solid #5BFFE0;
-      outline-offset: 2px;
-    }
-    .transition-select {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .transition-select:hover { opacity: 1; transform: translateY(-2px); }
-    .transition-select option { background: #14162C; color: #E1D9FF; }
-    #tocSelect { width: 340px; max-width: 340px; }
-    @media (max-width: 760px) {
-      .dl-toolbar { top: 8px; right: 8px; left: 8px; gap: 6px; justify-content: flex-end; }
-      #tocSelect { flex: 1 1 auto; width: auto; min-width: 0; max-width: 340px; text-overflow: ellipsis; }
-      .dl-toolbar .dl-btn { flex: none; padding: 7px 11px; }
-      .dl-toolbar .dl-btn > span:not([aria-hidden]) {
-        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-      }
-      .dl-toolbar .dl-btn > span[aria-hidden] { font-size: 0.95rem; }
-    }
-    /* 전체화면을 못 쓰는 브라우저(iOS Safari 등)에서는 버튼을 숨긴다 */
-    .no-fullscreen #fullscreenBtn { display: none; }
-
-    .reveal .slide-number {
-      color: #E6D9FF;
-      right: auto;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      background: rgba(20, 22, 44, 0.6);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left,
-    .reveal .controls[data-controls-layout="edges"] .navigate-right {
-      top: auto;
-      bottom: 8px;
-      margin-top: 0;
-    }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 20px; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 20px; }
-    .reveal .controls .controls-arrow { opacity: 0.55; transition: opacity 0.3s ease; }
-    .reveal .controls .controls-arrow:hover { opacity: 1; }
-    .reveal .progress { color: #B5A1FF; }
 
     /* utility */
     .reveal .accent  { color: #B5A1FF !important; }
@@ -978,7 +879,6 @@
       .sk-blk { opacity: 1 !important; filter: none !important; }
       .sk-blk::after { opacity: 1 !important; transform: none !important; }
       .curve-draw { stroke-dashoffset: 0 !important; animation: none !important; }
-      .dl-toolbar { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal .autoshow {
@@ -1001,18 +901,11 @@
     }
   </style>
   <link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
-
-<div class="dl-toolbar">
-  <select id="tocSelect" class="transition-select" aria-label="목차 — 슬라이드로 바로 이동" title="목차 — 슬라이드로 바로 이동"></select>
-  <a class="dl-btn" href="../#board" title="시리즈 홈: 막혔을 때 펼쳐 보는 처방전">
-    <span aria-hidden="true">↖</span><span>시리즈 홈</span>
-  </a>
-  <button id="fullscreenBtn" class="dl-btn" title="전체화면 전환 (F)">
-    <span aria-hidden="true">⛶</span><span>FULL</span>
-  </button>
-</div>
 
 <div class="reveal">
   <div class="slides">
@@ -1043,6 +936,11 @@
           </div>
         </div>
       </div>
+      <aside class="notes">
+        빈 상자를 가리키며 시작한다 — 오늘은 이 네모 하나만 기억하면 된다.
+        물어보기: "AI가 앞에서 한 말을 잊거나, 이미 버린 방법을 다시 꺼낸 적이 있나요?" 손을 든 사람의 사례를 하나 받아 두고 뒤에서 다시 꺼낸다.
+        다음 장: 상자 밖에 있는 정보는 AI에게 어떻게 보일까?
+      </aside>
     </section>
 
     <!-- ============= 3분 요약 (핵심 모드 전용 — assets/core.js) ============= -->
@@ -1109,11 +1007,12 @@
     </section>
 
     <!-- ============= 3. 고정된 예산 ============= -->
-    <section data-depth="extra">
+    <section>
       <div class="vfill center">
         <div class="chip">CH 1 · 상자의 정체</div>
         <h2>상자 크기는 1M 토큰 — 크지만 정해져 있습니다</h2>
-        <div class="big grad" style="margin:.6rem 0 1.2rem;">1M</div>
+        <div class="big grad" style="margin:.3rem 0 .3rem;">1M</div>
+        <p style="margin:0 0 .9rem;"><strong class="accent2">토큰</strong> = AI가 글을 나눠 읽는 조각 <span class="muted small">(1K = 1천 개 · 1M = 100만 개)</span></p>
         <div class="grid-3" style="text-align:left;">
           <div class="card autoshow zoom-in">
             <h3>📖 책 몇 권 분량</h3>
@@ -1143,6 +1042,7 @@
         </div>
         <p class="tiny muted" style="margin-top:.9rem;">※ 이 덱의 숫자는 감을 잡기 위한 <em>어림값</em>입니다. 모델·도구·요금제마다 다르니 내 상자는 <code>/context</code>로 직접 확인하세요.</p>
         <aside class="notes">
+          여기서 토큰의 뜻과 K·M 단위를 확실히 짚는다. 뒤의 모든 숫자가 이 단위다. 아래 예문에서 색이 나뉜 조각 하나가 토큰 하나다.
           토크나이저는 영어 중심 텍스트로 만들어져 언어별 효율 격차가 크다.
           같은 의미의 문장도 한국어는 영어보다 대략 1.5~2배의 토큰을 쓰고, 일부 문자(버마어·아르메니아어 등)는 최대 10배까지 벌어진다(Yennie Jun, 2023).
           그래서 같은 1M 상자라도 한국어 문서 위주면 체감 용량이 줄어든다.
@@ -1171,8 +1071,16 @@
             <div class="ctx-seg seg-tool" style="--h:3.6%"></div>
             <div class="ctx-seg seg-plan" style="--h:.8%"></div>
           </figure>
-          <div class="ctx-legend" style="flex:0 0 auto;">
-            <div class="lg-row"><i class="sw sw-sys"></i>시스템 지시 · 도구 정의 <span class="tiny mono">(하네스가 자동으로 넣음)</span><b class="mono">~24K</b></div>
+          <div class="ctx-legend" style="flex:1; max-width:640px;">
+            <div class="tiny muted">쌓인 92K만 확대해서 보면</div>
+            <div class="budget-bar" role="img" aria-label="쌓인 92K의 구성: 시스템과 도구 24K, 지침 4K, 대화 20K, 파일과 도구 결과 36K, 중간 계획 8K" style="margin:0 0 .5rem;">
+              <div class="bseg seg-sys" style="flex:24 0 0;">24K</div>
+              <div class="bseg seg-mem" style="flex:4 0 0;"></div>
+              <div class="bseg seg-conv" style="flex:20 0 0;">20K</div>
+              <div class="bseg seg-tool" style="flex:36 0 0;">파일·도구 결과 36K</div>
+              <div class="bseg seg-plan" style="flex:8 0 0;"></div>
+            </div>
+            <div class="lg-row"><i class="sw sw-sys"></i>시스템 지시 · 도구 정의 <span class="tiny mono">(Claude Code가 자동으로 넣음)</span><b class="mono">~24K</b></div>
             <div class="lg-row"><i class="sw sw-mem"></i>프로젝트 지침 · 메모리 <span class="tiny mono">(CLAUDE.md 등)</span><b class="mono">~4K</b></div>
             <div class="lg-row"><i class="sw sw-conv"></i>내 요청 + 대화 기록<b class="mono">~20K</b></div>
             <div class="lg-row"><i class="sw sw-tool"></i>검색 · 파일 · 도구 결과 <span class="tiny mono">(코드·로그·테스트)</span><b class="mono">~36K</b></div>
@@ -1184,9 +1092,10 @@
           에이전트는 <strong>매 턴 이 상자 전체를 다시 읽고</strong> 다음 행동을 정합니다.
         </div>
         <aside class="notes">
-          상자 안 구성: 아래부터 시스템 지시·도구 정의(하네스가 자동으로 넣음), 프로젝트 지침, 요청·대화, 파일·도구 결과, 중간 계획, 남은 공간.
+          상자 안 구성: 아래부터 시스템 지시·도구 정의(Claude Code 같은 도구가 자동으로 넣음), 프로젝트 지침, 요청·대화, 파일·도구 결과, 중간 계획, 남은 공간.
           작업 중간 스냅샷 예시 92K/1M — 가장 큰 덩어리는 파일·도구 결과(36K)다. 1M 상자에선 아직 얇은 층이지만 에이전트는 이 전부를 매 턴 다시 읽는다.
-          멘트: "상자가 곧 에이전트의 세계입니다."
+          왼쪽 상자는 1M 전체, 오른쪽 막대는 쌓인 92K만 확대한 것이다. 분홍 칸이 가장 넓다는 것만 짚는다.
+          다음: 그럼 대화를 시작하기 전에는 비어 있을까? CH 2에서 처음부터 채워 본다.
         </aside>
         <div class="slide-refs">
           <span class="rl">REF</span>
@@ -1253,7 +1162,7 @@
     </section>
 
     <!-- ============= 5. 계층 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.16">
       <div class="vfill">
         <div class="chip">CH 1 · 상자의 정체</div>
         <h2>정보에는 <span class="grad">우선순위</span>가 있고, 낡은 정보는 혼란을 만듭니다</h2>
@@ -1276,7 +1185,7 @@
             </div>
             <div class="card bad autoshow fade-right">
               <h3>낡은 정보가 남아 있으면</h3>
-              <p><span class="mono">예전 결정:</span> SQLite 사용 · <span class="mono">현재 결정:</span> DuckDB 사용</p>
+              <p><span class="mono">예전 결정:</span> 결과는 엑셀로 · <span class="mono">현재 결정:</span> 결과는 웹페이지로</p>
               <p>둘 다 상자에 남아 있으면 에이전트는 <strong class="accent3">어느 쪽을 따를지 흔들립니다.</strong></p>
             </div>
           </div>
@@ -1331,10 +1240,10 @@
     </section>
 
     <!-- ============= 7. 에이전트 루프 ============= -->
-    <section>
+    <section style="--fit: 1.24">
       <div class="vfill">
         <div class="head-row"><div class="chip">CH 2 · 상자는 어떻게 차오르는가</div><span class="step-hint" aria-live="polite"><kbd>→</kbd> 키로 한 단계씩</span></div>
-        <h2>에이전트는 한 바퀴 돌 때마다 상자를 <span class="grad">조금씩</span> 채웁니다</h2>
+        <h2>에이전트는 한 바퀴 돌 때마다 <span class="grad">결과를 상자에 남깁니다</span></h2>
         <div class="row" style="align-items:center; justify-content:center; gap:2rem; margin-top:.4rem;">
           <div class="loopc" aria-label="에이전트 루프: 목표 이해, 정보 확인, 도구 호출, 결과 추가, 검증·요약이 순환">
             <svg class="loopc-ring" viewBox="0 0 430 430" aria-hidden="true">
@@ -1348,36 +1257,27 @@
             <div class="loopc-node" style="left:65px; top:166px;"><span class="lno">STEP 5</span>✅ 검증 · 요약 ↺</div>
             <div class="loopc-center">AGENT LOOP ↺</div>
           </div>
-          <div class="stack" style="gap:.7rem; flex:1; max-width:420px;">
+          <div class="stack" style="gap:.9rem; flex:1; max-width:620px;">
+            <p class="tiny muted" style="margin:0;">한 일 → 상자에 남는 것</p>
             <ul class="sim-list">
-              <li class="sim-line"><span>세션 시작</span><span class="tok mono accent">27K</span></li>
-              <li class="sim-line fragment" data-ctx-target="#loopBox" data-ctx='{"tool":".9%"}' data-ctx-tokens="36"><span>↺ 1바퀴 — 관련 파일 읽기</span><span class="tok mono accent3">+9K</span></li>
-              <li class="sim-line fragment" data-ctx-target="#loopBox" data-ctx='{"tool":"2.4%"}' data-ctx-tokens="51"><span>↺ 2바퀴 — 테스트 실행 로그</span><span class="tok mono accent3">+15K</span></li>
-              <li class="sim-line fragment" data-ctx-target="#loopBox" data-ctx='{"tool":"3%","conv":".6%"}' data-ctx-tokens="63"><span>↺ 3바퀴 — 수정 diff · 재검증</span><span class="tok mono accent2">+12K</span></li>
+              <li class="sim-line fragment"><span>↺ 1바퀴 — 관련 파일 읽기</span><span class="tok accent3">파일 내용</span></li>
+              <li class="sim-line fragment"><span>↺ 2바퀴 — 테스트 실행</span><span class="tok accent3">실행 로그</span></li>
+              <li class="sim-line fragment"><span>↺ 3바퀴 — 수정하고 다시 확인</span><span class="tok accent2">수정 내역 · 확인 결과</span></li>
             </ul>
             <p class="fragment" style="font-size:1.28rem; margin:0;">파일을 미리 다 읽지 않고, <strong class="accent2">필요한 것만 그때그때</strong> 가져옵니다. 대신 가져온 건 상자에 남습니다.</p>
-          </div>
-          <div style="display:flex; flex-direction:column; align-items:center;">
-            <figure class="ctx-box slim" id="loopBox" data-ctx-start='{"conv":"0%","tool":"0%"}' data-tokens-start="27" aria-label="루프가 돌수록 차오르는 컨텍스트">
-              <div class="ctx-freelabel"><span class="ctx-counter mono" data-count="63">63</span><span class="mono">K / 1M</span></div>
-              <div class="ctx-seg seg-sys" style="--h:2.4%"></div>
-              <div class="ctx-seg seg-mem" style="--h:.3%"></div>
-              <div class="ctx-seg seg-conv" style="--h:.6%"></div>
-              <div class="ctx-seg seg-tool" style="--h:3%"></div>
-            </figure>
-            <p class="ctx-caption">루프마다 조금씩 ↑</p>
           </div>
         </div>
         <aside class="notes">
           에이전트는 처음부터 모든 파일을 읽지 않는다. 목표 이해 → 필요 정보 확인 → 도구 호출 → 결과를 컨텍스트에 추가(상자가 차는 지점) → 검증·요약 후 다시 처음으로.
-          루프가 돌 때마다 상자는 조금씩 찬다.
+          [→ 세 번] 바퀴마다 무엇이 남는지만 본다. [→ 한 번 더] 가져온 것은 저절로 사라지지 않는다는 점을 강조한다.
+          실제로 얼마나 쌓이는지는 다음 장에서 버그 하나를 고치며 숫자로 본다.
           좋은 환경은 "모든 자료를 밀어 넣는 환경"이 아니라 필요한 순간에 필요한 자료를 잘 불러올 수 있는 환경이다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 8. 시뮬레이션 ============= -->
-    <section>
+    <section style="--fit: 1.06">
       <div class="vfill">
         <div class="head-row"><div class="chip">CH 2 · 상자는 어떻게 차오르는가</div><span class="step-hint" aria-live="polite"><kbd>→</kbd> 키로 한 단계씩</span></div>
         <h2>버그 하나 고친 세션 — 166K가 쌓였지만 <span class="accent3">핵심은 몇 줄</span></h2>
@@ -1403,7 +1303,7 @@
           </figure>
         </div>
         <aside class="notes">
-          [→ 다섯 번 + 결론] 버그 하나 고치는 평범한 세션: 시작 27K → 파일 3개 읽기 +35K → 수정·diff +18K → 테스트 로그 통째로 +40K → 재수정 왕복 6번 +42K = 166K. 200K 상자였다면 83%로 한계 직전, 1M 상자에선 17%라 넘치지 않는다. 그래서 더 위험하다 — 경고 없이 쌓이고 품질은 조용히 떨어진다(다음 장).
+          숫자는 감을 잡기 위한 예시다. [→ 다섯 번 + 결론] 버그 하나 고치는 평범한 세션: 시작 27K → 파일 3개 읽기 +35K → 수정·diff +18K → 테스트 로그 통째로 +40K → 재수정 왕복 6번 +42K = 166K. 200K 상자였다면 83%로 한계 직전, 1M 상자에선 17%라 넘치지 않는다. 그래서 더 위험하다 — 경고 없이 쌓이고 품질은 조용히 떨어진다(다음 장).
           가장 큰 소비처는 장황한 테스트 로그와 반복 왕복이다.
           이 시점의 상자에는 "여전히 필요한 정보"와 "이미 끝난 정보"(초기 탐색, 실패한 시도, 통과한 테스트 로그)가 뒤섞여 있다 — 다음 장의 문제로 이어진다.
         </aside>
@@ -1442,7 +1342,7 @@
           </div>
           <div class="stack" style="gap:.6rem;">
             <div class="prob-chip fragment" data-fragment-index="0">🎯 잡음에 주의를 뺏긴다</div>
-            <div class="prob-chip fragment" data-fragment-index="1">🧟 버린 결정을 다시 따른다<span class="tiny muted">— SQLite? DuckDB?</span></div>
+            <div class="prob-chip fragment" data-fragment-index="1">🧟 버린 결정을 다시 따른다<span class="tiny muted">— 엑셀? 웹페이지?</span></div>
             <div class="prob-chip fragment" data-fragment-index="2">💸 느려지고 비싸진다</div>
             <div class="prob-chip fragment" data-fragment-index="3">📉 판단이 흐려진다</div>
             <div class="prob-chip fragment" data-fragment-index="4">🔁 같은 파일을 또 읽는다</div>
@@ -1474,36 +1374,34 @@
         <div class="chip">CH 2 · 상자는 어떻게 차오르는가</div>
         <h2>가득 차기 <span class="accent3">한참 전부터</span> 품질이 떨어집니다</h2>
         <div class="row" style="align-items:center; gap:2.6rem; margin-top:.4rem;">
-          <div style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center;">
-            <figure class="ctx-box ctx-anim danger-box" aria-label="한계에 도달한 컨텍스트">
-              <div class="ctx-freelabel"><span class="mono danger">~920K / 1M</span></div>
-              <div class="ctx-seg seg-sys"  style="--h:3%"></div>
-              <div class="ctx-seg seg-mem"  style="--h:.5%"></div>
-              <div class="ctx-seg seg-conv" style="--h:34.5%"><span class="ctx-lab">대화 히스토리</span></div>
-              <div class="ctx-seg seg-tool" style="--h:48%"><span class="ctx-lab">파일 · 로그</span></div>
-              <div class="ctx-seg seg-danger" style="--h:6%"></div>
-              <div class="ctx-limit" data-label="auto-compact ~80%"></div>
-            </figure>
-            <p class="ctx-caption danger">92% — 하루 종일 끌고 온 세션</p>
-          </div>
-          <div class="stack" style="gap:.85rem; flex:1;">
-            <p class="autoshow fade-up" style="font-size:1.28rem;">끝까지 가면 <strong class="accent4">자동 압축</strong> — 지난 대화가 <em>요약본으로 바뀌고</em> 세부 결정·이유·예외가 사라집니다.</p>
-            <svg class="autoshow fade-up" viewBox="0 0 420 150" style="width:430px; max-width:100%;" role="img" aria-label="사용량이 늘수록 응답 품질이 서서히 떨어지는 곡선">
+          <div style="flex:1 1 0;">
+            <svg class="autoshow fade-up" viewBox="0 0 420 150" style="width:100%;" role="img" aria-label="사용량이 늘수록 응답 품질이 서서히 떨어지는 개념 그림">
               <line x1="30" y1="10" x2="30" y2="120" stroke="#8A93B2" stroke-width="1.5"/>
               <line x1="30" y1="120" x2="405" y2="120" stroke="#8A93B2" stroke-width="1.5"/>
               <path class="curve-draw" d="M 30 25 C 140 27, 200 32, 260 55 S 370 108, 400 115" fill="none" stroke="#FF7A95" stroke-width="3.5" stroke-linecap="round"/>
               <line x1="235" y1="20" x2="235" y2="120" stroke="#FFD46B" stroke-width="1.5" stroke-dasharray="5 4"/>
               <text x="240" y="32" font-size="12" fill="#FFE08A" font-family="JetBrains Mono">한계선보다 훨씬 앞에서</text>
               <text x="36" y="20" font-size="12" fill="#E6D9FF" font-family="JetBrains Mono">응답 품질</text>
-              <text x="330" y="138" font-size="12" fill="#E6D9FF" font-family="JetBrains Mono">context 사용량 →</text>
+              <text x="300" y="138" font-size="12" fill="#E6D9FF" font-family="JetBrains Mono">context 사용량 →</text>
             </svg>
-            <p class="autoshow fade-up" style="font-size:1.28rem;">하지만 그 전에 이미 나빠집니다 — <strong class="accent3">context rot</strong>(맥락 부패).<br/>1M 상자에선 압축보다 이쪽을 먼저 만납니다.</p>
+            <p class="tiny muted center" style="margin:.3rem 0 0;">개념을 나타낸 그림입니다. 측정값이 아닙니다.</p>
+          </div>
+          <div class="stack" style="gap:1rem; flex:1 1 0;">
+            <div class="card bad autoshow fade-up">
+              <h3>① 먼저 — 품질이 흐려집니다</h3>
+              <p><strong class="accent3">context rot</strong>(맥락 부패). 공간이 남아 있어도 중간의 정보를 놓칩니다. 1M 상자에선 압축보다 이쪽을 먼저 만납니다.</p>
+            </div>
+            <div class="card autoshow fade-up">
+              <h3>② 끝까지 가면 — 자동 압축됩니다</h3>
+              <p>지난 대화가 <em>요약본으로 바뀌고</em> 세부 결정·이유·예외가 사라집니다.</p>
+            </div>
           </div>
         </div>
         <aside class="notes">
           1M 상자도 한계선에 닿으면 자동 압축이 일어나 과거 대화가 요약본으로 교체된다. 다만 1M에선 작업 여러 개를 한 세션에 하루 종일 몰아넣어야 닿는 선이다 — 그 전에 품질이 먼저 떨어진다.
           요약은 손실 압축이라 세부 결정·이유·예외 사항이 사라진다 — "아까 말했잖아"가 통하지 않는 순간이 온다.
           그리고 가득 차기 전에 이미 나빠진다(context rot): 중간에 있는 정보를 놓치고(lost in the middle), 오래된 지시는 최신 잡음에 밀린다.
+          곡선은 개념 그림이지 측정값이 아니라고 말한다. 다음: 그래서 상자 관리가 결과를 얼마나 바꾸는지 본다.
         </aside>
         <div class="slide-refs">
           <span class="rl">REF</span>
@@ -1562,9 +1460,9 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
     </section>
 
     <!-- ============= 11. 성능 공식 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">CH 3 · 왜 관리인가</div>
+        <div class="chip">CH 3 · 무엇을 넣고 뺄까</div>
         <h2>성능은 곱셈 — <span class="accent3">컨텍스트 하나</span>가 낮으면 전체가 무너집니다</h2>
         <div class="formula">
           <div class="fx-box autoshow zoom-in"><span class="fx-name">모델 능력</span><span class="fx-val">0.95</span></div>
@@ -1598,9 +1496,9 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
     </section>
 
     <!-- ============= 12. 넣을 것 vs 뺄 것 ============= -->
-    <section>
+    <section style="--fit: 1.12">
       <div class="vfill">
-        <div class="head-row"><div class="chip">CH 3 · 왜 관리인가</div><span class="step-hint" aria-live="polite"><kbd>→</kbd> 키로 한 단계씩</span></div>
+        <div class="head-row"><div class="chip">CH 3 · 무엇을 넣고 뺄까</div><span class="step-hint" aria-live="polite"><kbd>→</kbd> 키로 한 단계씩</span></div>
         <h2>넣을 건 <span class="accent2">목표·제약·에러 끝부분</span>, 나머지는 치웁니다</h2>
         <div class="triage" style="margin-top:.5rem;">
           <div class="tri-col" style="flex:0 0 auto;">
@@ -1614,21 +1512,21 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
             </figure>
             <span class="tri-land ok fragment" data-fragment-index="0" data-ctx-target="#triBox" data-ctx='{"conv":"3%"}'>🎯 목표 · 완료 기준</span>
             <span class="tri-land ok fragment" data-fragment-index="2" data-ctx-target="#triBox" data-ctx='{"conv":"6%"}'>🚧 제약 · 금지 사항</span>
-            <span class="tri-land ok fragment" data-fragment-index="4" data-ctx-target="#triBox" data-ctx='{"tool":"4%"}'>🧨 에러 로그 tail 20줄</span>
+            <span class="tri-land ok fragment" data-fragment-index="4" data-ctx-target="#triBox" data-ctx='{"tool":"4%"}'>🧨 에러 로그 끝 20줄</span>
           </div>
           <div class="tri-col tri-queue">
             <p class="tri-title">이번 작업의 재료들</p>
             <span class="tri-item fragment custom tri-leave to-box" data-fragment-index="0">🎯 목표 — "속도 개선, 동작 유지"</span>
             <span class="tri-item fragment custom tri-leave to-trash" data-fragment-index="1">📜 빌드 로그 30,000줄 전체</span>
-            <span class="tri-item fragment custom tri-leave to-box" data-fragment-index="2">🚧 제약 — "스키마 변경 금지"</span>
+            <span class="tri-item fragment custom tri-leave to-box" data-fragment-index="2">🚧 제약 — "원본 파일 수정 금지"</span>
             <span class="tri-item fragment custom tri-leave to-trash" data-fragment-index="3">🗞 폐기된 요구사항 v1</span>
-            <span class="tri-item fragment custom tri-leave to-box" data-fragment-index="4">🧨 최근 에러 로그 tail</span>
+            <span class="tri-item fragment custom tri-leave to-box" data-fragment-index="4">🧨 최근 에러 로그의 끝부분</span>
             <span class="tri-item fragment custom tri-leave to-trash" data-fragment-index="5">🗂 "참고용" 문서 뭉치 · 사내 규정 전문</span>
           </div>
           <div class="tri-col" style="flex:0 0 auto;">
             <p class="tri-title">❌ 치운다</p>
             <div class="tri-bin">🗑</div>
-            <span class="tri-land no fragment" data-fragment-index="1">📜 전체 로그 — tail이면 충분</span>
+            <span class="tri-land no fragment" data-fragment-index="1">📜 전체 로그 — 끝부분이면 충분</span>
             <span class="tri-land no fragment" data-fragment-index="3">🗞 폐기된 요구사항</span>
             <span class="tri-land no fragment" data-fragment-index="5">🗂 참고용 문서 뭉치</span>
           </div>
@@ -1651,37 +1549,37 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
         <h2>목표·완료 기준·위치를 콕 집으면 <span class="grad">탐색이 줄어듭니다</span></h2>
         <div class="grid-2" style="margin-top:.5rem;">
           <pre class="code bad autoshow fade-up"><span class="cm"># ❌ 나쁜 예</span>
-"이 코드 개선해줘."
+"점검 기록 정리해줘."
 
-<span class="cm"># 무엇이 '개선'인지 에이전트가 탐색으로
-# 알아내야 함 → 탐색 20~60K 토큰</span></pre>
-          <pre class="code good autoshow fade-up"><span class="cm"># ✅ 좋은 예</span>
-"이 함수의 <span class="st">속도를 개선</span>해줘.
-<span class="kw">동작은 바꾸지 말고</span>, 기존 테스트는 모두 통과해야 해.
-가능하면 복잡한 의존성 추가 없이 수정해줘."</pre>
+<span class="cm"># 어느 파일을, 어떻게 정리할지
+# 에이전트가 찾아다녀야 함 → 탐색 20~60K 토큰</span></pre>
+          <pre class="code good autoshow fade-up"><span class="cm"># ✅ 좋은 예 (가상의 파일)</span>
+"<span class="nm">data/점검기록.csv</span>로 <span class="st">장비별 점검 횟수 표</span>를 만들어
+<span class="nm">report/점검요약.csv</span>에 저장해줘. <span class="kw">원본은 바꾸지 마.</span>
+횟수의 합이 원본 행 수와 같은지 확인해줘."</pre>
         </div>
         <div class="row" style="margin-top:1.2rem; gap:2.4rem; align-items:center;">
           <div class="mini-pair">
             <figure class="ctx-box mini" aria-label="모호한 요청의 컨텍스트 소비">
-              <div class="ctx-freelabel"><span class="mono">72%</span></div>
+              <div class="ctx-freelabel"><span class="mono">찾아다님</span></div>
               <div class="ctx-seg seg-sys" style="--h:14%"></div>
               <div class="ctx-seg seg-conv" style="--h:18%"></div>
               <div class="ctx-seg seg-tool" style="--h:40%"></div>
             </figure>
             <span class="arr">vs</span>
             <figure class="ctx-box mini" aria-label="명확한 요청의 컨텍스트 소비">
-              <div class="ctx-freelabel"><span class="mono accent2">31%</span></div>
+              <div class="ctx-freelabel"><span class="mono accent2">바로 시작</span></div>
               <div class="ctx-seg seg-sys" style="--h:14%"></div>
               <div class="ctx-seg seg-conv" style="--h:8%"></div>
               <div class="ctx-seg seg-tool" style="--h:9%"></div>
             </figure>
           </div>
-          <p style="font-size:1.32rem; flex:1;">파일과 함수를 <strong class="accent2">콕 집어 주면</strong> 찾아 헤매는 비용이 사라집니다.<br/><span class="muted small">"찾아서 고쳐줘" 대신 "src/auth/login.ts의 validateToken()을 고쳐줘"</span><br/><a class="tiny" href="../prompt/">→ 요청 문장 다듬기는 프롬프트 엔지니어링 덱</a></p>
+          <p style="font-size:1.32rem; flex:1;"><strong class="accent2">목표 · 완료 기준 · 파일 위치</strong>를 알려 주면 찾아 헤매는 양이 줄어듭니다.<br/><span class="muted small">상자 그림은 차이를 보여 주는 개념 그림입니다.</span><br/><a class="tiny" href="../prompt/">→ 요청 문장 다듬기는 프롬프트 엔지니어링 덱</a></p>
         </div>
         <aside class="notes">
-          "개선해줘"처럼 모호한 요청은 무엇이 개선인지부터 에이전트가 탐색으로 알아내야 한다 — 그 탐색이 20~60K 토큰을 태운다.
-          목표(속도), 불변 조건(동작 유지·테스트 통과), 선호(의존성 추가 금지)를 요청에 담으면 탐색 없이 바로 작업에 들어간다.
-          아는 것은 콕 집어주기: 파일 경로와 함수명을 알려주는 한 줄이 수십 K의 탐색을 대체한다.
+          "정리해줘"만으로는 어느 파일을 어떤 모양으로 정리할지 알 수 없어, 에이전트가 먼저 찾아다닌다.
+          물어보기: 좋은 예에서 목표·완료 기준·위치는 각각 어디인가? (장비별 점검 횟수 표 · 합계가 원본 행 수와 같음 · 파일 경로) "원본은 바꾸지 마"는 제약이다.
+          코드를 고칠 때도 같다. 파일 경로와 함수 이름을 아는 만큼 적는다. 다음: 에러를 전할 때는 무엇만 주면 될까?
         </aside>
         <div class="slide-refs">
           <span class="rl">REF</span>
@@ -1691,7 +1589,7 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
     </section>
 
     <!-- ============= 14. 패턴 2 ============= -->
-    <section>
+    <section style="--fit: 1.1">
       <div class="vfill">
         <div class="chip">CH 4 · 실전 패턴 ②</div>
         <h2>로그는 통째로 말고 <span class="grad">마지막 에러 + 한 줄 맥락</span>만</h2>
@@ -1712,14 +1610,14 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
         <div class="row" style="margin-top:1.2rem; gap:2.4rem; align-items:center;">
           <div class="mini-pair">
             <figure class="ctx-box mini" aria-label="전체 로그를 넣었을 때">
-              <div class="ctx-freelabel"><span class="mono">61%</span></div>
+              <div class="ctx-freelabel"><span class="mono">로그 전체</span></div>
               <div class="ctx-seg seg-sys" style="--h:14%"></div>
               <div class="ctx-seg seg-conv" style="--h:7%"></div>
               <div class="ctx-seg seg-tool" style="--h:40%"></div>
             </figure>
             <span class="arr">→</span>
             <figure class="ctx-box mini" aria-label="핵심만 넣었을 때">
-              <div class="ctx-freelabel"><span class="mono accent2">25%</span></div>
+              <div class="ctx-freelabel"><span class="mono accent2">핵심만</span></div>
               <div class="ctx-seg seg-sys" style="--h:14%"></div>
               <div class="ctx-seg seg-conv" style="--h:7%"></div>
               <div class="ctx-seg seg-tool" style="--h:4%"></div>
@@ -1794,8 +1692,8 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
         <div class="grid-2" style="align-items:stretch;">
           <div class="card bad autoshow fade-up">
             <h3>💬 말로만 남긴 기억</h3>
-            <p><span class="pill pink">대화</span> "포트는 8081을 쓰기로 했어"</p>
-            <p style="margin-top:.5rem;">→ 한참 뒤 자동 압축 → 요약에서 빠짐 →<br/><strong class="accent3">에이전트가 다시 8080으로 되돌립니다</strong></p>
+            <p><span class="pill pink">대화</span> "금액은 천 원 단위로 쓰기로 했어"</p>
+            <p style="margin-top:.5rem;">→ 한참 뒤 자동 압축 → 요약에서 빠짐 →<br/><strong class="accent3">에이전트가 다시 원 단위로 씁니다</strong></p>
           </div>
           <div class="card good autoshow fade-up">
             <h3>📝 파일로 남긴 기억</h3>
@@ -1809,7 +1707,7 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
         <div class="grid-3" style="margin-top:.9rem;">
           <div class="card autoshow zoom-in"><h3>📋 PLAN.md</h3><p>긴 작업의 체크리스트. 단계마다 갱신하면 "어디까지 했나"가 남습니다</p></div>
           <div class="card autoshow zoom-in"><h3>📓 NOTES.md</h3><p>조사 결과·중간 발견·버린 방향. 다음 세션이 그대로 이어받습니다</p></div>
-          <div class="card autoshow zoom-in"><h3>🗃 자동 메모리</h3><p>하네스가 스스로 적어 두는 기억 파일 — Claude Code의 auto memory 등</p></div>
+          <div class="card autoshow zoom-in"><h3>🗃 자동 메모리</h3><p>도구가 스스로 적어 두는 기억 파일 — Claude Code의 auto memory 등</p></div>
         </div>
         <div class="slide-refs">
           <span class="rl">REF</span>
@@ -1838,16 +1736,16 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
           <div class="card autoshow zoom-in">
             <h3><span class="mono">/compact</span></h3>
             <div class="mini-pair" style="margin:.4rem 0;">
-              <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono">85%</span></div><div class="ctx-seg seg-sys" style="--h:14%"></div><div class="ctx-seg seg-conv" style="--h:41%"></div><div class="ctx-seg seg-tool" style="--h:30%"></div></figure>
+              <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono">대화 전체</span></div><div class="ctx-seg seg-sys" style="--h:14%"></div><div class="ctx-seg seg-conv" style="--h:41%"></div><div class="ctx-seg seg-tool" style="--h:30%"></div></figure>
               <span class="arr">→</span>
-              <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono accent2">35%</span></div><div class="ctx-seg seg-sys" style="--h:14%"></div><div class="ctx-seg seg-plan" style="--h:21%"></div></figure>
+              <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono accent2">요약본</span></div><div class="ctx-seg seg-sys" style="--h:14%"></div><div class="ctx-seg seg-plan" style="--h:21%"></div></figure>
             </div>
             <p>같은 일을 이어갈 때 — 대화를 <strong>요약본으로 교체</strong></p>
           </div>
           <div class="card autoshow zoom-in">
             <h3><span class="mono">/clear</span> · 새 세션</h3>
             <div class="mini-pair" style="margin:.4rem 0;">
-              <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono">85%</span></div><div class="ctx-seg seg-sys" style="--h:14%"></div><div class="ctx-seg seg-conv" style="--h:41%"></div><div class="ctx-seg seg-tool" style="--h:30%"></div></figure>
+              <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono">대화 전체</span></div><div class="ctx-seg seg-sys" style="--h:14%"></div><div class="ctx-seg seg-conv" style="--h:41%"></div><div class="ctx-seg seg-tool" style="--h:30%"></div></figure>
               <span class="arr">→</span>
               <figure class="ctx-box mini"><div class="ctx-freelabel"><span class="mono accent2">~3%</span></div><div class="ctx-seg seg-sys" style="--h:3%"></div></figure>
             </div>
@@ -1860,7 +1758,8 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
         <aside class="notes">
           길어진 세션의 세 가지 출구: (1) 중간 요약 — "지금까지 결정된 것"을 몇 줄로 정리해 대화에 넣으면 긴 히스토리보다 유용한 압축본이 된다.
           (2) /compact — 같은 작업을 이어가야 할 때. 대화가 요약본으로 교체된다.
-          (3) /clear·새 세션 — 작업이 일단락됐을 때. 작업 하나 = 세션 하나가 기본기이고, 이어갈 이유가 없다면 비우는 게 항상 이득이다.
+          (3) /clear·새 세션 — 작업이 일단락됐을 때. 작업 하나 = 세션 하나가 기본기이고, 이어갈 이유가 없다면 비우는 쪽이 이득이다. 비우기 전에 남길 결정을 파일로 옮겼는지 먼저 확인한다(앞 장).
+          상자 그림은 크기 차이를 보여 주는 개념 그림이다.
         </aside>
         <div class="slide-refs">
           <span class="rl">REF</span>
@@ -1878,23 +1777,23 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
         <div class="row" style="align-items:center; gap:2.6rem; margin-top:.5rem;">
           <div style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center;">
             <figure class="ctx-box slim" id="dropBox" data-ctx-start='{"conv":"0%"}' aria-label="폐기 선언 후에도 옛 결정이 남아 있는 컨텍스트">
-              <div class="ctx-freelabel"><span class="mono">append-only 히스토리</span></div>
+              <div class="ctx-freelabel"><span class="mono">대화 기록</span></div>
               <div class="ctx-seg seg-sys" style="--h:14%"><span class="ctx-lab">System · 도구</span></div>
-              <div class="ctx-seg seg-ghost" style="--h:11%"><span class="ctx-lab">SQLite로 간다 (예전)</span></div>
+              <div class="ctx-seg seg-ghost" style="--h:11%"><span class="ctx-lab">결과는 엑셀로 (예전)</span></div>
               <div class="ctx-seg seg-tool" style="--h:14%"></div>
-              <div class="ctx-seg seg-conv" style="--h:9%"><span class="ctx-lab">SQLite 폐기 · DuckDB 확정</span></div>
+              <div class="ctx-seg seg-conv" style="--h:9%"><span class="ctx-lab">엑셀 취소 · 웹페이지로</span></div>
             </figure>
             <p class="ctx-caption">옛 문장은 <span class="danger">그대로 남습니다</span></p>
           </div>
           <div class="stack" style="gap:.8rem; flex:1;">
             <p class="autoshow fade-up" style="font-size:1.26rem;">대화 기록은 <strong>뒤에 덧붙기만</strong> 합니다 — "버려"라고 해도 옛 문장은 상자에 그대로 남습니다.</p>
             <pre class="code good fragment" data-ctx-target="#dropBox" data-ctx='{"conv":"9%"}'><span class="cm"># ✅ 그래도 말하는 이유 — 더 최근의 분명한 지시가 이깁니다</span>
-"<span class="st">이전의 SQLite 기반 접근은 폐기</span>하고,
-이제부터는 <span class="nm">DuckDB + Parquet</span> 기준으로 진행해줘."
+"<span class="st">결과를 엑셀로 만들기로 한 건 취소</span>하고,
+이제부터는 <span class="nm">웹페이지(HTML)</span> 기준으로 진행해줘."
 <span class="cm"># 버릴 것과 새 기준을 한 문장에 함께 적는 게 요령</span></pre>
             <div class="card fragment" style="padding:1rem 1.3rem;">
               <h3 style="font-size:1.22rem;">진짜로 상자에서 치우려면</h3>
-              <p style="font-size:1.08rem;">① 유효한 결정을 파일에 남기고 <span class="mono">/clear</span> · 새 세션<br/>② <span class="mono">/compact "SQLite 논의는 버려줘"</span> — 요약에서 빼기</p>
+              <p style="font-size:1.08rem;">① 유효한 결정을 파일에 남기고 <span class="mono">/clear</span> · 새 세션<br/>② <span class="mono">/compact "엑셀 방식 논의는 빼줘"</span> — 요약에서 빼기</p>
             </div>
           </div>
         </div>
@@ -1920,7 +1819,7 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
         <div class="iso-wrap" style="margin-top:.6rem;">
           <div class="iso-side">
             <figure class="ctx-box mini" aria-label="탐색 서브에이전트의 컨텍스트">
-              <div class="ctx-freelabel"><span class="mono">85%</span></div>
+              <div class="ctx-freelabel"><span class="mono">찾은 자료</span></div>
               <div class="ctx-seg seg-sys" style="--h:14%"></div>
               <div class="ctx-seg seg-tool" style="--h:63%"></div>
               <div class="ctx-seg seg-plan" style="--h:8%"></div>
@@ -1931,7 +1830,7 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
           <div class="iso-arrow"><span class="a">→</span><span class="t">결론만 +2K</span></div>
           <div class="iso-side">
             <figure class="ctx-box slim" aria-label="메인 에이전트의 컨텍스트는 작게 유지">
-              <div class="ctx-freelabel"><span class="mono accent2">22%</span><span class="sub">메인은 가볍게</span></div>
+              <div class="ctx-freelabel"><span class="mono accent2">메인은 가볍게</span></div>
               <div class="ctx-seg seg-sys" style="--h:12%"><span class="ctx-lab">System · 도구</span></div>
               <div class="ctx-seg seg-mem" style="--h:1.5%"></div>
               <div class="ctx-seg seg-conv" style="--h:5%"></div>
@@ -1942,7 +1841,7 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
           <div class="iso-arrow"><span class="a">←</span><span class="t">요약만 +1.5K</span></div>
           <div class="iso-side">
             <figure class="ctx-box mini" aria-label="테스트 서브에이전트의 컨텍스트">
-              <div class="ctx-freelabel"><span class="mono">78%</span></div>
+              <div class="ctx-freelabel"><span class="mono">긴 로그</span></div>
               <div class="ctx-seg seg-sys" style="--h:14%"></div>
               <div class="ctx-seg seg-tool" style="--h:58%"></div>
               <div class="ctx-seg seg-plan" style="--h:6%"></div>
@@ -1970,7 +1869,7 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
     </section>
 
     <!-- ============= 19. 상자 밖의 세계 ============= -->
-    <section data-depth="extra">
+    <section>
       <div class="vfill">
         <div class="chip">CH 5 · 더 큰 그림</div>
         <h2>메모리·검색·스킬·MCP는 <span class="grad">필요할 때만</span> 상자에 들어옵니다</h2>
@@ -2002,7 +1901,7 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
         <aside class="notes">
           Memory·RAG·Skill·MCP는 전부 "상자 밖 저장소"이고, 공통 원리는 하나 — 필요할 때 필요한 부분만 상자 안으로 가져온다.
           모델이 실제 판단에 쓰는 것은 지금 상자 안에 있는 것뿐이다. 문서 1만 페이지를 연결해도 검색되어 들어온 세 단락만 존재한다.
-          이어지는 세 장에서 MCP와 Skill을 컨텍스트 비용 관점으로 자세히 본다.
+          전체 모드에서는 이어지는 세 장에서 MCP와 Skill을 컨텍스트 비용 관점으로 자세히 본다.
         </aside>
         <div class="slide-refs">
           <span class="rl">REF</span>
@@ -2020,7 +1919,7 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
         <p class="small muted" style="margin:.1rem 0 .7rem;"><strong>MCP</strong>(Model Context Protocol) — 하네스에 외부 도구(GitHub·Slack·사내 DB…)를 꽂는 공개 표준입니다. 여기서는 <strong>상자 비용</strong>만 봅니다. 실제 연결은 <a href="../automation/">→ 내 도구가 혼자 돌게</a></p>
         <div class="row" style="align-items:center; gap:2.4rem;">
           <ul class="sim-list" style="flex:1;">
-            <li class="sim-line"><span>🔧 기본 도구만 — 파일 · 터미널 · 검색</span><span class="tok mono accent">24K</span></li>
+            <li class="sim-line"><span>🔧 기본 상태 — 시스템 프롬프트 + 기본 도구</span><span class="tok mono accent">24K</span></li>
             <li class="sim-line fragment" data-ctx-target="#mcpBox" data-ctx='{"sys":"4.2%"}' data-ctx-tokens="42"><span>🔀 + GitHub 서버 — 도구 35개의 이름·설명·파라미터</span><span class="tok mono accent3">+18K</span></li>
             <li class="sim-line fragment" data-ctx-target="#mcpBox" data-ctx='{"sys":"5.4%"}' data-ctx-tokens="54"><span>💬 + Slack 서버 — 도구 11개</span><span class="tok mono accent3">+12K</span></li>
             <li class="sim-line fragment" data-ctx-target="#mcpBox" data-ctx='{"sys":"7.2%"}' data-ctx-tokens="72"><span>📋 + Jira · 사내 DB 서버 …</span><span class="tok mono accent3">+18K</span></li>
@@ -2104,7 +2003,7 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
     </section>
 
     <!-- ============= 19d. 같은 도구, 두 가지 연결법 ============= -->
-    <section>
+    <section data-depth="extra">
       <div class="vfill">
         <div class="chip">CH 5 · 더 큰 그림</div>
         <h2>같은 GitHub 작업도 <span class="grad">연결법</span>에 따라 상주 비용이 다릅니다</h2>
@@ -2159,7 +2058,7 @@ auth.py를 고쳐 테스트가 통과했다."</pre>
     </section>
 
     <!-- ============= 20. 사내 환경 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 5 · 더 큰 그림</div>
         <h2>상자에 넣는 것 = <span class="accent3">모델로 보내는 것</span>입니다</h2>
@@ -2187,12 +2086,43 @@ wafer Y 수율이 <span class="nm">72.3%</span>로 떨어졌고…"</pre>
           상자에 무엇을 담느냐는 곧 무엇이 모델 쪽으로 나가느냐의 문제다. 특히 로그·설정 파일에 고객명·수율·장비명·내부 URL이 섞여 있기 쉽다.
           사외 도구에는 민감 정보를 걷어낸 일반화된 질문을 준다(왼쪽 예).
           보안 약속 3가지는 시리즈 전체 공통 문구 — 자세한 내용은 security 덱.
+          다음: 배운 것을 지금 열린 세션에서 해 본다.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 20b. 해 보기 ============= -->
+    <section style="--fit: 1.24">
+      <div class="vfill">
+        <div class="chip">해 보기</div>
+        <h2>NOTES.md 한 장으로 <span class="grad">새 세션에서 이어 갑니다</span></h2>
+        <p class="small muted" style="margin:.1rem 0 .8rem;">지금 쓰는 세션이 없으면 연습용 폴더에서 짧은 작업을 하나 한 뒤 시작하세요.</p>
+        <ul class="sim-list">
+          <li class="sim-line"><span><strong>1 · 보기</strong> — <span class="mono">/context</span>에서 가장 큰 칸을 찾습니다</span></li>
+          <li class="sim-line"><span><strong>2 · 옮기기</strong> — "지금까지 결정한 것, 남은 할 일, 버린 방향을 <span class="mono">NOTES.md</span>에 정리해줘."</span></li>
+          <li class="sim-line"><span><strong>3 · 비우기</strong> — <span class="mono">NOTES.md</span>를 열어 빠진 것을 채운 뒤 <span class="mono">/clear</span></span></li>
+          <li class="sim-line"><span><strong>4 · 이어가기</strong> — "<span class="mono">NOTES.md</span>를 읽고, 지금까지의 결정과 다음 할 일을 말해줘."</span></li>
+        </ul>
+        <div class="grid-2" style="margin-top:1rem;">
+          <div class="card good">
+            <h3>이렇게 되면 성공</h3>
+            <p>비운 뒤에도 AI가 내 결정과 다음 할 일을 맞게 말합니다.</p>
+          </div>
+          <div class="card">
+            <h3>빠뜨린 것이 있으면</h3>
+            <p><span class="mono">NOTES.md</span>에 그 내용을 적고 4번을 다시 합니다.</p>
+          </div>
+        </div>
+        <aside class="notes">
+          각자 해 본다. 1번에서 "가장 큰 칸이 무엇이었나요?"를 물어 앞에서 본 구성과 비교한다.
+          강조: /clear 전에 NOTES.md를 반드시 열어 확인한다. 파일에 없는 결정은 새 세션이 모른다.
+          바로 비우기 어려운 업무 세션이라면 연습용 폴더에서 한다. 다음: 오늘 내용을 네 문장으로 정리한다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 21. 참고 자료 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.26">
       <div class="vfill">
         <div class="chip">REFERENCES</div>
         <h2>더 깊이 보기</h2>
@@ -2225,11 +2155,15 @@ wafer Y 수율이 <span class="nm">72.3%</span>로 떨어졌고…"</pre>
             </ul>
           </div>
         </div>
+        <aside class="notes">
+          발표에서는 자세히 읽지 않고 링크가 있다는 것만 알린다. 하나만 고른다면 "Explore the context window"를 열어 상자가 차는 과정을 직접 넘겨 보게 한다.
+          다음: 네 문장으로 마무리한다.
+        </aside>
       </div>
     </section>
 
     <!-- ============= 22. 클로징 ============= -->
-    <section>
+    <section style="--fit: 1.16">
       <div class="vfill">
         <div class="grid-2" style="align-items:center;">
           <div>
@@ -2278,6 +2212,8 @@ wafer Y 수율이 <span class="nm">72.3%</span>로 떨어졌고…"</pre>
 <script src="../vendor/reveal/reveal.js"></script>
 <!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
 <script src="../assets/core.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 <script>
   Reveal.initialize({
@@ -2385,42 +2321,6 @@ wafer Y 수율이 <span class="nm">72.3%</span>로 떨어졌고…"</pre>
     Reveal.on('slidechanged', update);
     Reveal.on('fragmentshown', update);
     Reveal.on('fragmenthidden', update);
-  })();
-
-  // ===== 목차 드롭다운 =====
-  (function () {
-    const sel = document.getElementById('tocSelect');
-    if (!sel) return;
-    const slides = Array.from(document.querySelectorAll('.reveal .slides > section'));
-    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-    // <br/>는 textContent 에서 사라져 단어가 붙는다 — 공백으로 바꿔 읽는다
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const label = clean(h ? brText(h) : '') || ('페이지 ' + (i + 1));
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + label;
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => {
-      const i = Number(sel.value);
-      if (!Number.isNaN(i)) Reveal.slide(i);
-      sel.blur(); // 방향키가 다시 슬라이드 내비게이션으로 가도록
-    });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-
-  // ===== 전체화면 =====
-  (function () {
-    const fsBtn = document.getElementById('fullscreenBtn');
-    if (!fsBtn) return;
-    if (!document.fullscreenEnabled) { document.documentElement.classList.add('no-fullscreen'); return; }
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
-    });
   })();
 </script>
 

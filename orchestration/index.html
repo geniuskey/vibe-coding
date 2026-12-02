@@ -151,105 +151,6 @@
 
     .reveal a { color: #5BFFE0 !important; }
 
-    /* Toolbar — fixed top-right */
-    .dl-toolbar {
-      position: fixed;
-      top: 16px; right: 16px;
-      z-index: 9999;
-      display: flex;
-      gap: 8px;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      text-decoration: none !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      white-space: nowrap;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .dl-btn:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-      background: rgba(124, 92, 255, 0.4);
-      border-color: rgba(91, 255, 224, 0.7);
-    }
-    .dl-btn:focus-visible,
-    .transition-select:focus-visible {
-      opacity: 1;
-      outline: 2px solid #5BFFE0;
-      outline-offset: 2px;
-    }
-    .transition-select {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .transition-select:hover { opacity: 1; transform: translateY(-2px); }
-    .transition-select option { background: #14162C; color: #E1D9FF; }
-    #tocSelect { width: 340px; max-width: 340px; }
-    @media (max-width: 760px) {
-      .dl-toolbar { top: 8px; right: 8px; left: 8px; gap: 6px; justify-content: flex-end; }
-      #tocSelect { flex: 1 1 auto; width: auto; min-width: 0; max-width: 340px; text-overflow: ellipsis; }
-      .dl-toolbar .dl-btn { flex: none; padding: 7px 11px; }
-      .dl-toolbar .dl-btn > span:not([aria-hidden]) {
-        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-      }
-      .dl-toolbar .dl-btn > span[aria-hidden] { font-size: 0.95rem; }
-    }
-    /* 전체화면을 못 쓰는 브라우저(iOS Safari 등)에서는 버튼을 숨긴다 */
-    .no-fullscreen #fullscreenBtn { display: none; }
-
-    .reveal .slide-number {
-      color: #E6D9FF;
-      right: auto;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      background: rgba(20, 22, 44, 0.6);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left,
-    .reveal .controls[data-controls-layout="edges"] .navigate-right {
-      top: auto;
-      bottom: 8px;
-      margin-top: 0;
-    }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 20px; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 20px; }
-    .reveal .controls .controls-arrow { opacity: 0.55; transition: opacity 0.3s ease; }
-    .reveal .controls .controls-arrow:hover { opacity: 1; }
-    .reveal .progress { color: #B5A1FF; }
 
     /* utility */
     .reveal .accent  { color: #B5A1FF !important; }
@@ -671,6 +572,31 @@
     .jp-side .jp-ico { font-size: 1.8rem; line-height: 1; }
     .jp-side.final { border-color: rgba(43,234,208,.7); background: rgba(13,61,56,.5); box-shadow: 0 0 26px rgba(43,234,208,.18); }
 
+    /* ========= pf — 패턴 4가지의 모양 (SVG) ========= */
+    .pf { display: block; width: 100%; height: auto; margin: 0 0 .7rem; }
+    .pf text { font: 700 15px 'Pretendard', system-ui, sans-serif; fill: #FFFFFF; text-anchor: middle; dominant-baseline: central; }
+    .pf text.s { font-size: 13.5px; font-weight: 600; fill: #C9D0E2; }
+    .pf rect { fill: rgba(230,236,249,.07); stroke: rgba(190,200,224,.5); }
+    .pf rect.v { fill: rgba(124,92,255,.22); stroke: rgba(155,130,255,.85); }
+    .pf rect.g { fill: rgba(13,61,56,.6); stroke: rgba(43,234,208,.75); }
+    .pf rect.y { fill: rgba(70,56,23,.5); stroke: rgba(255,212,107,.7); }
+    .pf path { fill: none; stroke: #8A93B2; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    /* ========= relay — 메모 파일로 전하기 · 깨우는 흐름 ========= */
+    .relay { display: flex; align-items: center; gap: .7rem; }
+    .relay .org-node { flex: 1; padding: .6rem .5rem; }
+    .relay .org-node .d { font-size: .92rem; font-weight: 600; line-height: 1.4; color: #C9D0E2 !important; }
+    .relay .jp-arrow { font-size: 1.4rem; }
+    /* ========= do — 실습 단계 ========= */
+    .do-step { display: grid; grid-template-columns: 2.1rem 1fr; gap: .2rem .7rem; align-items: center; }
+    .do-step .n {
+      width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center;
+      font-weight: 800; background: #0D3D38; border: 1px solid rgba(43,234,208,.8); color: #C5FFF5 !important;
+    }
+    .do-step b { font-size: 1.1rem; }
+    .do-step pre.code { grid-column: 2; font-size: .95rem; line-height: 1.5; padding: .6rem .9rem; }
+    .checks { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+    .reveal .checks li { font-size: 1.1rem; line-height: 1.45; padding-left: 1.6em; text-indent: -1.6em; }
+    .checks li::before { content: "☐"; display: inline-block; width: 1.6em; text-indent: 0; color: #5BFFE0; }
     /* ========= fq — 판단 플로차트 ========= */
     .fq { display: flex; flex-direction: column; align-items: center; gap: .18rem; }
     .fq-row { display: flex; align-items: center; gap: .8rem; }
@@ -748,7 +674,6 @@
         transform: none !important;
         max-height: none !important;
       }
-      .dl-toolbar { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal .autoshow {
@@ -766,18 +691,11 @@
     }
   </style>
   <link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
-
-<div class="dl-toolbar">
-  <select id="tocSelect" class="transition-select" aria-label="목차 — 슬라이드로 바로 이동" title="목차 — 슬라이드로 바로 이동"></select>
-  <a class="dl-btn" href="../#board" title="시리즈 홈: 막혔을 때 펼쳐 보는 처방전">
-    <span aria-hidden="true">↖</span><span>시리즈 홈</span>
-  </a>
-  <button id="fullscreenBtn" class="dl-btn" title="전체화면 전환 (F)">
-    <span aria-hidden="true">⛶</span><span>FULL</span>
-  </button>
-</div>
 
 <div class="reveal">
   <div class="slides">
@@ -852,9 +770,10 @@
       <div class="tldr-bottom">
         <div class="tldr-prompt">
           <div class="tldr-label">지금 바로 써 보는 프롬프트</div>
-          <pre>서브에이전트를 써서 ○○ 폴더 전체를 조사해줘.
-목표: ○○이 어디서 처리되는지 찾기.
-보고 형식: 관련 파일 경로 + 각 1줄 설명, 최대 15줄. 코드는 수정하지 마.</pre>
+          <pre>서브에이전트를 써서 ○○ 폴더 전체를 조사해줘. 배경: ○○을 정하는 데 쓸 거야.
+목표: ○○이 나오는 파일 찾기.
+완료 기준: 찾은 파일마다 원문 한 줄 인용.
+반환 형식: 표 — 파일명 | 원문 한 줄, 최대 15행. 파일은 수정하지 마.</pre>
         </div>
         <div class="tldr-when">
           <div class="tldr-label">이럴 때 이 덱을 다시 펼치세요</div>
@@ -881,19 +800,19 @@
             </ul>
             <div class="quote fragment" style="font-size:1.26rem;">
               에이전트 하나에 긴 작업을 맡겨도 <strong>똑같은 일</strong>이 벌어집니다.<br/>
-              <span class="small muted">작업 기억(컨텍스트 창)이 차면 흐려집니다 — 원리는 <a href="../context/">context 세미나</a>에서. 오늘은 "그래서 어떻게 나누나".</span>
+              <span class="small muted">작업 기억(컨텍스트 창, 이 덱에서는 <strong>상자</strong>)이 차면 흐려집니다. 원리는 → <a href="../context/">context 세미나</a></span>
             </div>
           </div>
           <div style="flex:0 0 auto; display:flex; flex-direction:column; align-items:center;">
             <figure class="ctx-box slim ctx-anim danger-box" aria-label="긴 세션 끝의 가득 찬 컨텍스트 창">
-              <div class="ctx-freelabel"><span class="mono danger">90% 참</span><span class="sub">9주차의 머릿속</span></div>
+              <div class="ctx-freelabel"><span class="mono danger">90% 참</span></div>
               <div class="ctx-seg seg-sys"  style="--h:12%"><span class="ctx-lab">System · 도구</span></div>
               <div class="ctx-seg seg-mem"  style="--h:2%"></div>
               <div class="ctx-seg seg-conv" style="--h:30%"><span class="ctx-lab">긴 대화</span></div>
               <div class="ctx-seg seg-tool" style="--h:40%"><span class="ctx-lab">파일 · 로그 · 폐기안</span></div>
               <div class="ctx-seg seg-danger" style="--h:6%"></div>
             </figure>
-            <p class="ctx-caption danger">한 명의 한계</p>
+            <p class="ctx-caption danger">9주차의 머릿속</p>
           </div>
         </div>
         <aside class="notes">
@@ -1023,6 +942,7 @@
 # 게다가 중간에 되물을 수도 없습니다</span></pre>
           <pre class="code good autoshow fade-up"><span class="cm"># ✅ 업무 지시서</span>
 "<span class="nm">reports/</span>의 주간보고 150개를 조사해줘.
+배경: 다음 달 점검 주기를 정하는 데 쓴다
 <span class="kw">목표:</span> 장비 EQ-07에서 반복된 알람 유형 찾기
 <span class="kw">완료 기준:</span> 알람마다 원문 한 줄 근거
 <span class="kw">반환 형식:</span> 표 — <span class="st">날짜 | 알람 유형 | 파일명</span>, 최대 20행"</pre>
@@ -1031,13 +951,14 @@
           <span class="pill">🎯 목표</span>
           <span class="pill green">✅ 완료 기준</span>
           <span class="pill amber">📦 반환 형식</span>
-          <p class="small" style="flex:1; margin:0; min-width:24em;"><a href="../prompt/">프롬프트 세미나</a>의 3요소에 <strong class="accent4">반환 형식</strong>이 더해집니다 — 보고서 양식을 정해 줘야 취합이 쉽습니다.</p>
+          <p class="small" style="flex:1; margin:0; min-width:24em;"><a href="../prompt/">프롬프트 세미나</a>의 3요소(목표·맥락·제약)로 쓰되, <strong class="accent4">완료 기준과 반환 형식</strong>을 꼭 넣습니다.<br/>양식이 같아야 취합이 쉽습니다.</p>
         </div>
         <div class="quote autoshow fade-up" style="margin-top:.9rem; font-size:1.24rem;">
-          자식은 <strong>일하는 도중에 되묻지 못합니다</strong> — 처음 지시서에 다 담으세요.
+          자식은 <strong>일하는 도중에 되묻지 못합니다</strong> — 배경까지 처음 지시서에 다 담으세요.
         </div>
         <aside class="notes">
           지시서가 곧 자식이 아는 세계의 전부입니다. 목표(무엇을 왜), 완료 기준(어디까지 하면 끝), 반환 형식(어떤 모양으로 보고)을 적어야 헤매지 않습니다.
+          프롬프트 세미나의 '맥락'은 오른쪽 예시의 "배경" 한 줄입니다. 왼쪽을 먼저 보여 주고 "뭘 더 적어야 할까요?"라고 물어본 뒤 오른쪽을 설명합니다.
           예시는 일부러 코드가 아닌 문서 조사로 — 비개발자 업무에서도 똑같이 쓰입니다. 반환 형식이 중요한 이유는 뒤의 '취합 비용'에서 다시 나옵니다.
         </aside>
         <div class="slide-refs">
@@ -1098,7 +1019,7 @@
             <span class="pdesc">자식은 부모의 대화를 모릅니다 — 필요한 배경은 지시서에 <strong>다시 써서</strong> 들려 보내야 합니다</span>
           </div>
           <div class="prob-item autoshow fade-up">
-            <span class="pname">🔁 왕복 오버헤드</span>
+            <span class="pname">🔁 오가는 시간</span>
             <span class="pdesc">새 상자 준비, 같은 파일 다시 읽기, 보고 대기 — 5분짜리 일이면 이 시간이 더 깁니다</span>
           </div>
           <div class="prob-item autoshow fade-up">
@@ -1111,7 +1032,7 @@
           <span class="small muted">"언제 맡기지 않을지"는 뒤의 판단 플로차트에서.</span>
         </div>
         <aside class="notes">
-          위임의 세 가지 비용: 맥락 재전달(자식은 대화를 모른다), 왕복 오버헤드(스핀업·중복 읽기), 요약 손실(부모는 원문을 못 봤다).
+          위임의 세 가지 비용: 맥락 재전달(자식은 대화를 모른다), 오가는 시간(새 상자 준비·중복 읽기), 요약 손실(부모는 원문을 못 봤다).
           이 장이 있어야 뒤의 "언제 혼자가 낫나"가 설득력을 갖습니다. 만능이 아니라는 점을 초반에 짚어 둡니다.
         </aside>
         <div class="slide-refs">
@@ -1121,37 +1042,72 @@
       </div>
     </section>
 
-    <!-- ============= 10. CH3 패턴 오버뷰 ============= -->
+    <!-- ============= CH3 패턴 오버뷰 — 모양으로 비교 ============= -->
     <section>
       <div class="vfill">
         <div class="chip">CH 3 · 오케스트레이션 패턴</div>
         <h2>팀을 짜는 방법은 <span class="grad">패턴 4가지</span>면 충분합니다</h2>
-        <div class="grid-2" style="margin-top:.5rem; gap:1.2rem; align-items:stretch;">
-          <div class="card autoshow zoom-in">
-            <h3>① 🎭 역할 분담</h3>
-            <p>탐색 → 계획 → 구현 → 리뷰. 단계마다 <strong>다른 에이전트, 각자 깨끗한 눈.</strong></p>
-            <p class="small muted">읽을 건 많고 단계가 뚜렷할 때</p>
+        <div class="grid-2" style="margin-top:.3rem; gap:1rem; align-items:stretch;">
+          <div class="card autoshow fade-up" style="padding:1.1rem 1.4rem;">
+            <h3 style="margin-bottom:.7rem;">① 🎭 역할 분담</h3>
+            <svg class="pf" viewBox="0 0 480 112" role="img" aria-label="일 하나가 탐색, 계획, 구현, 리뷰 에이전트를 차례로 거치는 모양">
+              <rect class="v" x="1" y="34" width="84" height="44" rx="10"/><text x="43" y="56">탐색</text>
+              <rect class="v" x="132" y="34" width="84" height="44" rx="10"/><text x="174" y="56">계획</text>
+              <rect class="v" x="263" y="34" width="84" height="44" rx="10"/><text x="305" y="56">구현</text>
+              <rect class="v" x="394" y="34" width="84" height="44" rx="10"/><text x="436" y="56">리뷰</text>
+              <path d="M91 56H125M119 50l6 6-6 6M222 56H256M250 50l6 6-6 6M353 56H387M381 50l6 6-6 6"/>
+              <text class="s" x="240" y="98">일 하나를 단계마다 다른 에이전트가</text>
+            </svg>
+            <p><strong>읽을 건 많고 단계가 뚜렷할 때.</strong> 다음 사람은 앞 단계의 보고서만 봅니다.</p>
           </div>
-          <div class="card autoshow zoom-in">
-            <h3>② 🍴 병렬 fan-out</h3>
-            <p>독립 작업 여러 개를 <strong>동시에.</strong> 기다리는 시간이 줄어듭니다.</p>
-            <p class="small muted">보고서 10개 요약 · 후보 3개 비교 조사</p>
+          <div class="card autoshow fade-up" style="padding:1.1rem 1.4rem;">
+            <h3 style="margin-bottom:.7rem;">② 🍴 병렬 fan-out</h3>
+            <svg class="pf" viewBox="0 0 480 112" role="img" aria-label="서로 다른 조각 세 개를 에이전트 세 명이 동시에 처리하고 합치는 모양">
+              <rect x="1" y="26" width="104" height="44" rx="10"/><text x="53" y="48">나누기</text>
+              <rect class="g" x="180" y="1" width="120" height="28" rx="8"/><text x="240" y="15">보고서 1</text>
+              <rect class="g" x="180" y="34" width="120" height="28" rx="8"/><text x="240" y="48">보고서 2</text>
+              <rect class="g" x="180" y="67" width="120" height="28" rx="8"/><text x="240" y="81">보고서 3</text>
+              <rect x="374" y="26" width="104" height="44" rx="10"/><text x="426" y="48">합치기</text>
+              <path d="M111 48H140M140 48V15H173M140 48V81H173M140 48H173M306 15H336V48M306 81H336V48M306 48H367M361 42l6 6-6 6"/>
+              <text class="s" x="426" y="98">서로 다른 조각</text>
+            </svg>
+            <p><strong>서로 독립인 일이 여러 개일 때.</strong> 보고서 10개 요약 · 후보 3개 비교 조사</p>
           </div>
-          <div class="card autoshow zoom-in">
-            <h3>③ 🏭 파이프라인</h3>
-            <p>항목별로 단계를 <strong>흘려보내기</strong> — 앞 단계 전체를 기다리지 않고.</p>
-            <p class="small muted">문서 50건 추출 → 번역 → 검수</p>
+          <div class="card autoshow fade-up" style="padding:1.1rem 1.4rem;">
+            <h3 style="margin-bottom:.7rem;">③ 🏭 파이프라인</h3>
+            <svg class="pf" viewBox="0 0 480 112" role="img" aria-label="문서 세 건이 추출, 번역, 검수를 한 칸씩 어긋나게 지나가는 시간표 모양">
+              <text class="s" x="30" y="15">문서 A</text><text class="s" x="30" y="48">문서 B</text><text class="s" x="30" y="81">문서 C</text>
+              <rect class="v" x="70" y="1" width="76" height="28" rx="8"/><text x="108" y="15">추출</text>
+              <rect class="g" x="152" y="1" width="76" height="28" rx="8"/><text x="190" y="15">번역</text>
+              <rect class="y" x="234" y="1" width="76" height="28" rx="8"/><text x="272" y="15">검수</text>
+              <rect class="v" x="152" y="34" width="76" height="28" rx="8"/><text x="190" y="48">추출</text>
+              <rect class="g" x="234" y="34" width="76" height="28" rx="8"/><text x="272" y="48">번역</text>
+              <rect class="y" x="316" y="34" width="76" height="28" rx="8"/><text x="354" y="48">검수</text>
+              <rect class="v" x="234" y="67" width="76" height="28" rx="8"/><text x="272" y="81">추출</text>
+              <rect class="g" x="316" y="67" width="76" height="28" rx="8"/><text x="354" y="81">번역</text>
+              <rect class="y" x="398" y="67" width="76" height="28" rx="8"/><text x="436" y="81">검수</text>
+              <text class="s" x="446" y="15">시간 →</text>
+            </svg>
+            <p><strong>항목이 많고 단계가 고정일 때.</strong> 끝난 문서부터 다음 단계로 넘깁니다.</p>
           </div>
-          <div class="card autoshow zoom-in">
-            <h3>④ ⚖️ 심판 패널</h3>
-            <p>같은 문제를 <strong>N번 독립 시도</strong> → 채점·종합. 서로 반박도 시킵니다.</p>
-            <p class="small muted">설계안·문안처럼 정답이 여럿일 때</p>
+          <div class="card autoshow fade-up" style="padding:1.1rem 1.4rem;">
+            <h3 style="margin-bottom:.7rem;">④ ⚖️ 심판 패널</h3>
+            <svg class="pf" viewBox="0 0 480 112" role="img" aria-label="같은 문제를 에이전트 세 명이 따로 풀고 심판 에이전트가 채점하는 모양">
+              <rect x="1" y="26" width="104" height="44" rx="10"/><text x="53" y="48">같은 문제</text>
+              <rect class="y" x="180" y="1" width="120" height="28" rx="8"/><text x="240" y="15">1안</text>
+              <rect class="y" x="180" y="34" width="120" height="28" rx="8"/><text x="240" y="48">2안</text>
+              <rect class="y" x="180" y="67" width="120" height="28" rx="8"/><text x="240" y="81">3안</text>
+              <rect class="v" x="374" y="26" width="104" height="44" rx="10"/><text x="426" y="48">심판</text>
+              <path d="M111 48H140M140 48V15H173M140 48V81H173M140 48H173M306 15H336V48M306 81H336V48M306 48H367M361 42l6 6-6 6"/>
+              <text class="s" x="426" y="98">채점 · 종합</text>
+            </svg>
+            <p><strong>설계안·문안처럼 정답이 여럿일 때.</strong> 서로의 답을 보지 않고 따로 풉니다.</p>
           </div>
         </div>
-        
         <aside class="notes">
-          네 이름과 한 줄 정의를 먼저. 역할 분담 = 단계별 전문가, fan-out = 같은 일을 여러 명이 나눠 동시에, 파이프라인 = 생산 라인, 심판 패널 = 경쟁시키고 채점.
-          뒤의 상세는 잊어도 이 네 이름과 마지막 한 장 정리만 가져가면 됩니다. (파이프라인·심판 패널 상세는 전체 보기에서)
+          글보다 그림의 모양을 짚습니다. ①은 한 줄, ②는 갈라졌다 합치기, ③은 계단, ④는 갈라졌다 채점입니다.
+          ②와 ④는 모양이 비슷하니 꼭 구분해 줍니다. ②는 서로 다른 조각을 나눠 맡고, ④는 같은 문제를 각자 풉니다. ①은 일 하나, ③은 여러 건이 흐른다는 점도 다릅니다.
+          "여러분 업무에서 ② 모양인 일은 무엇인가요?"라고 물어보고 다음 장으로 갑니다. (파이프라인·심판 패널 상세는 전체 보기에서)
         </aside>
       </div>
     </section>
@@ -1163,23 +1119,23 @@
         <h2>① 역할 분담 — 단계마다 <span class="grad">새 눈</span>을 씁니다</h2>
         <div class="org" style="margin-top:.5rem;" aria-label="탐색, 계획, 구현, 리뷰 네 단계를 서로 다른 에이전트가 맡는 흐름">
           <div class="org-kids" style="gap:0; align-items:center;">
-            <div class="org-node" style="width:240px;"><span class="org-ico">🔍</span>탐색
-              <span class="org-sub">코드베이스를 뒤져 보고서만</span>
+            <div class="org-node" style="width:220px;"><span class="org-ico">🔍</span>탐색
+              <span class="org-sub">자료를 뒤져 보고서만</span>
               <span class="org-ctx full" style="--fill:80%;"></span><span class="org-ctx-lab">잡동사니는 여기 두고 감</span>
             </div>
             <span style="font-size:1.7rem; font-weight:800; color:#8A93B2 !important; padding:0 .7rem;">→</span>
-            <div class="org-node" style="width:240px;"><span class="org-ico">📐</span>계획
+            <div class="org-node" style="width:220px;"><span class="org-ico">📐</span>계획
               <span class="org-sub">보고서만 보고 설계</span>
               <span class="org-ctx" style="--fill:18%;"></span><span class="org-ctx-lab">새 상자</span>
             </div>
             <span style="font-size:1.7rem; font-weight:800; color:#8A93B2 !important; padding:0 .7rem;">→</span>
-            <div class="org-node" style="width:240px;"><span class="org-ico">🛠</span>구현
+            <div class="org-node" style="width:220px;"><span class="org-ico">🛠</span>구현
               <span class="org-sub">계획서대로, 잡음 없이</span>
               <span class="org-ctx" style="--fill:35%;"></span><span class="org-ctx-lab">새 상자</span>
             </div>
             <span style="font-size:1.7rem; font-weight:800; color:#8A93B2 !important; padding:0 .7rem;">→</span>
-            <div class="org-node" style="width:240px;"><span class="org-ico">🧐</span>리뷰
-              <span class="org-sub">남의 눈으로 코드만</span>
+            <div class="org-node" style="width:220px;"><span class="org-ico">🧐</span>리뷰
+              <span class="org-sub">남의 눈으로 결과물만</span>
               <span class="org-ctx" style="--fill:22%;"></span><span class="org-ctx-lab">새 상자</span>
             </div>
           </div>
@@ -1190,7 +1146,7 @@
         </div>
         <aside class="notes">
           역할 분담(탐색 → 계획 → 구현 → 리뷰)의 포인트는 "각자 새 눈". 탐색의 잡동사니 위에서 계획을 세우지 않고, 구현자의 자기 합리화가 리뷰에 스며들지 않습니다.
-          검증 세미나의 "다른 눈 리뷰"가 바로 이 패턴입니다. 단계 사이 인수인계는 보고서 파일로 — 다음다음 장.
+          검증 세미나의 "다른 눈 리뷰"가 바로 이 패턴입니다. 코드가 아니어도 같습니다. 보고서를 쓸 때도 자료 조사 → 목차 → 초안 → 검토를 나눌 수 있습니다. 단계 사이 인수인계를 파일로 하는 법은 CH 4에서 다룹니다.
         </aside>
         <div class="slide-refs">
           <span class="rl">REF</span>
@@ -1244,14 +1200,14 @@
     </section>
 
     <!-- ============= 13. CH3 ③ 파이프라인 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 3 · 패턴 ③ 파이프라인</div>
         <h2>③ 파이프라인 — <span class="grad">끝난 항목부터</span> 다음 단계로</h2>
         <p class="small muted" style="margin:.1rem 0 .6rem;">과제: 문서 여러 건을 <strong>추출 → 번역 → 검수</strong>로 처리하기 (단계마다 담당 에이전트 1명)</p>
         <div class="grid-2" style="align-items:start; gap:1.6rem;">
-          <div class="sched-wrap" aria-label="배리어 방식: 모든 문서의 추출이 끝나야 번역이 시작되는 시간표">
-            <p class="sched-title"><span class="accent3">❌ 배리어 — 단계 전체가 끝나야 다음</span><span class="lc accent3">9틱</span></p>
+          <div class="sched-wrap" aria-label="모아서 넘기는 방식: 모든 문서의 추출이 끝나야 번역이 시작되는 시간표">
+            <p class="sched-title"><span class="accent3">❌ 모아서 넘기기 — 다 끝나야 다음</span><span class="lc accent3">9칸</span></p>
             <div class="sched">
               <span class="sc-name">문서 A</span><span class="sc f1"></span><span class="sc"></span><span class="sc"></span><span class="sc f2"></span><span class="sc"></span><span class="sc"></span><span class="sc f3"></span><span class="sc"></span><span class="sc"></span>
               <span class="sc-name">문서 B</span><span class="sc"></span><span class="sc f1"></span><span class="sc"></span><span class="sc"></span><span class="sc f2"></span><span class="sc"></span><span class="sc"></span><span class="sc f3"></span><span class="sc"></span>
@@ -1260,7 +1216,7 @@
             <div class="sched-legend"><span class="sw f1"></span>추출<span class="sw f2"></span>번역<span class="sw f3"></span>검수<span style="margin-left:auto;">시간 →</span></div>
           </div>
           <div class="sched-wrap fragment" aria-label="파이프라인 방식: 끝난 문서부터 다음 단계로 넘어가는 시간표">
-            <p class="sched-title"><span class="accent2">✅ 파이프라인 — 끝난 것부터 바로 다음</span><span class="lc accent2">5틱 ✂</span></p>
+            <p class="sched-title"><span class="accent2">✅ 파이프라인 — 끝난 것부터 바로 다음</span><span class="lc accent2">5칸</span></p>
             <div class="sched">
               <span class="sc-name">문서 A</span><span class="sc f1"></span><span class="sc f2"></span><span class="sc f3"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span>
               <span class="sc-name">문서 B</span><span class="sc"></span><span class="sc f1"></span><span class="sc f2"></span><span class="sc f3"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span><span class="sc"></span>
@@ -1323,16 +1279,21 @@
         <div class="grid-2" style="margin-top:.5rem; align-items:stretch;">
           <div class="card autoshow fade-up">
             <h3>📋 작업 목록(TODO) — 현황판</h3>
-            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;"><span class="st">[x]</span> 1. API 명세 조사 — 완료 <span class="cm">(보고서: notes/api.md)</span>
-<span class="nm">[&gt;]</span> 2. 파서 구현 — 에이전트 B 진행 중
-[ ] 3. 테스트 작성 — 2번 완료 후
-[ ] 4. 문서 갱신</pre>
+            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;"><span class="st">[x]</span> 1. 주간보고 1~50번 — 완료 <span class="cm">(notes/part1.md)</span>
+<span class="nm">[&gt;]</span> 2. 51~100번 — 에이전트 B 진행 중
+[ ] 3. 101~150번
+[ ] 4. 결과 합치기 — 1~3번 완료 후</pre>
             <p style="margin-top:.6rem;">누가 어디까지 했는지가 <strong class="accent2">대화를 새로 시작해도 남습니다.</strong></p>
           </div>
           <div class="card autoshow fade-up">
             <h3>📝 계획서 · 메모 파일 — 공용 게시판</h3>
+            <div class="relay" style="margin-bottom:.8rem;" aria-label="자식 A가 NOTES.md에 적고 자식 B가 읽는 흐름">
+              <span class="org-node">자식 A<span class="d">발견을 적는다</span></span><span class="jp-arrow">→</span>
+              <span class="org-node" style="border-color:rgba(255,212,107,.7);"><span class="mono">NOTES.md</span><span class="d">파일로 남는다</span></span><span class="jp-arrow">→</span>
+              <span class="org-node">자식 B<span class="d">읽고 시작한다</span></span>
+            </div>
             <p><span class="mono accent4">PLAN.md</span>에 설계와 결정을, <span class="mono accent4">NOTES.md</span>에 중간 발견을 — 자식들이 <strong>같은 파일을 읽으며</strong> 합을 맞춥니다.</p>
-            <p class="small muted" style="margin-top:.6rem;">자식 A의 발견을 자식 B에게 전하는 가장 싼 방법은 부모의 말이 아니라 파일입니다.</p>
+            <p class="small muted" style="margin-top:.6rem;">부모가 일일이 옮겨 말해 주는 것보다 쌉니다.</p>
           </div>
         </div>
         <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.28rem;">
@@ -1341,7 +1302,7 @@
         <aside class="notes">
           오케스트레이터의 두 가지 기본 장비: 작업 목록(진행 상태 관리)과 상태 공유 파일(PLAN.md·NOTES.md).
           컨텍스트가 아니라 파일에 상태를 두면 압축·세션 교체·에이전트 교체를 전부 견딘다.
-          context 세미나의 "기억은 파일로" 패턴이 멀티에이전트에서 협업 게시판으로 승격되는 그림.
+          왼쪽은 지시서 장의 주간보고 150개 조사를 세 조각으로 나눈 예시입니다. context 세미나의 "기억은 파일로"를 여럿이 함께 쓰는 게시판으로 넓힌 것이라고 연결해 줍니다.
         </aside>
         <div class="slide-refs">
           <span class="rl">REF</span>
@@ -1352,7 +1313,7 @@
     </section>
 
     <!-- ============= 16. CH4 조율 도구 ②: worktree + 검증 게이트 (extra) ============= -->
-    <section data-depth="extra">
+    <section id="worktree" data-depth="extra">
       <div class="vfill">
         <div class="chip">CH 4 · 조율의 실전 도구</div>
         <h2>병렬 작업은 <span class="grad">폴더를 나누고</span>, 단계 사이에 검사를 둡니다</h2>
@@ -1361,8 +1322,8 @@
             <h3>🌳 git worktree — 에이전트마다 작업 폴더</h3>
             <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;">$ git worktree add ../feat-login  feature/login
 $ git worktree add ../feat-search feature/search
-<span class="cm"># 같은 저장소, 서로 다른 작업 폴더</span></pre>
-            <p style="margin-top:.6rem;">에이전트마다 자기 사본 — 같은 파일을 동시에 고쳐도 <strong class="accent2">충돌이 없습니다.</strong> 끝나면 브랜치 병합으로 합칩니다.</p>
+<span class="cm"># 같은 저장소, 서로 다른 작업 폴더 (브랜치는 이미 있을 때)</span></pre>
+            <p style="margin-top:.6rem;">에이전트마다 자기 사본 — 작업 중에 <strong class="accent2">서로 덮어쓰지 않습니다.</strong> 같은 곳을 고치면 합칠 때 충돌할 수 있으니 파일도 나눠 맡깁니다.</p>
           </div>
           <div class="card good autoshow fade-up">
             <h3>🛂 검증 게이트 — 단계 사이의 검문소</h3>
@@ -1371,10 +1332,10 @@ $ git worktree add ../feat-search feature/search
           </div>
         </div>
         <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.26rem;">
-          병렬의 두 가지 사고 — <strong>같은 파일 충돌</strong>과 <strong>불량 결과 전파</strong> — 를 이 두 장치가 막습니다.
+          병렬의 두 가지 사고 — <strong>작업 중 덮어쓰기</strong>와 <strong>불량 결과 전파</strong> — 를 이 두 장치가 막습니다.
         </div>
         <aside class="notes">
-          worktree: 브랜치마다 독립된 작업 디렉터리를 만들어 병렬 에이전트의 파일 충돌을 원천 차단. 병합은 git이 잘하는 일이라 마지막에 몰아서.
+          worktree: 브랜치마다 독립된 작업 디렉터리를 만들어 작업 중에 서로 덮어쓰는 일을 막는다. 같은 줄을 고쳤다면 합칠 때 충돌이 난다. 그래서 맡길 파일부터 나누고, 하나가 끝날 때마다 합친다.
           검증 게이트: 자식의 결과를 그대로 다음 단계에 넘기지 말고 테스트·린트·리뷰 에이전트를 통과시킨다. 오케스트레이션 신뢰성의 핵심.
         </aside>
         <div class="slide-refs">
@@ -1385,177 +1346,23 @@ $ git worktree add ../feat-search feature/search
       </div>
     </section>
 
-    <!-- ============= 18. CH5 headless ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="chip">심화 · 더 멀리 맡기기</div>
-        <h2>대화창 없이 한 번 돌고 끝나는 실행 — <span class="grad">headless</span></h2>
-        <pre class="code autoshow fade-up" style="margin-top:.4rem;">$ claude -p <span class="st">"어젯밤 실패한 테스트를 분석해서
-     원인 요약을 report.md로 저장해줘"</span>
-<span class="cm"># 대화창 없이 한 번 실행하고 종료 — 결과는 파일과 표준 출력으로</span></pre>
-        <div class="grid-2" style="margin-top:1rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>🧾 스크립트의 부품이 됩니다</h3>
-            <p>반복문·크론 작업에 끼워 넣으면 에이전트가 <strong>파이프라인의 한 단계</strong>가 됩니다. 매일 밤 로그 분석, 매주 문서 갱신.</p>
-          </div>
-          <div class="card autoshow fade-up">
-            <h3>🤖 에이전트가 에이전트를 부릅니다</h3>
-            <p>오케스트레이터 스크립트가 headless 에이전트 여럿을 지휘 — <strong class="accent2">사람은 시작과 결과 확인만.</strong></p>
-          </div>
-        </div>
-        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.26rem;">
-          대화형은 "함께 일하기", headless는 <strong>"맡겨 두기"</strong>입니다.<br/>
-          <span class="small muted">매일 아침 자동 실행·팀 공유 같은 비개발자용 실전은 → <a href="../automation/">automation 세미나</a></span>
-        </div>
-        <aside class="notes">
-          headless(-p 옵션): 대화 없이 프롬프트 하나로 실행하고 끝납니다. 결과가 파일과 표준 출력으로 나와 스크립트에 끼워 넣기 좋습니다.
-          예약 실행·커넥터·팀 공유까지 실제로 따라 하는 과정은 automation 세미나(../automation/)가 정본입니다.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices (headless)</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 19. CH5 CI ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="chip">심화 · 더 멀리 맡기기</div>
-        <h2>PR·이슈·스케줄이 <span class="grad">에이전트를 깨웁니다</span></h2>
-        <div class="grid-3" style="margin-top:.5rem;">
-          <div class="card autoshow zoom-in">
-            <h3>🔍 PR 자동 리뷰</h3>
-            <p>PR이 열리면 리뷰 에이전트가 <strong>코멘트를 달아둡니다.</strong> 사람 리뷰어는 굵은 판단만.</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>🏷 이슈 자동 분류</h3>
-            <p>새 이슈에 <strong>라벨·우선순위·담당 제안</strong>을 자동으로 — 아침 분류 회의가 짧아집니다.</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>🌙 야간 배치</h3>
-            <p>스케줄 트리거로 매일 밤 — <strong>의존성 점검 · 문서 갱신 · 릴리스 노트 초안.</strong></p>
-          </div>
-        </div>
-        <p class="autoshow fade-up" style="font-size:1.3rem; margin-top:1rem;">GitHub Actions 같은 CI에 에이전트를 심으면, <strong class="accent2">트리거(PR·이슈·스케줄)가 상사 역할</strong>을 대신합니다.</p>
-        <div class="quote autoshow fade-up" style="font-size:1.26rem;">
-          아침에 출근하면 리뷰가 달려 있습니다 — <strong>사람이 없는 만큼 검사 단계는 더 필요합니다.</strong>
-        </div>
-        <aside class="notes">
-          CI 속 에이전트: PR·이슈·스케줄 이벤트가 headless 에이전트를 깨운다. claude-code-action이 대표 구현.
-          사람이 없는 만큼 검사 단계(테스트 통과 없이는 병합 금지 등)가 더 중요합니다. 개발 팀이 아니라면 건너뛰어도 됩니다.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener">GitHub · anthropics/claude-code-action</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 19b. CH5 맡기기 지도 (2026.11, extra) ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="chip">심화 · 더 멀리 맡기기</div>
-        <h2>얼마나 멀리 맡기나 — <span class="grad">계획을 누가 쥐느냐</span>로 고릅니다</h2>
-        <table class="tbl" style="margin-top:.5rem;">
-          <thead>
-            <tr><th>방식</th><th>계획을 쥔 쪽</th><th>규모</th><th>이렇게 시작</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>🧬 서브에이전트</td><td>Claude가 턴마다</td><td>한 번에 몇 개</td><td>"서브에이전트로 나눠서" · 진행 상황은 <span class="mono">/tasks</span></td></tr>
-            <tr><td>🗂 에이전트 뷰</td><td><strong>내가</strong> — 독립 작업을 던져 두고 확인</td><td>세션 여러 개</td><td><span class="mono">claude agents</span> — 백그라운드 세션을 한 화면에서</td></tr>
-            <tr class="hl"><td>📜 Workflow</td><td><strong>스크립트가</strong> — Claude가 써 주고 다시 돌릴 수 있음</td><td>수십~수백 개</td><td>"<em>workflow로</em> 해줘" · <span class="mono">/workflows</span>로 관전</td></tr>
-            <tr><td>☁️ 클라우드 예약 작업</td><td>스케줄이 — 내 PC가 꺼져도</td><td>정해진 시각마다</td><td><span class="mono">/schedule</span> "매일 아침 9시에 …"</td></tr>
-          </tbody>
-        </table>
-        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.24rem;">
-          원리는 그대로입니다 — 바뀌는 건 <strong class="accent2">얼마나 멀리, 얼마나 오래 맡기느냐</strong>뿐.<br/>
-          <span class="small muted">예약 작업을 실제로 만드는 과정은 → <a href="../automation/">automation 세미나</a></span>
-        </div>
-        <aside class="notes">
-          Claude Code에서 여러 일을 한꺼번에 맡기는 길 네 가지. 차이는 누가 계획을 쥐느냐입니다. (기능 이름·명령은 버전마다 바뀌니 발표 전 공식 문서 확인)
-          서브에이전트: 한 세션 안에서 Claude가 판단해 자식을 띄우고 요약을 받습니다. 진행 상황은 /tasks.
-          에이전트 뷰(claude agents, 리서치 프리뷰): 서로 독립인 작업 여러 개를 백그라운드 세션으로 던져 두고, 손이 필요한 것만 들여다본다. 각 세션은 수정 전에 자기 worktree로 옮겨 가 파일 충돌을 피한다.
-          Workflow: 계획을 스크립트로 옮긴다 — 다음 장. 클라우드 예약 작업(/schedule, routines): 클라우드에서 정해진 시각에 세션을 돌린다. 노트북을 덮어도 돈다.
-          에이전트 팀(리드가 팀원 세션을 감독)은 아직 실험 기능이라 기본 꺼짐 — 질문이 나오면만 언급.
-          사내 환경 주의: 클라우드 예약 작업은 코드가 클라우드 VM으로 올라간다 — 보안 세미나의 "데이터 경로" 질문을 먼저.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://code.claude.com/docs/en/agents" target="_blank" rel="noopener">Claude Code Docs · Run agents in parallel</a>
-          <a href="https://code.claude.com/docs/en/agent-view" target="_blank" rel="noopener">Agent view</a>
-          <a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">Cloud scheduled tasks</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 19c. CH5 Workflow (extra) ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="chip">심화 · 더 멀리 맡기기</div>
-        <h2>패턴을 <span class="grad">스크립트로</span> 묶으면 수백 개도 돌립니다 — Workflow</h2>
-        <div class="grid-2" style="margin-top:.4rem; align-items:start;">
-          <div>
-            <p class="tiny mono muted" style="margin:0 0 .3rem;">💬 말로 시키면</p>
-            <pre class="code autoshow fade-up" style="margin:0;"><span class="st">"workflow로 src/ 아래 측정 스크립트 전부를
- 단위 오류가 있는지 점검하고, 찾은 건
- 서로 교차 검증한 뒤 보고해줘"</span></pre>
-            <p class="tiny mono muted" style="margin:.8rem 0 .3rem;">📜 Claude가 쓴 스크립트 (요지)</p>
-            <pre class="code autoshow fade-up" style="margin:0;"><span class="kw">const</span> files = <span class="kw">await</span> agent(<span class="st">'점검할 파일 목록'</span>)
-<span class="kw">const</span> found = <span class="kw">await</span> pipeline(files.list, f =&gt;
-  agent(<span class="st">`${f} 단위 오류 점검`</span>))      <span class="cm">// 🍴 fan-out</span>
-<span class="kw">const</span> ok = <span class="kw">await</span> parallel(found.map(x =&gt; () =&gt;
-  agent(<span class="st">`반박해 봐: ${x}`</span>)))           <span class="cm">// ⚖️ 심판</span></pre>
-          </div>
-          <div class="stack" style="gap:.75rem;">
-            <div class="card autoshow fade-left"><h3>🧠 계획이 상자 밖으로</h3><p>중간 결과는 스크립트 안에 — 메인 대화엔 <strong class="accent2">최종 보고만</strong> 돌아옵니다.</p></div>
-            <div class="card autoshow fade-left"><h3>🔁 다시 돌릴 수 있다</h3><p>잘 된 실행은 <span class="mono">/workflows</span>에서 <span class="mono">s</span>로 저장 → 다음부턴 <span class="mono">/내-이름</span> 한 줄. 중간에 멈춰도 끝난 에이전트는 다시 안 돕니다.</p></div>
-            <div class="card bad autoshow fade-left"><h3>💸 비용은 ×N</h3><p>에이전트 25개·150만 토큰을 넘으면 경고가 뜹니다. <strong>폴더 하나로 먼저</strong> 시험해 보고 넓히세요.</p></div>
-          </div>
-        </div>
-        <aside class="notes">
-          Dynamic workflow: Claude가 작업에 맞는 JavaScript 스크립트를 써서 백그라운드에서 실행한다. agent()는 자식 하나, pipeline()은 목록 항목마다 하나씩, parallel()은 동시에 여럿 — CH3의 fan-out·파이프라인·심판 패널이 그대로 함수 이름이 된 것.
-          시작: 프롬프트에 "workflow로"라고 직접 요청하거나 ultracode 키워드. 내장 예시로 /deep-research(여러 출처를 교차 검증하는 조사)가 있어 데모하기 좋다.
-          서브에이전트와의 차이: 서브에이전트는 Claude가 턴마다 판단하고 결과가 메인 컨텍스트로 들어온다. Workflow는 스크립트가 루프·분기·중간 결과를 쥐고, 메인 대화엔 최종 답만 온다. 그래서 수백 파일 마이그레이션·전수 점검에 맞다.
-          비용 경고: 에이전트 25개 또는 예상 토큰 150만을 넘으면 Large workflow 경고. Pro 요금제는 /config에서 켜야 하고 기본 규모 가이드는 medium(10개 미만, Pro 요금제는 small·5개 미만). 작은 조각으로 먼저 돌려 비용을 가늠하는 습관.
-          판단 기준은 여기서도 같습니다 — 작고 순차적인 일에 Workflow를 쓰면 비용만 늡니다.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener">Claude Code Docs · Dynamic workflows</a>
-        </div>
-      </div>
-    </section>
-
     <!-- ============= 20. CH6 함정 ============= -->
     <section>
       <div class="vfill">
         <div class="chip">CH 5 · 언제 팀으로 하나</div>
-        <h2>팀으로 하다 <span class="accent3">실패하는 4가지 방식</span></h2>
-        <div class="prob-list" style="margin-top:.5rem;">
-          <div class="prob-item autoshow fade-up">
-            <span class="pname">🔬 과분할</span>
-            <span class="pdesc">10분짜리 일을 다섯 조각으로 — <strong>위임 비용이 이득보다 큽니다.</strong> 회의가 일보다 길어지는 조직처럼</span>
-          </div>
-          <div class="prob-item autoshow fade-up">
-            <span class="pname">🧵 취합 비용</span>
-            <span class="pdesc">보고서 5장을 읽고 합치는 것도 일입니다 — 지시서에 <strong>반환 형식을 통일</strong>해 두세요</span>
-          </div>
-          <div class="prob-item autoshow fade-up">
-            <span class="pname">💥 같은 파일 충돌</span>
-            <span class="pdesc">자식 둘이 한 파일을 고치면 한쪽 작업이 사라집니다 — <strong>나누는 경계를 파일 단위로</strong></span>
-          </div>
-          <div class="prob-item autoshow fade-up">
-            <span class="pname">💸 토큰 배수</span>
-            <span class="pdesc">멀티에이전트는 일반 채팅보다 <strong class="accent3">약 15배</strong> 토큰을 씁니다 (Anthropic 측정) — 시간은 줄고 비용은 늡니다</span>
-          </div>
-        </div>
-        <div class="quote autoshow fade-up" style="margin-top:.9rem; font-size:1.26rem;">
-          공통 처방 — <strong class="accent2">쪼개기 전에, 쪼갤 가치가 있는지부터</strong> 따집니다.
-        </div>
+        <h2>팀이 실패하는 네 가지는 <span class="accent3">나누기 전에</span> 막습니다</h2>
+        <table class="tbl autoshow fade-up" style="margin-top:.5rem; font-size:1.14rem;">
+          <thead><tr><th>실패</th><th>이렇게 나타납니다</th><th>나누기 전에</th></tr></thead>
+          <tbody>
+            <tr><td>🔬 너무 잘게 나눔</td><td>10분짜리 일을 다섯 조각으로 나눠 위임 비용이 이득보다 커집니다. 회의가 일보다 긴 조직과 같습니다.</td><td class="accent2" style="white-space:nowrap;">쪼갤 가치가 있는지부터 따집니다</td></tr>
+            <tr><td>🧵 취합 비용</td><td>보고서 5장을 읽고 합치는 것도 일입니다.</td><td class="accent2" style="white-space:nowrap;">지시서의 반환 형식을 통일합니다</td></tr>
+            <tr><td>💥 같은 파일 충돌</td><td>자식 둘이 한 파일을 고치면 한쪽 작업이 사라집니다.</td><td class="accent2" style="white-space:nowrap;">파일 단위로 나눕니다</td></tr>
+            <tr><td>💸 토큰 증가</td><td>멀티에이전트는 일반 채팅보다 <strong class="accent3">약 15배</strong> 토큰을 씁니다(Anthropic 측정). 시간은 줄고 비용은 늡니다.</td><td class="accent2" style="white-space:nowrap;">작은 범위로 먼저 돌려 봅니다</td></tr>
+          </tbody>
+        </table>
         <aside class="notes">
-          함정 4종: 과분할(오버헤드>이득), 취합 비용(형식 통일로 완화), 같은 파일 충돌(경계 설계·worktree), 토큰 배수(멀티에이전트 리서치 시스템 기준 채팅 대비 약 15배).
-          비용 숫자는 Anthropic 공식 블로그 실측 — 성능이 오르는 만큼 태우는 토큰도 는다는 정직한 트레이드오프.
+          왼쪽 두 열을 읽고 "그럼 시작 전에 뭘 해 두면 될까요?"라고 물은 뒤 오른쪽 열을 짚습니다. CH 2의 위임 비용은 한 번 맡길 때의 비용이고, 여기는 여럿에게 나눌 때 생기는 문제입니다.
+          15배는 Anthropic 공식 블로그의 멀티에이전트 리서치 시스템 측정값입니다(일반 채팅 대비). 성능이 오르는 만큼 토큰도 더 씁니다. 같은 파일 충돌은 앞의 worktree 장(전체 보기)과 이어 설명합니다.
         </aside>
         <div class="slide-refs">
           <span class="rl">REF</span>
@@ -1565,7 +1372,7 @@ $ git worktree add ../feat-search feature/search
     </section>
 
     <!-- ============= 21. CH6 판단 플로차트 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 5 · 언제 팀으로 하나</div>
         <h2>팀으로 할까, 혼자 할까 — <span class="grad">질문 네 개</span>로 고릅니다</h2>
@@ -1605,8 +1412,51 @@ $ git worktree add ../feat-search feature/search
       </div>
     </section>
 
+    <!-- ============= 실습: 나눠 맡기고 대조하기 ============= -->
+    <section style="--fit: 1.26">
+      <div class="vfill">
+        <div class="chip">🖐 실습 · 15분 · 가짜 데이터로</div>
+        <h2>메모 12개를 나눠 맡기고, <span class="grad">정답과 대조</span>해 보세요</h2>
+        <div class="grid-2" style="grid-template-columns:1.5fr 1fr; gap:1.6rem; align-items:start; margin-top:.2rem;">
+          <div class="stack" style="gap:.7rem;">
+            <div class="do-step"><span class="n">1</span><b>정답을 아는 연습 자료 만들기</b>
+              <pre class="code">memo 폴더에 장비 점검 메모 12개를 가짜로 만들어줘.
+그중 3개에만 진동 알람을 적고, 그 파일 이름은
+memo 폴더 밖의 answer.md에 저장해줘.</pre></div>
+            <div class="do-step"><span class="n">2</span><b>새 대화를 열고, 지시서로 맡기기</b>
+              <pre class="code">memo 폴더의 메모 12개를 서브에이전트 3개로 나눠 조사해줘.
+<span class="kw">목표:</span> 진동 알람이 적힌 메모 찾기
+<span class="kw">완료 기준:</span> 찾은 메모마다 원문 한 줄 인용
+<span class="kw">반환 형식:</span> 표 — 파일명 | 원문 한 줄
+answer.md는 읽지 말고, 파일은 수정하지 마.</pre></div>
+            <div class="do-step"><span class="n">3</span><b>정답과 대조하기</b>
+              <pre class="code">결과를 answer.md와 비교해서 빠진 파일과 잘못 찾은 파일을 알려줘.</pre></div>
+          </div>
+          <div class="stack" style="gap:1rem;">
+            <div class="card good" style="padding:1.2rem 1.4rem;">
+              <h3>✅ 완료 기준</h3>
+              <ul class="checks">
+                <li>표의 모든 줄에 원문 인용이 있다</li>
+                <li>메모 3개를 모두 찾았고, 잘못 찾은 파일이 없다</li>
+                <li>한 줄은 내가 원문을 열어 확인했다</li>
+              </ul>
+            </div>
+            <div class="card" style="padding:1.2rem 1.4rem;">
+              <h3>🔁 혼자 시켜서 비교하기</h3>
+              <p>새 대화에서 "서브에이전트 3개로 나눠"만 빼고 다시 시켜 보세요. 이만큼 작은 일은 혼자가 더 빠를 수 있습니다.</p>
+            </div>
+          </div>
+        </div>
+        <aside class="notes">
+          1번에서 정답을 정해 두는 것이 핵심입니다. 정답을 아는 자료라야 요약만 보고도 맞았는지 확인할 수 있습니다.
+          2번은 반드시 새 대화에서 합니다. 같은 대화에서는 부모가 정답을 이미 알고 있습니다. 실제 회사 자료는 쓰지 않습니다.
+          끝나면 "나눠서 빨라졌나요?"라고 물어봅니다. 12개는 일부러 작게 잡았습니다. 혼자가 더 빨랐다면 앞 장의 "혼자가 기본값"을 직접 확인한 셈입니다. 다음 장에서 말하는 법을 한 장으로 정리합니다.
+        </aside>
+      </div>
+    </section>
+
     <!-- ============= 22. 한 장 정리 (+ 바로 쓰는 위임 문장) ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">📸 한 장 정리 — 찍어 가세요</div>
         <h2>패턴 4가지 — <span class="grad">언제 쓰고, 어떻게 말하나</span></h2>
@@ -1631,7 +1481,7 @@ $ git worktree add ../feat-search feature/search
     </section>
 
     <!-- ============= 23. 클로징 ============= -->
-    <section>
+    <section style="--fit: 1.2">
       <div class="vfill">
         <div class="grid-2" style="align-items:center;">
           <div>
@@ -1686,15 +1536,128 @@ $ git worktree add ../feat-search feature/search
           </div>
         </div>
         <aside class="notes">
-          세 문장 요약: (1) 위임의 단위는 컨텍스트 — 격리가 본질. (2) 지시서 3요소 — 요약만 돌아온다는 전제.
+          세 문장 요약: (1) 위임의 단위는 컨텍스트 — 격리가 본질. (2) 지시서에는 목표·완료 기준·반환 형식 — 요약만 돌아온다는 전제.
           (3) 팀은 공짜가 아니다 — 혼자가 기본값. 마무리: 오케스트레이션은 조직 설계이고, 청중은 이미 그 감각을 갖고 있습니다.
           다음 단계: 자식이 가져온 결과를 믿는 법은 verification, 예약 실행·팀 공유는 automation.
+          본편은 여기까지입니다. 뒤의 부록은 더 크게 맡기거나 자동으로 깨우는 방법이니, 시간이 남거나 질문이 나올 때만 폅니다.
         </aside>
       </div>
     </section>
 
-    <!-- ============= 24. 참고 자료 ============= -->
+    <!-- ============= 19b. CH5 맡기기 지도 (2026.11, extra) ============= -->
     <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">부록 · 더 멀리 맡기기</div>
+        <h2>얼마나 멀리 맡기나 — <span class="grad">계획을 누가 쥐느냐</span>로 고릅니다</h2>
+        <table class="tbl" style="margin-top:.5rem;">
+          <thead>
+            <tr><th>방식</th><th>계획을 쥔 쪽</th><th>규모</th><th>이렇게 시작</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>🧬 서브에이전트</td><td>Claude가 턴마다</td><td>한 번에 몇 개</td><td>"서브에이전트로 나눠서" · 진행 상황은 <span class="mono">/tasks</span></td></tr>
+            <tr><td>🗂 에이전트 뷰</td><td><strong>내가</strong> — 독립 작업을 던져 두고 확인</td><td>세션 여러 개</td><td><span class="mono">claude agents</span> — 백그라운드 세션을 한 화면에서</td></tr>
+            <tr class="hl"><td>📜 Workflow</td><td><strong>스크립트가</strong> — Claude가 써 주고 다시 돌릴 수 있음</td><td>수십~수백 개</td><td>"<em>workflow로</em> 해줘" · <span class="mono">/workflows</span>로 관전</td></tr>
+            <tr><td>☁️ 클라우드 예약 작업</td><td>스케줄이 — 내 PC가 꺼져도</td><td>정해진 시각마다</td><td><span class="mono">/schedule</span> "매일 아침 9시에 …"</td></tr>
+          </tbody>
+        </table>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.24rem;">
+          원리는 그대로입니다 — 바뀌는 건 <strong class="accent2">얼마나 멀리, 얼마나 오래 맡기느냐</strong>뿐.<br/>
+          <span class="small muted">예약 작업 만들기 → <a href="../automation/">내 도구가 혼자 돌게</a> &nbsp;·&nbsp; 여러 에이전트를 터미널 한 화면에서 보기 → <a href="../herdr/">herdr</a></span>
+        </div>
+        <aside class="notes">
+          Claude Code에서 여러 일을 한꺼번에 맡기는 길 네 가지. 차이는 누가 계획을 쥐느냐입니다. (기능 이름·명령은 버전마다 바뀌니 발표 전 공식 문서 확인)
+          서브에이전트: 한 세션 안에서 Claude가 판단해 자식을 띄우고 요약을 받습니다. 진행 상황은 /tasks.
+          에이전트 뷰(claude agents, 리서치 프리뷰): 서로 독립인 작업 여러 개를 백그라운드 세션으로 던져 두고, 손이 필요한 것만 들여다본다. 각 세션은 수정 전에 자기 worktree로 옮겨 가 파일 충돌을 피한다.
+          Workflow: 계획을 스크립트로 옮긴다 — 다음 장. 클라우드 예약 작업(/schedule, routines): 클라우드에서 정해진 시각에 세션을 돌린다. 노트북을 덮어도 돈다.
+          에이전트 팀(리드가 팀원 세션을 감독)은 아직 실험 기능이라 기본 꺼짐 — 질문이 나오면만 언급.
+          사내 환경 주의: 클라우드 예약 작업은 코드가 클라우드 VM으로 올라간다 — 보안 세미나의 "데이터 경로" 질문을 먼저.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/agents" target="_blank" rel="noopener">Claude Code Docs · Run agents in parallel</a>
+          <a href="https://code.claude.com/docs/en/agent-view" target="_blank" rel="noopener">Agent view</a>
+          <a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">Cloud scheduled tasks</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 19c. CH5 Workflow (extra) ============= -->
+    <section data-depth="extra">
+      <div class="vfill">
+        <div class="chip">부록 · 더 멀리 맡기기</div>
+        <h2>패턴을 <span class="grad">스크립트로</span> 묶으면 수백 개도 돌립니다 — Workflow</h2>
+        <div class="grid-2" style="margin-top:.4rem; align-items:start;">
+          <div>
+            <p class="tiny mono muted" style="margin:0 0 .3rem;">💬 말로 시키면</p>
+            <pre class="code autoshow fade-up" style="margin:0;"><span class="st">"workflow로 src/ 아래 측정 스크립트 전부를
+ 단위 오류가 있는지 점검하고, 찾은 건
+ 서로 교차 검증한 뒤 보고해줘"</span></pre>
+            <p class="tiny mono muted" style="margin:.8rem 0 .3rem;">📜 Claude가 쓴 스크립트 (요지)</p>
+            <pre class="code autoshow fade-up" style="margin:0;"><span class="kw">const</span> files = <span class="kw">await</span> agent(<span class="st">'점검할 파일 목록'</span>)
+<span class="kw">const</span> found = <span class="kw">await</span> pipeline(files.list, f =&gt;
+  agent(<span class="st">`${f} 단위 오류 점검`</span>))      <span class="cm">// 🍴 fan-out</span>
+<span class="kw">const</span> ok = <span class="kw">await</span> parallel(found.map(x =&gt; () =&gt;
+  agent(<span class="st">`반박해 봐: ${x}`</span>)))           <span class="cm">// ⚖️ 심판</span></pre>
+          </div>
+          <div class="stack" style="gap:.75rem;">
+            <div class="card autoshow fade-left"><h3>🧠 계획이 상자 밖으로</h3><p>중간 결과는 스크립트 안에 — 메인 대화엔 <strong class="accent2">최종 보고만</strong> 돌아옵니다.</p></div>
+            <div class="card autoshow fade-left"><h3>🔁 다시 돌릴 수 있다</h3><p>잘 된 실행은 <span class="mono">/workflows</span>에서 <span class="mono">s</span>로 저장 → 다음부턴 <span class="mono">/내-이름</span> 한 줄. 중간에 멈춰도 끝난 에이전트는 다시 안 돕니다.</p></div>
+            <div class="card bad autoshow fade-left"><h3>💸 비용은 ×N</h3><p>에이전트 25개·150만 토큰을 넘으면 경고가 뜹니다. <strong>폴더 하나로 먼저</strong> 시험해 보고 넓히세요.</p></div>
+          </div>
+        </div>
+        <aside class="notes">
+          Dynamic workflow: Claude가 작업에 맞는 JavaScript 스크립트를 써서 백그라운드에서 실행한다. agent()는 자식 하나, pipeline()은 목록 항목마다 하나씩, parallel()은 동시에 여럿 — CH3의 fan-out·파이프라인·심판 패널이 그대로 함수 이름이 된 것.
+          시작: 프롬프트에 "workflow로"라고 직접 요청하거나 ultracode 키워드. 내장 예시로 /deep-research(여러 출처를 교차 검증하는 조사)가 있어 데모하기 좋다.
+          서브에이전트와의 차이: 서브에이전트는 Claude가 턴마다 판단하고 결과가 메인 컨텍스트로 들어온다. Workflow는 스크립트가 루프·분기·중간 결과를 쥐고, 메인 대화엔 최종 답만 온다. 그래서 수백 파일 마이그레이션·전수 점검에 맞다.
+          비용 경고: 에이전트 25개 또는 예상 토큰 150만을 넘으면 Large workflow 경고. Pro 요금제는 /config에서 켜야 하고 기본 규모 가이드는 medium(10개 미만, Pro 요금제는 small·5개 미만). 작은 조각으로 먼저 돌려 비용을 가늠하는 습관.
+          판단 기준은 여기서도 같습니다 — 작고 순차적인 일에 Workflow를 쓰면 비용만 늡니다.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://code.claude.com/docs/en/workflows" target="_blank" rel="noopener">Claude Code Docs · Dynamic workflows</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 부록: 시각·이벤트로 깨우기 (headless + CI, 정본은 automation) ============= -->
+    <section id="auto-run" data-depth="extra">
+      <div class="vfill">
+        <div class="chip">부록 · 더 멀리 맡기기</div>
+        <h2>사람 대신 <span class="grad">시각과 이벤트</span>가 에이전트를 깨울 수도 있습니다</h2>
+        <div class="relay autoshow fade-up" style="margin-top:.4rem;" aria-label="시각이나 이벤트가 대화창 없는 실행을 깨우고 결과를 검사하는 흐름">
+          <span class="org-node">⏰ 깨우기<span class="d">정해진 시각 · PR · 이슈</span></span><span class="jp-arrow">→</span>
+          <span class="org-node boss">⌨️ headless 실행<span class="d">대화창 없이 한 번 돌고 끝</span></span><span class="jp-arrow">→</span>
+          <span class="org-node">📄 결과<span class="d">파일 · 코멘트 · 라벨</span></span><span class="jp-arrow">→</span>
+          <span class="org-node" style="border-color:rgba(255,212,107,.7);">🛂 검사<span class="d">테스트와 사람 확인</span></span>
+        </div>
+        <pre class="code autoshow fade-up" style="margin-top:.9rem;">$ claude -p <span class="st">"어젯밤 실패한 테스트를 분석해서 원인 요약을 report.md로 저장해줘"</span></pre>
+        <table class="tbl autoshow fade-up" style="margin-top:.7rem;">
+          <thead><tr><th>깨우는 것 (GitHub Actions 같은 CI)</th><th>에이전트가 하는 일</th></tr></thead>
+          <tbody>
+            <tr><td>🔍 PR이 열리면</td><td>리뷰 코멘트를 달아 둡니다. 사람 리뷰어는 큰 판단에 집중합니다.</td></tr>
+            <tr><td>🏷 새 이슈가 오면</td><td>라벨 · 우선순위 · 담당자를 제안합니다.</td></tr>
+            <tr><td>🌙 매일 밤</td><td>의존성 점검 · 문서 갱신 · 릴리스 노트 초안을 만듭니다.</td></tr>
+          </tbody>
+        </table>
+        <div class="quote autoshow fade-up" style="margin-top:.9rem; font-size:1.2rem; padding:1rem 1.4rem;">
+          사람이 없는 만큼 <strong>검사 단계가 더 필요합니다.</strong>
+          <span class="small muted">내 PC에서 예약하는 법, 로그, 권한은 → <a href="../automation/">내 도구가 혼자 돌게</a></span>
+        </div>
+        <aside class="notes">
+          이 장은 개발 팀용 요약입니다. 개발 팀이 아니라면 건너뛰고, 예약 실행을 직접 만드는 과정은 정본인 automation 세미나로 안내합니다.
+          headless(-p 옵션)는 프롬프트 하나로 실행하고 끝납니다. 결과가 파일과 표준 출력으로 나와서 스크립트의 한 단계로 넣기 좋고, 스크립트 하나가 headless 에이전트 여럿을 부를 수도 있습니다.
+          CI에서는 PR·이슈·스케줄 이벤트가 headless 에이전트를 깨웁니다. 대표 구현이 claude-code-action입니다. 테스트를 통과하지 않으면 병합하지 않는 식의 검사를 반드시 함께 둡니다.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://www.anthropic.com/engineering/claude-code-best-practices" target="_blank" rel="noopener">Anthropic · Claude Code best practices (headless)</a>
+          <a href="https://github.com/anthropics/claude-code-action" target="_blank" rel="noopener">GitHub · anthropics/claude-code-action</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= 24. 참고 자료 ============= -->
+    <section data-depth="extra" style="--fit: 1.2">
       <div class="vfill">
         <div class="chip">REFERENCES</div>
         <h2>더 깊이 보기</h2>
@@ -1742,6 +1705,8 @@ $ git worktree add ../feat-search feature/search
 <script src="../vendor/reveal/reveal.js"></script>
 <!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
 <script src="../assets/core.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 <script>
   Reveal.initialize({
@@ -1761,42 +1726,6 @@ $ git worktree add ../feat-search feature/search
     maxScale: 2.0,
     center: false,
   });
-
-  // ===== 목차 드롭다운 =====
-  (function () {
-    const sel = document.getElementById('tocSelect');
-    if (!sel) return;
-    const slides = Array.from(document.querySelectorAll('.reveal .slides > section'));
-    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-    // <br/>는 textContent 에서 사라져 단어가 붙는다 — 공백으로 바꿔 읽는다
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const label = clean(h ? brText(h) : '') || ('페이지 ' + (i + 1));
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + label;
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => {
-      const i = Number(sel.value);
-      if (!Number.isNaN(i)) Reveal.slide(i);
-      sel.blur(); // 방향키가 다시 슬라이드 내비게이션으로 가도록
-    });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-
-  // ===== 전체화면 =====
-  (function () {
-    const fsBtn = document.getElementById('fullscreenBtn');
-    if (!fsBtn) return;
-    if (!document.fullscreenEnabled) { document.documentElement.classList.add('no-fullscreen'); return; }
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
-    });
-  })();
 </script>
 
 

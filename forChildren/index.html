@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-deck-chrome="own" data-keep-in="body">
 <head>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
@@ -48,8 +48,8 @@
   <!-- Fonts inlined & subsetted for a fully self-contained offline deck. -->
   <!-- Pretendard v1.3.9 (variable, OFL) + JetBrains Mono v5.2.8 (OFL), subset to the glyphs used. -->
   <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
-  <!-- ↓↓↓ 세미나 테마 스타일 -->
-  <style>
+  <!-- ↓↓↓ 세미나 테마 스타일 — 원래 밝은 그림책이라 자동 변환을 쓰지 않고, 라이트에서는 하늘만 낮으로 바꾼다 -->
+  <style data-theme-skip>
     :root {
       --night-1: #1B1740;
       --night-2: #342567;
@@ -91,6 +91,25 @@
     .moon::before { width: 19px; height: 19px; left: 23px; top: 42px; }
     .moon::after  { width: 12px; height: 12px; left: 55px; top: 22px; }
     .cloud { position: absolute; font-size: 62px; opacity: .35; }
+
+    /* ===== 라이트 테마: 밤하늘 → 낮하늘 (달은 해가 되고 별은 숨는다) ===== */
+    html[data-theme="light"] { --night-1: #8FD0FF; --night-2: #C4E7FF; --night-3: #FFF1D6; }
+    html[data-theme="light"] :is(.star, .shooting-star) { display: none; }
+    html[data-theme="light"] .moon {
+      background: radial-gradient(circle at 40% 40%, #FFF6C2, #FFD95A 60%, #FFC233);
+      box-shadow: 0 0 80px 30px rgba(255, 214, 90, .5);
+    }
+    html[data-theme="light"] .moon::before, html[data-theme="light"] .moon::after { display: none; }
+    html[data-theme="light"] .cloud { opacity: .9; }
+    html[data-theme="light"] .page { box-shadow: 0 22px 46px -20px rgba(40, 80, 130, .45), inset 0 2px 0 #FFFFFF; }
+    html[data-theme="light"] .sky-page :is(h1, h2, p) { color: #1C3B66 !important; text-shadow: none; }
+    html[data-theme="light"] .sky-page h2 span { color: #B45309 !important; }
+    html[data-theme="light"] .sky-page p b { color: #0B6B4F !important; }
+    html[data-theme="light"] .sky-page .hint { color: #8A4B00 !important; }
+    html[data-theme="light"] .final-actions a { background: rgba(255,255,255,.8); border-color: #9CC4E8; color: #1C4E85 !important; }
+    html[data-theme="light"] .final-actions a:hover { background: #FFF; }
+    html[data-theme="light"] .reveal .slide-number { color: #2F4C73; }
+    html[data-theme="light"] .reveal :is(.controls, .progress) { color: #E07B00; }
 
     /* ===== 공통 애니메이션 ===== */
     @keyframes floaty  { 0%,100% { transform: translateY(0); }  50% { transform: translateY(-13px); } }
@@ -333,14 +352,6 @@
     }
 
     /* ===== 툴바 · 진행 표시 ===== */
-    .book-toolbar { position: fixed; top: max(2px, env(safe-area-inset-top)); left: 18px; z-index: 60; display: flex; gap: 8px; }
-    .book-toolbar select, .book-toolbar button, .book-toolbar a {
-      font-family: 'Pretendard', system-ui, sans-serif; font-weight: 700; font-size: .85rem;
-      background: rgba(255, 249, 237, 0.92); color: #4B3A28; border: 2px solid #E8D7B8;
-      border-radius: 999px; padding: .38em 1em; cursor: pointer; text-decoration: none;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-    .book-toolbar select { max-width: 250px; }
     .reveal .progress { color: var(--sunny); height: 6px; }
     .reveal .slide-number {
       background: transparent; font-family: 'Pretendard', sans-serif;
@@ -483,8 +494,8 @@
     .demo-wrap { grid-template-columns: 420px 1fr; }
     .chat-log { scrollbar-color: #C8BDF3 transparent; scrollbar-width: thin; }
     .send-btn:disabled { cursor: wait; opacity: .68; box-shadow: 0 3px 0 rgba(60,40,140,.22); }
-    .send-btn:focus-visible, .book-toolbar button:focus-visible, .book-toolbar a:focus-visible,
-    .book-toolbar select:focus-visible, .choice-btn:focus-visible, .copy-btn:focus-visible,
+    .send-btn:focus-visible,
+    .choice-btn:focus-visible, .copy-btn:focus-visible,
     .upgrade-card:focus-visible, .demo-stage:focus-visible, .demo-apple:focus-visible,
     .reveal .controls button:focus-visible {
       outline: 4px solid #FFD86B; outline-offset: 3px;
@@ -696,9 +707,6 @@
     .compare-card small { color: var(--ink-soft); font-size: .98rem; font-weight: 700; }
 
     /* ===== 초등 저학년 가독성·실습 흐름 개선 ===== */
-    .book-toolbar select, .book-toolbar button, .book-toolbar a {
-      min-height: 44px; font-size: 1rem; padding: .5em 1em;
-    }
     .mission-definition {
       display: flex; align-items: center; gap: .8rem; margin-top: .75rem; padding: .72rem 1rem;
       border: 2px solid #CFC2FF; border-radius: 15px; background: #F3EFFF; color: #51418E;
@@ -933,15 +941,17 @@
 
     /* 만들기 장: 확인 기준 머리말 · 막혔을 때 바로 가기 */
     .check-head { display: block; margin-top: .1rem; color: #4B399A; font-size: .95rem; font-weight: 850; }
+    .parent-foot { display: flex; align-items: center; gap: 1rem; }
+    .parent-foot .parent-coach { flex: 1; }
+    .reveal a.parent-go { flex: none; padding: .7em 1.2em; border-radius: 14px; background: #6B5310; color: #FFF !important; font-size: 1.1rem; font-weight: 800; text-decoration: none; }
+    .reveal a.parent-go:hover { background: #4F3D0B; }
+    .reveal a.parent-first { align-self: flex-start; margin-top: 1rem; color: #D9CFFF !important; font-size: 1.05rem; font-weight: 700; text-underline-offset: 4px; }
+    .reveal a:is(.parent-go, .parent-first):focus-visible { outline: 4px solid #FFD86B; outline-offset: 3px; border-radius: 10px; }
     .stuck-link { align-self: flex-end; font-size: .88rem; font-weight: 800; color: #C2473B !important; text-decoration: none; }
     .stuck-link:hover, .stuck-link:focus-visible { text-decoration: underline; }
     .parent-lead { margin: .5rem 0 0; font-size: 1.05rem; font-weight: 700; color: #6B5310; }
 
     @media (max-width: 720px) {
-      .book-toolbar { top: max(2px, env(safe-area-inset-top)); left: 8px; right: 8px; }
-      .book-toolbar select { max-width: 150px; }
-      .book-toolbar a { display: none; }
-      .star-chip { display: none; }
       .buddy-bubble { max-width: 190px; font-size: .84rem; }
     }
 
@@ -966,6 +976,9 @@
     "isPartOf": { "@type": "WebSite", "name": "바이브 코딩 세미나", "url": "https://vibe-coding.euiyun.com/" }
   }
   </script>
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 
@@ -978,12 +991,11 @@
 
 <a class="skip-link" href="#presentation">발표 자료로 바로 가기</a>
 
-<nav class="book-toolbar" aria-label="발표 도구">
-  <select id="tocSelect" aria-label="목차에서 페이지 선택" title="목차 — 원하는 페이지로 이동"></select>
-  <button id="fullscreenBtn" type="button" aria-label="전체 화면으로 보기" aria-keyshortcuts="F" title="전체 화면 (F)">⛶ 크게 보기</button>
-  <a href="#/parentSlide" title="부모님 진행 가이드로 이동">↗ 부모님 가이드</a>
-  <output id="starChip" class="star-chip" title="완성한 단계마다 별을 모아요" aria-label="완성한 단계 별 개수">⭐ 0/8</output>
-</nav>
+<!-- 공용 툴바(assets/deck.js)에 붙는 이 덱 전용 도구 -->
+<template id="deckTools">
+  <a class="dl-btn dl-optional" href="#/parentSlide" title="부모님 진행 가이드로 이동">부모님 가이드</a>
+  <output id="starChip" class="star-chip dl-optional" title="완성한 단계마다 별을 모아요" aria-label="완성한 단계 별 개수">⭐ 0/8</output>
+</template>
 
 <!-- 응원 친구: 슬라이드마다 한마디씩 응원해 줍니다 -->
 <div id="buddy">
@@ -1005,8 +1017,27 @@
           <h1 id="cover-title">나만의 게임 <b style="color:#FFD86B;">2개</b>,<br><span style="color:#AEEEDC;">차근차근 완성!</span></h1>
           <p class="lead">한 번에 게임 하나만 만들어도 성공이에요.<br><b style="color:#FFD86B;">액션 게임 + 퀴즈 게임</b>을 직접 플레이하고 고쳐 봐요.</p>
           <button class="start-cue" id="missionStartBtn" type="button"><span class="key">→</span> 눌러서 미션 시작</button>
+          <a class="parent-first" href="#/parentSlide">부모님은 먼저 읽어 주세요 (1분) →</a>
         </div>
       </div>
+      <aside class="notes">아이에게 어떤 게임을 먼저 만들고 싶은지 물어보세요. 처음 진행하는 부모님은 다음 장을 먼저 읽고, 아이는 시작 버튼을 눌러 미션으로 바로 갑니다.</aside>
+    </section>
+
+    <!-- 15. 부모님 가이드 -->
+    <section id="parentSlide" aria-labelledby="parent-title">
+      <div class="note-page">
+        <span class="note-tag">부모님 먼저 · 1분만 읽어 주세요</span>
+        <h2 id="parent-title">정답을 알려주기보다 <b>아이의 다음 질문</b>을 기다려 주세요</h2>
+        <p class="parent-lead">AI 서비스는 대부분 이용 가능 나이가 정해져 있습니다. 로그인은 어른 계정으로 하고, 아이 옆에서 함께 써 주세요.</p>
+        <div class="parent-foot"><output class="parent-coach" aria-live="polite">카드의 ‘대화 예시’를 누르면 바로 쓸 수 있는 문장이 나옵니다.</output><a class="parent-go" href="#/missionSlide">아이와 미션 시작 →</a></div>
+        <div class="parent-grid">
+          <article class="parent-tip"><h3>준비</h3><p>게임마다 새 채팅을 하나씩 열고 미리보기 기능을 찾아 주세요. 계정·결제·다운로드는 어른이 담당합니다.</p><button class="parent-tip-btn" type="button" data-parent-message="이렇게 말해 보세요: ‘게임 1 채팅과 게임 2 채팅을 따로 열어 둘게. 복사 버튼은 네가 눌러 볼래?’">대화 예시</button></article>
+          <article class="parent-tip"><h3>마우스와 키보드는 아이에게</h3><p>아이가 프롬프트 복사·붙여넣기와 플레이 테스트를 맡도록 기다려 주세요. 긴 문장을 직접 타이핑할 필요는 없습니다.</p><button class="parent-tip-btn" type="button" data-parent-message="이렇게 말해 보세요: ‘복사했으면 입력창에 붙여넣어 보자. 미리보기에서는 무엇부터 눌러 볼까?’">대화 예시</button></article>
+          <article class="parent-tip"><h3>막혔을 때 질문</h3><p>“어떤 일이 일어났어?”, “원래는 어떻게 되길 바랐어?”라고 물어 문제 설명을 도와주세요.</p><button class="parent-tip-btn" type="button" data-parent-message="이렇게 물어보세요: ‘어떤 키를 눌렀고, 화면에서는 무슨 일이 생겼어?’">대화 예시</button></article>
+          <article class="parent-tip"><h3>끝내는 기준</h3><p>게임 하나에 35~45분. 체크 3개가 모두 켜지면 그 단계는 끝입니다. 저학년은 두 게임을 다른 날로 나누고 가족 시연으로 마무리하세요.</p><button class="parent-tip-btn" type="button" data-parent-message="이렇게 마무리하세요: ‘오늘은 게임 하나를 완성했네! 어떤 기능을 보여 주고 싶어?’">대화 예시</button></article>
+        </div>
+      </div>
+      <aside class="notes">수업이라면 시작 전에 어른에게만 보여 줍니다. 계정 로그인, 미리보기 기능, 새 채팅 두 개가 준비됐는지 확인하세요. 카드마다 있는 대화 예시를 한 번씩 눌러 보고 시작하면 좋습니다.</aside>
     </section>
 
     <!-- 2. 오늘의 미션 -->
@@ -1023,6 +1054,7 @@
         </div>
         <div class="ready-strip"><span>한 번에 게임 1개만 만들어도 멋진 성공!</span><output class="mission-progress" aria-live="polite">0/3 만드는 방법 확인</output></div>
       </div>
+      <aside class="notes">카드 세 장을 아이가 직접 눌러 보게 합니다. "AI가 됐다고 했는데 안 되면 어떻게 할까?"라고 물어보세요. 오늘은 직접 해 보고 확인하는 사람이 감독이라는 점을 기억하게 합니다.</aside>
     </section>
 
     <!-- 3. 작업 준비와 안전 -->
@@ -1043,6 +1075,7 @@
         </div>
         <div class="ready-strip"><span>다음 장부터 바로 게임을 만들어요!</span><output class="setup-progress" aria-live="polite">0/3 준비 완료</output></div>
       </div>
+      <aside class="notes">복사와 붙여넣기를 짧은 문장으로 한 번 연습합니다. 이름·학교·주소를 왜 쓰면 안 되는지 아이의 말로 설명하게 해 보세요. 세 카드가 모두 켜지면 다음으로 갑니다.</aside>
     </section>
 
     <!-- 4. 게임 1 · Step 1 -->
@@ -1070,6 +1103,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
           <aside class="build-side"><div class="maker-choices"><strong>내 고양이 이름 고르기</strong><div class="maker-choice-row" data-choice-group="catName"><button class="maker-choice" type="button" aria-pressed="true" data-choice-value="토리" data-prompt-target="catPrompt1">토리</button><button class="maker-choice" type="button" aria-pressed="false" data-choice-value="보리" data-prompt-target="catPrompt1">보리</button><button class="maker-choice" type="button" aria-pressed="false" data-choice-value="별이" data-prompt-target="catPrompt1">별이</button></div></div><div class="step-callout new-chat"><b>① 새 채팅에서 시작</b>복사 → 붙여넣기 → AI가 만들 때까지 기다리기</div><strong class="check-head">직접 해 보고 체크 — 3개 다 되면 ⭐</strong><div class="step-checks" aria-label="Step 1 플레이 테스트"><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="1" data-test-index="0">시작 버튼이 보여요</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="1" data-test-index="1">화살표 키로 움직여요</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="1" data-test-index="2">사과를 받으면 점수가 올라요</button></div><output id="catStatus1" class="copy-status" aria-live="polite">먼저 프롬프트를 복사하세요.</output><a class="stuck-link" href="#/rescueSlide">안 되면? 구조 요청 카드 →</a></aside>
         </div>
       </div>
+      <aside class="notes">고양이 이름을 고르면 프롬프트에도 들어갑니다. AI가 만드는 동안 어떤 화면이 나올지 예상해 보게 하세요. 미리보기에서 체크 세 개를 직접 확인한 다음 넘어갑니다.</aside>
     </section>
 
     <!-- 5. 게임 1 · Step 2 -->
@@ -1094,6 +1128,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
           <aside class="build-side"><div class="step-callout"><b>② 같은 채팅에 이어서</b>사과를 일부러 3번 놓쳐 규칙을 확인해요.</div><strong class="check-head">직접 해 보고 체크 — 3개 다 되면 ⭐</strong><div class="step-checks" aria-label="Step 2 플레이 테스트"><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="2" data-test-index="0">놓치면 생명이 줄어요</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="2" data-test-index="1">생명 0이면 게임이 끝나요</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="2" data-test-index="2">다시 시작하면 처음 상태예요</button></div><output id="catStatus2" class="copy-status" aria-live="polite">먼저 Step 2 프롬프트를 복사하세요.</output><a class="stuck-link" href="#/rescueSlide">안 되면? 구조 요청 카드 →</a></aside>
         </div>
       </div>
+      <aside class="notes">반드시 1단계와 같은 채팅에 붙여넣습니다. 사과를 일부러 세 번 놓치게 하세요. 게임을 다시 시작했을 때 점수와 생명이 처음으로 돌아왔는지도 봅니다.</aside>
     </section>
 
     <!-- 6. 게임 1 · Step 3 -->
@@ -1118,6 +1153,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
           <aside class="build-side"><div class="step-callout"><b>③ 달라진 규칙 찾기</b>일반 사과와 황금사과를 비교해요.</div><strong class="check-head">직접 해 보고 체크 — 3개 다 되면 ⭐</strong><div class="step-checks" aria-label="Step 3 플레이 테스트"><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="3" data-test-index="0">5점마다 조금 빨라져요</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="3" data-test-index="1">황금사과는 5점을 줘요</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="3" data-test-index="2">황금사과를 놓쳐도 안전해요</button></div><output id="catStatus3" class="copy-status" aria-live="polite">먼저 Step 3 프롬프트를 복사하세요.</output><a class="stuck-link" href="#/rescueSlide">안 되면? 구조 요청 카드 →</a></aside>
         </div>
       </div>
+      <aside class="notes">5점이 되기 전과 후의 속도를 비교하게 합니다. 황금사과가 잘 나오지 않으면 "테스트할 때만 더 자주 나오게 해줘"라고 부탁해도 됩니다. 확인이 끝나면 원래대로 돌려 달라고 하세요.</aside>
     </section>
 
     <!-- 7. 게임 1 · Step 4 -->
@@ -1142,6 +1178,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
           <aside class="build-side"><div class="step-callout"><b>④ 첫 게임 완성!</b>끝까지 한 번 플레이하고 다시 시작해요.</div><strong class="check-head">직접 해 보고 체크 — 3개 다 되면 ⭐</strong><div class="step-checks" aria-label="Step 4 플레이 테스트"><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="4" data-test-index="0">시작 화면에 조작법이 보여요</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="4" data-test-index="1">최고 점수가 기억돼요</button><button class="step-check" type="button" aria-pressed="false" data-project="cat" data-step="4" data-test-index="2">2번 다시 시작해도 잘돼요</button></div><output id="catStatus4" class="copy-status" aria-live="polite">먼저 Step 4 프롬프트를 복사하세요.</output><a class="stuck-link" href="#/rescueSlide">안 되면? 구조 요청 카드 →</a></aside>
         </div>
       </div>
+      <aside class="notes">최고 점수가 남아 있는지 보고, 두 번 다시 시작해 봅니다. 미리보기 환경에 따라 기록이 저장되지 않을 수 있으니, 그때는 채팅을 벗어나지 않고 다시 시작해도 남는지만 확인하세요. 여기서 하루를 마쳐도 좋습니다.</aside>
     </section>
 
     <!-- 8. 게임 2 소개 -->
@@ -1155,6 +1192,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
           <div class="project-info"><h3>5문제를 풀고 행성을 탐험하자!</h3><p>큰 보기 버튼을 눌러 정답을 맞히고, 하트와 콤보를 지키는 게임이에요. <b>게임 2는 반드시 새 채팅</b>에서 시작합니다.</p><div class="project-skills"><span>클릭 조작</span><span>검증된 문제</span><span>50:50 힌트</span><span>콤보 보너스</span></div><button class="project-start-btn" type="button">새 채팅 열고 게임 2 시작 →</button></div>
         </div>
       </div>
+      <aside class="notes">쉬는 시간을 가진 뒤 시작합니다. 첫 번째 게임과 달리 이번 게임은 어떤 점이 다를지 물어보세요. 새 채팅을 열었는지 꼭 확인합니다.</aside>
     </section>
 
     <!-- 9. 게임 2 · Step 1 -->
@@ -1196,6 +1234,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
           <aside class="build-side"><div class="maker-choices"><strong>내 우주선 이름 고르기</strong><div class="maker-choice-row" data-choice-group="quizShip"><button class="maker-choice" type="button" aria-pressed="true" data-choice-value="별빛호" data-prompt-target="quizPrompt1">별빛호</button><button class="maker-choice" type="button" aria-pressed="false" data-choice-value="달토끼호" data-prompt-target="quizPrompt1">달토끼호</button><button class="maker-choice" type="button" aria-pressed="false" data-choice-value="무지개호" data-prompt-target="quizPrompt1">무지개호</button></div></div><div class="step-callout new-chat"><b>① 게임 2 새 채팅 열기</b>게임 1 대화와 섞이지 않게 분리해요.</div><strong class="check-head">직접 해 보고 체크 — 3개 다 되면 ⭐</strong><div class="step-checks" aria-label="퀴즈 Step 1 플레이 테스트"><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="1" data-test-index="0">보기 버튼이 3개예요</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="1" data-test-index="1">한 게임에 5문제가 나와요</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="1" data-test-index="2">같은 문제가 겹치지 않아요</button></div><output id="quizStatus1" class="copy-status" aria-live="polite">먼저 Step 1 프롬프트를 복사하세요.</output><a class="stuck-link" href="#/rescueSlide">안 되면? 구조 요청 카드 →</a></aside>
         </div>
       </div>
+      <aside class="notes">문제 은행은 미리 확인한 내용이라 AI가 바꾸지 않아야 합니다. 두세 번 다시 시작하며 문제가 겹치지 않는지 보세요. AI가 만든 퀴즈에는 틀린 정답이 있을 수 있다는 이야기도 나눕니다.</aside>
     </section>
 
     <!-- 10. 게임 2 · Step 2 -->
@@ -1221,6 +1260,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
           <aside class="build-side"><div class="step-callout"><b>② 같은 채팅에 이어서</b>정답과 오답을 각각 한 번씩 눌러 봐요.</div><strong class="check-head">직접 해 보고 체크 — 3개 다 되면 ⭐</strong><div class="step-checks" aria-label="퀴즈 Step 2 플레이 테스트"><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="2" data-test-index="0">오답이면 하트가 줄어요</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="2" data-test-index="1">한 문장 해설이 보여요</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="2" data-test-index="2">다음 문제 버튼이 기다려요</button></div><output id="quizStatus2" class="copy-status" aria-live="polite">먼저 Step 2 프롬프트를 복사하세요.</output><a class="stuck-link" href="#/rescueSlide">안 되면? 구조 요청 카드 →</a></aside>
         </div>
       </div>
+      <aside class="notes">정답과 오답을 모두 골라 봅니다. 틀렸을 때 나오는 설명이 이해하기 쉬운지 아이에게 물어보세요. 다음 문제 버튼을 누르기 전까지 기다리는지도 확인합니다.</aside>
     </section>
 
     <!-- 11. 게임 2 · Step 3 -->
@@ -1245,6 +1285,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
           <aside class="build-side"><div class="step-callout"><b>③ 두 기능만 시험</b>콤보를 먼저 확인한 뒤 다시 시작해 힌트를 써요.</div><strong class="check-head">직접 해 보고 체크 — 3개 다 되면 ⭐</strong><div class="step-checks" aria-label="퀴즈 Step 3 플레이 테스트"><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="3" data-test-index="0">3연속 정답에 2점이 더 생겨요</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="3" data-test-index="1">힌트가 오답 1개를 숨겨요</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="3" data-test-index="2">힌트는 한 게임에 1번이에요</button></div><output id="quizStatus3" class="copy-status" aria-live="polite">먼저 Step 3 프롬프트를 복사하세요.</output><a class="stuck-link" href="#/rescueSlide">안 되면? 구조 요청 카드 →</a></aside>
         </div>
       </div>
+      <aside class="notes">기능을 하나씩 확인합니다. 먼저 세 문제를 연달아 맞혀 콤보를 보고, 다시 시작해서 힌트를 씁니다. 보기가 세 개라 힌트를 쓰면 두 개가 남습니다.</aside>
     </section>
 
     <!-- 12. 게임 2 · Step 4 -->
@@ -1270,6 +1311,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
           <aside class="build-side"><div class="step-callout"><b>④ 두 번째 게임 완성!</b>이번에는 마우스 없이도 조작해 봐요.</div><strong class="check-head">직접 해 보고 체크 — 3개 다 되면 ⭐</strong><div class="step-checks" aria-label="퀴즈 Step 4 플레이 테스트"><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="4" data-test-index="0">Tab·Enter로 조작할 수 있어요</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="4" data-test-index="1">최고 점수가 기억돼요</button><button class="step-check" type="button" aria-pressed="false" data-project="quiz" data-step="4" data-test-index="2">2번 다시 시작해도 잘돼요</button></div><output id="quizStatus4" class="copy-status" aria-live="polite">먼저 Step 4 프롬프트를 복사하세요.</output><a class="stuck-link" href="#/rescueSlide">안 되면? 구조 요청 카드 →</a></aside>
         </div>
       </div>
+      <aside class="notes">마우스에서 손을 떼고 Tab과 Enter만으로 끝까지 해 봅니다. 마우스를 쓰기 어려운 친구도 함께 즐길 수 있는지 이야기해 보세요. 문제 은행이 바뀌지 않았는지 한 번 더 봅니다.</aside>
     </section>
 
     <!-- 13. 막혔을 때 구조 요청 -->
@@ -1290,6 +1332,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
 내가 세 질문에 답하면 차이가 생긴 원인을 찾아 고쳐줘. 고친 뒤 무엇을 바꿨는지 한 문장으로 알려줘.</pre></details><button class="copy-btn" type="button" aria-describedby="rescueStatus3" data-copy-target="rescuePrompt3">AI 탐정에게 도움 요청 복사</button><output id="rescueStatus3" class="copy-status" aria-live="polite"></output></article>
         </div>
       </div>
+      <aside class="notes">막혔을 때만 펼쳐도 되는 장입니다. 답을 알려 주기보다 무엇을 눌렀고, 무엇을 바랐고, 실제로 어떻게 됐는지 차례로 물어보세요. 알맞은 카드를 골라 문제가 생긴 게임의 채팅에 붙여넣습니다.</aside>
     </section>
 
     <!-- 14. 두 게임 완성 확인 -->
@@ -1304,22 +1347,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
         </div>
         <output class="summary-status compare-status" aria-live="polite">0/2 게임 플레이 확인</output>
       </div>
-    </section>
-
-    <!-- 15. 부모님 가이드 -->
-    <section id="parentSlide" aria-labelledby="parent-title">
-      <div class="note-page">
-        <span class="note-tag">진행자 메모 · 부모님은 이 페이지만 읽어 주세요</span>
-        <h2 id="parent-title">정답을 알려주기보다 <b>아이의 다음 질문</b>을 기다려 주세요</h2>
-        <p class="parent-lead">AI 서비스는 대부분 이용 가능 나이가 정해져 있습니다. 로그인은 어른 계정으로 하고, 아이 옆에서 함께 써 주세요.</p>
-        <div class="parent-grid">
-          <article class="parent-tip"><h3>준비</h3><p>게임마다 새 채팅을 하나씩 열고 미리보기 기능을 찾아 주세요. 계정·결제·다운로드는 어른이 담당합니다.</p><button class="parent-tip-btn" type="button" data-parent-message="이렇게 말해 보세요: ‘게임 1 채팅과 게임 2 채팅을 따로 열어 둘게. 복사 버튼은 네가 눌러 볼래?’">대화 예시</button></article>
-          <article class="parent-tip"><h3>마우스와 키보드는 아이에게</h3><p>아이가 프롬프트 복사·붙여넣기와 플레이 테스트를 맡도록 기다려 주세요. 긴 문장을 직접 타이핑할 필요는 없습니다.</p><button class="parent-tip-btn" type="button" data-parent-message="이렇게 말해 보세요: ‘복사했으면 입력창에 붙여넣어 보자. 미리보기에서는 무엇부터 눌러 볼까?’">대화 예시</button></article>
-          <article class="parent-tip"><h3>막혔을 때 질문</h3><p>“어떤 일이 일어났어?”, “원래는 어떻게 되길 바랐어?”라고 물어 문제 설명을 도와주세요.</p><button class="parent-tip-btn" type="button" data-parent-message="이렇게 물어보세요: ‘어떤 키를 눌렀고, 화면에서는 무슨 일이 생겼어?’">대화 예시</button></article>
-          <article class="parent-tip"><h3>끝내는 기준</h3><p>게임 하나에 35~45분. 체크 3개가 모두 켜지면 그 단계는 끝입니다. 저학년은 두 게임을 다른 날로 나누고 가족 시연으로 마무리하세요.</p><button class="parent-tip-btn" type="button" data-parent-message="이렇게 마무리하세요: ‘오늘은 게임 하나를 완성했네! 어떤 기능을 보여 주고 싶어?’">대화 예시</button></article>
-        </div>
-        <output class="parent-coach" aria-live="polite">카드의 ‘대화 예시’를 누르면 바로 쓸 수 있는 문장이 나옵니다.</output>
-      </div>
+      <aside class="notes">두 게임을 처음부터 끝까지 해 본 뒤 카드를 누릅니다. 하나만 만들었다면 만든 게임만 확인해도 성공입니다. 가장 고치기 어려웠던 점을 가족에게 설명하게 해 보세요.</aside>
     </section>
 
     <!-- 16. 핵심 정리 -->
@@ -1334,6 +1362,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
         </div>
         <output class="summary-status" aria-live="polite">카드 3장을 눌러 오늘의 규칙을 완성하세요.</output>
       </div>
+      <aside class="notes">카드를 누르기 전에 세 가지 규칙을 먼저 떠올려 보게 합니다. "다음에도 AI와 무언가를 만든다면 무엇부터 할까?"라고 물으며 마무리하세요.</aside>
     </section>
 
     <!-- 17. 끝 -->
@@ -1345,14 +1374,19 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
         <button class="hint" id="celebrateBtn" type="button">눌러서 완료 축하하기 <span aria-hidden="true">✨</span></button>
         <div class="final-actions"><a href="#/1">처음부터 다시 보기</a><a href="../use-cases/">부모님용 · 5분 맛보기 →</a><a href="../setup/">부모님용 · 직접 시작하기 →</a></div>
       </div>
+      <aside class="notes">축하 버튼을 누르고 완성한 게임을 가족이나 친구에게 보여 줍니다. 다음에 바꾸고 싶은 규칙을 하나만 정하고 끝내세요.</aside>
     </section>
 
   </div>
 </main>
 <script src="../vendor/reveal/reveal.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
+<script src="../vendor/reveal/notes.js"></script>
 
 <script>
   Reveal.initialize({
+    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
     hash: true,
     hashOneBasedIndex: true,
     controls: true,
@@ -1468,7 +1502,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
   (function () {
     // 버튼 조작용 Space/Enter가 Reveal 페이지 이동으로 전파되지 않게 합니다.
     ['keydown', 'keyup'].forEach((eventName) => {
-      [document.querySelector('.reveal'), document.querySelector('.book-toolbar')].forEach((container) => {
+      [document.querySelector('.reveal'), document.querySelector('.dl-toolbar')].forEach((container) => {
         if (!container) return;
         container.addEventListener(eventName, (event) => {
           if ((event.key === ' ' || event.key === 'Enter') && event.target.closest('button, select')) {
@@ -1509,7 +1543,7 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
     if (startButton) {
       startButton.addEventListener('click', () => {
         ding(880);
-        Reveal.next();
+        location.hash = '#/missionSlide'; // 다음 장(부모님 안내)은 건너뛴다
       });
     }
 
@@ -2190,47 +2224,6 @@ HTML, CSS, JavaScript를 한 파일에 넣고 이 채팅의 미리보기에서 �
       setTimeout(() => s.remove(), 1500);
     }
     setTimeout(shoot, 3500);
-  })();
-
-  // ===== 목차 드롭다운 =====
-  (function () {
-    const sel = document.getElementById('tocSelect');
-    if (!sel) return;
-    const slides = Array.from(document.querySelectorAll('.reveal .slides > section'));
-    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-    // <br/>는 textContent 에서 사라져 단어가 붙는다 — 공백으로 바꿔 읽는다
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const label = clean(h ? brText(h) : '') || ('페이지 ' + (i + 1));
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + label;
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => {
-      const i = Number(sel.value);
-      if (!Number.isNaN(i)) Reveal.slide(i, 0, 0);
-    });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-
-  // ===== 전체화면 =====
-  (function () {
-    const fsBtn = document.getElementById('fullscreenBtn');
-    if (!fsBtn) return;
-    function updateFullscreenButton() {
-      const active = Boolean(document.fullscreenElement);
-      fsBtn.textContent = active ? '⛶ 작게 보기' : '⛶ 크게 보기';
-      fsBtn.setAttribute('aria-label', active ? '전체 화면 끝내기' : '전체 화면으로 보기');
-    }
-    fsBtn.addEventListener('click', async () => {
-      if (!document.fullscreenElement) await document.documentElement.requestFullscreen?.();
-      else await document.exitFullscreen?.();
-    });
-    document.addEventListener('fullscreenchange', updateFullscreenButton);
-    updateFullscreenButton();
   })();
 </script>
 

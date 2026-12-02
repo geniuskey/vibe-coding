@@ -607,27 +607,6 @@
     /* ────────────────────────────────────────────────────────────
        툴바 · 자막 · 시작 게이트
        ──────────────────────────────────────────────────────────── */
-    .dl-toolbar { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; gap: 8px; align-items: center; }
-    .dl-btn, .transition-select {
-      display: inline-flex; align-items: center; gap: 7px; padding: 7px 14px;
-      background: rgba(20,22,44,.85); border: 1px solid rgba(155,130,255,.5); border-radius: 999px;
-      font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: .06em;
-      color: #E6D9FF !important; text-decoration: none !important; opacity: .65; white-space: nowrap; cursor: pointer;
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: opacity .25s, transform .25s, background .25s, border-color .25s;
-      touch-action: manipulation;
-    }
-    .dl-btn:hover, .transition-select:hover { opacity: 1; transform: translateY(-2px); }
-    .dl-btn.active { opacity: 1; background: rgba(43,234,208,.22); border-color: rgba(43,234,208,.75); color: #DFFFF8 !important; }
-    .dl-btn:focus-visible, .transition-select:focus-visible { opacity: 1; outline: 2px solid #5BFFE0; outline-offset: 2px; }
-    .transition-select option { background: #14162C; color: #E1D9FF; }
-    #tocSelect { width: 260px; }
-    .no-fullscreen #fullscreenBtn { display: none; }
-    @media (max-width: 900px) {
-      .dl-toolbar { top: 8px; right: 8px; left: 8px; gap: 6px; justify-content: flex-end; }
-      #tocSelect { flex: 1 1 auto; width: auto; min-width: 0; max-width: 260px; }
-      .dl-toolbar .dl-btn { flex: none; padding: 7px 10px; }
-      .dl-toolbar .dl-btn > span:not([aria-hidden]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-    }
 
     /* 자막은 슬라이드 좌표(1280×800) 안, 본문 바로 아래에 둔다 — 슬라이드와 같이 확대·축소되고
        화면 하단 중앙의 질문 바(qa.js)와 겹치지 않는다 */
@@ -661,29 +640,27 @@
     #gate .quiet { display: block; margin: 18px auto 0; background: none; border: 0; color: #9BA6C0; font: 600 16px 'Pretendard', sans-serif; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
     #gate .keys { margin-top: 26px; font: 500 13px var(--mono); color: #6F7A96; letter-spacing: .04em; }
 
-    .reveal .slide-number { color: #E6D9FF; right: auto; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(20,22,44,.6); padding: 4px 14px; border-radius: 999px; font-family: var(--mono); }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .progress { color: var(--a2); height: 3px; }
 
     /* 모션 최소화 · 인쇄: 모든 박자를 펼친 최종 상태로 */
     @media (prefers-reduced-motion: reduce) {
       .k, .s01 .task, .s02 .big-c { transition: none !important; }
       * { animation-duration: .001s !important; animation-iteration-count: 1 !important; }
     }
-    html.print-pdf #gate, html.print-pdf #cc, html.print-pdf .dl-toolbar { display: none !important; }
+    html.print-pdf #gate, html.print-pdf #cc { display: none !important; }
   </style>
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 
-<div class="dl-toolbar">
-  <select id="tocSelect" class="transition-select" aria-label="목차 — 슬라이드로 바로 이동" title="목차"></select>
-  <button id="audioBtn" class="dl-btn" title="내레이션 켜기/끄기 (M)"><span aria-hidden="true">🔇</span><span>VOICE</span></button>
-  <button id="autoBtn" class="dl-btn" title="자동 재생 — 내레이션이 끝나면 다음 장으로 (A)"><span aria-hidden="true">▶</span><span>AUTO</span></button>
-  <button id="ccBtn" class="dl-btn active" title="자막 켜기/끄기 (C)"><span aria-hidden="true">💬</span><span>CC</span></button>
-  <button id="replayBtn" class="dl-btn" title="이 장 다시 재생 (R)"><span aria-hidden="true">↺</span><span>REPLAY</span></button>
-  <a class="dl-btn" href="../" title="세미나 허브로"><span aria-hidden="true">⌂</span><span>HUB</span></a>
-  <button id="fullscreenBtn" class="dl-btn" title="전체화면 전환 (F)"><span aria-hidden="true">⛶</span><span>FULL</span></button>
-</div>
+<!-- 공용 툴바(assets/deck.js)에 붙는 이 덱 전용 도구 -->
+<template id="deckTools">
+  <button id="audioBtn" class="dl-btn" type="button" title="내레이션 켜기/끄기 (M)" aria-label="내레이션 켜기/끄기 (M)"><span aria-hidden="true" class="dl-ico">🔇</span><span>내레이션</span></button>
+  <button id="autoBtn" class="dl-btn" type="button" title="자동 재생 — 내레이션이 끝나면 다음 장으로 (A)" aria-label="자동 재생 (A)"><span aria-hidden="true" class="dl-ico">▶</span><span>자동</span></button>
+  <button id="ccBtn" class="dl-btn dl-optional active" type="button" title="자막 켜기/끄기 (C)" aria-label="자막 켜기/끄기 (C)"><span aria-hidden="true" class="dl-ico">💬</span><span>자막</span></button>
+  <button id="replayBtn" class="dl-btn dl-optional" type="button" title="이 장 다시 재생 (R)" aria-label="이 장 다시 재생 (R)"><span aria-hidden="true" class="dl-ico">↺</span><span>다시</span></button>
+</template>
 
 <div id="gate" role="dialog" aria-label="재생 방식 선택">
   <div class="box">
@@ -1256,6 +1233,8 @@
 
 <!-- reveal.js 5.1.0 — vendor 공유본 재사용 (MIT, Hakim El Hattab) -->
 <script src="../vendor/reveal/reveal.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 <!-- 내레이션 목록 — scripts/build-narration.py 가 생성 (없으면 소리 없이 예상 길이로 진행) -->
 <script src="audio/manifest.js"></script>
@@ -1680,27 +1659,6 @@
     Narr.play(e.currentSlide);
   });
 
-  /* ═════════ 목차 · 전체화면 ═════════ */
-  (function () {
-    const sel = $('#tocSelect');
-    const slides = $$('.reveal .slides > section');
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + (s.dataset.title || norm(h ? brText(h) : '').slice(0, 30) || '페이지 ' + (i + 1));
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => { Reveal.slide(Number(sel.value)); sel.blur(); });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-  (function () {
-    const fsBtn = $('#fullscreenBtn');
-    if (!document.fullscreenEnabled) { document.documentElement.classList.add('no-fullscreen'); return; }
-    fsBtn.addEventListener('click', () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.(); else document.exitFullscreen?.(); });
-  })();
 })();
 </script>
 

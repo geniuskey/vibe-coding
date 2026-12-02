@@ -71,6 +71,7 @@
       --accent-2: #2BEAD0;
       --accent-3: #FF7A95;
       --accent-4: #FFD46B;
+      --fit-no: #FF94AC; --fit-mid: #FFE08A; --fit-yes: #7DFFDF;   /* 스킬 적합도 판정 글자 */
       --danger: #FF4D5E;
     }
 
@@ -144,105 +145,6 @@
     .reveal section p, .reveal section li { word-break: keep-all; overflow-wrap: break-word; }
     .reveal p.tiny { font-size: 1rem; }
 
-    /* Toolbar — fixed top-right */
-    .dl-toolbar {
-      position: fixed;
-      top: 16px; right: 16px;
-      z-index: 9999;
-      display: flex;
-      gap: 8px;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      text-decoration: none !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      white-space: nowrap;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .dl-btn:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-      background: rgba(124, 92, 255, 0.4);
-      border-color: rgba(91, 255, 224, 0.7);
-    }
-    .dl-btn:focus-visible,
-    .transition-select:focus-visible {
-      opacity: 1;
-      outline: 2px solid #5BFFE0;
-      outline-offset: 2px;
-    }
-    .transition-select {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .transition-select:hover { opacity: 1; transform: translateY(-2px); }
-    .transition-select option { background: #14162C; color: #E1D9FF; }
-    #tocSelect { width: 340px; max-width: 340px; }
-    @media (max-width: 760px) {
-      .dl-toolbar { top: 8px; right: 8px; left: 8px; gap: 6px; justify-content: flex-end; }
-      #tocSelect { flex: 1 1 auto; width: auto; min-width: 0; max-width: 340px; text-overflow: ellipsis; }
-      .dl-toolbar .dl-btn { flex: none; padding: 7px 11px; }
-      .dl-toolbar .dl-btn > span:not([aria-hidden]) {
-        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-      }
-      .dl-toolbar .dl-btn > span[aria-hidden] { font-size: 0.95rem; }
-    }
-    /* 전체화면을 못 쓰는 브라우저(iOS Safari 등)에서는 버튼을 숨긴다 */
-    .no-fullscreen #fullscreenBtn { display: none; }
-
-    .reveal .slide-number {
-      color: #E6D9FF;
-      right: auto;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      background: rgba(20, 22, 44, 0.6);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left,
-    .reveal .controls[data-controls-layout="edges"] .navigate-right {
-      top: auto;
-      bottom: 8px;
-      margin-top: 0;
-    }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 20px; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 20px; }
-    .reveal .controls .controls-arrow { opacity: 0.55; transition: opacity 0.3s ease; }
-    .reveal .controls .controls-arrow:hover { opacity: 1; }
-    .reveal .progress { color: #B5A1FF; }
 
     /* utility */
     .reveal .accent  { color: #B5A1FF !important; }
@@ -624,7 +526,7 @@
     .ex-card .ic { font-size: 2rem; }
     .ex-card h3 { font-size: 1.22rem; margin: 0; }
     .ex-card p { font-size: .98rem !important; line-height: 1.45; color: #C9D1E4 !important; margin: 0; }
-    .ex-card .lib { margin-top: auto; font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 700; color: #7DFFDF !important; }
+    .ex-card .lib { margin-top: auto; font-size: 1.02rem; font-weight: 700; color: #7DFFDF !important; }
 
     /* ---- 예제 헤더 배지 ---- */
     .ex-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; }
@@ -793,18 +695,11 @@
   </style>
 
   <link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
-
-<div class="dl-toolbar">
-  <select id="tocSelect" class="transition-select" aria-label="목차 — 슬라이드로 바로 이동" title="목차 — 슬라이드로 바로 이동"></select>
-  <a class="dl-btn" href="../#board" title="시리즈 홈: 막혔을 때 펼쳐 보는 처방전">
-    <span aria-hidden="true">↖</span><span>시리즈 홈</span>
-  </a>
-  <button id="fullscreenBtn" class="dl-btn" title="전체화면 전환 (F)">
-    <span aria-hidden="true">⛶</span><span>FULL</span>
-  </button>
-</div>
 
 <div class="reveal">
   <div class="slides">
@@ -848,7 +743,7 @@
       <ol class="tldr-points">
         <li><span class="n">1</span><div><strong>두 번 한 지적은 CLAUDE.md에 한 줄로</strong><span class="sub">세션을 열 때마다 자동으로 읽힙니다. 짧게, 숫자로 판정할 수 있게 씁니다.</span></div></li>
         <li><span class="n">2</span><div><strong>반복 업무 절차는 스킬 폴더로 — description이 호출 버튼</strong><span class="sub">내가 실제로 쓰는 말을 넣어야 AI가 알아서 꺼내 씁니다. 초안은 skill-creator에게 맡깁니다.</span></div></li>
-        <li><span class="n">3</span><div><strong>첫 스킬은 우리 환경 규칙 — DRM 파일은 xlwings·win32com</strong><span class="sub">반복되고 · 말로 설명되고 · 파일이 오가는 일이라면 스킬 후보입니다.</span></div></li>
+        <li><span class="n">3</span><div><strong>스킬에는 틀리기 쉬운 곳을 적습니다 — 검산 · 뒷정리 · 사람 승인</strong><span class="sub">첫 스킬로는 사내 파일 규칙이 좋습니다. DRM 엑셀·PPT는 xlwings·win32com으로만 엽니다.</span></div></li>
       </ol>
       <div class="tldr-bottom">
         <div class="tldr-prompt">
@@ -862,23 +757,23 @@ CLAUDE.md에 10줄 이내로 추가해줘.
           <ul>
             <li>같은 설명을 매주 AI에게 반복하고 있을 때</li>
             <li>사내 DRM 엑셀·PPT가 AI 코드로 깨질 때</li>
-            <li>내 노하우를 팀 표준으로 남기고 싶을 때</li>
+            <li>내 업무가 스킬로 만들 만한지 궁금할 때</li>
           </ul>
         </div>
       </div>
     </section>
 
     <!-- ============= 문제: 화요일 아침 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">PROBLEM · 어느 공정 엔지니어의 화요일</div>
+        <div class="chip">왜 · 어느 공정 엔지니어의 화요일</div>
         <h2>판단은 5분, 나머지는 <span class="accent3">매주 같은 손일</span>입니다</h2>
         <ul class="tl" style="margin-top:1rem;">
           <li class="autoshow fade-up"><span class="tl-time">08:30</span> 📥 설비 12대의 측정 CSV를 하나로 모은다 <span class="tl-dur">40분</span></li>
           <li class="autoshow fade-up"><span class="tl-time">09:10</span> 🔒 DRM 걸린 수율 엑셀에 어제 값을 손으로 옮긴다 <span class="tl-dur">30분</span></li>
           <li class="autoshow fade-up"><span class="tl-time">09:40</span> 📊 트렌드 차트를 다시 그려 그룹장에게 메일 <span class="tl-dur">25분</span></li>
           <li class="autoshow fade-up"><span class="tl-time">10:05</span> 🖼️ 주간보고 PPT의 표·그래프를 지난주 양식대로 갱신 <span class="tl-dur">45분</span></li>
-          <li class="tl-sum autoshow fade-up"><span class="tl-time">매주</span> <b>같은 일, 같은 순서, 같은 양식</b> <span class="tl-dur" style="font-size:1.25rem;">주 4시간+</span></li>
+          <li class="tl-sum autoshow fade-up"><span class="tl-time">합계</span> <b>같은 일, 같은 순서, 같은 양식</b> <span class="tl-dur" style="font-size:1.25rem;">2시간 20분</span></li>
         </ul>
         <p class="small autoshow fade-up" style="margin-top:1.2rem; color:#B8BFD0 !important;">
           일이 어려워서 오래 걸리는 게 아닙니다. <em>규칙이 내 머릿속에만</em> 있어서 매번 다시 설명해야 하기 때문입니다.
@@ -887,14 +782,14 @@ CLAUDE.md에 10줄 이내로 추가해줘.
       <aside class="notes">
         "본인 얘기 같은 분?" 하고 손을 들게 합니다. 시간은 예시입니다 — 각자 자기 반복 업무를 떠올리게 합니다.
         AI에게 시켜도 마찬가지입니다. 헤더 3줄, 단위, 스펙, DRM… 이 규칙을 매번 다시 말해야 합니다.
-        오늘 할 일: 그 설명을 파일로 옮기는 것.
+        오늘 할 일: 그 설명을 파일로 옮기는 것. 예제가 끝날 때 이 시간표로 돌아와 어떤 스킬이 무엇을 맡는지 봅니다.
       </aside>
     </section>
 
     <!-- ============= 승격 사다리 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">THE LADDER · 말 → CLAUDE.md → Skill</div>
+        <div class="chip">지도 · 대화 → CLAUDE.md → 스킬</div>
         <h2>두 번 한 설명은 <span class="grad">파일로 승격</span>합니다</h2>
         <div class="ladder" style="margin-top:.9rem;">
           <div class="rung r1 autoshow fade-up">
@@ -919,16 +814,19 @@ CLAUDE.md에 10줄 이내로 추가해줘.
         <div class="quote autoshow fade-up" style="margin-top:1.2rem; font-size:1.4rem;">
           승격 신호 — 같은 지적을 <b>두 번</b> 했다면 CLAUDE.md 한 줄로. 같은 절차를 <b>세 번</b> 설명했다면 스킬로.
         </div>
+        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
+          <b class="accent2">오늘 순서</b> — CLAUDE.md → Agent Skill → 사내 파일 규칙 → 실무 예제 → 실습 → 팀 공유와 안전
+        </p>
       </div>
       <aside class="notes">
-        오늘 전체의 지도입니다. 아래 칸일수록 가볍고, 위 칸일수록 오래 남습니다.
+        오늘 전체의 지도입니다. 왼쪽 칸일수록 가볍고, 오른쪽 칸일수록 오래 남습니다.
         처음부터 스킬을 만들 필요는 없습니다. 대화에서 시작해 반복되는 것만 한 칸씩 올립니다.
         이 순서대로 CLAUDE.md부터 봅니다.
       </aside>
     </section>
 
     <!-- ============= CLAUDE.md 개념 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">② CLAUDE.md</div>
         <h2>CLAUDE.md는 <span class="accent4">세션마다 자동으로 읽히는</span> 안내문입니다</h2>
@@ -960,7 +858,7 @@ CLAUDE.md에 10줄 이내로 추가해줘.
     </section>
 
     <!-- ============= CLAUDE.md 예문 + 요령 ============= -->
-    <section>
+    <section style="--fit: 1.2">
       <div class="vfill">
         <div class="chip">② CLAUDE.md · 예문</div>
         <h2>좋은 CLAUDE.md는 <span class="accent2">숫자와 금지</span>로 씁니다</h2>
@@ -998,7 +896,7 @@ CLAUDE.md에 10줄 이내로 추가해줘.
     </section>
 
     <!-- ============= Agent Skill = 업무 매뉴얼 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">③ AGENT SKILL</div>
         <h2>Agent Skill은 <span class="grad">사수가 물려주는 업무 매뉴얼</span>입니다</h2>
@@ -1011,7 +909,7 @@ CLAUDE.md에 10줄 이내로 추가해줘.
           <div class="card good autoshow fade-up">
             <h3>🤖 AI에게 일을 가르칠 때</h3>
             <p>그 매뉴얼을 <span class="mono accent2">SKILL.md</span>라는 텍스트 파일로 씁니다.</p>
-            <p>관련 요청이 오면 AI가 <b>스스로 꺼내 읽고</b> 그대로 일합니다. 나도, 동료도, 후임도 같은 품질.</p>
+            <p>관련 요청이 오면 AI가 <b>스스로 꺼내 읽고</b> 그대로 일합니다. 나도, 동료도, 후임도 같은 절차를 씁니다.</p>
           </div>
         </div>
         <div class="quote autoshow fade-up" style="margin-top:1.3rem;">
@@ -1026,24 +924,24 @@ CLAUDE.md에 10줄 이내로 추가해줘.
     </section>
 
     <!-- ============= 스킬의 실체 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">③ AGENT SKILL · 구조</div>
         <h2>스킬의 실체는 <span class="accent2">폴더 하나와 텍스트 파일</span>입니다</h2>
         <div class="grid-2" style="align-items:start; margin-top:.6rem;">
           <pre class="ftree autoshow fade-up"><span class="dir">📁 csv-report/</span>
-├─ <span class="hl">SKILL.md</span>        <span class="note">← 매뉴얼 본문 (필수)</span>
-├─ <span class="fl">scripts/</span>
-│   └─ <span class="fl">merge_csv.py</span> <span class="note">← 검증된 스크립트 (선택)</span>
-└─ <span class="fl">references/</span>
-    └─ <span class="fl">spec_table.md</span> <span class="note">← 스펙 표 (선택)</span></pre>
+├─ <span class="hl">SKILL.md</span>          <span class="note">← 매뉴얼 본문 (필수)</span>
+└─ <span class="fl">references/</span>       <span class="note">← 참고 자료 (선택)</span>
+    └─ <span class="fl">spec_table.md</span>  <span class="note">← 스펙 표</span>
+
+<span class="note">돌릴 코드가 있으면 scripts/ 폴더에 (선택)</span></pre>
           <pre class="code autoshow fade-up" style="font-size:.98rem;"><span class="cm">--- SKILL.md 맨 위 (이름표) ---</span>
 <span class="kw">name:</span> csv-report
-<span class="kw">description:</span> <span class="st">설비 측정 CSV들을 병합해
-  일일 수율 리포트(HTML)를 만든다.
+<span class="kw">description:</span> <span class="st">설비에서 내려온 표준 측정 CSV들을
+  병합해 일일 수율 리포트(HTML)를 만든다.
   "측정 리포트", "CSV 취합" 요청 시 사용.</span>
-<span class="cm">--- 본문 (업무 매뉴얼) ---</span>
-1. data/*.csv 를 모두 읽는다 (헤더 3줄 스킵)
+<span class="cm">--- 본문 (요약) ---</span>
+1. 지정한 폴더의 CSV를 모두 읽는다 (헤더 3줄 스킵)
 2. LOT_ID 대문자 통일, THK는 Å 그대로
 3. 스펙 판정: references/spec_table.md
 4. 결과는 새 HTML 파일로</pre>
@@ -1061,35 +959,35 @@ CLAUDE.md에 10줄 이내로 추가해줘.
     </section>
 
     <!-- ============= 발동 원리 (인터랙티브) ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">③ AGENT SKILL · 클릭해 보세요</div>
+        <div class="chip">③ AGENT SKILL · 눌러 보세요</div>
         <h2>AI는 매뉴얼을 <span class="grad">필요할 때만</span> 펼칩니다</h2>
         <div class="pd-wrap" style="margin-top:.8rem;">
           <div class="pd-steps" role="tablist">
             <button class="pd-step active" data-pd="0"><span class="n">STEP 1</span>평소 — 이름표만 본다<small>모든 스킬의 name + description만</small></button>
             <button class="pd-step" data-pd="1"><span class="n">STEP 2</span>"측정 리포트 뽑아줘"<small>맞는 스킬을 찾아 본문을 펼침</small></button>
-            <button class="pd-step" data-pd="2"><span class="n">STEP 3</span>실행 — 부록까지<small>스크립트 실행, 스펙 표 참조</small></button>
+            <button class="pd-step" data-pd="2"><span class="n">STEP 3</span>판정 — 부록까지<small>스펙 표 참조</small></button>
           </div>
           <div class="pd-stage" aria-live="polite">
             <div class="pd-doc d-meta" id="pd-meta"><b>📇 이름표</b> — csv-report: 측정 CSV 병합·일일 리포트 생성&hellip;</div>
             <div class="pd-doc d-body" id="pd-body"><b>📖 SKILL.md 본문</b> — ① CSV 읽기(헤더 3줄 스킵) ② LOT_ID 정규화 ③ 스펙 판정 ④ HTML 리포트&hellip;</div>
-            <div class="pd-doc d-res" id="pd-res"><b>🧰 부록</b> — scripts/merge_csv.py 실행 · references/spec_table.md 참조</div>
-            <p class="pd-note" id="pd-note">평소에는 이름표만 읽어 둡니다 — 매뉴얼 100권이 꽂혀 있어도 부담이 없습니다.</p>
+            <div class="pd-doc d-res" id="pd-res"><b>🧰 부록</b> — references/spec_table.md (STEP별 스펙)</div>
+            <p class="pd-note" id="pd-note">평소에는 이름표만 읽어 둡니다 — 본문이 길어도 이때는 읽지 않습니다.</p>
           </div>
         </div>
       </div>
       <aside class="notes">
         "점진적 공개"를 책장 비유로: 평소엔 책등(이름표)만 보고, 일이 생기면 그 권만 펼칩니다.
-        그래서 스킬을 수십 개 만들어도 AI가 느려지거나 헷갈리지 않습니다 — 팀 스킬 모음이 가능한 이유.
+        그래서 본문을 자세히 써도 평소에는 대화 자리를 차지하지 않습니다. 늘 읽히는 건 이름표뿐이니 description은 짧고 분명하게 씁니다.
         스텝 버튼을 눌러 가며 시연합니다.
       </aside>
     </section>
 
     <!-- ============= 프롬프트 vs 스킬 (토글) ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">BEFORE / AFTER · 탭을 눌러 보세요</div>
+        <div class="chip">③ AGENT SKILL · 전후 비교 (탭을 눌러 보세요)</div>
         <h2>스킬이 있으면 긴 설명이 <span class="accent2">한 줄 요청</span>이 됩니다</h2>
         <div>
           <div class="vs-tabs" role="tablist">
@@ -1104,28 +1002,29 @@ CLAUDE.md에 10줄 이내로 추가해줘.
 THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하고,
 엑셀은 그냥 열면 깨지니까 xlwings로, 파일명은 report_YYMMDD.html로&hellip;"</pre>
           </div>
-          <div class="vs-meter"><span>설명 길이</span><div class="bar"><div class="fill" data-w="92%"></div></div><b class="accent3">약 1,000자 × 매번</b></div>
+          <div class="vs-meter"><span>설명 길이</span><div class="bar"><div class="fill" data-w="92%"></div></div><b class="accent3">규칙 6개 × 매번</b></div>
           <p class="small" style="margin-top:.6rem; color:#B8BFD0 !important;">규칙 하나를 빠뜨리면 다시 설명하고 다시 돌립니다. 품질이 <em>그날의 기억력</em>에 달려 있습니다.</p>
         </div>
         <div class="vs-pane" data-vsp="1">
           <div class="prompt-card" style="margin-top:0;">
             <div class="pc-label">💬 나 → AI</div>
-            <pre class="code" style="font-size:1.3rem;">"어제 측정 리포트 뽑아줘"</pre>
+            <pre class="code" style="font-size:1.3rem;">"D:\meas 폴더 측정 리포트 뽑아줘"</pre>
           </div>
           <div class="vs-meter good"><span>설명 길이</span><div class="bar"><div class="fill" data-w="8%"></div></div><b class="accent2">한 줄 — 규칙은 스킬이 기억</b></div>
-          <p class="small" style="margin-top:.6rem; color:#B8BFD0 !important;">AI가 <span class="mono">csv-report</span> 스킬을 찾아 펼치고, 그 안의 규칙대로 실행합니다. <em>누가 시켜도 같은 결과.</em></p>
+          <p class="small" style="margin-top:.6rem; color:#B8BFD0 !important;">AI가 <span class="mono">csv-report</span> 스킬을 찾아 펼치고, 그 안의 규칙대로 실행합니다. <em>누가 시켜도 같은 규칙을 씁니다.</em></p>
         </div>
       </div>
       <aside class="notes">
-        탭을 눌러 전환합니다. 스킬이 프롬프트를 없애는 게 아니라 "반복되는 설명"을 흡수하는 것입니다.
+        왼쪽 탭의 규칙을 함께 세어 봅니다 — 헤더, LOT_ID, 단위, 스펙, xlwings, 파일명. 그다음 오른쪽 탭으로 넘깁니다.
+        스킬이 프롬프트를 없애는 게 아니라 "반복되는 설명"을 흡수하는 것입니다.
         한 번만 할 요청은 여전히 그냥 대화로 시킵니다 — 사다리의 ①칸.
       </aside>
     </section>
 
     <!-- ============= skill-creator ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">MAKING SKILLS</div>
+        <div class="chip">③ AGENT SKILL · 만들기</div>
         <h2>스킬은 직접 쓰지 말고 <span class="grad">skill-creator에게 인터뷰</span>받으세요</h2>
         <div class="flow autoshow fade-up" style="margin-top:.6rem;">
           <div class="fstep"><span class="ic">🗣️</span><b>내 업무를 말로 설명</b><small>skill-creator가 빠진 규칙을 되물음</small></div>
@@ -1154,9 +1053,9 @@ THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하�
     </section>
 
     <!-- ============= 좋은 스킬의 조건 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">QUALITY CHECKLIST</div>
+        <div class="chip">③ AGENT SKILL · 점검</div>
         <h2>좋은 스킬은 <span class="accent2">신입이 읽고 바로 따라 하는</span> 매뉴얼입니다</h2>
         <div class="grid-2" style="align-items:start; margin-top:.8rem;">
           <ul class="list-clean">
@@ -1179,9 +1078,9 @@ THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하�
     </section>
 
     <!-- ============= CLAUDE.md vs Skill ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">COMPARE</div>
+        <div class="chip">②와 ③ 비교</div>
         <h2>늘 지킬 규칙은 <span class="mono accent4">CLAUDE.md</span>, 순서 있는 업무는 <span class="mono accent2">Skill</span></h2>
         <table class="rules" style="margin-top:.6rem;">
           <thead>
@@ -1205,39 +1104,10 @@ THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하�
       </aside>
     </section>
 
-    <!-- ============= 확장 생태계 지도 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">ECOSYSTEM</div>
-        <h2>확장은 <span class="accent2">불편이 쌓인 뒤 하나씩</span> 붙입니다</h2>
-        <div class="eco autoshow fade-up" style="margin-top:.9rem;">
-          <div class="eco-c"><span class="ic">📝</span><b>CLAUDE.md</b><small>늘 기억할 규칙</small></div>
-          <div class="eco-c"><span class="ic">📚</span><b>Skills</b><small>필요할 때 펼치는 절차</small></div>
-          <div class="eco-c pink"><span class="ic">🔌</span><b>MCP</b><small>사내 시스템·브라우저 같은 바깥 도구 연결</small></div>
-          <div class="eco-c green"><span class="ic">📦</span><b>Plugins</b><small>명령어·스킬·MCP 묶음 — <span class="mono">/plugin</span>으로 한 번에 설치</small></div>
-        </div>
-        <div class="flow autoshow fade-up" style="margin-top:1.2rem;">
-          <div class="fstep"><b>기본 상태로 써 본다</b><small>어디서 잘하고 어디서 틀리는지</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep"><b>불편·실패를 적어 둔다</b><small>같은 지적, 같은 설명</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep"><b>그때 하나씩 추가</b><small>남의 세팅 복사가 아니라 내 업무에 맞게</small></div>
-        </div>
-        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
-          MCP 연결과 예약 실행은 <a href="../automation/">내 도구가 혼자 돌게</a>에서 다룹니다. 사내망에선 사외 서비스용 MCP가 막힌 경우가 많습니다.
-        </p>
-      </div>
-      <aside class="notes">
-        네 가지 확장의 위치만 잡아 줍니다. 오늘은 앞의 둘(CLAUDE.md, Skills)이 주제입니다.
-        확장은 기본기를 대체하지 않습니다. "좋은 MCP만 붙이면", "고수의 CLAUDE.md만 복사하면" 잘될 거라는 기대는 버립니다.
-        MCP는 automation 덱 담당입니다.
-      </aside>
-    </section>
-
     <!-- ============= DRM 문제 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">OUR ENVIRONMENT · 왜?</div>
+        <div class="chip">사내 규칙 · 왜 필요한가</div>
         <h2>사내 엑셀은 <span class="accent3">직접 읽으면 깨지고</span>, 앱을 거치면 열립니다</h2>
         <div class="drm-lab drm-play" style="margin-top:.9rem;">
           <div class="drm-lane bad1">
@@ -1265,9 +1135,9 @@ THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하�
     </section>
 
     <!-- ============= 사내 파일 규칙 표 ============= -->
-    <section>
+    <section data-depth="extra" style="--fit: 1.22">
       <div class="vfill">
-        <div class="chip">HOUSE RULES</div>
+        <div class="chip">사내 규칙 · 표</div>
         <h2>사내 파일은 <span class="grad">이 표대로만</span> 다룹니다</h2>
         <table class="rules" style="margin-top:.8rem;">
           <thead><tr><th>대상</th><th>상황</th><th>쓸 도구</th><th>메모</th></tr></thead>
@@ -1281,7 +1151,7 @@ THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하�
           </tbody>
         </table>
         <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
-          외우실 필요 없습니다 — <em>이 표를 그대로 스킬에 넣습니다.</em>
+          외우실 필요 없습니다 — Office 네 줄은 <span class="mono">office-drm</span>, GDS 줄은 <span class="mono">gds-inspect</span> 스킬에 <em>문장으로 들어 있습니다.</em>
         </p>
       </div>
       <aside class="notes">
@@ -1291,10 +1161,10 @@ THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하�
     </section>
 
     <!-- ============= 규칙을 스킬로 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">RULES → SKILL</div>
-        <h2>이 규칙 표가 <span class="accent2">첫 번째 스킬</span>이 됩니다</h2>
+        <div class="chip">사내 규칙 → 스킬</div>
+        <h2>사내 Office 규칙이 <span class="accent2">첫 번째 스킬</span>이 됩니다</h2>
         <div class="grid-2" style="align-items:start; margin-top:.6rem;">
           <pre class="code autoshow fade-up" style="font-size:.95rem;"><span class="cm"># office-drm/SKILL.md (발췌)</span>
 <span class="kw">name:</span> office-drm
@@ -1307,11 +1177,12 @@ THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하�
 - 기존 .pptx/.docx: <b>win32com만</b>
 - 새 파일 생성: 라이브러리 자유
 - 작업 후 반드시 앱 종료(quit) — 잠금 해제
+- 수정 전 백업, 수정한 위치는 로그로
 - DRM 해제·변환 시도 <span class="nm">금지</span></pre>
           <div class="stack" style="gap:.8rem;">
             <div class="card good autoshow fade-up">
               <h3>💡 무엇이 좋아지나</h3>
-              <p>누가 "수율 엑셀 정리해줘"라고 하든 AI가 <b>처음부터 xlwings 경로</b>를 탑니다. 실패 후 재시도가 없습니다.</p>
+              <p>누가 "수율 엑셀 정리해줘"라고 하든 AI가 <b>처음부터 xlwings 경로</b>를 탑니다. pandas로 열었다가 실패하고 다시 하는 일이 줄어듭니다.</p>
             </div>
             <div class="card autoshow fade-up">
               <h3>🧬 말로 돌던 지식이 문서로</h3>
@@ -1321,38 +1192,38 @@ THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하�
         </div>
       </div>
       <aside class="notes">
-        skills/ 폴더에 office-drm 완성본이 있습니다. 다른 예제 스킬들이 모두 이 스킬을 참조합니다.
+        skills/ 폴더에 office-drm 완성본이 있습니다. 엑셀·PPT·Word 예제(2·3·4번)가 이 규칙을 전제로 합니다. 도구별 전체 표는 앞 장(핵심 모드에서는 접힘)에 있습니다.
         CLAUDE.md에는 "사내 Office 파일은 office-drm 스킬을 따른다" 한 줄만 두면 됩니다.
       </aside>
     </section>
 
     <!-- ============= 예제 지도 ============= -->
-    <section>
+    <section style="--fit: 1.2">
       <div class="vfill">
-        <div class="chip">FIELD EXAMPLES</div>
-        <h2>반도체 실무 예제 7종 — <span class="grad">완성본이 저장소에</span> 있습니다</h2>
+        <div class="chip">실무 예제 · 지도</div>
+        <h2>예제 7종 — 스킬에 적을 <span class="grad">규칙이 하나씩 다릅니다</span></h2>
         <div class="ex-grid" style="margin-top:.9rem;">
-          <div class="ex-card"><span class="ic">📈</span><h3>1. 측정 CSV 리포트</h3><p>표준 CSV → 일일 수율·트렌드 리포트</p><span class="lib">pandas · 자유</span></div>
-          <div class="ex-card"><span class="ic">🔒</span><h3>2. DRM 엑셀 대장</h3><p>수율 관리 대장 읽고 기입</p><span class="lib">xlwings</span></div>
-          <div class="ex-card"><span class="ic">🖼️</span><h3>3. 주간보고 PPT</h3><p>지난주 장표 복제 + 표·차트 갱신</p><span class="lib">win32com</span></div>
-          <div class="ex-card"><span class="ic">📄</span><h3>4. Word 사양서</h3><p>변경점 반영 + 개정 이력 추가</p><span class="lib">win32com</span></div>
-          <div class="ex-card"><span class="ic">🧩</span><h3>5. GDS 레이아웃 검사</h3><p>셀·레이어 통계, 밀도, 간단 룰 체크</p><span class="lib">klayout</span></div>
-          <div class="ex-card"><span class="ic">⚡</span><h3>6. RTL / Verilog</h3><p>포트 요약, 테스트벤치 초안</p><span class="lib">텍스트 · iverilog</span></div>
-          <div class="ex-card"><span class="ic">🧪</span><h3>7. TCAD 스윕</h3><p>입력덱 스윕 + I-V 추출</p><span class="lib">텍스트 덱 · CSV</span></div>
-          <div class="ex-card" style="border-style:dashed;"><span class="ic">➕</span><h3>8. 여러분의 업무</h3><p>실습 시간에 직접 만듭니다</p><span class="lib">skill-creator</span></div>
+          <div class="ex-card"><span class="ic">📈</span><h3>1. 측정 CSV 리포트</h3><p>표준 CSV → 일일 수율·트렌드 리포트</p><span class="lib">배울 점 → 검산</span></div>
+          <div class="ex-card"><span class="ic">🔒</span><h3>2. DRM 엑셀 대장</h3><p>수율 관리 대장 읽고 기입</p><span class="lib">배울 점 → 뒷정리</span></div>
+          <div class="ex-card"><span class="ic">🖼️</span><h3>3. 주간보고 PPT</h3><p>지난주 장표 복제 + 표·차트 갱신</p><span class="lib">배울 점 → 원본 복제</span></div>
+          <div class="ex-card"><span class="ic">📄</span><h3>4. Word 사양서</h3><p>변경점 반영 + 개정 이력 추가</p><span class="lib">배울 점 → 사람 승인</span></div>
+          <div class="ex-card"><span class="ic">🧩</span><h3>5. GDS 레이아웃 검사</h3><p>셀·레이어 통계, 밀도, 간단 룰 체크</p><span class="lib">배울 점 → 단위 함정</span></div>
+          <div class="ex-card"><span class="ic">⚡</span><h3>6. RTL / Verilog</h3><p>포트 요약, 테스트벤치 초안</p><span class="lib">배울 점 → 하지 말 일</span></div>
+          <div class="ex-card"><span class="ic">🧪</span><h3>7. TCAD 스윕</h3><p>입력덱 스윕 + I-V 추출</p><span class="lib">배울 점 → 계산법 통일</span></div>
+          <div class="ex-card" style="border-style:dashed;"><span class="ic">➕</span><h3>여러분의 업무</h3><p>규칙을 골라 직접 씁니다</p><span class="lib">실습 → 미션 3</span></div>
         </div>
-        <p class="small center" style="margin-top:1rem; color:#B8BFD0 !important;">모든 예제는 <a href="https://github.com/geniuskey/vibe-coding/tree/main/agent-skills/skills">agent-skills/skills/</a> 폴더에 완성본으로 들어 있습니다. 값·경로는 연습용 가상 값입니다.</p>
+        <p class="small" style="margin-top:1rem; color:#B8BFD0 !important;"><b class="accent2">1~4는 누구나</b>, 5~7은 레이아웃·설계·소자 직무 예제입니다(핵심 모드에서는 접힘).<br/>완성본은 모두 <a href="https://github.com/geniuskey/vibe-coding/tree/main/agent-skills/skills">agent-skills/skills/</a> 폴더에 있고, 값·경로는 연습용 가상 값입니다.</p>
       </div>
       <aside class="notes">
-        핵심 모드에서는 1·2·3·5번만 보입니다. 청중에 맞춰 고릅니다 — 설계팀이면 6번, 소자팀이면 7번을 펼칩니다.
-        각 예제에서 볼 것은 코드가 아니라 "어떤 규칙과 함정이 문장으로 적혀 있나"입니다.
+        핵심 모드에서는 누구나 쓰는 1~4번만 보입니다. 발표할 때는 청중에 맞춰 5(레이아웃)·6(설계)·7(소자)에서 하나만 고르고 나머지는 넘깁니다.
+        볼 것은 코드가 아니라 "어떤 규칙이 문장으로 적혀 있나"입니다. 예제마다 자기 업무에 가져갈 규칙을 하나씩 메모하게 합니다 — 미션 3에서 씁니다.
       </aside>
     </section>
 
     <!-- ============= 예제1: CSV 리포트 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="ex-head"><span class="ex-num">예제 1</span><h2>측정 CSV 리포트 — 검산까지 스킬에</h2><span class="pill green">새 파일 = 라이브러리 자유</span></div>
+        <div class="ex-head"><span class="ex-num">예제 1</span><h2>측정 CSV — <span class="accent2">검산 규칙</span>까지 적습니다</h2><span class="pill green">새 파일 = 라이브러리 자유</span></div>
         <div class="grid-2" style="align-items:start;">
           <div>
             <p class="small" style="margin:0 0 .7rem;">설비가 내보내는 <b>표준 포맷 CSV</b>(랏, 웨이퍼, 두께, 균일도…)를 병합해 스펙 판정 + 트렌드 차트를 담은 HTML 리포트를 만듭니다.</p>
@@ -1364,26 +1235,28 @@ THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하�
 1. 대상 폴더의 *.csv 로드 — <b>헤더 3줄 스킵</b>
 2. LOT_ID 대문자, 날짜는 YYYY-MM-DD 통일
 3. 스펙 판정: references/spec_table.md
-4. 산출물: report_YYMMDD.html (새 파일 → 자유)
-## 검증
-- 병합 행수 = 파일별 행수 합 (다르면 중단·보고)</pre>
+4. 집계: 설비별 수율, FAIL 랏, 두께 트렌드
+5. 산출물: report_YYMMDD.html (새 파일 → 자유)
+## 검증 (통과 못 하면 <span class="nm">중단하고 보고</span>)
+- <b>병합 행수 = 파일별 행수의 합</b>
+- 스펙 표에 없는 STEP은 판정하지 말고 묻는다</pre>
           </div>
           <div class="stack" style="gap:.7rem;">
             <div class="card autoshow fade-up"><h3>👀 여기서 볼 것</h3><p>"헤더 3줄", "대문자" 같은 규칙이 코드가 아니라 <b>한국어 문장</b>으로 들어 있습니다.</p></div>
-            <div class="card good autoshow fade-up"><h3>✅ 조용히 틀리지 않는다</h3><p>행수 검산이 스킬에 있어서 AI가 <b>스스로 이상을 잡고 멈춥니다</b>.</p></div>
+            <div class="card good autoshow fade-up"><h3>✅ 조용히 틀리지 않는다</h3><p>행수가 안 맞거나 모르는 STEP이 나오면 넘어가지 않고 <b>멈추고 알리라고</b> 적어 둡니다.</p></div>
           </div>
         </div>
       </div>
       <aside class="notes">
         포맷이 표준이면 스킬은 매우 안정적입니다. 포맷이 들쭉날쭉하면 "포맷 정규화"를 스킬의 1단계로 넣으면 됩니다.
-        실습 미션 1·2가 바로 이 스킬입니다.
+        "내 업무에서 '이 숫자가 안 맞으면 멈춰야 한다'는 건 무엇인가요?" 하고 묻습니다. 실습 미션 1·2가 바로 이 스킬입니다.
       </aside>
     </section>
 
     <!-- ============= 예제1: 데모 ============= -->
-    <section>
+    <section style="--fit: 1.18">
       <div class="vfill">
-        <div class="ex-head"><span class="ex-num">예제 1</span><h2>요청은 한 줄, 검산 로그는 자동으로</h2><span class="pill">▶ 자동 재생</span></div>
+        <div class="ex-head"><span class="ex-num">예제 1</span><h2>요청은 한 줄, <span class="accent2">검산 결과</span>도 함께 나옵니다</h2><span class="pill">▶ 자동 재생</span></div>
         <div class="demo-term" data-demo="csv" style="height:520px;">
           <div class="dt-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="dt-title">Claude Code — 일일 측정 리포트</span><button class="dt-replay">↻ 다시 재생</button></div>
           <div class="dt-body"></div>
@@ -1391,44 +1264,47 @@ THK는 Å 단위 그대로, CVD 스펙 450±30 / Etch 1200±80으로 판정하�
       </div>
       <aside class="notes">
         볼 것 세 가지: ① 요청은 한 줄 ② 이름표가 맞아 스킬이 불림 ③ 행수 검산 로그까지 출력.
-        실제 발표에서는 라이브 데모로 바꿔도 됩니다 — 이 화면은 백업입니다.
+        화면 내용은 가상 예시입니다. 실제 발표에서는 sample_data로 라이브 데모를 하고, 이 화면은 백업으로 씁니다.
       </aside>
     </section>
 
     <!-- ============= 예제2: DRM 엑셀 ============= -->
-    <section>
+    <section style="--fit: 1.18">
       <div class="vfill">
-        <div class="ex-head"><span class="ex-num">예제 2</span><h2>DRM 엑셀 — pandas는 깨지고 xlwings는 열린다</h2><span class="pill pink">기존 파일 = xlwings</span></div>
+        <div class="ex-head"><span class="ex-num">예제 2</span><h2>DRM 엑셀 — <span class="accent2">에러가 나도 닫도록</span> 적습니다</h2><span class="pill pink">기존 파일 = xlwings</span></div>
         <div class="grid-2" style="align-items:start;">
-          <pre class="code bad autoshow fade-up" style="font-size:.95rem;"><span class="cm"># ❌ 스킬이 없을 때 AI가 하는 실수</span>
-<span class="kw">import</span> pandas <span class="kw">as</span> pd
-df = pd.read_excel(<span class="st">"수율대장.xlsx"</span>)
-<span class="nm">→ 에러 또는 깨진 값: DRM 암호문을
-  직접 읽으려다 실패</span></pre>
-          <pre class="code good autoshow fade-up" style="font-size:.95rem;"><span class="cm"># ✅ drm-excel 스킬이 시키는 방법</span>
-<span class="kw">import</span> xlwings <span class="kw">as</span> xw
+          <pre class="code bad autoshow fade-up" style="font-size:.95rem;"><span class="cm"># ❌ 열기만 하고 뒷정리를 놓친 코드</span>
 app = xw.App(visible=<span class="kw">False</span>)
-wb = app.books.open(<span class="st">r"수율대장.xlsx"</span>)  <span class="cm"># Excel이 해독</span>
-data = wb.sheets[<span class="st">"주간"</span>].range(<span class="st">"A1"</span>).expand().value
-...
-wb.save(); wb.close(); app.quit()  <span class="cm"># 잠금 해제</span></pre>
+wb = app.books.open(path)
+wb.sheets[<span class="st">"주간"</span>].range(<span class="st">"B14"</span>).value = new_row
+<span class="nm">→ 여기서 에러가 나면 아래 줄은 실행되지 않음</span>
+app.quit()
+<span class="nm">→ 안 보이는 Excel이 남아 파일이 잠긴다</span></pre>
+          <pre class="code good autoshow fade-up" style="font-size:.95rem;"><span class="cm"># ✅ drm-excel 스킬이 시키는 방법 (발췌)</span>
+app = xw.App(visible=<span class="kw">False</span>)
+<span class="kw">try</span>:
+    wb = app.books.open(path)  <span class="cm"># Excel이 DRM 해독</span>
+    ...                        <span class="cm"># 읽고, 채우고</span>
+    wb.save(); wb.close()
+<span class="kw">finally</span>:
+    app.quit()  <span class="cm"># 에러가 나도 반드시 잠금 해제</span></pre>
         </div>
-        <pre class="code autoshow fade-up" style="font-size:.92rem; margin-top:.8rem;"><span class="cm"># drm-excel/SKILL.md 핵심 규칙 (발췌)</span>
-- 기존 사내 xlsx는 <b>xlwings(또는 win32com)로 Excel 앱을 거쳐</b> 연다
-- 끝나면 <b>반드시 quit()</b> — 안 하면 파일이 잠긴 채 남는다
-- 셀은 range().expand().value로 한 번에 (한 칸씩 루프 금지 — 매우 느림)
-- 저장 전 백업 사본, 수정한 셀 주소를 로그로 남긴다</pre>
+        <pre class="code autoshow fade-up" style="font-size:.95rem; margin-top:.8rem;"><span class="cm"># drm-excel/SKILL.md 의 다른 규칙 (발췌)</span>
+- <b>백업 먼저</b>: 원본명_bak_MMDD.xlsx
+- 셀 하나씩 루프 금지 — 블록으로 한 번에 읽고 쓴다
+- 수정한 셀 주소와 <b>이전→이후 값</b>을 남기고 확인을 요청한다
+- 대장의 수식 셀은 값으로 덮지 않는다</pre>
       </div>
       <aside class="notes">
-        왼쪽 실패 사례를 먼저 보여 줍니다 — 스킬 없는 AI는 거의 언제나 pandas부터 시도합니다.
-        quit() 규칙: 현업에서 실제로 자주 나는 사고(잠긴 엑셀)입니다. 이런 게 "함정 기록"의 가치입니다.
+        pandas로 열면 안 된다는 건 앞에서 봤습니다. 여기서는 그다음 사고, 잠긴 엑셀입니다. "누가 열어 두고 간 파일 때문에 못 고친 적 있나요?" 하고 묻습니다.
+        코드를 읽을 필요는 없습니다. "에러가 나도 닫는다"는 한 줄이 스킬에 있느냐의 차이만 짚습니다.
       </aside>
     </section>
 
     <!-- ============= 예제2: 데모 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.18">
       <div class="vfill">
-        <div class="ex-head"><span class="ex-num">예제 2</span><h2>백업 → 기입 → quit()까지 스킬이 챙긴다</h2><span class="pill">▶ 자동 재생</span></div>
+        <div class="ex-head"><span class="ex-num">예제 2</span><h2>백업부터 종료까지 <span class="accent2">스킬 순서대로</span> 합니다</h2><span class="pill">▶ 자동 재생</span></div>
         <div class="demo-term" data-demo="xl" style="height:520px;">
           <div class="dt-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="dt-title">Claude Code — DRM 엑셀 대장</span><button class="dt-replay">↻ 다시 재생</button></div>
           <div class="dt-body"></div>
@@ -1441,9 +1317,9 @@ wb.save(); wb.close(); app.quit()  <span class="cm"># 잠금 해제</span></pre>
     </section>
 
     <!-- ============= 예제3: 주간보고 PPT ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="ex-head"><span class="ex-num">예제 3</span><h2>주간보고 PPT — 지난주 파일에 값만 바꾼다</h2><span class="pill pink">기존 파일 = win32com</span></div>
+        <div class="ex-head"><span class="ex-num">예제 3</span><h2>주간보고 PPT — <span class="accent2">지난주 파일</span>에 값만 바꿉니다</h2><span class="pill pink">기존 파일 = win32com</span></div>
         <div class="grid-2" style="align-items:start;">
           <div>
             <p class="small" style="margin:0 0 .7rem;">지난주 파일 복사 → 날짜 바꾸기 → 표 숫자 갱신 → 차트 데이터 교체. <b>양식은 그대로, 내용만 이번 주</b>.</p>
@@ -1458,38 +1334,41 @@ wb.save(); wb.close(); app.quit()  <span class="cm"># 잠금 해제</span></pre>
 4. 슬라이드 3 표: 이번 주 집계로 교체
 5. 슬라이드 4 차트: 내장 엑셀도 <b>COM으로</b> 갱신
 ## 검증
-- 표 합계 = 원본 CSV 집계와 일치 확인</pre>
+- 표 합계·랏 수 = 원본 CSV 집계인지 확인
+## 함정 노트
+- 특이사항·코멘트 칸은 <b>비워 둔다</b> — 엔지니어의 몫</pre>
           </div>
           <div class="stack" style="gap:.7rem;">
             <div class="card autoshow fade-up"><h3>🧷 템플릿 = 지난주 파일</h3><p>디자인을 코드로 다시 만들지 않습니다. <b>복사 후 값만 교체</b>하니 팀 양식이 그대로 남습니다.</p></div>
-            <div class="card autoshow fade-up"><h3>🪆 함정: 차트 속의 엑셀</h3><p>PPT 차트 안에는 작은 엑셀이 숨어 있습니다. 이것도 <span class="mono accent2">COM</span>으로 — 이런 디테일이 스킬에 적혀 있어야 합니다.</p></div>
+            <div class="card autoshow fade-up"><h3>🪆 함정: 차트 속의 엑셀</h3><p>PPT 차트 안에는 작은 엑셀이 숨어 있습니다. 이것도 <span class="mono accent2">COM</span>으로 고치라고 스킬에 적어 둡니다.</p></div>
           </div>
         </div>
       </div>
       <aside class="notes">
         "복사 후 교체" 패턴은 Word에도 똑같이 쓰입니다.
         python-pptx는 새 PPT를 만들 때만, 기존 사내 PPT는 win32com. 마지막 눈 검수는 반드시 사람이 합니다.
+        코멘트 칸을 비워 두는 규칙을 짚고, 다음 예제의 "사람 승인"으로 잇습니다.
       </aside>
     </section>
 
     <!-- ============= 예제4: Word 사양서 ============= -->
-    <section data-depth="extra">
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="ex-head"><span class="ex-num">예제 4</span><h2>Word 사양서 — 저장 전에 사람 승인</h2><span class="pill pink">기존 파일 = win32com</span></div>
+        <div class="ex-head"><span class="ex-num">예제 4</span><h2>Word 사양서 — 저장 전에 <span class="accent2">사람 승인</span>을 받습니다</h2><span class="pill pink">기존 파일 = win32com</span></div>
         <div class="grid-2" style="align-items:start;">
           <pre class="code autoshow fade-up" style="font-size:.92rem;"><span class="cm"># spec-doc/SKILL.md (발췌)</span>
 <span class="kw">description:</span> <span class="st">공정 사양서(.docx) 개정.
   "사양서 업데이트", "스펙 문서 반영" 시 사용</span>
 
 ## 절차
-1. 원본 복사 → _revN 파일로 작업 (원본 보존)
+1. 원본을 복사해 다음 rev의 draft로 작업
 2. win32com으로 Word 열기
 3. 바꿀 파라미터를 표에서 찾아 값 교체
    — <b>찾아 바꾸기가 아니라 표 위치로</b> (오치환 방지)
-4. '개정 이력' 표에 행 추가: 날짜/항목/사유/작성자
-5. 바뀐 문장은 <b>강조 표시</b> (검토자용)
-## 검증
-- 바뀐 곳 목록을 보고 → 사람이 승인한 뒤 저장</pre>
+4. 바뀐 문장·셀은 <b>강조 표시</b> (검토자용)
+5. '개정 이력' 표에 행 추가: 날짜/항목/사유/작성자
+6. <span class="nm">저장 전 멈춘다</span> — 바뀐 곳 목록을 보고하고
+   <b>사람이 승인하면</b> 저장</pre>
           <div class="stack" style="gap:.7rem;">
             <div class="card autoshow fade-up"><h3>📌 문서 규정이 곧 절차</h3><p>개정 이력, 강조 표시, 승인 후 저장 — 팀의 <b>문서 관리 규정</b>이 그대로 스킬 절차가 됩니다.</p></div>
             <div class="card good autoshow fade-up"><h3>🤝 사람이 마지막 관문</h3><p>"보고 → 승인 → 저장"을 적어 두면 AI가 묻고 나서 저장합니다. 스킬은 지시일 뿐이니, 확실히 막으려면 <a href="../setup/">권한 설정</a>도 함께.</p></div>
@@ -1497,45 +1376,45 @@ wb.save(); wb.close(); app.quit()  <span class="cm"># 잠금 해제</span></pre>
         </div>
       </div>
       <aside class="notes">
-        시간 조절용 장입니다. 핵심: 절차 안에 "사람 승인" 관문을 넣을 수 있다.
+        6번 줄을 먼저 읽게 합니다. 절차 안에 "여기서 멈추고 물어봐"를 넣을 수 있습니다. "여러분 업무에서 사람이 꼭 봐야 하는 순간은 어디인가요?"
         단, 스킬은 강제 장치가 아니라 지시문입니다. 반드시 막아야 하는 동작은 권한 설정으로 겹쳐 막습니다.
       </aside>
     </section>
 
     <!-- ============= 예제5: GDS ============= -->
-    <section>
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
-        <div class="ex-head"><span class="ex-num">예제 5</span><h2>GDS 검사 — 단위 함정을 적어 둔다</h2><span class="pill amber">.gds = KLayout</span></div>
+        <div class="ex-head"><span class="ex-num">예제 5</span><h2>GDS 검사 — <span class="accent2">단위 함정</span>을 적어 둡니다</h2><span class="pill amber">.gds = KLayout</span></div>
         <div class="grid-2" style="align-items:start;">
           <div>
-            <p class="small" style="margin:0 0 .7rem;">레이아웃 <span class="mono">.gds</span>는 엑셀로도 메모장으로도 못 엽니다. 오픈소스 <b>KLayout</b>의 파이썬 모듈이 정답입니다.</p>
+            <p class="small" style="margin:0 0 .7rem;">레이아웃 <span class="mono">.gds</span>는 엑셀로도 메모장으로도 못 엽니다. 오픈소스 <b>KLayout</b>의 파이썬 모듈로 읽습니다.</p>
             <pre class="code" style="font-size:.9rem;"><span class="cm"># gds-inspect/SKILL.md (발췌)</span>
 <span class="kw">description:</span> <span class="st">GDS/OASIS 레이아웃 검사·통계.
   "GDS 열어줘", "레이어 면적", "밀도 체크" 시 사용</span>
 
-## 절차 (pip install klayout)
+## 기본 패턴 (pip install klayout)
 <span class="kw">import</span> klayout.db <span class="kw">as</span> db
 ly = db.Layout(); ly.read(<span class="st">"chip.gds"</span>)
-- 셀 트리·인스턴스 수 요약 (top cell부터)
-- 레이어별 도형 수·면적 → 표로
-- 좌표 단위는 <b>dbu</b>! ly.dbu를 곱해 µm로 변환
-## 금지
-- GDS 바이너리를 직접 파싱하는 코드 작성 금지</pre>
+## 할 수 있는 일
+- 셀 트리 요약, 레이어별 도형 수·면적 → 표로
+## 절대 규칙 — 단위
+- 좌표는 정수 <b>dbu</b>. µm로 보고할 때 ly.dbu를 곱한다
+- 면적은 dbu²이므로 <span class="nm">두 번</span> 곱한다</pre>
           </div>
           <div class="stack" style="gap:.7rem;">
             <div class="card autoshow fade-up"><h3>🎯 현업 활용처</h3><p>테스트 패턴 면적 집계, 레이어 커버리지 리포트, 룰 위반 후보 거르기, 리비전 간 <b>레이아웃 비교</b>.</p></div>
-            <div class="card autoshow fade-up"><h3>⚠️ 함정: dbu 단위</h3><p>KLayout 좌표는 정수 dbu(흔히 1nm). µm로 착각하면 <b>천 배</b> 틀립니다 — 스킬에 적을 1순위.</p></div>
+            <div class="card autoshow fade-up"><h3>⚠️ 함정: dbu 단위</h3><p>KLayout 좌표는 정수 dbu(흔히 1nm). 1nm일 때 µm로 착각하면 길이는 <b>천 배</b>, 면적은 <b>백만 배</b> 틀립니다.</p></div>
           </div>
         </div>
       </div>
       <aside class="notes">
         본격 DRC/LVS는 전용 EDA 툴의 영역입니다. 스킬의 역할은 가벼운 검사·통계·리포트 자동화.
-        다음 장(전체 보기)에서 GDS가 어떻게 생겼는지 직접 만져 봅니다.
+        "우리 팀에서 단위를 착각해 다시 한 적이 있나요?" 하고 묻습니다. 다음 장에서 GDS가 어떻게 생겼는지 직접 만져 봅니다.
       </aside>
     </section>
 
     <!-- ============= 예제5: GDS 뷰어 (인터랙티브) ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.28">
       <div class="vfill">
         <div class="ex-head"><span class="ex-num">예제 5</span><h2>GDS는 레이어별 도형의 묶음입니다</h2><span class="pill">🖱️ 레이어를 켜고 꺼 보세요</span></div>
         <div class="gds-wrap">
@@ -1558,9 +1437,9 @@ ly = db.Layout(); ly.read(<span class="st">"chip.gds"</span>)
     </section>
 
     <!-- ============= 예제6: RTL ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.28">
       <div class="vfill">
-        <div class="ex-head"><span class="ex-num">예제 6</span><h2>RTL 도우미 — 하지 말 일도 적는다</h2><span class="pill green">텍스트 = 제약 없음</span></div>
+        <div class="ex-head"><span class="ex-num">예제 6</span><h2>RTL 도우미 — <span class="accent2">하지 말 일</span>도 적습니다</h2><span class="pill green">텍스트 = 제약 없음</span></div>
         <div class="grid-2" style="align-items:start;">
           <pre class="code autoshow fade-up" style="font-size:.9rem;"><span class="cm"># rtl-helper/SKILL.md (발췌)</span>
 <span class="kw">description:</span> <span class="st">Verilog RTL 분석·문서화·TB 생성.
@@ -1574,11 +1453,13 @@ ly = db.Layout(); ly.read(<span class="st">"chip.gds"</span>)
    - <span class="nm">latch 추론 금지</span>, always @(*) 누락, 폭 불일치
 ## 검증
 - iverilog가 있으면 컴파일까지 돌려 문법 확인
-- <b>합성·타이밍 판단은 하지 않는다</b> — EDA 툴 영역</pre>
+## 하지 말 것
+- 합성·타이밍·CDC 판단을 <span class="nm">단정하지 않는다</span>
+- 기존 RTL 로직을 임의로 "개선"하지 않는다</pre>
           <div class="stack" style="gap:.7rem;">
             <div class="card autoshow fade-up"><h3>📋 포트 요약 → 문서</h3><p>수백 줄 RTL에서 포트 표를 뽑아 <b>사양서(예제 4)</b>로 — 스킬은 서로 이어 쓸 수 있습니다.</p></div>
-            <div class="card autoshow fade-up"><h3>🧪 TB 초안은 AI가</h3><p>귀찮은 클럭·리셋·파형 덤프 뼈대는 AI가. <em>시나리오 설계는 여전히 엔지니어의 일.</em></p></div>
-            <div class="card good autoshow fade-up"><h3>🚧 선 긋기도 스킬에</h3><p>"타이밍 판단 금지" — AI가 <b>하지 말아야 할 일</b>도 매뉴얼에 적습니다.</p></div>
+            <div class="card autoshow fade-up"><h3>🧪 TB 초안은 AI가</h3><p>클럭·리셋·파형 덤프 뼈대는 AI가 만듭니다. <em>시나리오 설계는 엔지니어의 일입니다.</em></p></div>
+            <div class="card good autoshow fade-up"><h3>🚧 선 긋기도 스킬에</h3><p>타이밍 판단처럼 AI가 <b>하면 안 되는 일</b>을 매뉴얼에 적어 둡니다.</p></div>
           </div>
         </div>
       </div>
@@ -1589,9 +1470,9 @@ ly = db.Layout(); ly.read(<span class="st">"chip.gds"</span>)
     </section>
 
     <!-- ============= 예제7: TCAD ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
-        <div class="ex-head"><span class="ex-num">예제 7</span><h2>TCAD 스윕 — 앞뒤 손일을 맡긴다</h2><span class="pill green">입력덱 = 텍스트</span></div>
+        <div class="ex-head"><span class="ex-num">예제 7</span><h2>TCAD 스윕 — <span class="accent2">Vth 계산법</span>을 하나로 고정합니다</h2><span class="pill green">입력덱 = 텍스트</span></div>
         <div class="flow autoshow fade-up" style="margin-top:.4rem;">
           <div class="fstep"><span class="ic">📝</span><b>템플릿 덱</b><small>기준 입력덱에 {tox}, {nd} 자리표시</small></div>
           <span class="farr">▶</span>
@@ -1605,40 +1486,65 @@ ly = db.Layout(); ly.read(<span class="st">"chip.gds"</span>)
 <span class="kw">description:</span> <span class="st">TCAD 입력덱 파라미터 스윕 생성과 결과(I-V) 추출·요약. "스플릿 돌려줘", "Vth 뽑아줘" 시 사용</span>
 ## 규칙
 - 템플릿 복사 후 자리표시자만 치환 (물리 모델 줄은 <span class="nm">수정 금지</span>)
-- 스윕 조건은 sweep_plan.csv 한 곳에서만 · 결과 파일명 = 조건 조합 (tox12_nd5e17.csv)
+- 스윕 조건은 sweep_plan.csv 한 곳에서만 · 결과 파일명 = 조건 조합 (iv_tox12_nd5e17.csv)
 - Vth 추출법은 정전류법(Id=100nA×W/L)으로 <b>통일</b> — 사람마다 다르면 비교 불가
-- 라이선스·큐 제출 명령은 references/cluster.md 참조</pre>
+- 제출 전 스플릿 수 × 예상 시간을 보고하고 확인받는다 (제출 명령은 references/cluster.md)</pre>
         <p class="small autoshow fade-up" style="margin-top:.7rem; color:#B8BFD0 !important;">시뮬레이터는 그대로 씁니다. 스킬이 맡는 건 <em>그 앞뒤의 덱 생성과 결과 정리</em>입니다.</p>
       </div>
       <aside class="notes">
         "Vth 추출법 통일" — 분석 방법의 표준화가 스킬의 숨은 가치입니다. 팀 데이터끼리 비교할 수 있게 됩니다.
-        정전류법 기준값(100nA×W/L)은 예시입니다. 팀 기준으로 바꿉니다.
+        정전류법 기준값(100nA×W/L)은 예시입니다. 팀 기준으로 바꿉니다. 왜 통일해야 하는지는 다음 장의 곡선으로 보여 줍니다.
       </aside>
     </section>
 
-    <!-- ============= 예제7: I-V 곡선 / 파이프라인 ============= -->
-    <section data-depth="extra">
+    <!-- ============= 예제7: I-V 곡선 ============= -->
+    <section data-depth="extra" style="--fit: 1.14">
       <div class="vfill">
-        <div class="ex-head"><span class="ex-num">예제 7</span><h2>스킬 4개가 이어지면 하나의 업무 라인</h2><span class="pill">▶ 들어오면 그려집니다</span></div>
+        <div class="ex-head"><span class="ex-num">예제 7</span><h2>계산법이 같아야 <span class="accent2">곡선끼리 비교</span>됩니다</h2><span class="pill">▶ 들어오면 그려집니다</span></div>
         <div class="grid-2" style="grid-template-columns: 1.5fr 1fr; align-items:start;">
           <canvas id="iv-canvas" width="700" height="470" aria-label="게이트 산화막 두께 스플릿별 Id-Vg 곡선"></canvas>
           <div class="stack" style="gap:.7rem;">
-            <div class="card autoshow fade-up"><h3>🧾 곡선 1개 = CSV 1개</h3><p>시뮬 출력에서 <span class="mono">Vg, Id</span>를 뽑아 <b>표준 CSV</b>로 — 예제 1이 그대로 받는 형식입니다.</p></div>
-            <div class="card autoshow fade-up"><h3>📐 요약표 자동 생성</h3><p>t<sub>ox</sub>별 V<sub>th</sub>·SS·I<sub>on</sub>/I<sub>off</sub>를 표로 만들어 엑셀 대장(예제 2)에 기입합니다.</p></div>
-            <div class="card good autoshow fade-up"><h3>🔗 스킬 파이프라인</h3><p>TCAD 스윕 → CSV 리포트 → 엑셀 대장 → 주간 PPT. <em>낱개 스킬이 업무 한 줄</em>이 됩니다.</p></div>
+            <div class="card good autoshow fade-up"><h3>📏 기준선 하나</h3><p>I<sub>d</sub>가 <b>100nA × W/L</b>이 되는 V<sub>g</sub>를 V<sub>th</sub>로 봅니다. 세 곡선 모두 같은 가로선에서 읽습니다(그림은 W/L = 1).</p></div>
+            <div class="card autoshow fade-up"><h3>🧾 곡선 1개 = CSV 1개</h3><p>출력에서 <span class="mono">Vg, Id</span>만 뽑아 CSV로 저장합니다. <b>수렴 실패는 섞지 않고</b> 따로 보고합니다.</p></div>
+            <div class="card autoshow fade-up"><h3>📐 요약표</h3><p>t<sub>ox</sub>별 V<sub>th</sub>·SS·I<sub>on</sub>/I<sub>off</sub>를 표로 만듭니다.</p></div>
           </div>
         </div>
+        <p class="tiny" style="margin-top:.7rem; color:#9BA6C0 !important;">※ 곡선은 설명용 모델로 그린 가상 값입니다 — 실제 시뮬레이션 결과가 아닙니다.</p>
       </div>
       <aside class="notes">
-        곡선 값은 설명용 모델이지 실제 시뮬 결과가 아닙니다. t<sub>ox</sub>가 두꺼울수록 Vth가 오르는 경향만 보여 줍니다.
-        메시지: 스킬은 낱개가 아니라 라인으로 이어집니다.
+        가로 기준선과 곡선이 만나는 점을 손으로 짚습니다. 사람마다 다른 선에서 읽으면 같은 곡선도 V<sub>th</sub>가 달라집니다.
+        t<sub>ox</sub>가 두꺼울수록 V<sub>th</sub>가 오르는 경향만 보여 주는 그림입니다. 예제는 여기까지 — 다음 장에서 처음의 화요일 시간표로 돌아갑니다.
+      </aside>
+    </section>
+
+    <!-- ============= 예제 정리: 화요일로 돌아가기 ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">실무 예제 · 이어 쓰기</div>
+        <h2>화요일의 네 가지 일을 <span class="grad">스킬 세 개</span>가 나눠 맡습니다</h2>
+        <table class="rules" style="margin-top:.8rem;">
+          <thead><tr><th>화요일 아침의 일</th><th>맡길 스킬</th><th>사람이 할 일</th></tr></thead>
+          <tbody>
+            <tr><td><span class="mono">08:30</span>&ensp;측정 CSV 모으기</td><td class="mono accent2">csv-report</td><td>FAIL 원인 판단</td></tr>
+            <tr><td><span class="mono">09:10</span>&ensp;수율 대장에 옮기기</td><td class="mono accent2">drm-excel</td><td>수정한 셀의 이전→이후 값 확인</td></tr>
+            <tr><td><span class="mono">09:40</span>&ensp;트렌드 차트 메일</td><td><span class="mono accent2">csv-report</span> <span class="small">(리포트에 차트 포함)</span></td><td>해석을 덧붙여 메일 보내기</td></tr>
+            <tr><td><span class="mono">10:05</span>&ensp;주간보고 PPT 갱신</td><td class="mono accent2">weekly-ppt</td><td>특이사항 쓰기, 마지막 눈 검수</td></tr>
+          </tbody>
+        </table>
+        <p class="small autoshow fade-up" style="margin-top:1.1rem; color:#B8BFD0 !important;">
+          CSV 리포트의 집계가 엑셀 대장과 주간 PPT의 입력이 됩니다. <em>판단과 확인은 사람에게 남습니다.</em>
+        </p>
+      </div>
+      <aside class="notes">
+        처음에 본 화요일 시간표입니다. 오른쪽 칸을 소리 내어 읽게 합니다 — 손일은 넘기고 판단은 남깁니다.
+        처음부터 셋을 잇지 않습니다. 하나가 믿을 만해지면 다음을 붙입니다. 이제 첫 번째인 csv-report를 직접 돌려 봅니다.
       </aside>
     </section>
 
     <!-- ============= 실습 준비 ============= -->
-    <section>
+    <section style="--fit: 1.26">
       <div class="vfill">
-        <div class="chip">HANDS-ON · 준비 10분</div>
+        <div class="chip">실습 · 준비 (10분)</div>
         <h2>실습 준비 — <span class="accent2">CSV 미션은 어느 PC에서나</span> 됩니다</h2>
         <div class="grid-2" style="align-items:start; margin-top:.4rem;">
           <div>
@@ -1650,7 +1556,7 @@ pip install xlwings pywin32
             <h3 style="font-size:1.3rem; margin-top:1rem;">2) 스킬과 연습 데이터 복사</h3>
             <pre class="ftree" style="font-size:.98rem; line-height:1.6;"><span class="dir">📁 내 작업 폴더/</span>
 ├─ <span class="fl">.claude/skills/</span><span class="hl">csv-report/</span>  <span class="note">← 스킬 폴더째</span>
-└─ <span class="fl">sample_data/</span>              <span class="note">← CSV 3개 (36행)</span></pre>
+└─ <span class="fl">sample_data/</span>              <span class="note">← CSV 3개(36행)를 씁니다</span></pre>
           </div>
           <div>
             <div class="prompt-card" style="margin-top:0;">
@@ -1665,7 +1571,7 @@ pip install xlwings pywin32
               <span class="stuck-l">막히면</span>
               경로가 <span class="mono">.claude/skills/csv-report/SKILL.md</span>인지 확인하고 Claude Code를 다시 시작합니다.
             </div>
-            <p class="tiny" style="margin-top:.8rem; color:#9BA6C0 !important;">연습 데이터는 모두 가짜 값입니다 — 사내 데이터 없이 실습합니다.</p>
+            <p class="tiny" style="margin-top:.8rem; color:#9BA6C0 !important;">받는 곳: 저장소의 <a href="https://github.com/geniuskey/vibe-coding/tree/main/agent-skills/skills">agent-skills/skills/</a> · 연습 데이터는 모두 가짜 값입니다.</p>
           </div>
         </div>
       </div>
@@ -1677,9 +1583,9 @@ pip install xlwings pywin32
     </section>
 
     <!-- ============= 미션 1·2 ============= -->
-    <section>
+    <section style="--fit: 1.22">
       <div class="vfill">
-        <div class="chip">HANDS-ON · 미션 1·2 (20분)</div>
+        <div class="chip">실습 · 미션 1·2 (20분)</div>
         <h2>스킬을 <span class="grad">돌려 보고, 한 줄 고쳐 봅니다</span></h2>
         <div class="grid-2" style="align-items:stretch; margin-top:.5rem; gap:1.4rem;">
           <div class="card mission autoshow fade-up">
@@ -1715,9 +1621,9 @@ pip install xlwings pywin32
     </section>
 
     <!-- ============= 스킬 적합도 판별기 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">INTERACTIVE · 미션 3 전에</div>
+        <div class="chip">실습 · 미션 3 전에</div>
         <h2>내 업무가 <span class="grad">스킬감인지</span> 세 질문이면 압니다</h2>
         <div class="fit-quiz" style="margin-top:.7rem;">
           <div class="fit-q">
@@ -1733,7 +1639,7 @@ pip install xlwings pywin32
             <div class="fit-btns"><button class="fit-btn yes" data-q="2" data-v="1">예</button><button class="fit-btn no" data-q="2" data-v="0">아니오</button></div>
           </div>
           <div class="fit-gauge-wrap">
-            <span class="mono" style="font-size:1rem;">SKILL-FIT</span>
+            <span style="font-size:1.05rem; font-weight:700;">판정</span>
             <div class="fit-gauge"><div class="fit-fill" id="fit-fill"></div></div>
             <p id="fit-verdict" class="mono" style="margin:0;">버튼을 눌러 보세요</p>
           </div>
@@ -1741,14 +1647,15 @@ pip install xlwings pywin32
       </div>
       <aside class="notes">
         각자 업무 하나를 떠올리고 손을 들게 합니다.
-        3/3이면 오늘 바로 스킬로. 2/3이면 사람이 개입할 지점을 절차에 적으면 됩니다. 규칙 몇 줄로 끝나면 스킬 말고 CLAUDE.md 한 줄로 충분합니다.
+        세 개 다 "예"면 오늘 바로 스킬로. 두 개면 사람이 할 일을 절차에 적으면 됩니다. 하나 이하거나 규칙 몇 줄로 끝나면 대화나 CLAUDE.md 한 줄로 충분합니다.
+        "예"가 가장 많은 업무를 하나 골라 미션 3으로 넘어갑니다.
       </aside>
     </section>
 
     <!-- ============= 미션 3 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">HANDS-ON · 미션 3 (25분)</div>
+        <div class="chip">실습 · 미션 3 (25분)</div>
         <h2><span class="grad">내 반복 업무 하나</span>를 파일로 남깁니다</h2>
         <div class="grid-2" style="grid-template-columns:1.1fr 1fr; align-items:start; margin-top:.4rem; gap:1.5rem;">
           <div>
@@ -1778,27 +1685,28 @@ pip install xlwings pywin32
         </div>
       </div>
       <aside class="notes">
+        시작하기 전에 예제에서 메모한 규칙(검산·뒷정리·원본 복제·사람 승인)에서 하나를 골라 꼭 넣게 합니다.
         ③이 "신입 테스트"입니다. 짝을 지어 서로의 SKILL.md를 읽고, 읽은 사람이 절차를 말로 설명해 봅니다. 막히는 곳이 빠진 규칙입니다.
         ②는 꼭 새 대화에서 확인합니다 — 만든 대화 안에서는 AI가 이미 내용을 알고 있어서 시험이 안 됩니다.
       </aside>
     </section>
 
     <!-- ============= 팀 운영 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">TEAM</div>
+        <div class="chip">공유 · 팀</div>
         <h2>스킬은 git에 올려 <span class="grad">팀이 함께 고칩니다</span></h2>
         <div class="flow" style="margin-top:1rem;">
           <div class="fstep autoshow fade-up"><span class="ic">🙋</span><b>개인</b><small><span class="mono">~/.claude/skills/</span> — 오늘 시작</small></div>
           <span class="farr">▶</span>
           <div class="fstep autoshow fade-up"><span class="ic">👥</span><b>팀</b><small>저장소의 <span class="mono">.claude/skills/</span> 커밋 — 받으면 같은 스킬</small></div>
           <span class="farr">▶</span>
-          <div class="fstep autoshow fade-up"><span class="ic">🏭</span><b>조직</b><small>플러그인으로 묶어 배포 — 신입 교육이 곧 설치</small></div>
+          <div class="fstep autoshow fade-up"><span class="ic">🏭</span><b>조직</b><small>플러그인으로 묶어 배포 — 한 번에 설치</small></div>
         </div>
         <div class="grid-2" style="margin-top:1.2rem;">
           <div class="card autoshow fade-up">
             <h3>🧬 이력 = 노하우의 역사</h3>
-            <p>텍스트라 git에 그대로 올라갑니다. "왜 이 규칙이 생겼나"가 커밋으로 남아 <b>담당자가 바뀌어도</b> 살아남습니다.</p>
+            <p>텍스트라 git에 그대로 올라갑니다. "왜 이 규칙이 생겼나"가 커밋으로 남아 <b>담당자가 바뀌어도</b> 찾아볼 수 있습니다.</p>
           </div>
           <div class="card autoshow fade-up">
             <h3>🔍 매뉴얼 리뷰는 누구나</h3>
@@ -1812,10 +1720,74 @@ pip install xlwings pywin32
       </aside>
     </section>
 
-    <!-- ============= 남의 스킬 설치 주의 ============= -->
-    <section>
+    <!-- ============= 확장 생태계 지도 ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">SAFETY · 남이 만든 스킬</div>
+        <div class="chip">확장 · 언제 붙이나</div>
+        <h2>확장은 <span class="accent2">불편이 쌓인 뒤 하나씩</span> 붙입니다</h2>
+        <div class="eco autoshow fade-up" style="margin-top:.9rem;">
+          <div class="eco-c"><span class="ic">📝</span><b>CLAUDE.md</b><small>늘 기억할 규칙</small></div>
+          <div class="eco-c"><span class="ic">📚</span><b>Skills</b><small>필요할 때 펼치는 절차</small></div>
+          <div class="eco-c pink"><span class="ic">🔌</span><b>MCP</b><small>사내 시스템·브라우저 같은 바깥 도구 연결</small></div>
+          <div class="eco-c green"><span class="ic">📦</span><b>Plugins</b><small>명령어·스킬·MCP 묶음 — <span class="mono">/plugin</span>으로 한 번에 설치</small></div>
+        </div>
+        <div class="flow autoshow fade-up" style="margin-top:1.2rem;">
+          <div class="fstep"><b>기본 상태로 써 본다</b><small>어디서 잘하고 어디서 틀리는지</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep"><b>불편·실패를 적어 둔다</b><small>같은 지적, 같은 설명</small></div>
+          <span class="farr">▶</span>
+          <div class="fstep"><b>그때 하나씩 추가</b><small>남의 세팅 복사가 아니라 내 업무에 맞게</small></div>
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
+          MCP 연결과 예약 실행은 <a href="../automation/">내 도구가 혼자 돌게</a>에서 다룹니다. 사내망에선 사외 서비스용 MCP가 막힌 경우가 많습니다.
+        </p>
+      </div>
+      <aside class="notes">
+        네 가지 확장의 위치만 잡아 줍니다. 앞의 둘(CLAUDE.md, Skills)은 오늘 다뤘고, 나머지는 필요할 때 붙입니다.
+        확장은 기본기를 대체하지 않습니다. "좋은 MCP만 붙이면", "고수의 CLAUDE.md만 복사하면" 잘될 거라는 기대는 버립니다.
+        MCP는 automation 덱 담당입니다.
+      </aside>
+    </section>
+
+    <!-- ============= 추천 확장 3 ============= -->
+    <section data-depth="extra" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">확장 · 써 볼 만한 것</div>
+        <h2>먼저 써 볼 확장 3가지 — <span class="accent3">대부분 토큰을 더 씁니다</span></h2>
+        <div class="grid-3" style="margin-top:1rem; gap:1.2rem;">
+          <div class="card autoshow fade-up">
+            <span class="pill amber">작업 절차 모음</span>
+            <h3 style="margin-top:.6rem;">Superpowers</h3>
+            <p>브레인스토밍·체계적 디버깅 같은 <b>검증된 작업 절차</b>를 모은 스킬 모음 (제3자 · obra/superpowers).</p>
+            <p class="cost">💸 다단계 절차·서브에이전트를 불러 작업당 토큰 ↑</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <span class="pill green">스킬 제작</span>
+            <h3 style="margin-top:.6rem;">Skill Creator</h3>
+            <p>내 노하우를 <b>SKILL.md로 뽑아내는</b> 스킬. 오늘 미션 3에서 쓴 것.</p>
+            <p class="cost good">🟢 만들 때만 잠깐 — 평소 비용은 거의 없음</p>
+          </div>
+          <div class="card autoshow fade-up">
+            <span class="pill pink">브라우저 자동화 (MCP)</span>
+            <h3 style="margin-top:.6rem;">Playwright MCP</h3>
+            <p>웹 화면을 <b>직접 열고 보며</b> 검증합니다. 이 시리즈도 Playwright로 화면을 검사합니다.</p>
+            <p class="cost">💸 조작마다 화면 정보가 대화에 들어가 토큰 ↑↑</p>
+          </div>
+        </div>
+        <p class="small autoshow fade-up" style="margin-top:1.2rem; color:#B8BFD0 !important;">
+          쓴 만큼 내는 요금제라면 필요할 때만 켜고, 끝나면 끕니다. 그래도 핵심은 같습니다 — <em>생각하고 → 만들고 → 눈으로 확인</em>.
+        </p>
+      </div>
+      <aside class="notes">
+        셋 다 강력하지만 공짜가 아닙니다. 반복되는 병목이 확인된 뒤에 하나씩 붙입니다.
+        Playwright 같은 MCP 연결 방법은 automation 덱(../automation/)에서 다룹니다.
+      </aside>
+    </section>
+
+    <!-- ============= 남의 스킬 설치 주의 ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">안전 · 남이 만든 스킬</div>
         <h2>남이 만든 스킬은 <span class="accent3">설치 전에 원문을 읽습니다</span></h2>
         <div class="grid-2" style="margin-top:.7rem; gap:1.1rem; align-items:stretch;">
           <div class="card autoshow fade-up">
@@ -1844,45 +1816,10 @@ pip install xlwings pywin32
       </aside>
     </section>
 
-    <!-- ============= 추천 확장 3 ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="chip">ECOSYSTEM · 써 볼 만한 것</div>
-        <h2>먼저 써 볼 확장 3가지 — <span class="accent3">대부분 토큰을 더 씁니다</span></h2>
-        <div class="grid-3" style="margin-top:1rem; gap:1.2rem;">
-          <div class="card autoshow fade-up">
-            <span class="pill amber">작업 절차 모음</span>
-            <h3 style="margin-top:.6rem;">Superpowers</h3>
-            <p>브레인스토밍·체계적 디버깅 같은 <b>검증된 작업 절차</b>를 모은 스킬 모음 (제3자 · obra/superpowers).</p>
-            <p class="cost">💸 다단계 절차·서브에이전트를 불러 작업당 토큰 ↑</p>
-          </div>
-          <div class="card autoshow fade-up">
-            <span class="pill green">스킬 제작</span>
-            <h3 style="margin-top:.6rem;">Skill Creator</h3>
-            <p>내 노하우를 <b>SKILL.md로 뽑아내는</b> 스킬. 오늘 미션 3에서 쓴 것.</p>
-            <p class="cost good">🟢 만들 때만 잠깐 — 평소 비용은 거의 없음</p>
-          </div>
-          <div class="card autoshow fade-up">
-            <span class="pill pink">브라우저 자동화 (MCP)</span>
-            <h3 style="margin-top:.6rem;">Playwright MCP</h3>
-            <p>웹 화면을 <b>직접 열고 보며</b> 검증합니다. 이 덱의 화면 검사도 이 방식입니다.</p>
-            <p class="cost">💸 조작마다 화면 정보가 대화에 들어가 토큰 ↑↑</p>
-          </div>
-        </div>
-        <p class="small autoshow fade-up" style="margin-top:1.2rem; color:#B8BFD0 !important;">
-          쓴 만큼 내는 요금제라면 필요할 때만 켜고, 끝나면 끕니다. 그래도 핵심은 같습니다 — <em>생각하고 → 만들고 → 눈으로 확인</em>.
-        </p>
-      </div>
-      <aside class="notes">
-        셋 다 강력하지만 공짜가 아닙니다. 반복되는 병목이 확인된 뒤에 하나씩 붙입니다.
-        Playwright 같은 MCP 연결 방법은 automation 덱(../automation/)에서 다룹니다.
-      </aside>
-    </section>
-
     <!-- ============= 보안 약속 ============= -->
-    <section>
+    <section style="--fit: 1.22">
       <div class="vfill">
-        <div class="chip">SAFETY · 약속</div>
+        <div class="chip">안전 · 보안 약속</div>
         <h2>선 넘지 않기 — <span class="accent3">보안 약속 세 가지</span></h2>
         <div class="grid-3" style="margin-top:1rem;">
           <div class="card bad autoshow fade-up">
@@ -1911,9 +1848,9 @@ pip install xlwings pywin32
     </section>
 
     <!-- ============= 마무리 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill center">
-        <div class="chip">WRAP-UP</div>
+        <div class="chip">마무리</div>
         <h2 style="font-size:3.1rem;">이번 주, <span class="grad">파일 한 장</span>만 남겨 보세요</h2>
         <div class="flow" style="width:100%; max-width:960px; margin:1.2rem auto 0; text-align:left;">
           <div class="fstep autoshow fade-up"><span class="ic">1️⃣</span><b>두 번 한 지적</b><small>→ CLAUDE.md 한 줄</small></div>
@@ -1947,6 +1884,8 @@ pip install xlwings pywin32
 <script src="../vendor/reveal/reveal.js"></script>
 <!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
 <script src="../assets/core.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 <script>
   Reveal.initialize({
@@ -1994,42 +1933,6 @@ pip install xlwings pywin32
         setTimeout(() => { btn.textContent = '복사'; }, 1600);
       });
       card.appendChild(btn);
-    });
-  })();
-
-  // ===== 목차 드롭다운 =====
-  (function () {
-    const sel = document.getElementById('tocSelect');
-    if (!sel) return;
-    const slides = Array.from(document.querySelectorAll('.reveal .slides > section'));
-    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-    // <br/>는 textContent 에서 사라져 단어가 붙는다 — 공백으로 바꿔 읽는다
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const label = clean(h ? brText(h) : '') || ('페이지 ' + (i + 1));
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + label;
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => {
-      const i = Number(sel.value);
-      if (!Number.isNaN(i)) Reveal.slide(i);
-      sel.blur();
-    });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-
-  // ===== 전체화면 =====
-  (function () {
-    const fsBtn = document.getElementById('fullscreenBtn');
-    if (!fsBtn) return;
-    if (!document.fullscreenEnabled) { document.documentElement.classList.add('no-fullscreen'); return; }
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
     });
   })();
 
@@ -2135,27 +2038,27 @@ pip install xlwings pywin32
     // 역할: u=사용자, a=AI, s=스킬 로드, o=출력
     const SCRIPTS = {
       csv: [
-        ['u', '어제 측정 리포트 뽑아줘'],
+        ['u', 'D:\\meas\\0715 폴더 측정 리포트 뽑아줘'],
         ['s', '📖 스킬 발동 · csv-report — "측정 리포트" 매칭'],
-        ['a', 'D:\\meas\\0715 폴더에서 CSV 12개를 찾았습니다. 헤더 3줄 스킵 규칙으로 병합할게요.'],
+        ['a', 'CSV 12개를 찾았습니다. 헤더 3줄을 건너뛰고 병합합니다.'],
         ['o', '  read: CVD-03_0715.csv … ETCH-07_0715.csv  (12 files)'],
         ['o', '  merge: 288 rows  |  LOT_ID → 대문자 정규화 24건'],
         ['o', '  검증: 병합 행수 288 = 파일별 합계 288 ✓'],
         ['a', '스펙 판정 중 — references/spec_table.md 기준 (CVD 450±30Å)…'],
-        ['o', '  PASS 271 / FAIL 17  |  FAIL 집중: ETCH-07 (edge 9건)'],
-        ['a', '트렌드 차트 2종을 그려 report_260715.html로 저장했습니다. (새 파일 → matplotlib 사용)'],
+        ['o', '  PASS 271 / FAIL 17  |  FAIL 최다: ETCH-07 (9건)'],
+        ['a', '두께 트렌드와 수율 차트를 그려 report_260715.html로 저장했습니다. (새 파일 → matplotlib 사용)'],
         ['o', '  saved: report_260715.html  (43 KB)', 'ok'],
-        ['a', '⚠️ ETCH-07의 edge FAIL이 3일 연속 증가 추세입니다 — 리포트 상단에 하이라이트해 두었어요.'],
+        ['a', 'FAIL 17건 중 9건이 ETCH-07입니다. 원인은 판단하지 않았으니 FAIL 랏 목록을 확인해 주세요.'],
       ],
       xl: [
-        ['u', '수율 대장에 이번 주 값 채워줘'],
+        ['u', '수율 대장에 7/15 값 채워줘'],
         ['s', '📖 스킬 발동 · drm-excel + office-drm — 사내 xlsx 규칙 적용'],
         ['a', '이 파일은 DRM 보호 문서라 pandas로 열지 않고, xlwings로 Excel을 경유합니다.'],
         ['o', '  backup: 수율대장.xlsx → 수율대장_bak_0716.xlsx'],
         ['o', '  xw.App(visible=False) … books.open("수율대장.xlsx") ✓ (Excel이 DRM 해독)'],
-        ['a', '"주간" 시트에서 W29 블록을 읽고, report_260715.html 집계로 W30 행을 채웁니다.'],
-        ['o', '  write: B14:H14 ← [W30, 94.1%, 271, 17, ETCH-07, …]'],
-        ['o', '  수정 셀 로그: 7개 셀 (B14~H14)'],
+        ['a', '"주간" 시트를 읽고, report_260715.html 집계로 7/15 행을 채웁니다.'],
+        ['o', '  write: B14:H14 ← [07-15, 94.1%, 271, 17, ETCH-07, …]'],
+        ['o', '  수정 셀 로그: B14~H14 7개 셀 (이전 → 이후 값)'],
         ['o', '  save → close → app.quit()  (파일 잠금 해제 확인)', 'ok'],
         ['a', '완료했습니다. 백업본과 수정 셀 목록을 남겼으니 값만 눈으로 확인해 주세요.'],
       ],
@@ -2228,9 +2131,9 @@ pip install xlwings pywin32
     const res = document.getElementById('pd-res');
     const note = document.getElementById('pd-note');
     const NOTES = [
-      '평소에는 이름표만 읽어 둡니다 — 매뉴얼 100권이 꽂혀 있어도 부담이 없습니다.',
+      '평소에는 이름표만 읽어 둡니다 — 본문이 길어도 이때는 읽지 않습니다.',
       '요청과 이름표(description)가 맞으면, 그때 그 매뉴얼 한 권만 펼쳐 읽습니다.',
-      '본문이 시키는 대로 스크립트를 실행하고 스펙 표를 참조합니다 — 부록까지 총동원.',
+      '판정할 차례가 되면 본문이 가리키는 스펙 표를 펼칩니다. scripts/가 있는 스킬은 이때 실행합니다.',
     ];
     function setStep(n) {
       steps.forEach((s) => s.classList.toggle('active', Number(s.dataset.pd) === n));
@@ -2264,6 +2167,11 @@ pip install xlwings pywin32
     Reveal.on('slidechanged', (e) => { if (e.currentSlide === sec) show(0); });
   })();
 
+  // 캔버스 글자·축은 CSS 변환이 닿지 않아 테마에 맞는 색을 직접 고른다
+  const canvasInk = () => (VibeTheme.get() === 'light'
+    ? { text: '#3B2F78', label: '#5A6072', axis: 'rgba(60,66,100,0.55)', grid: 'rgba(60,66,100,0.14)', line: { '#2BEAD0': '#0B8F80', '#FFD46B': '#B86E00', '#FF7A95': '#D13B62' } }
+    : { text: '#E6D9FF', label: '#9BA6C0', axis: 'rgba(190,200,224,0.5)', grid: 'rgba(190,200,224,0.14)', line: {} });
+
   // ===== GDS 미니 뷰어 =====
   (function () {
     const cv = document.getElementById('gds-canvas');
@@ -2279,7 +2187,7 @@ pip install xlwings pywin32
       { name: 'Metal-1 (5/0)', color: '#B5A1FF', alpha: 0.6,  shapes: [[11, 26, 6, 20], [31, 0, 6, 46], [8, 0, 14, 6, 'vdd'], [11, 26, 26, 8]] },
     ];
     const on = [true, true, true, true, true];
-    const SC = 9.4, OX = 60, OY = 14; // µm → px
+    const SC = 8.8, OX = 60, OY = 14; // µm → px
     function px(v) { return v * SC; }
     function draw() {
       ctx.clearRect(0, 0, cv.width, cv.height);
@@ -2290,7 +2198,8 @@ pip install xlwings pywin32
         ctx.beginPath(); ctx.moveTo(OX, OY + px(g)); ctx.lineTo(OX + px(50), OY + px(g)); ctx.stroke();
       }
       // 축 라벨
-      ctx.fillStyle = '#9BA6C0'; ctx.font = '11px "JetBrains Mono", monospace';
+      const ink = canvasInk();
+      ctx.fillStyle = ink.label; ctx.font = '11px "JetBrains Mono", monospace';
       for (let g = 0; g <= 50; g += 10) {
         ctx.fillText(g + '', OX + px(g) - 6, OY + px(50) + 16);
         ctx.fillText(g + '', OX - 26, OY + px(50 - g) + 4);
@@ -2310,7 +2219,7 @@ pip install xlwings pywin32
         ctx.globalAlpha = 1;
       });
       // 라벨
-      ctx.fillStyle = '#E6D9FF'; ctx.font = 'bold 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = ink.text; ctx.font = 'bold 12px "JetBrains Mono", monospace';
       if (on[4]) { ctx.fillText('VDD', OX + px(13), OY + px(50 - 2)); }
       ctx.fillText('TOP CELL: INV_X1', OX, 12);
     }
@@ -2339,6 +2248,7 @@ pip install xlwings pywin32
         ? '<b>' + hit.L.name + '</b><br/>box ' + hit.w.toFixed(1) + ' × ' + hit.h.toFixed(1) + ' µm<br/>(' + ux.toFixed(1) + ', ' + uy.toFixed(1) + ')'
         : '(' + ux.toFixed(1) + ', ' + uy.toFixed(1) + ') µm';
     });
+    window.addEventListener('vibe:theme', draw);
     draw();
   })();
 
@@ -2363,40 +2273,54 @@ pip install xlwings pywin32
       const on = s.ion * Math.pow(Math.max(0, vg - s.vth), 1.9);    // 온전류
       return Math.min(sub, 1e-5) + on + IOFF;
     }
+    // 정전류법: Id = 100nA × W/L (그림은 W/L = 1) 이 되는 Vg
+    const ICRIT = 1e-7;
+    SPLITS.forEach((s) => {
+      let lo = VG0, hi = VG1;
+      for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (id(s, mid) < ICRIT) lo = mid; else hi = mid; }
+      s.vthCc = hi;
+    });
     function X(vg) { return ML + PW * (vg - VG0) / (VG1 - VG0); }
     function Y(i) { const l = Math.log10(Math.max(1e-13, i)); return MT + PH * (1 - (l - LOG0) / (LOG1 - LOG0)); }
     function axes() {
       ctx.clearRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(190,200,224,0.5)'; ctx.lineWidth = 1.5;
+      const ink = canvasInk();
+      ctx.strokeStyle = ink.axis; ctx.lineWidth = 1.5;
       ctx.strokeRect(ML, MT, PW, PH);
-      ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = '#9BA6C0';
+      ctx.font = '11px "JetBrains Mono", monospace'; ctx.fillStyle = ink.label;
       for (let d = LOG0; d <= LOG1; d += 2) {
         const y = Y(Math.pow(10, d));
-        ctx.strokeStyle = 'rgba(190,200,224,0.14)';
+        ctx.strokeStyle = ink.grid;
         ctx.beginPath(); ctx.moveTo(ML, y); ctx.lineTo(ML + PW, y); ctx.stroke();
         ctx.fillText('1e' + d, ML - 44, y + 4);
       }
       for (let v = 0; v <= 1.21; v += 0.2) {
         const x = X(v);
-        ctx.strokeStyle = 'rgba(190,200,224,0.14)';
+        ctx.strokeStyle = ink.grid;
         ctx.beginPath(); ctx.moveTo(x, MT); ctx.lineTo(x, MT + PH); ctx.stroke();
         ctx.fillText(v.toFixed(1), x - 9, MT + PH + 18);
       }
-      ctx.fillStyle = '#E6D9FF'; ctx.font = 'bold 12px "JetBrains Mono", monospace';
+      ctx.fillStyle = ink.text; ctx.font = 'bold 12px "JetBrains Mono", monospace';
       ctx.fillText('Vg (V)', ML + PW / 2 - 20, H - 14);
       ctx.save(); ctx.translate(16, MT + PH / 2 + 30); ctx.rotate(-Math.PI / 2);
       ctx.fillText('Id (A/µm)', 0, 0); ctx.restore();
       ctx.fillText('Id–Vg  ·  gate-oxide split (TCAD)', ML, 18);
+      ctx.fillText('Id = 100nA', X(0.88), Y(ICRIT) + 18);
+      ctx.setLineDash([6, 5]); ctx.strokeStyle = ink.text; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(ML, Y(ICRIT)); ctx.lineTo(ML + PW, Y(ICRIT)); ctx.stroke();
+      ctx.setLineDash([]);
     }
     let raf = null, prog = 0;
     function frame() {
       raf = null;
       axes();
       prog = Math.min(1, prog + 0.012);
+      const ink = canvasInk();
       SPLITS.forEach((s, si) => {
+        const color = ink.line[s.color] || s.color;
         const p = Math.max(0, Math.min(1, prog * 3 - si * 0.75));
         if (p <= 0) return;
-        ctx.strokeStyle = s.color; ctx.lineWidth = 2.5; ctx.beginPath();
+        ctx.strokeStyle = color; ctx.lineWidth = 2.5; ctx.beginPath();
         const N = Math.floor(160 * p);
         for (let k = 0; k <= N; k++) {
           const vg = VG0 + (VG1 - VG0) * k / 160;
@@ -2405,11 +2329,11 @@ pip install xlwings pywin32
         }
         ctx.stroke();
         if (p >= 1) { // 라벨 + Vth 마커
-          ctx.fillStyle = s.color; ctx.font = 'bold 12px "JetBrains Mono", monospace';
-          ctx.fillText(s.tox + '  (Vth ' + s.vth.toFixed(2) + 'V)', X(0.66), MT + 26 + si * 18);
-          const xv = X(s.vth);
-          ctx.setLineDash([4, 4]); ctx.strokeStyle = s.color; ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(xv, MT + PH); ctx.lineTo(xv, Y(1e-7)); ctx.stroke();
+          ctx.fillStyle = color; ctx.font = 'bold 12px "JetBrains Mono", monospace';
+          ctx.fillText(s.tox + '  (Vth ' + s.vthCc.toFixed(2) + 'V)', X(0.04), MT + 26 + si * 18);
+          const xv = X(s.vthCc);
+          ctx.setLineDash([4, 4]); ctx.strokeStyle = color; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(xv, MT + PH); ctx.lineTo(xv, Y(ICRIT)); ctx.stroke();
           ctx.setLineDash([]);
         }
       });
@@ -2422,6 +2346,7 @@ pip install xlwings pywin32
     }
     const sec = cv.closest('section');
     Reveal.on('slidechanged', (e) => { if (e.currentSlide === sec) play(); else if (raf) { cancelAnimationFrame(raf); raf = null; } });
+    window.addEventListener('vibe:theme', () => { if (prog > 0) { if (!raf) frame(); } else axes(); });
     axes();
   })();
 
@@ -2433,10 +2358,10 @@ pip install xlwings pywin32
     const verdict = document.getElementById('fit-verdict');
     const ans = [null, null, null];
     const V = [
-      ['🤔 스킬보다는 그때그때 프롬프트로', '#FF94AC'],
-      ['🌱 사람 개입 지점을 절차에 명시하면 가능', '#FFE08A'],
-      ['🌿 좋은 후보 — 함정 기록부터 시작하세요', '#FFE08A'],
-      ['🎯 완벽한 스킬감! 오늘 바로 만드세요', '#7DFFDF'],
+      ['스킬보다 대화로 그때그때 시킵니다', 'var(--fit-no)'],
+      ['아직은 대화나 CLAUDE.md 한 줄로 충분합니다', 'var(--fit-no)'],
+      ['가능합니다 — 사람이 할 일을 절차에 적으세요', 'var(--fit-mid)'],
+      ['스킬감입니다 — 오늘 바로 만드세요', 'var(--fit-yes)'],
     ];
     function update() {
       btns.forEach((b) => {
@@ -2448,7 +2373,7 @@ pip install xlwings pywin32
       if (!answered) { fill.style.width = '0'; verdict.textContent = '버튼을 눌러 보세요'; verdict.style.color = ''; return; }
       const score = ans.reduce((s, a) => s + (a || 0), 0);
       fill.style.width = (8 + score * 30.6) + '%';
-      if (answered < 3) { verdict.textContent = '…' + (3 - answered) + '문항 남음'; verdict.style.color = '#B8BFD0'; return; }
+      if (answered < 3) { verdict.textContent = '…' + (3 - answered) + '문항 남음'; verdict.style.color = 'var(--fg-soft)'; return; }
       verdict.textContent = V[score][0];
       verdict.style.color = V[score][1];
     }

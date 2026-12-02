@@ -151,105 +151,6 @@
 
     .reveal a { color: #5BFFE0 !important; }
 
-    /* Toolbar — fixed top-right */
-    .dl-toolbar {
-      position: fixed;
-      top: 16px; right: 16px;
-      z-index: 9999;
-      display: flex;
-      gap: 8px;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      text-decoration: none !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      white-space: nowrap;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .dl-btn:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-      background: rgba(124, 92, 255, 0.4);
-      border-color: rgba(91, 255, 224, 0.7);
-    }
-    .dl-btn:focus-visible,
-    .transition-select:focus-visible {
-      opacity: 1;
-      outline: 2px solid #5BFFE0;
-      outline-offset: 2px;
-    }
-    .transition-select {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .transition-select:hover { opacity: 1; transform: translateY(-2px); }
-    .transition-select option { background: #14162C; color: #E1D9FF; }
-    #tocSelect { width: 340px; max-width: 340px; }
-    @media (max-width: 760px) {
-      .dl-toolbar { top: 8px; right: 8px; left: 8px; gap: 6px; justify-content: flex-end; }
-      #tocSelect { flex: 1 1 auto; width: auto; min-width: 0; max-width: 340px; text-overflow: ellipsis; }
-      .dl-toolbar .dl-btn { flex: none; padding: 7px 11px; }
-      .dl-toolbar .dl-btn > span:not([aria-hidden]) {
-        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-      }
-      .dl-toolbar .dl-btn > span[aria-hidden] { font-size: 0.95rem; }
-    }
-    /* 전체화면을 못 쓰는 브라우저(iOS Safari 등)에서는 버튼을 숨긴다 */
-    .no-fullscreen #fullscreenBtn { display: none; }
-
-    .reveal .slide-number {
-      color: #E6D9FF;
-      right: auto;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      background: rgba(20, 22, 44, 0.6);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left,
-    .reveal .controls[data-controls-layout="edges"] .navigate-right {
-      top: auto;
-      bottom: 8px;
-      margin-top: 0;
-    }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 20px; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 20px; }
-    .reveal .controls .controls-arrow { opacity: 0.55; transition: opacity 0.3s ease; }
-    .reveal .controls .controls-arrow:hover { opacity: 1; }
-    .reveal .progress { color: #B5A1FF; }
 
     /* utility */
     .reveal .accent  { color: #B5A1FF !important; }
@@ -748,7 +649,6 @@
         transform: none !important;
         max-height: none !important;
       }
-      .dl-toolbar { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal .autoshow {
@@ -824,18 +724,11 @@
     .sv-arrow { font-family: 'JetBrains Mono', monospace; color: #9BA6C0 !important; text-align: center; font-size: .95rem; line-height: 1.5; }
   </style>
   <link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
-
-<div class="dl-toolbar">
-  <select id="tocSelect" class="transition-select" aria-label="목차 — 슬라이드로 바로 이동" title="목차 — 슬라이드로 바로 이동"></select>
-  <a class="dl-btn" href="../#board" title="시리즈 홈: 막혔을 때 펼쳐 보는 처방전">
-    <span aria-hidden="true">↖</span><span>시리즈 홈</span>
-  </a>
-  <button id="fullscreenBtn" class="dl-btn" title="전체화면 전환 (F)">
-    <span aria-hidden="true">⛶</span><span>FULL</span>
-  </button>
-</div>
 
 <div class="reveal">
   <div class="slides">
@@ -894,8 +787,8 @@
       <h2>결론부터 — 이 세 줄이면 됩니다</h2>
       <p class="tldr-lede">에이전트는 빨라졌는데 병목은 "누가 날 기다리나"를 찾는 나입니다. herdr가 그걸 대신 봐 줍니다.</p>
       <ol class="tldr-points">
-        <li><span class="n">1</span><div><strong>space → tab → pane, 두 단계로 정리합니다</strong><span class="sub">프로젝트는 space, 용도별 화면은 tab, 그 안의 진짜 터미널이 pane. 창 10개를 뒤질 일이 없습니다.</span></div></li>
-        <li><span class="n">2</span><div><strong>에이전트 상태가 사이드바에 뜹니다 — 작업 중 · 답변 대기 · 완료</strong><span class="sub">화면을 읽어 상태를 알아채고 space까지 올려 보여 줍니다. 🙋 표시만 따라가면 됩니다.</span></div></li>
+        <li><span class="n">1</span><div><strong>space → tab, 두 단계로 정리합니다</strong><span class="sub">프로젝트는 space, 용도별 화면은 tab, 그 안의 진짜 터미널이 pane. 창 10개를 뒤질 일이 없습니다.</span></div></li>
+        <li><span class="n">2</span><div><strong>에이전트 상태가 사이드바에 뜹니다 — working · blocked · done 등</strong><span class="sub">화면을 읽어 상태를 알아채고 space까지 올려 보여 줍니다. blocked(내 답을 기다림)부터 찾아가면 됩니다.</span></div></li>
         <li><span class="n">3</span><div><strong>창을 닫아도 에이전트는 계속 돕니다</strong><span class="sub">백그라운드 서버가 터미널을 쥐고 있고, 화면은 붙었다 떼었다 하는 손님일 뿐입니다.</span></div></li>
       </ol>
       <div class="tldr-bottom">
@@ -917,7 +810,7 @@ herdr</pre>
     </section>
 
     <!-- ============= 2. 문제 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">PROBLEM · 에이전트가 둘을 넘으면</div>
         <h2>에이전트는 빨라졌는데, <span class="grad">병목은 나</span>입니다</h2>
@@ -951,8 +844,8 @@ herdr</pre>
         <div class="chip">WHAT · herdr란</div>
         <h2>진짜 터미널은 그대로 두고, <span class="grad">구조를 얹는</span> 도구</h2>
         <div class="quote autoshow fade-up" style="margin-top:.3rem; font-size:1.2rem;">
-          "Herdr is a terminal workspace manager. It keeps real terminal processes running and adds structure around them."
-          <span class="small muted" style="display:block; margin-top:.3rem;">— herdr 공식 문서 · Concepts</span>
+          "herdr는 터미널 작업 공간 관리자입니다. 실제 터미널 프로세스를 계속 돌리면서 그 둘레에 구조를 더합니다."
+          <span class="tiny muted" style="display:block; margin-top:.4rem;">"Herdr is a terminal workspace manager. It keeps real terminal processes running and adds structure around them." — herdr 공식 문서 · Concepts (위는 번역)</span>
         </div>
         <div class="grid-3" style="margin-top:1rem; align-items:stretch;">
           <div class="card autoshow fade-up">
@@ -968,18 +861,21 @@ herdr</pre>
             <p>Claude Code · Codex · Copilot CLI · Cursor · OpenCode 등 — <strong>상태를 읽어 냅니다.</strong></p>
           </div>
         </div>
-        <pre class="code autoshow fade-up" style="margin-top:1rem; font-size:.95rem; padding:.7rem 1rem;">$ brew install herdr                                 <span class="cm"># macOS · mise · Nix도 됨</span>
-$ curl -fsSL https://herdr.dev/install.sh | sh       <span class="cm"># Linux · macOS</span>
-$ herdr                                              <span class="cm"># 실행 — 업데이트는 herdr update</span></pre>
+        <table class="tbl autoshow fade-up" style="margin-top:1rem;">
+          <thead><tr><th>무엇을 쓰나</th><th>누가 나누고 챙기나</th><th>어울리는 일</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../orchestration/">서브에이전트</a></td><td>부모 에이전트가 나누고 결과를 모읍니다</td><td>큰 일 하나를 여러 조각으로 나눌 때</td></tr>
+            <tr class="hl"><td>herdr</td><td><strong>내가</strong> 여러 에이전트에게 따로 시키고 챙깁니다</td><td>서로 다른 일 여러 개를 동시에 돌릴 때</td></tr>
+          </tbody>
+        </table>
         <aside class="notes">
           tmux 같은 터미널 멀티플렉서인데, 처음부터 코딩 에이전트를 염두에 두고 만든 것이 차이입니다.
-          Windows는 PowerShell 설치 스크립트(irm https://herdr.dev/install.ps1 | iex)가 따로 있습니다.
+          아래 표로 앞 세미나와 구분해 줍니다. 서브에이전트는 에이전트가 팀장이고, herdr에서는 내가 팀장입니다. 둘을 함께 써도 됩니다. 설치는 마지막 '시작' 장에서 합니다.
           같은 이름의 데스크톱 앱(herdr-core 기반, macOS·Windows·Linux)과 모바일 앱도 나왔지만, 이 덱은 터미널판(Herdr TUI) 기준입니다. 데스크톱 앱과 TUI는 에이전트를 공유하지 않습니다.
         </aside>
         <div class="slide-refs">
           <span class="rl">REF</span>
           <a href="https://herdr.dev/" target="_blank" rel="noopener">herdr.dev</a>
-          <a href="https://herdr.dev/tui/docs/install/" target="_blank" rel="noopener">Install</a>
           <a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">GitHub · herdrdev/herdr</a>
         </div>
       </div>
@@ -1027,7 +923,7 @@ $ herdr                                              <span class="cm"># 실행 �
     <section>
       <div class="vfill">
         <div class="chip">STATUS · 핵심 기능</div>
-        <h2>에이전트 상태 다섯 가지 — <span class="grad">누가 날 기다리나</span></h2>
+        <h2>상태 다섯 가지 중 <span class="grad">blocked부터</span> 찾아갑니다</h2>
         <table class="tbl autoshow fade-up" style="margin-top:.4rem;">
           <thead><tr><th>상태</th><th>뜻</th><th>내가 할 일</th></tr></thead>
           <tbody>
@@ -1049,7 +945,7 @@ $ herdr                                              <span class="cm"># 실행 �
           </div>
         </div>
         <aside class="notes">
-          이게 herdr의 핵심. done은 에이전트가 보고하는 게 아니라 herdr가 "끝났는데 아직 안 봤다"를 기억해서 만든 상태입니다 — 그래서 놓치지 않습니다.
+          이게 herdr의 핵심. 표를 다 읽지 말고 blocked 줄(내 답을 기다림)과 done 줄(내가 아직 안 봄)만 짚습니다. done은 에이전트가 보고하는 게 아니라 herdr가 "끝났는데 아직 안 봤다"를 기억해서 만든 상태입니다 — 그래서 놓치지 않습니다.
           blocked는 엄격하게 판정합니다: 정말 사람 입력이 필요할 때만 뜹니다.
         </aside>
         <div class="slide-refs">
@@ -1186,6 +1082,78 @@ $ herdr                                              <span class="cm"># 실행 �
       </div>
     </section>
 
+    <!-- ============= 10. 내가 herdr를 사용하는 이유 ============= -->
+    <section style="--fit: 1.12">
+      <div class="vfill">
+        <div class="chip">MY PICK · 발표자의 한마디</div>
+        <h2>내가 <span class="grad">herdr</span>를 사용하는 이유</h2>
+        <div class="grid-2" style="margin-top:.5rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>🗂 spaces → tabs, 두 단계로 정리</h3>
+            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;">📁 vibe-coding        <span class="cm"># space = 프로젝트</span>
+   ├ agents  logs  server   <span class="cm"># tab = 용도별 화면</span>
+📁 side-project
+   ├ agents  review</pre>
+            <p style="margin-top:.6rem;">프로젝트는 space로, 그 안의 일은 tab으로 — 에이전트가 여럿이어도 <strong class="accent2">어디서 뭘 하는지 한눈에.</strong></p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>🚦 agents 탭 — 누가 끝났고, 누가 날 기다리나</h3>
+            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;"><span class="sd done"></span> feat-login     <span class="cm">done — 결과 확인</span>
+<span class="sd blocked"></span> feat-search    <span class="cm">blocked — 내 차례</span>
+<span class="sd working"></span> refactor-db    <span class="cm">working — 그냥 둔다</span></pre>
+            <p style="margin-top:.6rem;">완료·답변 대기가 바로 보이니 <strong>멈춘 에이전트에 곧장 다음 일을 줍니다.</strong></p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.26rem;">
+          에이전트가 <strong class="accent2">쉬지 않고 일하는 환경</strong> — 내 할 일은 <strong class="danger">blocked</strong>를 따라가는 것뿐입니다.
+        </div>
+        <aside class="notes">
+          개인 경험담 슬라이드. 앞에서 본 구조와 상태를 다시 설명하지 말고, 실제로 쓰는 화면을 띄워 blocked 하나에 답하는 모습을 보여 준다. 그다음 장에서 바로 따라 해 보게 한다.
+          spaces(프로젝트) → tabs(용도별 화면) 두 단계 분류라 에이전트 여러 개를 띄워도 길을 잃지 않는다.
+          특히 agents 탭에서 작업 완료 여부, 사용자 답변을 기다리는 상태가 바로 보인다 — 노는 에이전트가 없도록 계속 일을 줄 수 있어서 좋다.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 11. 시작하기 ============= -->
+    <section>
+      <div class="vfill">
+        <div class="chip">START · 오늘 해 볼 것</div>
+        <h2>세 단계로 <span class="grad">첫 무리</span>를 꾸려 보세요</h2>
+        <div class="card autoshow fade-up" style="margin-top:.4rem; padding:1.1rem 1.4rem;">
+          <h3 style="margin-bottom:.5rem;">① 설치 · 연동 · 실행</h3>
+          <pre class="code" style="font-size:.95rem; padding:.7rem 1rem; margin:0;">$ brew install herdr                                 <span class="cm"># macOS · mise · Nix도 됨</span>
+$ curl -fsSL https://herdr.dev/install.sh | sh       <span class="cm"># 또는 이렇게 — Linux · macOS</span>
+$ herdr integration install claude                   <span class="cm"># Claude Code 상태를 더 정확하게</span>
+$ herdr                                              <span class="cm"># 실행 — 업데이트는 herdr update</span></pre>
+          <p class="small muted" style="margin-top:.6rem;">회사 PC라면 설치해도 되는 도구인지 먼저 확인하세요 → <a href="../security/">보안과 거버넌스</a></p>
+        </div>
+        <div class="grid-2" style="margin-top:1rem; gap:1.2rem; align-items:stretch;">
+          <div class="card autoshow fade-up">
+            <h3>② 프로젝트마다 space</h3>
+            <p><span class="kbd">ctrl+b</span> <span class="kbd">shift+n</span> 로 space를 만들고, <strong>agents</strong> 탭에 에이전트 2개부터 띄웁니다.</p>
+          </div>
+          <div class="card good autoshow fade-up">
+            <h3>③ blocked부터 따라가기</h3>
+            <p>사이드바의 <strong class="danger">빨간 점</strong>이 뜨면 가서 답하고, <strong class="accent2">초록 점</strong>이면 결과를 보고 다음 일을 줍니다.</p>
+          </div>
+        </div>
+        <div class="quote autoshow fade-up" style="margin-top:1.1rem; font-size:1.2rem;">
+          여러 에이전트가 <strong>같은 파일</strong>을 고치면 충돌합니다 — 에이전트마다 작업 폴더를 나누는 법은
+          <a href="../orchestration/?full#/worktree">오케스트레이션 세미나의 git worktree 장</a>에서.
+        </div>
+        <aside class="notes">
+          Windows는 PowerShell 설치 스크립트(irm https://herdr.dev/install.ps1 | iex)가 따로 있습니다.
+          처음엔 에이전트 두 개로 시작하세요. 셋 이상이면 에이전트보다 내가 결과를 검토하는 속도가 먼저 막힙니다.
+          herdr는 화면을 정리해 줄 뿐, 같은 저장소에서 동시에 고치는 충돌은 막아 주지 않습니다 — worktree와 함께 쓰세요.
+        </aside>
+        <div class="slide-refs">
+          <span class="rl">REF</span>
+          <a href="https://herdr.dev/tui/docs/install/" target="_blank" rel="noopener">Install</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ============= 9. CLI · 스크립트 (extra) ============= -->
     <section data-depth="extra">
       <div class="vfill">
@@ -1216,72 +1184,8 @@ $ herdr agent wait w1:p1 --until done                  <span class="cm"># 그 �
       </div>
     </section>
 
-    <!-- ============= 10. 내가 herdr를 사용하는 이유 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">MY PICK · 발표자의 한마디</div>
-        <h2>내가 <span class="grad">herdr</span>를 사용하는 이유</h2>
-        <div class="grid-2" style="margin-top:.5rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>🗂 spaces → tabs, 두 단계로 정리</h3>
-            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;">📁 vibe-coding        <span class="cm"># space = 프로젝트</span>
-   ├ agents  logs  server   <span class="cm"># tab = 용도별 화면</span>
-📁 side-project
-   ├ agents  review</pre>
-            <p style="margin-top:.6rem;">프로젝트는 space로, 그 안의 일은 tab으로 — 에이전트가 여럿이어도 <strong class="accent2">어디서 뭘 하는지 한눈에.</strong></p>
-          </div>
-          <div class="card good autoshow fade-up">
-            <h3>🚦 agents 탭 — 누가 끝났고, 누가 날 기다리나</h3>
-            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;">✅ feat-login     <span class="cm">완료 — 결과 확인</span>
-🙋 feat-search    <span class="cm">답변 대기 — 내 차례</span>
-⏳ refactor-db    <span class="cm">작업 중</span></pre>
-            <p style="margin-top:.6rem;">완료·답변 대기가 바로 보이니 <strong>멈춘 에이전트에 곧장 다음 일을 줍니다.</strong></p>
-          </div>
-        </div>
-        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.26rem;">
-          에이전트가 <strong class="accent2">쉬지 않고 일하는 환경</strong> — 내 할 일은 🙋 표시를 따라가는 것뿐입니다.
-        </div>
-        <aside class="notes">
-          개인 경험담 슬라이드.
-          spaces(프로젝트) → tabs(용도별 화면) 두 단계 분류라 에이전트 여러 개를 띄워도 길을 잃지 않는다.
-          특히 agents 탭에서 작업 완료 여부, 사용자 답변을 기다리는 상태가 바로 보인다 — 노는 에이전트가 없도록 계속 일을 줄 수 있어서 좋다.
-        </aside>
-      </div>
-    </section>
-
-    <!-- ============= 11. 시작하기 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">START · 오늘 해 볼 것</div>
-        <h2>세 단계로 <span class="grad">첫 무리</span>를 꾸려 보세요</h2>
-        <div class="grid-3" style="margin-top:.5rem; align-items:stretch;">
-          <div class="card autoshow zoom-in">
-            <h3>① 설치 · 연동</h3>
-            <pre class="code" style="font-size:.85rem; padding:.6rem .8rem; margin:0;">brew install herdr
-herdr integration install claude</pre>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>② 프로젝트마다 space</h3>
-            <p><span class="kbd">ctrl+b</span> <span class="kbd">shift+n</span> 로 space를 만들고 <strong>agents</strong> 탭에 에이전트 2~3개.</p>
-          </div>
-          <div class="card good autoshow zoom-in">
-            <h3>③ 🙋만 따라가기</h3>
-            <p>사이드바의 <strong class="danger">빨간 점</strong>이 뜨면 가서 답하고, <strong class="accent2">초록 점</strong>이면 결과 보고 다음 일.</p>
-          </div>
-        </div>
-        <div class="quote autoshow fade-up" style="margin-top:1.1rem; font-size:1.2rem;">
-          여러 에이전트가 <strong>같은 파일</strong>을 고치면 충돌합니다 — 에이전트마다 작업 폴더를 나누는 법은
-          <a href="../orchestration/">오케스트레이션 세미나</a>의 git worktree 장에서.
-        </div>
-        <aside class="notes">
-          처음엔 에이전트 두 개로 시작하세요. 셋 이상이면 에이전트보다 내가 결과를 검토하는 속도가 먼저 막힙니다.
-          herdr는 화면을 정리해 줄 뿐, 같은 저장소에서 동시에 고치는 충돌은 막아 주지 않습니다 — worktree와 함께 쓰세요.
-        </aside>
-      </div>
-    </section>
-
     <!-- ============= 12. 참고 자료 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">REFERENCES</div>
         <h2>더 깊이 보기</h2>
@@ -1325,6 +1229,8 @@ herdr integration install claude</pre>
 <script src="../vendor/reveal/reveal.js"></script>
 <!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
 <script src="../assets/core.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 <script>
   Reveal.initialize({
@@ -1344,42 +1250,6 @@ herdr integration install claude</pre>
     maxScale: 2.0,
     center: false,
   });
-
-  // ===== 목차 드롭다운 =====
-  (function () {
-    const sel = document.getElementById('tocSelect');
-    if (!sel) return;
-    const slides = Array.from(document.querySelectorAll('.reveal .slides > section'));
-    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-    // <br/>는 textContent 에서 사라져 단어가 붙는다 — 공백으로 바꿔 읽는다
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const label = clean(h ? brText(h) : '') || ('페이지 ' + (i + 1));
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + label;
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => {
-      const i = Number(sel.value);
-      if (!Number.isNaN(i)) Reveal.slide(i);
-      sel.blur(); // 방향키가 다시 슬라이드 내비게이션으로 가도록
-    });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-
-  // ===== 전체화면 =====
-  (function () {
-    const fsBtn = document.getElementById('fullscreenBtn');
-    if (!fsBtn) return;
-    if (!document.fullscreenEnabled) { document.documentElement.classList.add('no-fullscreen'); return; }
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
-    });
-  })();
 </script>
 
 

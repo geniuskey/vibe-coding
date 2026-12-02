@@ -138,60 +138,6 @@
 
     .reveal a { color: #5BFFE0 !important; }
 
-    /* Toolbar — fixed top-right */
-    .dl-toolbar { position: fixed; top: 16px; right: 16px; z-index: 9999; display: flex; gap: 8px; }
-    .dl-btn {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
-      color: #E6D9FF !important; text-decoration: none !important;
-      opacity: 0.6;
-      transition: opacity .25s ease, transform .25s ease, background .25s ease, border-color .25s ease;
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      white-space: nowrap; cursor: pointer; touch-action: manipulation;
-    }
-    .dl-btn:hover { opacity: 1; transform: translateY(-2px); background: rgba(124, 92, 255, 0.4); border-color: rgba(91, 255, 224, 0.7); }
-    .dl-btn:focus-visible, .transition-select:focus-visible { opacity: 1; outline: 2px solid #5BFFE0; outline-offset: 2px; }
-    .transition-select {
-      display: inline-flex; align-items: center;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      opacity: 0.6; transition: opacity .25s ease, transform .25s ease;
-      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
-      cursor: pointer; touch-action: manipulation;
-    }
-    .transition-select:hover { opacity: 1; transform: translateY(-2px); }
-    .transition-select option { background: #14162C; color: #E1D9FF; }
-    #tocSelect { width: 340px; max-width: 340px; }
-    @media (max-width: 760px) {
-      .dl-toolbar { top: 8px; right: 8px; left: 8px; gap: 6px; justify-content: flex-end; }
-      #tocSelect { flex: 1 1 auto; width: auto; min-width: 0; max-width: 340px; text-overflow: ellipsis; }
-      .dl-toolbar .dl-btn { flex: none; padding: 7px 11px; }
-      .dl-toolbar .dl-btn > span:not([aria-hidden]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-      .dl-toolbar .dl-btn > span[aria-hidden] { font-size: 0.95rem; }
-    }
-    .no-fullscreen #fullscreenBtn { display: none; }
-
-    .reveal .slide-number {
-      color: #E6D9FF; right: auto; left: 50%; bottom: 14px; transform: translateX(-50%);
-      background: rgba(20, 22, 44, 0.6); padding: 4px 14px; border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left,
-    .reveal .controls[data-controls-layout="edges"] .navigate-right { top: auto; bottom: 8px; margin-top: 0; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 20px; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 20px; }
-    .reveal .controls .controls-arrow { opacity: 0.55; transition: opacity .25s ease; }
-    .reveal .controls .controls-arrow:hover { opacity: 1; }
-    .reveal .progress { color: #B5A1FF; }
 
     /* utility */
     .reveal .accent  { color: #B5A1FF !important; }
@@ -389,16 +335,13 @@
     .slot .sq { font-size: 1.3rem; font-weight: 800; margin: .15rem 0 .35rem; }
     .slot .sx { font-size: 1.02rem; line-height: 1.45; color: #D5DCEB !important; }
 
-    /* ========= 도구 타일 ========= */
-    .tools5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: .7rem; }
-    .tool {
-      border-radius: 14px; padding: .9rem .9rem 1rem; border: 1px solid rgba(155,130,255,.45); background: rgba(20,22,44,.55);
-      display: flex; flex-direction: column; gap: .35rem;
-    }
-    .tool .ti { font-size: 1.8rem; line-height: 1; }
-    .tool .tn { font-size: 1.16rem; font-weight: 800; }
-    .tool .td { font-size: .96rem; line-height: 1.45; color: #D5DCEB !important; }
-    .tool .tw { margin-top: auto; font-size: .86rem; color: #8FF5E2 !important; font-weight: 700; }
+    /* ========= 표 (상황 → 도구, 실습 해설) ========= */
+    .dtable { width: 100%; border-collapse: collapse; }
+    .dtable th, .dtable td { padding: .6rem .9rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 1.1rem; line-height: 1.5; }
+    .dtable th { font-size: .95rem; font-weight: 800; white-space: nowrap; color: #B5A1FF; }
+    .dtable td { word-break: keep-all; }
+    .dtable td:first-child { font-weight: 700; }
+    .prompt-card.bad .copy-btn { display: none; } /* 나쁜 예는 복사할 일이 없다 */
 
     /* ========= 반씩 줄이기 막대 ========= */
     .bisect { display: flex; flex-direction: column; gap: .32rem; }
@@ -518,27 +461,18 @@
     @media print {
       .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
       .reveal .fragment.rise { opacity: 1 !important; transform: none !important; }
-      .dl-toolbar { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
       .reveal .fragment.rise { transition: none !important; transform: none !important; }
-      .dl-btn, .transition-select { transition: none !important; }
     }
   </style>
   <link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
-
-<div class="dl-toolbar">
-  <select id="tocSelect" class="transition-select" aria-label="목차 — 슬라이드로 바로 이동" title="목차 — 슬라이드로 바로 이동"></select>
-  <a class="dl-btn" href="../" title="바이브 코딩 세미나 시리즈 전체 보기">
-    <span aria-hidden="true">↗</span><span>모든 세미나</span>
-  </a>
-  <button id="fullscreenBtn" class="dl-btn" title="전체화면 전환 (F)">
-    <span aria-hidden="true">⛶</span><span>FULL</span>
-  </button>
-</div>
 
 <div class="reveal">
   <div class="slides">
@@ -602,10 +536,10 @@
     </section>
 
     <!-- ============= 3. 훅 — 문제는 정보 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 1 · 왜 헛도나</div>
-        <h2>같은 에러가 세 번 나왔다면, 모자란 건 AI의 실력이 아니라 <span class="grad">정보</span>입니다</h2>
+        <h2>"고쳐 줘" 한 줄로는 AI도 <span class="grad">짐작</span>할 수밖에 없습니다</h2>
         <div class="grid-2" style="margin-top:.4rem;">
           <div class="card bad autoshow">
             <h3>AI가 받은 것</h3>
@@ -620,39 +554,40 @@
           <div class="card autoshow">
             <h3>그래서 AI가 하는 일</h3>
             <p>가장 흔한 원인을 <strong class="accent4">짐작</strong>해서 고칩니다.</p>
-            <p>짐작이 빗나가도 결과를 직접 확인하지 않았으니 "수정했습니다"라고 보고합니다.</p>
+            <p>결과를 확인하지 않은 채 "수정했습니다"라고 보고하기도 합니다.</p>
             <p>다음 요청에서는 또 다른 짐작을 <strong class="accent3">그 위에</strong> 얹습니다.</p>
           </div>
         </div>
         <div class="quote autoshow">의사에게 "아파요"만 말하면 처방도 짐작이 됩니다. 어디가, 언제부터, 어떻게 아픈지를 말해야 합니다.</div>
         <aside class="notes">
-          AI가 무능해서 헛도는 게 아니다. 왼쪽 목록에서 AI가 실제로 받은 건 한 줄뿐이다.
+          AI의 실력만 탓할 일이 아니다. 왼쪽 목록에서 AI가 실제로 받은 건 한 줄뿐이다.
           정보가 없으면 AI는 "이런 에러는 보통 이것 때문"이라는 짐작으로 고친다. 짐작이 맞으면 다행, 빗나가면 그 수정이 코드에 남는다.
           청중에게 묻기: 최근에 "고쳐 줘"만 보낸 적 있는지.
+          정보 부족은 헛도는 이유 셋 중 첫째다. 나머지 둘은 다음 장에서 본다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 4. 반복되는 세 가지 이유 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 1 · 왜 헛도나</div>
         <h2>헛도는 이유는 셋 — 정보 부족, 대화 오염, 추측 수정의 누적</h2>
         <div class="grid-3" style="margin-top:.4rem; align-items:stretch;">
           <div class="card autoshow">
-            <h3>🩺 원인 정보가 없다</h3>
+            <h3>원인 정보가 없다</h3>
             <p>증상만 받으면 AI는 확인하지 않고 고칩니다.</p>
-            <p class="accent2" style="font-weight:700;">처방 → 재현 방법·에러 원문·기대 vs 실제를 준다</p>
+            <p class="accent2" style="font-weight:700;">처방 → 재현 방법·에러 원문·기대 vs 실제를 준다 (CH 2)</p>
           </div>
           <div class="card autoshow">
-            <h3>🌫 대화가 오염됐다</h3>
+            <h3>대화가 오염됐다</h3>
             <p>실패한 시도와 틀린 가설이 대화에 쌓이고, AI는 그것을 사실처럼 다시 참고합니다.</p>
-            <p class="accent2" style="font-weight:700;">처방 → 요약을 들고 새 세션으로</p>
+            <p class="accent2" style="font-weight:700;">처방 → 요약을 들고 새 세션으로 (CH 3)</p>
           </div>
           <div class="card autoshow">
-            <h3>🧱 추측 수정이 쌓였다</h3>
+            <h3>추측 수정이 쌓였다</h3>
             <p>빗나간 수정이 지워지지 않고 남아, 원래 버그 위에 새 버그가 덮입니다. "고칠수록 꼬인다"의 정체입니다.</p>
-            <p class="accent2" style="font-weight:700;">처방 → 되돌리고, 한 번에 하나씩</p>
+            <p class="accent2" style="font-weight:700;">처방 → 되돌리고, 한 번에 하나씩 (CH 2 · 3)</p>
           </div>
         </div>
         <div class="quote autoshow">세 원인 모두 "더 세게 부탁하기"로는 풀리지 않습니다. 주는 정보, 대화의 판, 수정의 순서를 바꿔야 합니다.</div>
@@ -664,19 +599,19 @@
     </section>
 
     <!-- ============= 5. 이미 배운 기초 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">이미 배운 것</div>
         <h2>기본 복구법은 다른 덱에 있습니다 — 이 덱은 그다음 이야기입니다</h2>
         <div class="recap" style="margin-top:.4rem;">
           <div class="recap-row autoshow">
-            <span class="rd">복구 3문장<small>prompt</small></span>
-            <span class="rs">에러는 통째로 복붙 · 꼬이면 잘 되던 버전으로 · 반복되면 완전히 다른 방법으로</span>
-            <a href="../prompt/">../prompt/ →</a>
+            <span class="rd">증상별 복구 문장<small>prompt</small></span>
+            <span class="rs">에러는 원문 그대로 · 더 나빠지면 직전 버전으로 · 두 번 실패하면 다른 접근 두 가지를 받아 보기</span>
+            <a href="../prompt/#/rescue">../prompt/ →</a>
           </div>
           <div class="recap-row autoshow">
-            <span class="rd">복구 3단계 · 문장 사전<small>workshop</small></span>
-            <span class="rs">에러 복붙 → 보여주기·묘사 → 국소 수정·되돌리기. <kbd class="key">F12</kbd> 콘솔 여는 법과 "고장 난 앱" 실습</span>
+            <span class="rd">복구 3단계<small>workshop</small></span>
+            <span class="rs">에러 복붙 → 보여주기·묘사 → 국소 수정·되돌리기. <kbd class="key">F12</kbd> 콘솔 여는 법과 "고장 난 수율 차트 살리기" 실습</span>
             <a href="../workshop/">../workshop/ →</a>
           </div>
           <div class="recap-row autoshow">
@@ -694,7 +629,7 @@
     </section>
 
     <!-- ============= 6. 디버깅 루프 ============= -->
-    <section>
+    <section id="loop" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 2 · 디버깅 루프</div>
         <h2>"고쳐 줘"는 넷째 단계입니다 — 앞의 셋을 먼저</h2>
@@ -711,20 +646,21 @@
           오늘의 뼈대. 다섯 단계 이름만 기억하면 된다: 재현 · 전달 · 가설 · 하나씩 · 확인.
           대부분의 사람은 ④부터 시작한다. 앞의 세 단계는 AI가 짐작하지 않고 원인을 고르게 만드는 단계다.
           ⑤에서 안 되면 그 수정은 남겨 두지 말고 되돌린 뒤 ③(다른 후보)으로 돌아간다 — 이게 "꼬임"을 막는 핵심.
-          다음 네 장에서 단계마다 실제 문장을 본다.
+          다음 네 장에서 사례 하나(3월 막대가 빠진 그래프)를 ①부터 ⑤까지 따라간다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 7. ① 재현 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="loop-mini"><span class="on">① 재현</span><span>② 전달</span><span>③ 가설</span><span>④ 하나씩</span><span>⑤ 확인</span></div>
         <h2>① 재현 — 언제, 무엇을 하면, 무엇이 나오는지 한 문장으로</h2>
+        <p class="small muted" style="margin:0 0 .6rem;">가상 사례 하나를 ⑤까지 따라갑니다 — 월별 그래프에서 3월 막대만 빠졌습니다.</p>
         <div class="slots" style="margin-top:.4rem;">
-          <div class="slot autoshow"><span class="sl">언제</span><div class="sq">어떤 파일·데이터로</div><div class="sx">"11월 측정 CSV(240행)를 넣었을 때"</div></div>
-          <div class="slot autoshow"><span class="sl">무엇을 하면</span><div class="sq">어떤 순서로 무엇을</div><div class="sx">"페이지를 열고 파일을 고른 직후"</div></div>
-          <div class="slot autoshow"><span class="sl">무엇이 나오나</span><div class="sq">에러·화면이 어떻게</div><div class="sx">"표는 비어 있고, 콘솔에 빨간 줄 2개"</div></div>
+          <div class="slot autoshow"><span class="sl">언제</span><div class="sq">어떤 파일·데이터로</div><div class="sx">"1~6월 값이 든 monthly.csv를 넣고"</div></div>
+          <div class="slot autoshow"><span class="sl">무엇을 하면</span><div class="sq">어떤 순서로 무엇을</div><div class="sx">"[그래프 그리기]를 누르면"</div></div>
+          <div class="slot autoshow"><span class="sl">무엇이 나오나</span><div class="sq">에러·화면이 어떻게</div><div class="sx">"막대가 5개만 나오고 3월이 없다. 에러 메시지는 없다"</div></div>
         </div>
         <div class="grid-2" style="margin-top:1.1rem;">
           <div class="card autoshow">
@@ -738,13 +674,14 @@
         </div>
         <aside class="notes">
           재현 문장은 세 칸 채우기다. 예시처럼 구체적으로 — "가끔 안 돼요"가 아니라 "이 파일로, 이 순서로 하면, 이게 나온다".
+          세 칸을 이어 읽으면 재현 문장이 된다. 청중에게 최근 겪은 에러를 이 세 칸으로 말해 보게 한다.
           재현 문장이 있으면 AI도 같은 절차로 직접 실행해 볼 수 있다. 또 ⑤에서 "고쳐졌는지"를 판정하는 기준이 된다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 8. ② 전달 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="loop-mini"><span>① 재현</span><span class="on">② 전달</span><span>③ 가설</span><span>④ 하나씩</span><span>⑤ 확인</span></div>
         <h2>② 전달 — 해석하지 말고 원문, 그리고 "기대 vs 실제"</h2>
@@ -761,7 +698,7 @@
           </div>
           <div class="prompt-card good autoshow">
             <div class="pc-label">😎 원인을 찾을 수 있는 전달</div>
-            <pre class="code">monthly.xlsx 를 넣고 [그래프 그리기]를 누르면 막대 그래프가 나와.
+            <pre class="code">monthly.csv 를 넣고 [그래프 그리기]를 누르면 막대 그래프가 나와.
 기대: 1월~6월 막대 6개
 실제: 막대 5개, 3월이 없음. 에러 메시지는 없음
 3월 행만 비고 칸에 쉼표가 들어 있어 — 관계있을지도 몰라.
@@ -777,7 +714,7 @@
     </section>
 
     <!-- ============= 9. ③ 가설 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="loop-mini"><span>① 재현</span><span>② 전달</span><span class="on">③ 가설</span><span>④ 하나씩</span><span>⑤ 확인</span></div>
         <h2>③ 가설 — 고치기 전에 "원인 후보 3개와 확인 방법"을 받습니다</h2>
@@ -804,17 +741,18 @@
 <span class="nm">3.</span> 그래프 필터 조건이 3월을 제외
    <span class="st">확인:</span> 필터 전·후 행 수를 비교</pre>
         </div>
-        <div class="quote autoshow">후보마다 확인 방법이 붙어 있으면, 짐작이 아니라 증거로 원인을 고를 수 있습니다.</div>
+        <div class="quote autoshow">확인 결과 — 3월 행만 <strong class="accent4">8칸</strong>, 나머지는 7칸. 짐작이 아니라 <strong class="accent2">증거로</strong> 1번을 골랐습니다.</div>
         <aside class="notes">
           이 덱에서 단 하나만 가져간다면 이 문장: "아직 고치지 마. 원인 후보 3개와 확인 방법."
           "고치지 마"가 핵심이다. 이 말이 없으면 AI는 후보를 말하면서 동시에 1번을 고쳐 버린다.
-          후보가 셋이면 첫 짐작에 매달리지 않게 된다. 확인 방법은 대개 로그 출력이나 작은 입력 — 뒤에서 다시 다룬다.
+          후보가 셋이면 첫 짐작에 매달리지 않게 된다. 확인 방법은 대개 로그 출력이나 작은 입력이다 — CH 3에서 다시 다룬다.
+          후보를 먼저 보여 주고 "어느 것부터 확인할까요?"를 물은 뒤, 아래 확인 결과를 읽는다. 1번이 원인으로 확인됐으니 다음 장에서 그것만 고친다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 10. ④ 하나씩 ⑤ 확인 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="loop-mini"><span>① 재현</span><span>② 전달</span><span>③ 가설</span><span class="on">④ 하나씩</span><span class="on">⑤ 확인</span></div>
         <h2>④ 하나만 고치고, ⑤ 처음 재현 절차 그대로 확인합니다</h2>
@@ -830,6 +768,7 @@
           <div class="card good autoshow">
             <h3>⑤ 같은 절차로 확인</h3>
             <p>"수정했습니다"는 보고일 뿐입니다. ①의 재현 문장대로 다시 해 보고 눈으로 확인합니다.</p>
+            <p>이 사례라면: 막대가 <strong>6개</strong>이고, 나머지 다섯 달의 값은 <strong>그대로</strong>인가?</p>
             <p style="margin-top:.7rem;">✅ 증상이 사라졌다 → <strong class="accent2">커밋</strong>해서 세이브 포인트로</p>
             <p>❌ 그대로다 → 그 수정은 <strong class="accent3">되돌리고</strong> ③의 다음 후보로</p>
             <p class="tiny muted" style="margin-top:.6rem;">증거를 받는 법은 → <a href="../verification/">../verification/</a></p>
@@ -839,32 +778,37 @@
           ④에서 "다른 곳은 건드리지 마"와 "바꾼 내용을 3줄로"를 꼭 붙인다. 바꾼 내용을 알아야 되돌릴 수 있다.
           ⑤에서 실패한 수정을 남겨 두면 추측 수정이 쌓인다 — 이게 "고칠수록 꼬인다"의 원인이었다. 안 되면 되돌린다.
           되면 바로 커밋. github 덱의 세이브 포인트와 연결된다.
+          고친 곳만 보지 말고, 멀쩡하던 다섯 달도 함께 보게 한다. 하나를 고치다 다른 곳이 깨진 것도 이때 잡는다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 11. 판을 바꾸는 다섯 도구 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 3 · 루프가 안 돌 때</div>
         <h2>세 번 헛돌면 같은 요청을 반복하지 말고, 판을 바꿉니다</h2>
-        <div class="tools5" style="margin-top:.5rem;">
-          <div class="tool autoshow"><span class="ti">🪵</span><span class="tn">로그 심기</span><span class="td">보이지 않던 중간값을 화면에 꺼낸다</span><span class="tw">원인이 안 보일 때</span></div>
-          <div class="tool autoshow"><span class="ti">✂️</span><span class="tn">입력 줄이기</span><span class="td">되는 데이터와 안 되는 데이터를 비교한다</span><span class="tw">특정 데이터에서만 날 때</span></div>
-          <div class="tool autoshow"><span class="ti">↩️</span><span class="tn">되돌리고 다른 접근</span><span class="td">쌓인 추측 수정을 걷어낸다</span><span class="tw">고칠수록 꼬일 때</span></div>
-          <div class="tool autoshow"><span class="ti">🧼</span><span class="tn">새 세션 리셋</span><span class="td">요약 파일만 들고 깨끗한 대화로</span><span class="tw">같은 실수를 반복할 때</span></div>
-          <div class="tool autoshow"><span class="ti">🧠</span><span class="tn">더 깊이 생각</span><span class="td">고치지 말고 원인 분석만 맡긴다</span><span class="tw">위를 다 해도 막힐 때</span></div>
-        </div>
+        <table class="dtable autoshow" style="margin-top:.3rem;">
+          <thead><tr><th>지금 이렇다면</th><th>꺼낼 도구</th><th>하는 일</th></tr></thead>
+          <tbody>
+            <tr><td>원인이 안 보인다</td><td class="accent2">🪵 로그 심기</td><td>보이지 않던 중간값을 화면에 꺼낸다</td></tr>
+            <tr><td>특정 데이터에서만 난다</td><td class="accent2">✂️ 입력 줄이기</td><td>되는 데이터와 안 되는 데이터를 비교한다</td></tr>
+            <tr><td>고칠수록 꼬인다</td><td class="accent2">↩️ 되돌리고 다른 접근</td><td>쌓인 추측 수정을 걷어낸다</td></tr>
+            <tr><td>같은 실수를 반복한다</td><td class="accent2">🧼 새 세션 리셋</td><td>요약 파일만 들고 깨끗한 대화로 간다</td></tr>
+            <tr><td>위를 다 해도 막힌다</td><td class="accent2">🧠 더 깊이 생각</td><td>고치지 말고 원인 분석만 맡긴다</td></tr>
+          </tbody>
+        </table>
         <div class="quote autoshow">기준은 단순합니다 — 같은 증상으로 <strong class="accent4">세 번</strong> 고쳤는데 그대로라면, 네 번째 "고쳐 줘"는 보내지 않습니다.</div>
         <aside class="notes">
           세 번은 엄격한 규칙이 아니라 손에 잡히는 기준이다. 세 번째에도 같은 증상이면 지금 판에는 원인을 찾을 정보가 없다는 뜻.
-          다섯 도구는 대략 왼쪽부터 쓴다. 각 도구 아래 초록 글씨가 "언제 꺼내나".
+          왼쪽 열에서 지금 상황을 찾아 그 줄의 도구를 쓴다. 여럿에 해당하면 위에서부터 쓴다.
+          청중에게 가장 자주 겪는 줄이 어디인지 물어보고, 그 도구가 나오는 장에서 시간을 더 쓴다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 12. 로그 심기 ============= -->
-    <section>
+    <section style="--fit: 1.08">
       <div class="vfill">
         <div class="chip">CH 3 · 🪵 로그 심기</div>
         <h2>로그를 심으면, 어디서부터 틀어지는지 눈으로 보입니다</h2>
@@ -877,7 +821,7 @@
             </div>
             <p class="autoshow small muted" style="margin:0;">로그가 나오는 곳 — 웹페이지는 <kbd class="key">F12</kbd> → Console, 파이썬은 터미널. 원인을 찾은 뒤에는 "디버깅용 로그는 지워 줘".</p>
           </div>
-          <pre class="code autoshow" aria-label="로그 출력 예시"><span class="cm"># 로그 출력 예시</span>
+          <pre class="code autoshow" aria-label="로그 출력 예시"><span class="cm"># 로그 출력 예시 — 앞의 3월 사례</span>
 [읽기] 행 수: 6
 [읽기] 3월 행 칸 수: <span class="er">8</span>   <span class="cm">← 나머지는 7</span>
 [읽기] 3월 행 금액: <span class="er">"점검"</span>   <span class="cm">← 숫자가 아님</span>
@@ -890,16 +834,17 @@
         <aside class="notes">
           로그는 비개발자에게 "엑스레이"에 가깝다. 코드를 읽지 못해도 출력만 보면 어디서 값이 처음 이상해지는지 알 수 있다.
           예시에서 읽기 단계에서 이미 칸 수가 8로 다르다 — 그러면 계산이나 그리기 코드를 고치는 건 헛수고다.
+          ③에서 후보를 확인할 때 쓴 "칸 수 출력"이 바로 로그다.
           로그 넣기도 "고치지 말고"를 붙여야 한다. 관찰과 수정을 섞지 않는 것.
         </aside>
       </div>
     </section>
 
     <!-- ============= 13. 입력 줄이기 ============= -->
-    <section>
+    <section style="--fit: 1.06">
       <div class="vfill">
         <div class="chip">CH 3 · ✂️ 입력 줄이기</div>
-        <h2>잘 되던 데이터와 안 되는 데이터의 차이가 곧 원인입니다</h2>
+        <h2>되는 데이터와 안 되는 데이터를 비교하면 원인이 좁혀집니다</h2>
         <div class="grid-2" style="margin-top:.3rem; grid-template-columns: 1fr 1fr;">
           <div class="card autoshow">
             <h3>반씩 잘라 범인 행을 찾는다</h3>
@@ -910,7 +855,7 @@
               <div class="bis-row"><span class="bl">…</span><div class="bis-bar" style="width:40px;"><i class="ng" style="width:100%"></i></div></div>
               <div class="bis-row"><span class="bl">1행</span><div class="bis-bar" style="width:8px;"><i class="ng" style="width:100%"></i></div><span class="br">비고 칸에 줄바꿈</span></div>
             </div>
-            <p style="margin-top:.6rem;">반씩 줄이면 1,000행도 <strong class="accent2">10번 안에</strong> 한 행까지 좁혀집니다.</p>
+            <p style="margin-top:.6rem;">문제 행이 하나라면 1,000행도 <strong class="accent2">10번 안에</strong> 찾아냅니다.</p>
           </div>
           <div class="stack" style="gap:.8rem;">
             <div class="prompt-card good autoshow">
@@ -925,7 +870,8 @@
         <aside class="notes">
           "특정 파일에서만 에러" 류의 문제에 가장 잘 듣는 방법. 2의 10제곱이 1,024라서 1,000행은 열 번 안쪽으로 한 행이 된다.
           찾은 행과 정상 행을 나란히 놓고 "뭐가 달라?"라고 물으면 쉼표, 줄바꿈, 빈칸, 다른 날짜 형식, 숫자 속 글자 같은 원인이 바로 보인다.
-          보안 측면 보너스: 작게 줄이고 값을 가짜로 바꾼 샘플은 사내 승인 도구가 아닌 곳에서도 문제없이 보여 줄 수 있는 경우가 많다 — 그래도 회사 정책 우선.
+          값을 가짜로 바꿨다고 승인되지 않은 도구에 넣어도 되는 것은 아니다. 열 이름이나 구조도 기밀일 수 있다 — 애매하면 넣지 않는다.
+          문제 행이 여러 개면 양쪽에서 다 에러가 난다. 그때는 한쪽만 골라 계속 줄인다.
         </aside>
       </div>
     </section>
@@ -941,7 +887,7 @@
             <p>마지막으로 잘 되던 상태(커밋)로 돌아간 뒤, 실패한 방식은 빼고 다시 시작합니다.</p>
             <div class="prompt-card" style="margin-top:.6rem;">
               <div class="pc-label">💬</div>
-              <pre class="code">마지막 커밋 상태로 되돌려 줘. 방금까지 쓴 방식은 빼고, 다른 방법으로 접근해 보자.</pre>
+              <pre class="code">마지막 커밋 상태로 되돌리려고 해. 사라지는 변경부터 보여 줘. 내가 확인하면 되돌리고, 지금까지와 다른 방법으로 접근해 보자.</pre>
             </div>
             <p class="tiny muted" style="margin-top:.6rem;">Claude Code는 <kbd class="key">Esc</kbd> 두 번(<span class="mono">/rewind</span>)으로 이전 지점까지 되감을 수도 있습니다 · <a href="../github/">../github/</a></p>
           </div>
@@ -959,6 +905,7 @@
           </div>
         </div>
         <aside class="notes">
+          되돌리면 커밋하지 않은 변경이 사라진다. 그래서 사라지는 변경부터 보여 달라고 한다. 기록(debug-notes.md)이 필요하면 먼저 만들어 다른 곳에 복사해 둔다.
           되돌리기는 "추측 수정 누적"의 처방, 새 세션은 "대화 오염"의 처방이다. 둘을 같이 쓰는 경우가 많다.
           새 세션에서 맨손으로 시작하면 같은 실수를 반복하니, 반드시 debug-notes.md 같은 요약을 들고 간다. "시도한 것과 결과"가 가장 값진 줄이다.
           컨텍스트가 왜 오염되는지, /clear와 /compact의 차이는 context 덱에서.
@@ -970,7 +917,7 @@
     </section>
 
     <!-- ============= 15. 더 센 모델 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 3 · 🧠 더 깊이 생각시키기</div>
         <h2>그래도 막히면, 더 깊이 생각하게 해서 "원인 분석만" 맡깁니다</h2>
@@ -1003,15 +950,15 @@ debug-notes.md 와 관련 파일을 읽고
     </section>
 
     <!-- ============= 16. 용어: 경로 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 4 · AI의 말 알아듣기</div>
-        <h2>"경로"는 파일의 주소 — 기준점이 다르면 같은 주소도 엉뚱한 곳을 가리킵니다</h2>
+        <h2>파일을 못 찾으면, 경로의 기준 폴더부터 봅니다</h2>
         <div class="grid-2" style="margin-top:.3rem;">
           <div class="stack" style="gap:.6rem;">
             <div class="path-box autoshow"><span class="pl">절대 경로 · 처음부터 끝까지 전체 주소</span><code>C:\Users\kim\work\report\lots.csv</code><code>/Users/kim/work/report/lots.csv</code></div>
             <div class="path-box autoshow"><span class="pl">상대 경로 · 지금 있는 폴더 기준</span><code>data/lots.csv</code></div>
-            <p class="autoshow small" style="margin:0;">상대 경로는 <strong class="accent4">어디서 실행했느냐</strong>에 따라 가리키는 곳이 바뀝니다. "파일이 없다"는 에러의 단골 원인입니다.</p>
+            <p class="autoshow small" style="margin:0;">경로는 파일의 주소입니다. 상대 경로는 <strong class="accent4">기준 폴더</strong>가 바뀌면 다른 곳을 가리킵니다. "파일이 없다"는 에러의 단골 원인입니다.</p>
           </div>
           <div class="stack" style="gap:.6rem;">
             <div class="path-box bad autoshow"><span class="pl">피할 폴더 이름 · 한글 · 공백</span><code>C:\Users\김철수\내 문서\2026 보고\</code></div>
@@ -1021,7 +968,7 @@ debug-notes.md 와 관련 파일을 읽고
         </div>
         <div class="quote autoshow">Windows는 <span class="mono">\</span>, Mac은 <span class="mono">/</span> 로 폴더를 나눕니다. 다른 PC에서 받은 코드가 "파일이 없다"고 하면 이것부터 의심합니다.</div>
         <aside class="notes">
-          AI가 가장 자주 쓰는 용어가 경로다. 절대 경로는 집 주소 전체, 상대 경로는 "여기서 두 블록 옆" 같은 설명.
+          CH 4는 AI의 말을 알아듣기 위한 최소한의 용어다. 경로부터 본다. 절대 경로는 집 주소 전체, 상대 경로는 "여기서 두 블록 옆" 같은 설명.
           상대 경로는 실행 위치에 따라 의미가 바뀐다. 터미널을 다른 폴더에서 열고 실행하면 같은 코드가 파일을 못 찾는다.
           사내 PC는 사용자 폴더 이름이 한글이거나 "내 문서"처럼 공백이 있는 경우가 많다 — 작업 폴더를 C:\work 아래에 따로 만들라고 권한다.
         </aside>
@@ -1029,10 +976,10 @@ debug-notes.md 와 관련 파일을 읽고
     </section>
 
     <!-- ============= 17. 용어 넷 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 4 · AI의 말 알아듣기</div>
-        <h2>이 네 단어만 알면 에러 메시지의 절반이 읽힙니다</h2>
+        <h2>이 네 단어를 알면 에러 메시지가 덜 어렵습니다</h2>
         <div class="term-grid" style="margin-top:.3rem;">
           <div class="term autoshow">
             <div class="tt">📦 패키지 · 모듈 <span class="mono">module</span></div>
@@ -1050,19 +997,19 @@ debug-notes.md 와 관련 파일을 읽고
           <div class="term autoshow">
             <div class="tt">🔤 인코딩 <span class="mono">encoding</span></div>
             <p>글자를 숫자로 저장하는 규칙. 한글 Windows 엑셀의 CSV는 흔히 <span class="mono">CP949</span>, 요즘 도구의 기본은 <span class="mono">UTF-8</span>.</p>
-            <p>규칙이 다르게 읽으면 <span class="mono accent3">�� · ÇÑ±Û</span> 처럼 깨집니다.</p>
+            <p>저장할 때와 다른 규칙으로 읽으면 <span class="mono accent3">�� · ÇÑ±Û</span> 처럼 깨집니다.</p>
           </div>
         </div>
         <aside class="notes">
           용어를 외우자는 게 아니라, AI가 "포트가 사용 중이에요"라고 할 때 무슨 뜻인지 감을 잡자는 것.
           localhost가 특히 많이 헷갈린다: AI가 "http://localhost:8000 에서 확인하세요"라고 해서 열었는데 다음 날 안 열린다 → 서버를 띄운 터미널을 닫았기 때문.
-          팀원에게 localhost 주소를 보내도 열리지 않는다. 공유는 github 덱의 GitHub Pages 배포로.
+          팀원에게 localhost 주소를 보내도 열리지 않는다. 공유는 github 덱의 GitHub Pages 배포로. 업무 자료는 사내 GitHub에만 올리고, 공개 범위를 먼저 확인한다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 18. 에러 처방 ① ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip warn">CH 5 · 사내 단골 에러 처방 ①</div>
         <h2>데이터·환경 에러 넷 — 이름이 보이면 이렇게 부탁합니다</h2>
@@ -1102,7 +1049,7 @@ debug-notes.md 와 관련 파일을 읽고
     </section>
 
     <!-- ============= 19. 에러 처방 ② ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip warn">CH 5 · 사내 단골 에러 처방 ②</div>
         <h2>회사 망·권한·DRM 에러 — 우회하지 말고 정해진 길로</h2>
@@ -1138,7 +1085,7 @@ debug-notes.md 와 관련 파일을 읽고
     </section>
 
     <!-- ============= 20. 실습 안내 ============= -->
-    <section>
+    <section style="--fit: 1.12">
       <div class="vfill">
         <div class="chip live">🖐 실습 · 15분</div>
         <h2>고장 난 랏 수율 리포트를 루프대로 살려 봅니다</h2>
@@ -1161,12 +1108,12 @@ debug-notes.md 와 관련 파일을 읽고
               <div class="pt">무엇을 배우나</div>
               <ul>
                 <li>버그가 여러 개일 때 한 번에 하나씩 벗겨 내는 순서</li>
-                <li>경로 · 인코딩 · 데이터 형식 — 사내에서 가장 흔한 세 종류</li>
+                <li>고칠 때마다 무엇이 바뀌고 무엇이 남았는지 확인하는 습관</li>
               </ul>
             </div>
             <div class="prompt-card good autoshow" style="margin-top:.7rem;">
               <div class="pc-label">💬 첫 문장</div>
-              <pre class="code">lot_report.html 에서 lots.csv 를 고르면 표가 안 나와. 콘솔 에러는 이거야: (붙여넣기). 아직 고치지 말고, 두 파일을 읽고 원인 후보 3개와 확인 방법부터 알려 줘.</pre>
+              <pre class="code">lot_report.html 에서 lots.csv 를 고르면 표가 안 나와. 콘솔 에러는 이거야: (붙여넣기). 아직 고치지 말고, 이 폴더의 파일을 읽고 원인 후보 3개와 확인 방법부터 알려 줘.</pre>
             </div>
           </div>
         </div>
@@ -1176,13 +1123,14 @@ debug-notes.md 와 관련 파일을 읽고
           (1) 경로 — HTML이 lib/csv.js 를 부르지만 파일은 같은 폴더에 있다. 증상: 파일을 골라도 아무 반응 없음, 콘솔에 ERR_FILE_NOT_FOUND와 "parseCSV is not defined".
           (2) 인코딩 — lots.csv 는 엑셀식 CP949인데 UTF-8로 읽는다. 증상: 공정·담당·비고의 한글이 � 로 깨진다(숫자는 영향 없음).
           (3) 데이터 형식 — 1,000 이상인 칩 수가 "1,120"처럼 따옴표+쉼표로 저장돼 있는데, 쉼표로만 잘라서 칸이 밀린다. 증상: 3·7·10번 랏만 NaN, 전체 수율 NaN%, 저수율 2개로 적게 나옴.
-          버그가 겹쳐 있어서 하나를 고치면 다음 증상이 드러난다 — "증상이 바뀌면 다시 ①"을 체감하는 구조.
+          (1)이 나머지를 가리고 있다. (1)을 고치면 (2)와 (3)의 증상이 함께 나타난다. 이때 둘을 한꺼번에 고치게 하지 말고 하나만 고르게 한다.
+          풀이는 두 장 뒤 해설에 있다. 실습이 끝나기 전에는 넘기지 않는다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 21. 실습 완료 기준 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip live">🖐 실습 · 완료 기준과 막힐 때</div>
         <h2>눈으로 이 네 가지가 보이면 끝입니다</h2>
@@ -1207,18 +1155,41 @@ debug-notes.md 와 관련 파일을 읽고
             </ul>
           </div>
         </div>
-        <div class="quote autoshow">완료 숫자를 AI에게 미리 알려 주지 마세요. "92.8%가 나오게 해 줘"는 답을 맞추는 코드를 부를 수 있습니다.</div>
+        <div class="quote autoshow">완료 숫자를 AI에게 미리 알려 주지 마세요. "92.8%가 나오게 해 줘"는 숫자만 맞춘 코드를 부를 수 있습니다 → <a href="../verification/#/fake-green">검증 덱</a></div>
         <aside class="notes">
           정답 값(92.8%, 저수율 3개)은 사람이 확인하는 기준이다. AI에게 목표 숫자를 주면 값을 억지로 맞추는 수정을 할 수 있다 — verification 덱의 보상 해킹 이야기와 같은 맥락.
           막힘 대처 네 줄은 각각 이 덱의 도구와 짝이다: 원문 전달, 정보 보태기, 입력 줄이기(행 비교), 새 세션 리셋.
           시간이 남으면 보너스: debug-notes.md 정리 → 다음에 같은 류의 문제가 나면 이 파일을 먼저 읽히면 된다.
-          해설: (1) 스크립트 경로를 csv.js 로, (2) readAsText(file, 'EUC-KR') 등 인코딩 지정, (3) 따옴표 안 쉼표를 처리하는 CSV 파싱 + 숫자 속 쉼표 제거.
+          네 가지를 다 확인한 사람에게 손을 들게 하고, 대부분 끝나면 다음 장의 해설로 넘어간다.
         </aside>
       </div>
     </section>
 
-    <!-- ============= 22. 복붙용 디버깅 프롬프트 ============= -->
-    <section>
+    <!-- ============= 22. 실습 해설 ============= -->
+    <section id="lab-answer" style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip live">🖐 실습 · 해설 — 해 본 뒤에 보세요</div>
+        <h2>버그가 셋이면, 루프도 세 바퀴 돕니다</h2>
+        <table class="dtable autoshow" style="margin-top:.3rem;">
+          <thead><tr><th>바퀴</th><th>보인 증상</th><th>원인</th><th>고친 뒤 다시 확인하면</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>파일을 골라도 반응이 없다. 콘솔에 <span class="mono">parseCSV is not defined</span></td><td><strong class="accent4">경로</strong> — 같은 폴더의 csv.js를 lib/csv.js에서 찾는다</td><td>12행이 나온다. 이제 깨진 한글과 NaN이 <strong class="accent3">함께</strong> 보인다</td></tr>
+            <tr><td>2</td><td>공정·담당·비고의 한글이 깨진다</td><td><strong class="accent4">인코딩</strong> — CP949 파일을 UTF-8로 읽는다</td><td>한글이 정상이다. NaN은 그대로다</td></tr>
+            <tr><td>3</td><td>03·07·10번 랏의 수율이 NaN이고, 저수율 랏이 2개로 나온다</td><td><strong class="accent4">데이터 형식</strong> — "1,120" 안의 쉼표에서도 칸을 나눈다</td><td class="accent2">전체 수율 92.8%, 저수율 랏 3개</td></tr>
+          </tbody>
+        </table>
+        <div class="quote autoshow">한 번 고쳤는데 다른 증상이 보인다고 실패한 것은 아닙니다. 가려져 있던 버그가 드러났을 수 있습니다.</div>
+        <aside class="notes">
+          한 줄씩 "보인 증상 → 원인 → 고친 뒤"로 읽는다. 1바퀴를 고친 뒤 증상이 두 개 나왔을 때 무엇부터 골랐는지 물어본다. 2와 3은 순서를 바꿔도 된다.
+          바로 되돌릴지 판단하는 법: 원래 증상이 사라졌으면 그 수정은 남기고 다시 ①로 간다. 원래 증상이 그대로면 되돌린다.
+          고친 방법의 예: (1) 스크립트 경로를 csv.js 로, (2) readAsText(file, 'EUC-KR') 로 인코딩 지정, (3) 따옴표 안의 쉼표를 처리해 CSV를 읽고 숫자 속 쉼표도 제거.
+          다음 장은 오늘 쓴 문장을 복사해 쓰는 모음이다.
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============= 23. 복붙용 디버깅 프롬프트 ============= -->
+    <section style="--fit: 1.06">
       <div class="vfill">
         <div class="chip">복붙용 · 디버깅 프롬프트</div>
         <h2>막힐 때 그대로 붙여 넣는 일곱 문장</h2>
@@ -1238,10 +1209,10 @@ debug-notes.md 와 관련 파일을 읽고
       </div>
     </section>
 
-    <!-- ============= 23. 📸 이 장표만 ============= -->
-    <section>
+    <!-- ============= 24. 📸 이 장만 (정리) ============= -->
+    <section style="--fit: 1.3">
       <div class="vfill">
-        <div class="chip">📸 이 장표만 찍어 가세요</div>
+        <div class="chip">📸 이 장만 찍어 가세요</div>
         <h2>같은 에러가 두 번 나면 — 이 순서로</h2>
         <div class="grid-2" style="margin-top:.3rem; grid-template-columns: 1.15fr 1fr;">
           <ul class="checklist">
@@ -1264,32 +1235,18 @@ debug-notes.md 와 관련 파일을 읽고
           </div>
         </div>
         <aside class="notes">
-          한 장 요약. 왼쪽은 디버깅 루프와 판 바꾸기, 오른쪽은 에러 속 단어 사전. 모니터 옆에 붙여 두라고 권한다.
-        </aside>
-      </div>
-    </section>
-
-    <!-- ============= 24. 세 문장 ============= -->
-    <section>
-      <div class="vfill center">
-        <div class="chip">정리 · 기억할 것</div>
-        <h2>세 문장만 가져가세요</h2>
-        <div style="display:flex; flex-direction:column; gap:.8rem; max-width:1000px; margin:.4rem auto 0;">
-          <div class="card autoshow" style="text-align:left;"><h3>1. AI는 본 만큼만 고칩니다</h3><p>"고쳐 줘" 전에 재현 문장과 에러 원문, 기대 vs 실제를 넘기세요.</p></div>
-          <div class="card autoshow" style="text-align:left;"><h3>2. 고치기 전에 원인부터</h3><p>후보 3개와 확인 방법을 받고, 한 번에 하나만 고치고, 같은 절차로 다시 확인합니다.</p></div>
-          <div class="card autoshow" style="text-align:left;"><h3>3. 세 번 헛돌면 판을 바꿉니다</h3><p>로그로 보고, 입력을 줄이고, 되돌리고, 새 세션을 열고, 더 센 눈에게 분석을 맡깁니다.</p></div>
-        </div>
-        <aside class="notes">
-          세 문장 복습. (1) 정보 (2) 순서 (3) 판 바꾸기. 처음의 "헛도는 이유 셋"과 짝이 맞는다는 것을 짚어 준다.
+          오늘의 정리 장. 왼쪽은 디버깅 루프와 판 바꾸기, 오른쪽은 에러 속 단어 사전이다. 사진 찍을 시간을 준다.
+          처음에 본 "헛도는 이유 셋"과 짝지어 마무리한다: 정보 부족 → 첫째·둘째 줄, 추측 수정 누적 → 셋째·넷째 줄, 대화 오염 → 다섯째 줄의 새 세션.
+          세 문장으로 닫는다: AI는 본 만큼만 고친다. 고치기 전에 원인부터 본다. 세 번 헛돌면 판을 바꾼다.
         </aside>
       </div>
     </section>
 
     <!-- ============= 25. 다음 단계 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">다음 단계</div>
-        <h2>고친 다음은 — 증거를 받고, 대화를 관리하고, 세이브 포인트를 남깁니다</h2>
+        <h2>고쳤다면 증거를 받고, 세이브 포인트를 남깁니다</h2>
         <div class="link-grid" style="margin-top:.3rem;">
           <a class="link-card autoshow" href="../verification/"><b>검증과 테스트 →</b><span>"고쳤습니다" 대신 증거를 받는 법</span></a>
           <a class="link-card autoshow" href="../context/"><b>컨텍스트 →</b><span>대화가 오염되는 원리 · /clear 와 /compact</span></a>
@@ -1318,6 +1275,8 @@ debug-notes.md 와 관련 파일을 읽고
 <script src="../vendor/reveal/reveal.js"></script>
 <!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
 <script src="../assets/core.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 <script>
   Reveal.initialize({
@@ -1364,41 +1323,6 @@ debug-notes.md 와 관련 파일을 읽고
         setTimeout(() => { btn.textContent = '복사'; }, 1600);
       });
       card.appendChild(btn);
-    });
-  })();
-
-  // ===== 목차 드롭다운 =====
-  (function () {
-    const sel = document.getElementById('tocSelect');
-    if (!sel) return;
-    const slides = Array.from(document.querySelectorAll('.reveal .slides > section'));
-    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const label = clean(h ? brText(h) : '') || ('페이지 ' + (i + 1));
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + label;
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => {
-      const i = Number(sel.value);
-      if (!Number.isNaN(i)) Reveal.slide(i);
-      sel.blur();
-    });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-
-  // ===== 전체화면 =====
-  (function () {
-    const fsBtn = document.getElementById('fullscreenBtn');
-    if (!fsBtn) return;
-    if (!document.fullscreenEnabled) { document.documentElement.classList.add('no-fullscreen'); return; }
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
     });
   })();
 </script>

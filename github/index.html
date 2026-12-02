@@ -148,105 +148,6 @@
 
     .reveal a { color: #5BFFE0 !important; }
 
-    /* Toolbar — fixed top-right */
-    .dl-toolbar {
-      position: fixed;
-      top: 16px; right: 16px;
-      z-index: 9999;
-      display: flex;
-      gap: 8px;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      text-decoration: none !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      white-space: nowrap;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .dl-btn:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-      background: rgba(124, 92, 255, 0.4);
-      border-color: rgba(91, 255, 224, 0.7);
-    }
-    .dl-btn:focus-visible,
-    .transition-select:focus-visible {
-      opacity: 1;
-      outline: 2px solid #5BFFE0;
-      outline-offset: 2px;
-    }
-    .transition-select {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .transition-select:hover { opacity: 1; transform: translateY(-2px); }
-    .transition-select option { background: #14162C; color: #E1D9FF; }
-    #tocSelect { width: 340px; max-width: 340px; }
-    @media (max-width: 760px) {
-      .dl-toolbar { top: 8px; right: 8px; left: 8px; gap: 6px; justify-content: flex-end; }
-      #tocSelect { flex: 1 1 auto; width: auto; min-width: 0; max-width: 340px; text-overflow: ellipsis; }
-      .dl-toolbar .dl-btn { flex: none; padding: 7px 11px; }
-      .dl-toolbar .dl-btn > span:not([aria-hidden]) {
-        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-      }
-      .dl-toolbar .dl-btn > span[aria-hidden] { font-size: 0.95rem; }
-    }
-    /* 전체화면을 못 쓰는 브라우저(iOS Safari 등)에서는 버튼을 숨긴다 */
-    .no-fullscreen #fullscreenBtn { display: none; }
-
-    .reveal .slide-number {
-      color: #E6D9FF;
-      right: auto;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      background: rgba(20, 22, 44, 0.6);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left,
-    .reveal .controls[data-controls-layout="edges"] .navigate-right {
-      top: auto;
-      bottom: 8px;
-      margin-top: 0;
-    }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 20px; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 20px; }
-    .reveal .controls .controls-arrow { opacity: 0.55; transition: opacity 0.3s ease; }
-    .reveal .controls .controls-arrow:hover { opacity: 1; }
-    .reveal .progress { color: #B5A1FF; }
 
     /* utility */
     .reveal .accent  { color: #B5A1FF !important; }
@@ -503,12 +404,11 @@
     .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
     @media print {
       .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
-      .dl-toolbar { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
       .reveal .fragment { transition: none !important; }
-      .card, .dl-btn, .transition-select, .copy-btn { transition: none !important; }
+      .card, .copy-btn { transition: none !important; }
     }
   </style>
   <!-- Git & GitHub 세미나 전용 컴포넌트 -->
@@ -684,6 +584,9 @@
     .gh-table th { font-family: 'JetBrains Mono', monospace; font-size: .9rem; letter-spacing: .05em; color: #B5A1FF !important; }
   </style>
   <link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 
@@ -701,16 +604,6 @@ window.SEMINAR_CONFIG = {
   PAGES_HOST:   'pages.company.net',   // 사내 GitHub Pages 호스트 (모르면 GHE 도메인 앞에 pages. 를 붙인 값이 흔한 기본값)
 };
 </script>
-
-<div class="dl-toolbar">
-  <select id="tocSelect" class="transition-select" aria-label="목차 — 슬라이드로 바로 이동" title="목차 — 슬라이드로 바로 이동"></select>
-  <a class="dl-btn" href="../#board" title="시리즈 홈: 막혔을 때 펼쳐 보는 처방전">
-    <span aria-hidden="true">↖</span><span>시리즈 홈</span>
-  </a>
-  <button id="fullscreenBtn" class="dl-btn" title="전체화면 전환 (F)">
-    <span aria-hidden="true">⛶</span><span>FULL</span>
-  </button>
-</div>
 
 <div class="reveal">
   <div class="slides">
@@ -738,7 +631,7 @@ window.SEMINAR_CONFIG = {
               <pre class="code">지금까지 작업한 것 커밋하고,
 사내 깃헙에 올려줘.</pre>
             </div>
-            <p class="center tiny muted" style="margin-top:.7rem;">실습 세 개를 끝내면 내 앱이 사내 URL로 열립니다.</p>
+            <p class="center tiny muted" style="margin-top:.7rem;">준비(실습 0) 뒤 실습 1·2·6을 끝내면 내 앱이 사내 URL로 열립니다.</p>
           </div>
         </div>
       </div>
@@ -777,7 +670,7 @@ window.SEMINAR_CONFIG = {
     </section>
 
     <!-- ============= 오늘의 순서 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">오늘의 순서 · 이론 30% + 실습 70%</div>
         <h2>90분 뒤, 내 앱이 사내 URL로 열립니다</h2>
@@ -805,7 +698,7 @@ window.SEMINAR_CONFIG = {
     </section>
 
     <!-- ============= CH1 왜 버전 관리인가 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 1 · GIT, 딱 필요한 만큼</div>
         <h2>파일명에 "_최종"을 붙이는 대신, Git이 이력을 남깁니다</h2>
@@ -833,7 +726,7 @@ window.SEMINAR_CONFIG = {
     </section>
 
     <!-- ============= CH1 세이브 포인트 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 1 · GIT, 딱 필요한 만큼</div>
         <h2>AI가 빨리 고칠수록 <span class="grad">세이브 포인트</span>는 촘촘해야 합니다</h2>
@@ -852,17 +745,43 @@ window.SEMINAR_CONFIG = {
           </div>
         </div>
         <div class="quote" style="margin-top:1.2rem;">
-          AI는 한 번에 파일 여러 개를 고칩니다. 잘 되던 상태를 잃기도 그만큼 쉽습니다 — <strong class="accent2">"기능 하나 = 커밋 하나"</strong>.
+          AI는 한 번에 파일 여러 개를 고칩니다. 잘 되던 상태를 잃기도 그만큼 쉽습니다.<br/><strong class="accent2">"기능 하나 = 커밋 하나"</strong>로 저장합니다.
         </div>
       </div>
       <aside class="notes">
         바이브 코딩에서 특히 중요한 이유: 사람이 손으로 짤 때보다 한 번의 변경이 크고 빠르다. 잘 되는 상태를 잃어버리기도 쉽다.
         권장 리듬은 "기능 하나 = 커밋 하나". 하루 끝에 한 번 몰아서 하는 게 아니다.
+        "AI에게 고쳐 달라고 했다가 더 망가진 적 있나요?" 하고 묻고, 그 기록이 어디에 남는지로 다음 장에 넘어간다.
+      </aside>
+    </section>
+
+    <!-- ============= CH1 Git vs GitHub ============= -->
+    <section style="--fit: 1.3">
+      <div class="vfill">
+        <div class="chip">CH 1 · GIT, 딱 필요한 만큼</div>
+        <h2>Git은 내 컴퓨터의 기록, GitHub는 그 기록을 올려 두는 곳</h2>
+        <div class="grid-2" style="margin-top:.4rem; align-items:stretch;">
+          <div class="card">
+            <h3>📷 Git — 프로그램</h3>
+            <p>내 폴더의 커밋을 만들고, 되돌리고, 브랜치를 나눕니다.</p>
+            <p class="tiny muted">인터넷이 없어도 동작합니다.</p>
+          </div>
+          <div class="card">
+            <h3>☁️ GitHub — 웹 서비스</h3>
+            <p>저장소를 보관·공유하고, 동료와 리뷰(PR)하고, 웹사이트(Pages)로 내보냅니다.</p>
+            <p class="tiny muted">사진(Git)과 사진 앨범 서비스(GitHub)의 관계.</p>
+          </div>
+        </div>
+        <p class="small" style="margin-top:1.1rem;">GitLab·Bitbucket도 같은 역할의 서비스입니다. 오늘은 회사가 쓰는 <strong class="accent2">GitHub</strong> 기준으로 설명합니다.</p>
+      </div>
+      <aside class="notes">
+        둘을 같은 것으로 아는 사람이 많다. "지금 인터넷이 끊기면 커밋은 될까요, 푸시는 될까요?" 하고 묻는다(커밋은 되고 푸시는 안 된다).
+        이 구분을 알면 다음 장의 푸시·풀이 바로 이해된다.
       </aside>
     </section>
 
     <!-- ============= CH1 개념 6개 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 1 · GIT, 딱 필요한 만큼</div>
         <h2>단어 <span class="accent">6개</span>면 오늘 내용이 다 읽힙니다</h2>
@@ -881,35 +800,12 @@ window.SEMINAR_CONFIG = {
       <aside class="notes">
         각 단어는 비유 한 줄로만. 깊이 들어가지 않는다 — 실습에서 몸으로 익힌다.
         이 장은 설명하며 하나씩 짚는다. 나머지 용어는 "에이전트가 아는 단어"라고 안심시킨다.
-      </aside>
-    </section>
-
-    <!-- ============= CH1 Git vs GitHub ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="chip">CH 1 · GIT, 딱 필요한 만큼</div>
-        <h2>Git은 내 컴퓨터의 기록, GitHub는 그 기록을 올려 두는 곳</h2>
-        <div class="grid-2" style="margin-top:.4rem;">
-          <div class="card">
-            <h3>📷 Git — 프로그램</h3>
-            <p>내 폴더의 커밋을 만들고, 되돌리고, 브랜치를 나눕니다.</p>
-            <p class="tiny muted">인터넷이 없어도 동작합니다.</p>
-          </div>
-          <div class="card">
-            <h3>☁️ GitHub — 웹 서비스</h3>
-            <p>저장소를 보관·공유하고, 동료와 리뷰(PR)하고, 웹사이트(Pages)로 내보냅니다.</p>
-            <p class="tiny muted">사진(Git)과 사진 앨범 서비스(GitHub)의 관계.</p>
-          </div>
-        </div>
-        <p class="small" style="margin-top:1.1rem;">GitLab·Bitbucket도 같은 역할의 서비스입니다. 오늘은 회사가 쓰는 <strong class="accent2">GitHub</strong> 기준으로 설명합니다.</p>
-      </div>
-      <aside class="notes">
-        흔한 혼동 정리. 다음 장 예고: "그런데 우리에겐 GitHub가 두 개 있습니다."
+        다음 장 예고: "그런데 우리에겐 GitHub가 두 개 있습니다."
       </aside>
     </section>
 
     <!-- ============= CH2 두 개의 GitHub ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 2 · 사내 GITHUB</div>
         <h2>GitHub는 두 개 — 업무 코드는 <span class="grad">사내 GitHub</span>에만</h2>
@@ -940,14 +836,15 @@ window.SEMINAR_CONFIG = {
     </section>
 
     <!-- ============= CH2 어디에 올리지 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 2 · 사내 GITHUB</div>
         <h2>어디에 올릴지는 <span class="accent2">질문 하나</span>로 정합니다</h2>
-        <div class="ladder" style="margin-top:.4rem;">
-          <div class="rung"><span class="no">Q1</span>회사 코드·데이터·문서가 <strong>조금이라도</strong> 들어 있다<span class="w">→ 🏢 사내 GitHub</span></div>
-          <div class="rung"><span class="no">Q2</span>회사 정보가 전혀 없는 개인 공부·취미<span class="w">→ 🌍 github.com (개인 계정)</span></div>
-          <div class="rung"><span class="no">Q3</span>애매하다, 잘 모르겠다<span class="w">→ 🏢 사내 GitHub</span></div>
+        <div class="quote" style="margin-top:.2rem;">"회사의 코드·데이터·문서가 <strong class="accent2">조금이라도</strong> 들어 있나?"</div>
+        <div class="ladder" style="margin-top:.9rem;">
+          <div class="rung"><span class="no">1</span>예<span class="w">→ 🏢 사내 GitHub</span></div>
+          <div class="rung"><span class="no">2</span>잘 모르겠다<span class="w">→ 🏢 사내 GitHub</span></div>
+          <div class="rung"><span class="no">3</span>아니오 — 전혀 없는 개인 공부·취미<span class="w">→ 🌍 github.com (개인 계정)</span></div>
         </div>
         <div class="grid-2" style="margin-top:1rem;">
           <div class="card">
@@ -961,13 +858,13 @@ window.SEMINAR_CONFIG = {
         </div>
       </div>
       <aside class="notes">
-        판단 기준을 질문 하나로 줄였다 — "회사 것이 조금이라도 섞였나?" 섞였거나 애매하면 사내.
+        질문을 소리 내어 읽고, 각자 최근에 만든 것 하나로 답하게 한다. 섞였거나 애매하면 사내.
         외부 공개 절차·오픈소스 기여 절차 같은 세부 규정은 사내 문서 링크로 안내한다.
       </aside>
     </section>
 
     <!-- ============= CH2 조작법 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 2 · 사내 GITHUB</div>
         <h2>실습 장은 모두 같은 모양 — <span class="grad">말로 시키고, 눈으로 확인</span></h2>
@@ -1040,7 +937,7 @@ git config --global user.email "hong@company.com"</pre>
     </section>
 
     <!-- ============= 실습 1 첫 커밋 ============= -->
-    <section>
+    <section style="--fit: 1.08">
       <div class="vfill">
         <div class="chip live">🖐 실습 1 · 첫 세이브 포인트 (5분)</div>
         <h2>내 폴더를 저장소로 만들고 첫 커밋을 남깁니다</h2>
@@ -1130,7 +1027,7 @@ git push -u origin main</pre>
     </section>
 
     <!-- ============= 실습 3 일상 루프 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip live">🖐 실습 3 · 매일의 리듬 (5분)</div>
         <h2>고치고 → 확인하고 → <span class="grad">커밋·푸시</span>, 이 네 박자를 반복합니다</h2>
@@ -1193,6 +1090,10 @@ git revert HEAD     <span class="cm"># 마지막 커밋을 취소하는 커밋</
               </ul>
             </div>
             <div class="stuck-box">
+              <p class="bx-t">⚠️ 되돌리기 전에</p>
+              <p>커밋하지 않은 변경은 버리면 git으로 되살릴 수 없습니다. 남길 것이 있으면 <strong>먼저 커밋</strong>합니다.</p>
+            </div>
+            <div class="stuck-box">
               <p class="bx-t">🧯 되돌려도 같은 에러가 반복되면</p>
               <p>되돌리기는 응급처치입니다. 원인을 찾는 법은 → <a href="../debugging/">고칠수록 꼬일 때 — AI와 함께 디버깅하기</a></p>
             </div>
@@ -1248,7 +1149,7 @@ git revert HEAD     <span class="cm"># 마지막 커밋을 취소하는 커밋</
     </section>
 
     <!-- ============= CH2 상황별 처방전 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 2 · 사내 GITHUB</div>
         <h2>막히면 상황을 그대로 말하세요 — 용어는 몰라도 됩니다</h2>
@@ -1270,7 +1171,7 @@ git revert HEAD     <span class="cm"># 마지막 커밋을 취소하는 커밋</
     </section>
 
     <!-- ============= CH3 GitHub Pages란 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 3 · 내 웹앱 배포</div>
         <h2>GitHub Pages — 저장소가 곧 <span class="grad">웹사이트</span>가 됩니다</h2>
@@ -1303,7 +1204,7 @@ git revert HEAD     <span class="cm"># 마지막 커밋을 취소하는 커밋</
     </section>
 
     <!-- ============= CH3 branch 방식 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">CH 3 · 내 웹앱 배포</div>
         <h2>배포 방식은 두 가지 — 오늘은 설정이 없는 <span class="accent2">branch 방식</span></h2>
@@ -1328,7 +1229,7 @@ git revert HEAD     <span class="cm"># 마지막 커밋을 취소하는 커밋</
     </section>
 
     <!-- ============= 실습 6 첫 배포 ============= -->
-    <section>
+    <section style="--fit: 1.1">
       <div class="vfill">
         <div class="chip live">🖐 실습 6 · 첫 배포 (10분)</div>
         <h2>Pages에서 main을 고르면, 1~2분 뒤 URL이 생깁니다</h2>
@@ -1374,7 +1275,7 @@ git revert HEAD     <span class="cm"># 마지막 커밋을 취소하는 커밋</
     </section>
 
     <!-- ============= CH3 배포 문제 해결 ============= -->
-    <section>
+    <section style="--fit: 1.16">
       <div class="vfill">
         <div class="chip">CH 3 · 내 웹앱 배포</div>
         <h2>배포 화면이 이상하면, 원인은 대개 이 여섯 중 하나입니다</h2>
@@ -1400,7 +1301,7 @@ git revert HEAD     <span class="cm"># 마지막 커밋을 취소하는 커밋</
     </section>
 
     <!-- ============= 실습 7 SPA 배포 ============= -->
-    <section data-depth="extra">
+    <section data-depth="extra" style="--fit: 1.08">
       <div class="vfill">
         <div class="chip live">🖐 실습 7 · 빌드가 필요한 앱(React·Vite) 배포 (10분)</div>
         <h2>React·Vite 앱은 소스가 아니라 <span class="accent">빌드 결과물</span>을 올립니다</h2>
@@ -1443,7 +1344,7 @@ npx gh-pages -d dist   <span class="cm"># Pages 설정: gh-pages · /(root)</spa
     </section>
 
     <!-- ============= 보안 약속 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip warn">⚠️ 시리즈 공통 · 보안 약속</div>
         <h2>보안 약속 3가지 — 모든 덱에서 같습니다</h2>
@@ -1465,16 +1366,16 @@ npx gh-pages -d dist   <span class="cm"># Pages 설정: gh-pages · /(root)</spa
     </section>
 
     <!-- ============= 치트시트 ============= -->
-    <section>
+    <section style="--fit: 1.18">
       <div class="vfill">
-        <div class="chip">부록 · 프롬프트 치트시트</div>
-        <h2>오늘 쓴 문장 14개 — 이 장만 찍어 가세요 📸</h2>
+        <div class="chip">정리 · 프롬프트 치트시트</div>
+        <h2>자주 쓰는 문장 14개 — 이 장만 찍어 가세요</h2>
         <div class="cheat-grid" style="margin-top:.4rem;">
           <div class="cheat"><span class="ct">시작</span><span class="cp">이 폴더를 git 저장소로 만들고 "첫 버전"으로 커밋해줘</span></div>
           <div class="cheat"><span class="ct">연결+업로드</span><span class="cp">이 주소를 원격으로 연결하고 푸시해줘: https://<span class="cfg cfg-ghe">github.company.net</span>/…</span></div>
           <div class="cheat"><span class="ct">일상 저장</span><span class="cp">변경사항 보기 좋게 커밋하고 푸시해줘</span></div>
           <div class="cheat"><span class="ct">상태 확인</span><span class="cp">커밋 안 된 변경이 뭐가 있는지 요약해줘</span></div>
-          <div class="cheat"><span class="ct">되돌리기</span><span class="cp">마지막 커밋 상태로 되돌려줘 / 커밋 목록 보여줘</span></div>
+          <div class="cheat"><span class="ct">되돌리기</span><span class="cp">커밋 안 한 변경을 버리고 마지막 커밋 상태로 되돌려줘</span></div>
           <div class="cheat"><span class="ct">받아오기</span><span class="cp">원격의 최신 내용을 받아와줘 (pull)</span></div>
           <div class="cheat"><span class="ct">복제</span><span class="cp">이 저장소를 클론해줘: https://<span class="cfg cfg-ghe">github.company.net</span>/…</span></div>
           <div class="cheat"><span class="ct">브랜치</span><span class="cp">feature/○○ 브랜치 만들어서 거기서 작업해줘</span></div>
@@ -1485,15 +1386,16 @@ npx gh-pages -d dist   <span class="cm"># Pages 설정: gh-pages · /(root)</spa
           <div class="cheat"><span class="ct">보안</span><span class="cp">커밋 전에 키·비밀번호가 들어 있는지 검사해줘</span></div>
           <div class="cheat"><span class="ct">배우기</span><span class="cp">방금 네가 한 git 작업을 초보자에게 설명하듯 알려줘</span></div>
         </div>
-        <p class="tiny muted" style="margin-top:.6rem;">같은 표가 저장소의 <span class="mono">github/README.md</span>에도 있습니다 — 복사해서 쓰세요.</p>
+        <p class="tiny muted" style="margin-top:.6rem;">예전 버전으로 이동, 빌드 앱 배포까지 담은 17문장 표는 저장소의 <span class="mono">github/README.md</span>에 있습니다.</p>
       </div>
       <aside class="notes">
-        마지막 "배우기" 프롬프트를 강조 — 시키면서 동시에 배우는 방법. 매번 물으면 자연스럽게 git이 이해된다.
+        여기서 사진 찍을 시간을 준다. 강조할 것은 마지막 "배우기" — 시키면서 배우는 방법이다.
+        "내일 가장 먼저 쓸 문장은 어느 것인가요?" 하고 하나를 고르게 한 뒤 마무리로 넘어간다.
       </aside>
     </section>
 
     <!-- ============= 마무리 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">마무리</div>
         <h2>커밋은 자주, 업무는 사내에, 공유는 URL로</h2>
@@ -1530,6 +1432,8 @@ npx gh-pages -d dist   <span class="cm"># Pages 설정: gh-pages · /(root)</spa
 <script src="../vendor/reveal/reveal.js"></script>
 <!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
 <script src="../assets/core.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 <script>
   Reveal.initialize({
@@ -1598,42 +1502,6 @@ npx gh-pages -d dist   <span class="cm"># Pages 설정: gh-pages · /(root)</spa
         setTimeout(() => { btn.textContent = '복사'; }, 1600);
       });
       card.appendChild(btn);
-    });
-  })();
-
-  // ===== 목차 드롭다운 =====
-  (function () {
-    const sel = document.getElementById('tocSelect');
-    if (!sel) return;
-    const slides = Array.from(document.querySelectorAll('.reveal .slides > section'));
-    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-    // <br/>는 textContent 에서 사라져 단어가 붙는다 — 공백으로 바꿔 읽는다
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const label = clean(h ? brText(h) : '') || ('페이지 ' + (i + 1));
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + label;
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => {
-      const i = Number(sel.value);
-      if (!Number.isNaN(i)) Reveal.slide(i);
-      sel.blur(); // 방향키가 다시 슬라이드 내비게이션으로 가도록
-    });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-
-  // ===== 전체화면 =====
-  (function () {
-    const fsBtn = document.getElementById('fullscreenBtn');
-    if (!fsBtn) return;
-    if (!document.fullscreenEnabled) { document.documentElement.classList.add('no-fullscreen'); return; }
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
     });
   })();
 </script>

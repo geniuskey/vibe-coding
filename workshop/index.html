@@ -96,7 +96,7 @@ html, body { background: var(--bg); }
 }
 .reveal .slides section {
   text-align: left;
-  padding: 26px 34px;
+  padding: 40px 34px 20px;  /* 위쪽은 우측 상단 툴바와 실습 시간 칩이 겹치지 않을 만큼 */
   box-sizing: border-box;
   height: 100%;
 }
@@ -335,6 +335,14 @@ section.part-cover { position: relative; overflow: hidden; }
 .panel.check li::before { content: '✔'; position: absolute; left: 0; color: var(--teal); font-weight: 800; }
 .panel.hint li::before { content: '💡'; position: absolute; left: 0; font-size: 15px; top: 3px; }
 .panel.bonus li::before { content: '🚀'; position: absolute; left: 0; font-size: 15px; top: 3px; }
+
+/* 사다리 장의 STEP 통과 신호 — 체크 대신 STEP 번호 */
+.panel.check ul.step-pass { counter-reset: st; }
+.panel.check ul.step-pass li { counter-increment: st; font-size: 17px; }
+.panel.check ul.step-pass li::before { content: counter(st); }
+
+/* 레시피·심화 장에서 표로 돌아가는 칩 */
+.lab-head a.back { font-size: 15px; padding: 4px 12px; text-decoration: none; }
 
 /* 아젠다 타임라인 */
 table.agenda { width: 100%; border-collapse: collapse; font-size: 21px; }
@@ -592,9 +600,10 @@ details.spoiler .s-body code { font-size: 0.9em; }
 
 /* 체크포인트 / 리듬 전환 슬라이드 */
 section.interlude { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+.reveal .slides section.interlude { text-align: center; padding-top: 130px; }
 .interlude h2 { font-size: 56px; text-align: center; }
 .interlude .il-emoji { font-size: 76px; display: block; margin-bottom: 6px; }
-.interlude .il-sub { font-size: 24px; color: var(--muted); max-width: 860px; margin: 0 auto 20px; }
+.reveal .interlude .il-sub { font-size: 24px; color: var(--muted); max-width: 860px; margin: 0 auto 20px; }
 .interlude .il-steps { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 .interlude .il-step {
   background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
@@ -610,6 +619,9 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
 .reveal .slides section { overflow: hidden; }
 
   </style>
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 
@@ -680,7 +692,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
       </ul>
     </div>
   </div>
-  <aside class="notes">첫 5분 안에 오늘의 코스를 선언한다. "오늘은 3시간 표준입니다. 뒤의 레시피 11개는 가져가시라고 남겨 뒀습니다"라고 말하면 '진도를 다 못 뺐다' 대신 '더 받아 간다'로 남는다. 풀데이라면 두 장 뒤 8시간 타임테이블을 먼저 띄운다.</aside>
+  <aside class="notes">첫 5분 안에 오늘의 코스를 선언한다. "오늘은 3시간 표준입니다. 뒤의 레시피 11개는 가져가시라고 남겨 뒀습니다"라고 말하면 '진도를 다 못 뺐다' 대신 '더 받아 간다'로 남는다. 풀데이라면 세 장 뒤 8시간 타임테이블을 먼저 띄운다.</aside>
 </section>
 
 <section>
@@ -714,23 +726,23 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
 </section>
 
 <section>
-  <span class="kicker">TODAY · 3시간 표준</span>
-  <h2>3시간 표준 — 복붙으로 시작해 내 도구로 끝납니다</h2>
+  <span class="kicker">TODAY · 3시간 표준 · 90분 스프린트</span>
+  <h2>3시간도 90분도 — 복붙으로 시작해 내 도구로 끝납니다</h2>
   <table class="agenda" style="font-size:19.5px;">
-    <tr><th>시각</th><th>형식</th><th>무엇을</th><th>남는 것</th></tr>
-    <tr><td class="t">0:00</td><td>—</td><td class="part">코스 · 규칙 · 보안 약속 · 워밍업</td><td class="muted">첫 응답</td></tr>
-    <tr><td class="t">0:15</td><td><span class="lab-type sprint">SPRINT</span></td><td class="part">단위 변환기 <span class="muted small">— 복붙</span></td><td class="muted">내 첫 HTML 도구</td></tr>
-    <tr><td class="t">0:30</td><td><span class="lab-type sprint">SPRINT</span></td><td class="part">회의 메모 → 회의록 <span class="muted small">— 복붙</span></td><td class="muted">액션 아이템 표</td></tr>
-    <tr><td class="t">0:45</td><td><span class="lab-type rescue">RESCUE</span></td><td class="part">고장 난 수율 차트 살리기</td><td class="muted">복구 3단계 경험</td></tr>
-    <tr><td class="t">1:05</td><td><span class="lab-type blank">BLANK</span></td><td class="part">측정 CSV 리포트 — <strong>프롬프트 직접</strong></td><td class="muted">내가 쓴 첫 프롬프트</td></tr>
-    <tr class="break"><td class="t">1:25</td><td>☕</td><td class="part">휴식</td><td class="muted">—</td></tr>
-    <tr><td class="t">1:40</td><td><span class="lab-type duel">BOSS</span></td><td class="part">웨이퍼 맵 보스전 — 자동 채점</td><td class="muted">내 점수</td></tr>
-    <tr><td class="t">2:05</td><td><span class="lab-type solo">SELF-CHECK</span></td><td class="part">SPC 관리도 + AI에게 검산시키기</td><td class="muted">검산표</td></tr>
-    <tr><td class="t">2:30</td><td><span class="lab-type mytool">MY TOOL</span></td><td class="part"><strong>내 업무 도구</strong> — 유형 고르기 → 3단계 사다리</td><td class="muted">내일 쓸 도구</td></tr>
-    <tr><td class="t">2:55</td><td>—</td><td class="part">프롬프트 굳히기 · 마무리</td><td class="muted">프롬프트 메모</td></tr>
+    <tr><th>🔷 3시간</th><th>⚡ 90분</th><th>형식</th><th>무엇을</th><th>남는 것</th></tr>
+    <tr><td class="t">0:00</td><td class="t">0:00</td><td>—</td><td class="part">코스 · 규칙 · 보안 약속 · 워밍업</td><td class="muted">첫 응답</td></tr>
+    <tr><td class="t">0:15</td><td class="t">0:15</td><td><span class="lab-type sprint">SPRINT</span></td><td class="part">단위 변환기 <span class="muted small">— 복붙</span></td><td class="muted">내 첫 HTML 도구</td></tr>
+    <tr><td class="t">0:30</td><td class="muted">—</td><td><span class="lab-type sprint">SPRINT</span></td><td class="part">회의 메모 → 회의록 <span class="muted small">— 복붙</span></td><td class="muted">액션 아이템 표</td></tr>
+    <tr><td class="t">0:45</td><td class="t">0:30</td><td><span class="lab-type rescue">RESCUE</span></td><td class="part">고장 난 수율 차트 살리기</td><td class="muted">복구 3단계 경험</td></tr>
+    <tr><td class="t">1:05</td><td class="muted">—</td><td><span class="lab-type blank">BLANK</span></td><td class="part">측정 CSV 리포트 — <strong>프롬프트 직접</strong></td><td class="muted">내가 쓴 첫 프롬프트</td></tr>
+    <tr class="break"><td class="t">1:25</td><td class="muted">—</td><td>☕</td><td class="part">휴식</td><td class="muted">—</td></tr>
+    <tr><td class="t">1:40</td><td class="t">0:45</td><td><span class="lab-type duel">BOSS</span></td><td class="part">웨이퍼 맵 보스전 — 자동 채점</td><td class="muted">내 점수</td></tr>
+    <tr><td class="t">2:05</td><td class="muted">—</td><td><span class="lab-type solo">SELF-CHECK</span></td><td class="part">SPC 관리도 + AI에게 검산시키기</td><td class="muted">검산표</td></tr>
+    <tr><td class="t">2:30</td><td class="t">1:05</td><td><span class="lab-type mytool">MY TOOL</span></td><td class="part"><strong>내 업무 도구</strong> — 유형 고르기 → 3단계 사다리</td><td class="muted">내일 쓸 도구</td></tr>
+    <tr><td class="t">2:55</td><td class="t">1:30</td><td>—</td><td class="part">프롬프트 굳히기 · 마무리 <span class="muted small">— 90분은 마무리만</span></td><td class="muted">프롬프트 메모</td></tr>
   </table>
   <p class="tiny muted" style="margin-top:8px;">모든 실습은 <strong>개인 작업</strong>입니다. 막히면 조교를 부르거나 Q&amp;A에 익명으로 남기세요.</p>
-  <aside class="notes">시간표 자체가 형식의 리듬을 보여 준다. 0:40–0:45의 5분은 일부러 비운 버퍼 — 첫 두 실습에서 늦은 사람이 따라잡는 시간이다. 90분 코스는 회의록·빈칸·셀프 검산·굳히기 줄을 빼고, 풀데이는 다음 장대로 파트 사이에 레시피를 2개씩 얹는다.</aside>
+  <aside class="notes">시간표 자체가 형식의 리듬을 보여 준다. 0:40–0:45의 5분은 일부러 비운 버퍼 — 첫 두 실습에서 늦은 사람이 따라잡는 시간이다. 90분 코스는 둘째 열의 시각만 따라간다(— 줄은 건너뛰고, 프롬프트 굳히기는 강사가 마지막 1분에 시연만 한다). 풀데이는 다음 장대로 파트 사이에 레시피를 2개씩 얹는다.</aside>
 </section>
 
 <section id="day-8h">
@@ -740,30 +752,30 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
     <table class="agenda" style="font-size:17px;">
       <tr><th>시각</th><th>오전</th></tr>
       <tr><td class="t">0:00</td><td class="part">오프닝 · 규칙 · LAB 0 워밍업</td></tr>
-      <tr><td class="t">0:15</td><td class="part">PART 1 — S-1 변환기 · S-2 회의록</td></tr>
+      <tr><td class="t">0:15</td><td class="part"><a href="#/part-1">PART 1</a> — S-1 변환기 · S-2 회의록</td></tr>
       <tr><td class="t">0:45</td><td><span class="chip violet" style="font-size:13px;padding:1px 8px;">레시피</span> <a href="#/ap-3">③ 주간보고</a> · <a href="#/ap-8">⑧ 영문 메일</a></td></tr>
       <tr class="break"><td class="t">1:05</td><td>☕ 휴식</td></tr>
-      <tr><td class="t">1:15</td><td class="part">PART 2 — R-1 고장 난 차트 · B-1 측정 CSV</td></tr>
+      <tr><td class="t">1:15</td><td class="part"><a href="#/part-2">PART 2</a> — R-1 고장 난 차트 · B-1 측정 CSV</td></tr>
       <tr><td class="t">1:55</td><td><span class="chip violet" style="font-size:13px;padding:1px 8px;">레시피</span> <a href="#/ap-4">④ 텍스트 → 표</a> · <a href="#/ap-1">① 엑셀 요약</a></td></tr>
-      <tr class="break"><td class="t">2:20</td><td>📍 체크포인트 · ☕</td></tr>
-      <tr><td class="t">2:30</td><td class="part">PART 3 — 🏆 D-1 보스전</td></tr>
+      <tr class="break"><td class="t">2:20</td><td><a href="#/checkpoint">📍 체크포인트</a> · ☕</td></tr>
+      <tr><td class="t">2:30</td><td class="part"><a href="#/part-3">PART 3</a> — 🏆 D-1 보스전</td></tr>
       <tr class="break"><td class="t">2:55</td><td>🍱 점심 (60분)</td></tr>
     </table>
     <table class="agenda" style="font-size:17px;">
       <tr><th>시각</th><th>오후</th></tr>
-      <tr><td class="t">3:55</td><td class="part">PART 3 — V-1 SPC 셀프 검산</td></tr>
+      <tr><td class="t">3:55</td><td class="part">PART 3 — <a href="#/v-1">V-1 SPC 셀프 검산</a></td></tr>
       <tr><td class="t">4:20</td><td><span class="chip violet" style="font-size:13px;padding:1px 8px;">레시피</span> <a href="#/ap-9">⑨ 랏 트렌드</a> · <a href="#/ap-6">⑥ 로그 브리핑</a></td></tr>
       <tr class="break"><td class="t">4:45</td><td>☕ 휴식</td></tr>
       <tr><td class="t">4:55</td><td class="part">PART 4 — <a href="#/m1-pick">M-1 내 업무 도구</a> <span class="muted tiny">(사다리 40분)</span></td></tr>
-      <tr><td class="t">5:40</td><td class="part">M-2 프롬프트 굳히기</td></tr>
+      <tr><td class="t">5:40</td><td class="part"><a href="#/m-2">M-2 프롬프트 굳히기</a></td></tr>
       <tr><td class="t">5:50</td><td><span class="chip pink" style="font-size:13px;padding:1px 8px;">심화</span> <a href="#/adv-a1">A-1 업로드 대시보드</a> → <a href="#/adv-a4">A-4 배포</a></td></tr>
       <tr class="break"><td class="t">6:40</td><td>☕ 휴식</td></tr>
       <tr><td class="t">6:50</td><td class="part"><a href="#/mini-project">미니 프로젝트 45분</a> <span class="muted tiny">— 사다리 2회차</span></td></tr>
-      <tr><td class="t">7:35</td><td class="part">공유(희망자) · 마무리 <span class="muted tiny">→ 8:00</span></td></tr>
+      <tr><td class="t">7:35</td><td class="part"><a href="#/wrap-up">공유(희망자) · 마무리</a> <span class="muted tiny">→ 8:00</span></td></tr>
     </table>
   </div>
-  <p style="margin-top:14px;"><strong>레시피는 한 번에 2개까지.</strong> <span class="muted">사이에 본편 실습이나 체크포인트가 끼어 형식이 끊깁니다. 나머지 5개는 가져가는 레시피입니다.</span></p>
-  <aside class="notes">뼈대는 3시간 표준과 같고, 각 파트 뒤에 레시피 2개씩을 끼운다. 슬롯마다 앞 파트와 이어지는 것을 골랐다 — 회의록 뒤엔 문서 업무(③⑧), CSV 빈칸 뒤엔 데이터 정리(④①), SPC 뒤엔 시계열·로그(⑨⑥). 연속 3개는 넣지 않는다(빨리 끝난 사람은 ②⑤⑦로). 표의 링크로 해당 장에 바로 간다. M-1은 표준보다 15분 길게(40분) 잡아 STEP 3을 끝까지 간다.</aside>
+  <p style="margin-top:14px;"><strong>레시피는 한 번에 2개까지.</strong> <span class="muted">사이에 본편 실습이나 체크포인트를 둡니다. 나머지 5개는 가져가세요.</span></p>
+  <aside class="notes">뼈대는 3시간 표준과 같고, 각 파트 뒤에 레시피 2개씩을 끼운다. 슬롯마다 앞 파트와 이어지는 것을 골랐다 — 회의록 뒤엔 문서 업무(③⑧), CSV 빈칸 뒤엔 데이터 정리(④①), SPC 뒤엔 시계열·로그(⑨⑥). 연속 3개는 넣지 않는다(빨리 끝난 사람은 ②⑤⑦로). 표의 링크로 해당 장에 바로 가고, 레시피·심화 장의 "↩ 8시간 시간표"로 이 장에 돌아온다. M-1은 표준보다 15분 길게(40분) 잡아 STEP 3을 끝까지 간다.</aside>
 </section>
 
 <section>
@@ -804,12 +816,12 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
       </ul>
     </div>
   </div>
-  <div class="prompt">
+  <div class="prompt" style="margin-top:14px;">
     <div class="p-label"><span>📋 연결 테스트</span><button class="copy-btn" type="button">복사</button></div>
     <div class="p-text">안녕! 지금 어느 폴더에서 실행 중인지, 그 안에 어떤 파일과 폴더가 있는지 짧게 알려줘.</div>
   </div>
-  <p class="tiny muted">통과: 응답에 <code>data</code> 폴더가 보입니다. 안 보이면 폴더를 잘못 연 것 — 도구를 끄고 실습 폴더에서 다시 실행하세요.</p>
-  <aside class="notes">전원이 응답을 받고 data 폴더가 보이는 것까지 확인하고 넘어간다. 여기서 폴더를 잘못 연 사람이 가장 많다 — 오늘 모든 실습이 "이 폴더의 파일을 읽어줘"로 시작하므로 지금 잡아야 한다. 안 되는 사람은 조교가 옆에 붙는다(옆 사람에게 넘기지 않는다). 설치는 이상적으로는 D-1까지 setup 덱으로 끝나 있어야 한다.</aside>
+  <p class="tiny muted">통과: 응답에 <code>data</code> 폴더가 보입니다. 안 보이면 폴더를 잘못 연 것 — 도구를 끄고 실습 폴더에서 다시 실행하세요.<br />앞으로 나오는 📁 파일은 이 <code>data</code> 폴더에 이미 있습니다. 파일이 없을 때만 📁를 눌러 실습 폴더에 저장하세요.</p>
+  <aside class="notes">전원이 응답을 받고 data 폴더가 보이는 것까지 확인하고 넘어간다. 여기서 폴더를 잘못 연 사람이 가장 많다 — 오늘 모든 실습이 "이 폴더의 파일을 읽어줘"로 시작하므로 지금 잡아야 한다. 실습 장의 📁를 다시 누르면 다운로드 폴더에 같은 파일이 하나 더 생겨, AI가 고친 파일과 내가 연 파일이 달라진다 — data 폴더의 파일을 쓰게 한다. 안 되는 사람은 조교가 옆에 붙는다(옆 사람에게 넘기지 않는다). 설치는 이상적으로는 D-1까지 setup 덱으로 끝나 있어야 한다.</aside>
 </section>
 
 <section>
@@ -873,10 +885,10 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
 
 <!-- ═══════════════ PART 1 · 첫 결과물 (복붙) ═══════════════ -->
 
-<section class="part-cover">
+<section class="part-cover" id="part-1">
   <div class="part-num">1</div>
   <div class="part-body">
-    <span class="kicker">PART 1 · 0:10–0:45</span>
+    <span class="kicker">PART 1 · 3시간 코스 0:10–0:45</span>
     <h2>복붙 두 번으로 도구 하나, 문서 하나</h2>
     <p class="subtitle muted">프롬프트는 드립니다. <strong>복사해 붙여넣고, 결과를 열어 보고, 한 번 고쳐 달라고 하면</strong> 끝입니다.<br />작지만 내일 바로 쓸 수 있는 것들입니다.</p>
     <div class="part-meta">
@@ -913,7 +925,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
         <div class="mockup">
           <table>
             <tr><th>용어</th><th>한 줄 뜻</th><th>현장 예시</th></tr>
-            <tr><td>수율</td><td>양품 다이 비율</td><td class="mono">437개 중 380개 → 87%</td></tr>
+            <tr><td>수율</td><td>양품 다이 비율</td><td class="mono">500개 중 475개 → 95%</td></tr>
             <tr><td>bin</td><td>테스트 결과 분류 번호</td><td class="mono">bin 1 = 양품</td></tr>
             <tr><td colspan="3" class="mk-sub">… 5행</td></tr>
           </table>
@@ -1079,10 +1091,10 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
 
 <!-- ═══════════════ PART 2 · 고장과 빈칸 ═══════════════ -->
 
-<section class="part-cover">
+<section class="part-cover" id="part-2">
   <div class="part-num">2</div>
   <div class="part-body">
-    <span class="kicker amber">PART 2 · 0:45–1:25</span>
+    <span class="kicker amber">PART 2 · 3시간 코스 0:45–1:25</span>
     <h2>고장 난 것을 살리고, 프롬프트를 직접 씁니다</h2>
     <p class="subtitle muted">잘 되는 것만 해서는 늘지 않습니다.<br /><strong>막혔을 때 빠져나오는 법</strong>과 <strong>내 문장으로 시키는 법</strong>을 익힙니다.</p>
     <div class="part-meta">
@@ -1132,7 +1144,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
   <p class="lab-goal"><span class="learn">배우는 것</span> 복구 3단계를 한 번씩 — <strong>에러 복붙 · 묘사 · 되돌리기</strong>.</p>
   <div class="databar">
     <a class="chip teal" href="data/buggy_yield.html" download>📁 buggy_yield.html</a>
-    <span class="chip">브라우저로 열면 백지 — 콘솔부터 보세요</span>
+    <span class="chip">실습 폴더의 data 안에서 더블클릭 → 백지면 정상, 콘솔부터 보세요</span>
   </div>
   <div class="lab-cols">
     <div>
@@ -1167,11 +1179,12 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
         <div class="panel-title">🚑 막히면</div>
         <ul>
           <li>콘솔이 안 열리면 → "이 파일을 읽고 화면이 백지인 이유를 찾아 고쳐줘"</li>
+          <li>고쳤는데 그대로면 → 새로고침, <code>data</code> 폴더의 파일을 연 게 맞는지 확인</li>
         </ul>
       </div>
     </div>
   </div>
-  <aside class="notes">고장 3종: (1) ctx.fillRects 오타 → "TypeError: ctx.fillRects is not a function"으로 백지(①, 에러 복붙), (2) 색 조건과 범례가 반대(②, 묘사), (3) 제목 '웨이퍼 두께 모니터' 오기 + y축 눈금 없음(②, 국소 수정). ②는 초판에서 완성 프롬프트로 줬던 것을 직접 묘사로 바꿨다 — 화면을 보고 "무엇이 지금 이런데 이래야 해"를 말하는 것이 이 실습의 진짜 연습이다. ③은 일부러 망쳐 보고 되돌리는 경험 — '되돌릴 수 있다'를 알면 겁이 줄어든다. "고장은 무섭지 않다"가 오늘의 진짜 수확 중 하나이므로 90분 코스에서도 자르지 않는다.</aside>
+  <aside class="notes">고장 3종: (1) ctx.fillRects 오타 → "TypeError: ctx.fillRects is not a function"으로 백지(①, 에러 복붙), (2) 색 조건과 범례가 반대(②, 묘사), (3) 제목 '웨이퍼 두께 모니터' 오기 + y축 눈금 없음(②, 국소 수정). ②는 초판에서 완성 프롬프트로 줬던 것을 직접 묘사로 바꿨다 — 화면을 보고 "무엇이 지금 이런데 이래야 해"를 말하는 것이 이 실습의 진짜 연습이다. ③은 일부러 망쳐 보고 되돌리는 경험 — '되돌릴 수 있다'를 알면 겁이 줄어든다. "고쳤다는데 그대로예요"가 나오면 다운로드 폴더의 사본을 열어 둔 경우가 많으니 주소창의 경로부터 본다. "고장은 무섭지 않다"가 오늘의 진짜 수확 중 하나이므로 90분 코스에서도 자르지 않는다.</aside>
 </section>
 
 <section>
@@ -1186,7 +1199,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
     <tr><td class="t">buggy_yield.html</td><td>일부러 고장 낸 수율 차트</td><td class="part">R-1</td></tr>
     <tr><td class="t">lot_summary.xlsx · weekly/ · manual.txt · trend.csv</td><td>엑셀 원자료 · 요일별 가동 CSV 5개 · 매뉴얼 · CD 4주</td><td class="part">레시피 ①②⑤⑨</td></tr>
     <tr><td class="t">fab_runs.csv · wafermap_A/B.csv</td><td>Fab 런 로그 823건 · 웨이퍼 전후 맵</td><td class="part">심화 A-1 · A-3</td></tr>
-    <tr><td class="t">boss/ <span class="chip amber" style="font-size:12px;padding:1px 8px;">별도</span></td><td>보스전 웨이퍼 437다이 + 자동 채점기</td><td class="part">D-1</td></tr>
+    <tr><td class="t">boss/ <span class="chip amber" style="font-size:12px;padding:1px 8px;">별도</span></td><td>보스전 웨이퍼 맵 + 자동 채점기</td><td class="part">D-1</td></tr>
   </table>
   <p class="tiny muted" style="margin-top:10px;"><code>boss/</code>만 zip 밖에 있습니다 — 보스전 장에서 받습니다(미리 보지 않도록).</p>
   <aside class="notes">정답 요약(강사용 — 자세한 건 README): thickness = LOT-1003 평균 103.1nm(나머지 99.6~100.1) / spc = #24 룰 1 + #35~44 CL 위 연속(9점째 #43부터 룰 2) / yield = B 제품 06-22 주부터 수율 ~92→~89%, bin4 평균 ~4→~20 / pm_assets = 기준일 2026-07-01이면 기한 초과 3대(IMP-01 −17, WET-01 −9, PHOTO-02 −2), ETCH-02 0일 / tool.log = ERROR 8 · WARN 30, 02~04시 PRESSURE_SENSOR_TIMEOUT 3회 / specs = 식각 중단 120 mTorr vs 안전 인터락 100 mTorr 모순 / lot_summary = C1 평균 수율 90.0% 최저 / weekly = 수요일 ETCH-02 가동률 78.2% / trend = 07-08부터 일평균 45.5nm 이상으로 drift / fab_runs = PHOTO-02 fail율 14.8% / wafermap_B = 좌하 대각선 scratch 21다이 새 불량.</aside>
@@ -1241,6 +1254,10 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
           <strong>완성 프롬프트는 일부러 안 드립니다.</strong> 어설퍼도 한 번 보내고, 결과를 보고 고치세요.
         </div>
       </details>
+      <details class="spoiler">
+        <summary>튀는 랏을 찾았다면 — 정답과 맞춰 보기</summary>
+        <div class="s-body"><b>LOT-1003</b> 평균 약 103.1nm. 나머지 네 랏은 99.6~100.1nm입니다.</div>
+      </details>
     </div>
     <div>
       <div class="panel expected">
@@ -1262,7 +1279,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
       </div>
     </div>
   </div>
-  <aside class="notes">정답: LOT-1003 평균 약 103.1nm(나머지 4랏은 99.6~100.1nm). 결과가 부실하게 나오는 것이 정상이자 목적 — 고치는 루프를 처음으로 자기 문장으로 돈다. 조교는 프롬프트를 대신 써 주지 말고 "지금 문장에서 빠진 게 뭘까요?"만 묻는다. 강사는 5분 뒤 전체에게 힌트 토글을 한 번 열어 준다. 잘 나온 프롬프트가 있으면 강사가 익명으로 화면에 띄워 소개한다(발표시키지 않는다).</aside>
+  <aside class="notes">정답: LOT-1003 평균 약 103.1nm(나머지 4랏은 99.6~100.1nm). 결과가 부실하게 나오는 것이 정상이자 목적 — 고치는 루프를 처음으로 자기 문장으로 돈다. 조교는 프롬프트를 대신 써 주지 말고 "지금 문장에서 빠진 게 뭘까요?"만 묻는다. 강사는 5분 뒤 전체에게 위쪽 힌트 토글만 한 번 열어 준다(아래 정답 토글은 각자 찾은 뒤에 연다). 잘 나온 프롬프트가 있으면 강사가 익명으로 화면에 띄워 소개한다(발표시키지 않는다).</aside>
 </section>
 
 <section>
@@ -1278,7 +1295,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
   <aside class="notes">빈칸 실습 바로 뒤에 두면 "내가 방금 쓴 문장"과 대조돼 훨씬 잘 박힌다. 참가자가 자기 프롬프트를 스스로 채점하는 장이다. 시간이 남으면 빠진 카드 하나를 넣어 B-1을 다시 보내 보게 한다.</aside>
 </section>
 
-<section class="interlude">
+<section class="interlude" id="checkpoint">
   <span class="il-emoji">📍</span>
   <h2>체크포인트 — 내 상태만 3분 점검</h2>
   <p class="il-sub">발표도 공유도 없습니다.</p>
@@ -1294,10 +1311,10 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
 
 <!-- ═══════════════ PART 3 · 채점과 의심 ═══════════════ -->
 
-<section class="part-cover">
+<section class="part-cover" id="part-3">
   <div class="part-num">3</div>
   <div class="part-body">
-    <span class="kicker pink">PART 3 · 1:40–2:30</span>
+    <span class="kicker pink">PART 3 · 3시간 코스 1:40–2:30</span>
     <h2>점수로 확인하고, 내 결과를 의심합니다</h2>
     <p class="subtitle muted">정답이 있는 과제로 내 도구를 채점하고,<br /><strong>내가 만든 결과를 AI에게 검산시킵니다.</strong></p>
     <div class="part-meta">
@@ -1323,6 +1340,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
   <div class="databar">
     <a class="chip amber" href="data/boss/boss.html" target="_blank" rel="noopener">🏆 채점기 열기</a>
     <a class="chip teal" href="data/boss/boss_wafermap.csv" download>📁 boss_wafermap.csv</a>
+    <span class="chip"><strong>받아서 실습 폴더로 옮기기</strong></span>
     <span class="chip">컬럼: die_x, die_y, bin (1=양품)</span>
   </div>
   <div class="lab-cols">
@@ -1335,7 +1353,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
           <tr><td>Q2</td><td>수율 % (bin 1 = 양품)</td></tr>
           <tr><td>Q3</td><td>가장 많은 불량 bin 번호</td></tr>
           <tr><td>Q4</td><td>불량의 주된 공간 패턴</td></tr>
-          <tr><td>Q5</td><td>불량률이 가장 높은 사분면</td></tr>
+          <tr><td>Q5</td><td>불량률이 가장 높은 사분면 <span class="muted">(나누는 기준은 채점기에)</span></td></tr>
         </table>
       </div>
       <details class="spoiler">
@@ -1347,7 +1365,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
       <div class="panel expected">
         <div class="panel-title">👀 Q4 패턴 후보 — 이 넷 중 하나</div>
         <canvas class="mock" data-mock="defects" width="440" height="130"></canvas>
-        <div class="mock-cap">예시 그림일 뿐 답이 아닙니다 — 맵을 그려 놓으면 Q4·Q5는 눈으로 끝납니다</div>
+        <div class="mock-cap">예시일 뿐 답이 아닙니다. Q4는 맵을 보고 고르고, Q5는 도구가 계산한 표로 답하세요</div>
       </div>
       <div class="panel check">
         <div class="panel-title">✅ 완료 기준 — 눈으로 확인</div>
@@ -1359,12 +1377,13 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
       <div class="panel hint">
         <div class="panel-title">🚑 막히면</div>
         <ul>
+          <li>파일을 못 찾으면 → 다운로드 폴더에서 실습 폴더로 옮기기</li>
           <li>Q1부터 틀리면 파일을 덜 읽은 것 → "읽은 행 수를 맨 위에 보여줘"</li>
         </ul>
       </div>
     </div>
   </div>
-  <aside class="notes">정답: 437다이 · 수율 87.0% · 최다 불량 bin 4 · edge ring(좌하 치우침) · Q3(좌하, 불량률 26.5%). 채점은 브라우저 안에서만 이뤄지고 정답은 해시로만 들어 있다. 진행: 15~20분 제작 + 5분 채점. 순위·시상은 하지 않는다. 만점자가 원하면 화면을 띄우고 "어떤 문장으로 시작했나" 한 마디만 부탁한다. 만점자 추가 미션: "다른 CSV를 넣어도 같은 5개 답이 나오게". 시간이 밀리면 Q1~Q3만 필수(60점). Q4에서 scratch를 고르는 사람이 나오는데, 데이터에 대각 scratch(bin 7, 13다이)가 실제로 있다 — 오답이 아니라 덜 지배적인 패턴이다. edge ring(bin 4, 32다이)이 더 많고 Q3 답과 이어진다는 걸 짚으면 "세어 보고 고른다"가 한 번 더 박힌다.</aside>
+  <aside class="notes">정답: 437다이 · 수율 87.0% · 최다 불량 bin 4 · edge ring(좌하 치우침) · Q3(좌하, 불량률 26.5%). 채점은 브라우저 안에서만 이뤄지고 정답은 해시로만 들어 있다. 진행: 15~20분 제작 + 5분 채점. 순위·시상은 하지 않는다. 만점자가 원하면 화면을 띄우고 "어떤 문장으로 시작했나" 한 마디만 부탁한다. 만점자 추가 미션: "다른 CSV를 넣어도 같은 5개 답이 나오게". 시간이 밀리면 Q1~Q3만 필수(60점). Q4에서 scratch를 고르는 사람이 나오는데, 데이터에 대각 scratch(bin 7, 13다이)가 실제로 있다 — 오답이 아니라 덜 지배적인 패턴이다. edge ring(bin 4, 32다이)이 더 많고 Q3 답과 이어진다는 걸 짚으면 "세어 보고 고른다"가 한 번 더 박힌다. Q5를 맵만 보고 고르면 틀릴 수 있다 — 화면에서는 y축이 아래로 커지게 그려져 위아래가 뒤집히기도 한다. 채점기에 적힌 기준(x·y의 부호)으로 계산하게 한다.</aside>
 </section>
 
 <section>
@@ -1398,7 +1417,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
   <aside class="notes">바로 다음 V-1(①만들기 → ②검산)과 마지막 M-1 3단계 사다리가 왜 단계별 프롬프트인지 설명하는 장. 공정을 단위 공정으로 나누는 것과 같은 사고방식이라고 연결한다.</aside>
 </section>
 
-<section>
+<section id="v-1">
   <div class="lab-head">
     <span class="lab-id">LAB V-1</span>
     <span class="lab-type solo">SELF-CHECK</span>
@@ -1415,12 +1434,16 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
     <div>
       <div class="prompt">
         <div class="p-label"><span>📋 ① 만들기</span><button class="copy-btn" type="button">복사</button></div>
-        <div class="p-text">spc.csv로 SPC 관리도(x-bar chart)를 spc.html로 만들어줘. 중심선(CL)은 목표값 50.0, 관리선(UCL/LCL)은 CL ± 3σ(σ는 전체 표준편차)로 그리고, Western Electric 룰 1(관리선 이탈)과 룰 2(9점 연속 한쪽)를 위반한 점을 빨갛게 표시해줘. 위반 목록도 표로 같이.</div>
+        <div class="p-text">spc.csv로 SPC 관리도(x-bar chart)를 spc.html로 만들어줘. 중심선(CL)은 목표값 50.0, 관리선(UCL/LCL)은 CL ± 3σ(σ는 전체 표준편차)로 그리고, Nelson 룰 1(관리선 이탈)과 룰 2(9점 연속 한쪽)를 위반한 점을 빨갛게 표시해줘. 위반 목록도 표로 같이.</div>
       </div>
       <div class="prompt">
         <div class="p-label"><span>📋 ② 검산시키기 — 이 실습의 핵심</span><button class="copy-btn" type="button">복사</button></div>
         <div class="p-text">방금 만든 결과를 네가 직접 검산해서 표로 보여줘. UCL/LCL을 원본 데이터로 다시 계산하고, 위반으로 표시한 점마다 근거(몇 번째 점, 어떤 룰, 값)를 적어줘. 틀린 게 있으면 고쳐줘.</div>
       </div>
+      <details class="spoiler">
+        <summary>검산표를 받았다면 — 정답과 맞춰 보기</summary>
+        <div class="s-body">관리선 밖은 <b>24번째</b> 점, 한쪽 연속은 <b>35~44번째</b> 점입니다. 9점째인 43번째부터 위반으로 표시됩니다.</div>
+      </details>
     </div>
     <div>
       <div class="panel expected">
@@ -1430,7 +1453,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
       <div class="panel check">
         <div class="panel-title">✅ 완료 기준 — 눈으로 확인</div>
         <ul>
-          <li>위반 <strong>2건</strong> — 관리선 밖 1점 + 한쪽 연속 1구간</li>
+          <li>위반 <strong>2건</strong> — 관리선 밖 1점 + 한쪽 연속 1구간 <span class="muted">(구간은 빨간 점이 여럿이어도 1건)</span></li>
           <li>검산표의 <strong>점 번호를 원본 CSV에서</strong> 직접 찾아봤다</li>
           <li>"9점 연속을 어떻게 셌는지" 설명할 수 있다</li>
         </ul>
@@ -1473,10 +1496,10 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
 
 <!-- ═══════════════ PART 4 · 이제 내 업무로 ═══════════════ -->
 
-<section class="part-cover">
+<section class="part-cover" id="part-4">
   <div class="part-num">4</div>
   <div class="part-body">
-    <span class="kicker">PART 4 · 2:30–3:00</span>
+    <span class="kicker">PART 4 · 3시간 코스 2:30–3:00</span>
     <h2>이제 내 업무로 — 유형 4개 × 3단계 사다리</h2>
     <p class="subtitle muted">오늘 배운 걸 들고 <strong>내가 매주 반복하는 그 일</strong>로 옵니다.<br />주제는 각자 다르지만, 손이 할 일은 S-1처럼 구체적입니다.</p>
     <div class="part-meta">
@@ -1562,6 +1585,14 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
         <div class="mock-cap">요약표 · 트렌드 · 특이사항 문단 한 장</div>
       </div>
       <div class="panel check">
+        <div class="panel-title">➡️ 이러면 다음 STEP</div>
+        <ul class="step-pass">
+          <li>수율 80%로 심은 랏을 안다</li>
+          <li>브라우저에서 열리고 최솟값 80%가 보인다</li>
+          <li>검산표에서 기대 = 실제</li>
+        </ul>
+      </div>
+      <div class="panel check">
         <div class="panel-title">✅ 완료 기준 — 연습 파일이면</div>
         <ul>
           <li>읽은 행 <strong>80</strong> · 제품 A/B</li>
@@ -1617,10 +1648,18 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
         </div>
       </div>
       <div class="panel check">
+        <div class="panel-title">➡️ 이러면 다음 STEP</div>
+        <ul class="step-pass">
+          <li>기한을 넘긴 장비 2대를 안다</li>
+          <li>브라우저에서 열리고 그 2대가 빨갛다</li>
+          <li>검산표에서 기대 = 실제</li>
+        </ul>
+      </div>
+      <div class="panel check">
         <div class="panel-title">✅ 완료 기준 — 연습 파일이면</div>
         <ul>
           <li>전체 <strong>12대</strong></li>
-          <li>기한 초과 <strong>3대</strong>: IMP-01 · WET-01 · PHOTO-02</li>
+          <li>기한 초과 <strong>3대</strong>: IMP-01 · WET-01 · <span style="white-space:nowrap;">PHOTO-02</span></li>
           <li>ETCH-02는 딱 당일(0일)</li>
         </ul>
       </div>
@@ -1663,6 +1702,14 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
         <div class="panel-title">👀 25분 뒤 화면</div>
         <canvas class="mock" data-mock="logbars" width="440" height="150"></canvas>
         <div class="mock-cap">에러 표 + 레벨별 개수 + 시간대 차트</div>
+      </div>
+      <div class="panel check">
+        <div class="panel-title">➡️ 이러면 다음 STEP</div>
+        <ul class="step-pass">
+          <li>심은 ERROR 4줄의 번호를 안다</li>
+          <li>브라우저에서 열리고 그 4줄이 표에 있다</li>
+          <li>검산표에서 기대 = 실제</li>
+        </ul>
       </div>
       <div class="panel check">
         <div class="panel-title">✅ 완료 기준 — 연습 파일이면</div>
@@ -1719,6 +1766,14 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
         </div>
       </div>
       <div class="panel check">
+        <div class="panel-title">➡️ 이러면 다음 STEP</div>
+        <ul class="step-pass">
+          <li>정답을 아는 테스트 5세트가 있다</li>
+          <li>브라우저에서 열리고 5세트가 정답대로 나온다</li>
+          <li>검산표에서 기대 = 실제</li>
+        </ul>
+      </div>
+      <div class="panel check">
         <div class="panel-title">✅ 완료 기준 — 연습 파일이면</div>
         <ul>
           <li>압력 <strong>60.0 → PASS</strong>, 60.1 → FAIL</li>
@@ -1728,7 +1783,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
       </div>
     </div>
   </div>
-  <aside class="notes">V-1에서 WE 룰로 '위반 판정'을 했던 것을 내 규칙으로 바꾼 유형. 계산기·DOE 조건표·체크리스트·퀴즈 모두 '입력 → 규칙 → 판정/결과'라 같은 사다리를 탄다. 이 유형의 핵심은 경계값 — "60.0은 PASS인가?"를 테스트 세트로 미리 정해 두는 것이 STEP 1의 '정답을 아는 테스트 입력'이다. 정답(etch_spec.md): 공정 조건 6항목, 압력 55±5 → 60.0 PASS / 60.1 FAIL, 120 mTorr 초과는 공정 중단. 빨리 끝난 사람에게: safety_spec.md를 같이 읽히면 안전 인터락(100 mTorr)과 식각 중단 기준(120 mTorr)이 모순이라는 숨은 정답을 찾을 수 있다(레시피 ⑤와 같은 정답).</aside>
+  <aside class="notes">V-1에서 SPC 룰로 '위반 판정'을 했던 것을 내 규칙으로 바꾼 유형. 계산기·DOE 조건표·체크리스트·퀴즈 모두 '입력 → 규칙 → 판정/결과'라 같은 사다리를 탄다. 이 유형의 핵심은 경계값 — "60.0은 PASS인가?"를 테스트 세트로 미리 정해 두는 것이 STEP 1의 '정답을 아는 테스트 입력'이다. 정답(etch_spec.md): 공정 조건 6항목, 압력 55±5 → 60.0 PASS / 60.1 FAIL, 120 mTorr 초과는 공정 중단. 빨리 끝난 사람에게: safety_spec.md를 같이 읽히면 안전 인터락(100 mTorr)과 식각 중단 기준(120 mTorr)이 모순이라는 숨은 정답을 찾을 수 있다(레시피 ⑤와 같은 정답).</aside>
 </section>
 
 <section id="m1-check">
@@ -1772,13 +1827,13 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
     <div class="card warn"><h3 style="font-size:20px;">🔍 결과가 이상하다</h3><p class="tiny" style="margin:0;">"답을 아는 값 하나를 심고, 그게 맞게 나오는지 검산표로 보여줘"</p></div>
     <div class="card warn"><h3 style="font-size:20px;">🎲 데이터가 없다</h3><p class="tiny" style="margin:0;">"내 업무 형식을 흉내 낸 가짜 데이터 20줄 만들어줘. 이상값 1개 심고 위치는 따로 알려줘"</p></div>
   </div>
-  <p class="tiny muted" style="margin-top:12px;">25분에 STEP 3이 안 끝나도 <strong>STEP 2까지 동작하면 통과</strong>입니다 · ⬛8h는 25분 뒤 15분을 더 써서 STEP 3을 마칩니다.</p>
-  <aside class="notes">M-1 진행 중에 강사 화면에 띄워 두는 장. 참가자는 각자 자기 유형의 사다리 슬라이드(Ⓐ~Ⓓ)를 보고, 강사는 이 장을 띄운 채 5분·15분·25분에 "지금 STEP 1(2·3)이 끝나 있어야 합니다"를 크게 말한다. 5분 시점에 계획이 4줄을 넘는 사람은 "절반으로 줄여줘", 15분 시점에 v1이 안 열리는 사람은 탈출 카드 ①·②, 20분 시점에 "5분 남았습니다, 지금 되는 데까지가 오늘의 결과물입니다". 조교는 완성하려는 사람을 말린다 — STEP 2까지 동작하면 통과. 질문은 Q&A 익명으로 받고, 공통 질문만 전체에게 답한다.</aside>
+  <p class="tiny muted" style="margin-top:12px;">25분에 STEP 3이 안 끝나도 <strong>STEP 2까지 동작하면 통과</strong>입니다 · 8시간 코스는 25분 뒤 15분을 더 써서 STEP 3을 마칩니다.</p>
+  <aside class="notes">M-1 진행 중에 강사 화면에 띄워 두는 장. 참가자는 각자 자기 유형의 사다리 슬라이드(Ⓐ~Ⓓ)를 보고, 강사는 이 장을 띄운 채 5분·15분·25분에 "지금 STEP 1(2·3)이 끝나 있어야 합니다"를 크게 말한다. 5분 시점에 계획이 4줄을 넘는 사람은 "절반으로 줄여줘", 15분 시점에 v1이 안 열리는 사람은 탈출 카드 🎯·📋, 20분 시점에 "5분 남았습니다, 지금 되는 데까지가 오늘의 결과물입니다". 조교는 완성하려는 사람을 말린다 — STEP 2까지 동작하면 통과. 질문은 Q&A 익명으로 받고, 공통 질문만 전체에게 답한다.</aside>
 </section>
 
 
 
-<section>
+<section id="m-2">
   <div class="lab-head">
     <span class="lab-id">LAB M-2</span>
     <span class="lab-type mytool">MY TOOL</span>
@@ -1833,7 +1888,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
   <aside class="notes">워크숍 이후로 이어지는 유일한 고리. M-1 사다리의 STEP 1~3 프롬프트가 그대로 '다시 만들 때 쓸 순서'가 된다. 기본은 어느 도구에서나 되는 PROMPTS.md 한 장이고, Claude Code 사용자에게만 스킬로 바꾸는 길을 알려 준다 — 스킬·CLAUDE.md의 정본은 agent-skills 덱이라 여기선 한 줄만. 시간이 없으면 강사가 자기 화면으로 1분 시연하고 "집에서 이 프롬프트 한 번 돌려 보세요"로 넘긴다.</aside>
 </section>
 
-<section>
+<section id="wrap-up">
   <span class="kicker">SHOW &amp; TELL</span>
   <h2>보여 주고 싶은 사람만, 2분씩 <span class="chip teal" style="vertical-align:8px;">희망자만</span></h2>
   <div class="grid3">
@@ -1937,7 +1992,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
 
 <section>
   <span class="kicker">RESOURCES</span>
-  <h2>막히면 펼쳐 볼 덱</h2>
+  <h2>막히면 증상에 맞는 덱 하나만 펼치세요</h2>
   <div class="grid2" style="gap:12px;">
     <div class="card"><p class="small" style="margin:0;">🧰 <strong>설치·조작이 헷갈리면</strong> → <a href="../setup/">0교시 — 설치와 기본 조작</a></p></div>
     <div class="card"><p class="small" style="margin:0;">🗣️ <strong>지시가 안 먹히면</strong> → <a href="../prompt/">AI에게 일 시키는 법</a></p></div>
@@ -1971,7 +2026,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
   <div class="part-body">
     <span class="kicker violet">APPENDIX · 레시피</span>
     <h2>더 가져가는 레시피 11개</h2>
-    <p class="subtitle muted">업무에 바로 닿는 순서로 골랐습니다. 전부 <strong>완성 프롬프트 · 완료 기준 · 막히면</strong>이 있어 혼자서도 됩니다.<br />⬛ 풀데이는 <a href="#/day-8h">타임테이블</a>대로 6개를 수업에서 함께 합니다.</p>
+    <p class="subtitle muted">업무에 바로 닿는 순서로 골랐습니다. 전부 <strong>완성 프롬프트 · 완료 기준 · 막히면</strong>이 있어 혼자서도 됩니다.<br />풀데이는 <a href="#/day-8h">타임테이블</a>대로 6개를 수업에서 함께 합니다.</p>
     <div class="part-meta">
       <span class="chip violet">📚 전부 프롬프트 포함</span>
       <span class="chip teal">⬛ 풀데이: 6개를 수업에서</span>
@@ -2007,6 +2062,8 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
     <span class="lab-id">레시피 ①</span>
     <h2>엑셀 요약 자동화 <span class="chip teal" style="vertical-align:5px;">.xlsx</span></h2>
     <span class="chip amber">⏱ 15분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
+    <a class="chip back" href="#/day-8h">↩ 8시간 시간표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 엑셀을 <strong>직접 읽고, 집계하고, 서식까지</strong> 갖춰 저장 — 다음 달엔 다시 돌리기만.</p>
   <div class="databar">
@@ -2060,6 +2117,7 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
     <span class="lab-id">레시피 ②</span>
     <h2>CSV 여러 개 → 주간 리포트</h2>
     <span class="chip amber">⏱ 15분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 도구와 자동화의 차이는 <strong>"다음 주에 파일만 갈아 끼우면 된다"</strong>는 한 줄입니다.</p>
   <div class="databar">
@@ -2105,6 +2163,8 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
     <span class="lab-id">레시피 ③</span>
     <h2>메모 → 주간보고 초안</h2>
     <span class="chip amber">⏱ 10분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
+    <a class="chip back" href="#/day-8h">↩ 8시간 시간표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 내용은 내가, <strong>형식·문체는 AI가</strong>. 틀을 한 번 정해 주면 매주 그 틀로 받습니다.</p>
   <div class="lab-cols">
@@ -2158,6 +2218,8 @@ section.interlude { display: flex; flex-direction: column; justify-content: cent
     <span class="lab-id">레시피 ④</span>
     <h2>지저분한 텍스트 → 깔끔한 표</h2>
     <span class="chip amber">⏱ 10분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
+    <a class="chip back" href="#/day-8h">↩ 8시간 시간표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 정리 규칙을 <strong>AI가 스스로 보고하게</strong> 하면, 행이 수백 개여도 검토가 됩니다.</p>
   <div class="lab-cols">
@@ -2210,6 +2272,7 @@ photo8 노광 가동중</div>
     <span class="lab-id">레시피 ⑤</span>
     <h2>문서에게 묻기 — 근거 인용과 모순 찾기</h2>
     <span class="chip amber">⏱ 15분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> <strong>"근거를 인용하고, 없으면 없다고"</strong> — 아는 척을 막는 한 줄. 여러 문서 사이의 모순 찾기.</p>
   <div class="databar">
@@ -2260,6 +2323,8 @@ Q2. 월간 점검 항목만 표로.</div>
     <span class="lab-id">레시피 ⑥</span>
     <h2>장비 로그 → 아침 브리핑</h2>
     <span class="chip amber">⏱ 10분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
+    <a class="chip back" href="#/day-8h">↩ 8시간 시간표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 뽑기(파싱) + 요약 + 문체를 한 번에. <strong>검산용 숫자</strong>를 브리핑 밑에 같이 받기.</p>
   <div class="databar">
@@ -2305,6 +2370,7 @@ Q2. 월간 점검 항목만 표로.</div>
     <span class="lab-id">레시피 ⑦</span>
     <h2>파일 100개 일괄 정리</h2>
     <span class="chip amber">⏱ 15분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 파일을 건드리는 자동화의 안전 수칙 — <strong>계획표 → 사본 작업 → 결과 보고</strong>.</p>
   <div class="lab-cols">
@@ -2350,6 +2416,8 @@ Q2. 월간 점검 항목만 표로.</div>
     <span class="lab-id">레시피 ⑧</span>
     <h2>영문 메일 — 장비 벤더 문의</h2>
     <span class="chip amber">⏱ 10분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
+    <a class="chip back" href="#/day-8h">↩ 8시간 시간표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 번역이 아니라 <strong>상황을 주고 작문</strong>시키기 · 톤을 두 가지로 받아 고르기.</p>
   <div class="lab-cols">
@@ -2394,6 +2462,8 @@ Q2. 월간 점검 항목만 표로.</div>
     <span class="lab-id">레시피 ⑨</span>
     <h2>랏 트렌드 차트 — drift 찾기</h2>
     <span class="chip amber">⏱ 15분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
+    <a class="chip back" href="#/day-8h">↩ 8시간 시간표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 시계열에서 <strong>변화 시점</strong>을 AI에게 찾게 하고, 그 판단을 차트로 확인하기.</p>
   <div class="databar">
@@ -2444,6 +2514,7 @@ Q2. 월간 점검 항목만 표로.</div>
     <span class="lab-id">레시피 ⑩</span>
     <h2>공정 계산기 — 식은 내가 줍니다</h2>
     <span class="chip amber">⏱ 15분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 도메인 공식은 <strong>프롬프트에 직접</strong> 적는다 — AI가 식을 짐작하지 않게.</p>
   <div class="lab-cols">
@@ -2491,6 +2562,7 @@ Q2. 월간 점검 항목만 표로.</div>
     <span class="lab-id">레시피 ⑪</span>
     <h2>발표자료 뼈대 → HTML 슬라이드</h2>
     <span class="chip amber">⏱ 15분</span>
+    <a class="chip back" href="#/ap-index">↩ 레시피 표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> <strong>"아직 만들지 마"</strong> — 목차에서 고치는 게 슬라이드에서 고치는 것보다 훨씬 쌉니다.</p>
   <div class="lab-cols">
@@ -2558,6 +2630,7 @@ Q2. 월간 점검 항목만 표로.</div>
     <span class="lab-id">심화 A-1</span>
     <h2>업로드형 Fab 대시보드</h2>
     <span class="chip amber">⏱ 30분</span>
+    <a class="chip back" href="#/day-8h">↩ 8시간 시간표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 남이 <strong>자기 파일을 넣어 쓰는</strong> 도구 — 골격 → 차트 → 필터 순서로 쌓기.</p>
   <div class="databar">
@@ -2712,6 +2785,7 @@ Q2. 월간 점검 항목만 표로.</div>
     <span class="lab-id">심화 A-4</span>
     <h2>GitHub Pages로 링크 하나 만들기</h2>
     <span class="chip amber">⏱ 15분</span>
+    <a class="chip back" href="#/day-8h">↩ 8시간 시간표</a>
   </div>
   <p class="lab-goal"><span class="learn">배우는 것</span> 파일 하나가 <strong>URL</strong>이 되는 흐름. 단계별 화면과 함정은 <a href="../github/">Git &amp; GitHub 덱</a>이 정본입니다.</p>
   <div class="lab-cols">
@@ -2780,8 +2854,8 @@ Q2. 월간 점검 항목만 표로.</div>
       <p class="tiny muted" style="margin:0;">재료가 필요하면 <a href="#/ap-index">레시피</a> ①②⑩(엑셀 요약 · 주간 리포트 · 계산기)에서 기능 하나만 가져와 이식</p>
     </div>
   </div>
-  <p class="tiny muted" style="margin-top:12px;">⚠️ 규칙은 M-1과 같습니다 — 실데이터 ❌ · 기능은 하나씩 · 막히면 <a href="#/m1-check">탈출 카드</a> · <strong>동작하는 반쪽</strong>이 계획서 100장보다 낫습니다.</p>
-  <aside class="notes">풀데이 코스 오후 후반(6:50)의 45분. 예전에는 규칙 카드 + ○○ 빈칸 프롬프트 하나뿐이라 사실상 '알아서 하세요'였다 — 지금은 오전 M-1과 같은 사다리를 그대로 쓰게 한다. 길 ①(v2)은 M-1을 STEP 2까지 마친 사람, 길 ②(다른 유형)는 M-1을 STEP 3까지 끝낸 사람에게 권한다. 강사는 M-1 ③ 체크포인트 장을 띄우고 10분·30분·45분에 시간을 알린다. 마지막 공유는 희망자만, 없으면 강사가 봐 둔 결과물 두세 개를 소개한다. 순위·시상은 하지 않는다.</aside>
+  <p class="tiny muted" style="margin-top:12px;">⚠️ 규칙은 M-1과 같습니다 — 실데이터 ❌ · 기능은 하나씩 · 막히면 <a href="#/m1-check">탈출 카드</a> · <strong>동작하는 반쪽</strong>이 계획서 100장보다 낫습니다. <a href="#/wrap-up">끝나면 공유·마무리로 →</a></p>
+  <aside class="notes">풀데이 코스 오후 후반(6:50)의 45분. 예전에는 규칙 카드 + ○○ 빈칸 프롬프트 하나뿐이라 사실상 '알아서 하세요'였다 — 지금은 앞의 M-1과 같은 사다리를 그대로 쓰게 한다. 길 ①(v2)은 M-1을 STEP 2까지 마친 사람, 길 ②(다른 유형)는 M-1을 STEP 3까지 끝낸 사람에게 권한다. 강사는 M-1 ③ 체크포인트 장을 띄우고 10분·30분·45분에 시간을 알린다. 마지막 공유는 희망자만, 없으면 강사가 봐 둔 결과물 두세 개를 소개한다. 순위·시상은 하지 않는다.</aside>
 </section>
 
 </div>
@@ -2789,6 +2863,8 @@ Q2. 월간 점검 항목만 표로.</div>
 
 <!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
 <script src="../vendor/reveal/reveal.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 
 <script>
@@ -3125,7 +3201,7 @@ Q2. 월간 점검 항목만 표로.</div>
         const rnd = mulberry(19);
         // KPI 3개
         const kw = (W - 44) / 3;
-        [['총 런', '823', TEAL], ['전체 fail율', '5.4%', AMBER], ['최다 fail', 'PHOTO-02', PINK]].forEach((k, i) => {
+        [['총 런', '823', TEAL], ['전체 fail율', '5.2%', AMBER], ['최다 fail', 'PHOTO-02', PINK]].forEach((k, i) => {
           const x = 12 + i * (kw + 10);
           ctx.strokeStyle = GRID; ctx.strokeRect(x, 10, kw, 34);
           label(ctx, k[0], x + 8, 24, INK, 10);

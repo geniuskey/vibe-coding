@@ -154,105 +154,6 @@
 
     .reveal a { color: #5BFFE0 !important; }
 
-    /* Toolbar — fixed top-right */
-    .dl-toolbar {
-      position: fixed;
-      top: 16px; right: 16px;
-      z-index: 9999;
-      display: flex;
-      gap: 8px;
-    }
-    .dl-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      text-decoration: none !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      white-space: nowrap;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .dl-btn:hover {
-      opacity: 1;
-      transform: translateY(-2px);
-      background: rgba(124, 92, 255, 0.4);
-      border-color: rgba(91, 255, 224, 0.7);
-    }
-    .dl-btn:focus-visible,
-    .transition-select:focus-visible {
-      opacity: 1;
-      outline: 2px solid #5BFFE0;
-      outline-offset: 2px;
-    }
-    .transition-select {
-      display: inline-flex;
-      align-items: center;
-      padding: 7px 14px;
-      background: rgba(20, 22, 44, 0.85);
-      border: 1px solid rgba(155, 130, 255, 0.5);
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #E6D9FF !important;
-      opacity: 0.6;
-      transition: opacity 0.3s ease, transform 0.3s ease;
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-    .transition-select:hover { opacity: 1; transform: translateY(-2px); }
-    .transition-select option { background: #14162C; color: #E1D9FF; }
-    #tocSelect { width: 340px; max-width: 340px; }
-    @media (max-width: 760px) {
-      .dl-toolbar { top: 8px; right: 8px; left: 8px; gap: 6px; justify-content: flex-end; }
-      #tocSelect { flex: 1 1 auto; width: auto; min-width: 0; max-width: 340px; text-overflow: ellipsis; }
-      .dl-toolbar .dl-btn { flex: none; padding: 7px 11px; }
-      .dl-toolbar .dl-btn > span:not([aria-hidden]) {
-        position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-      }
-      .dl-toolbar .dl-btn > span[aria-hidden] { font-size: 0.95rem; }
-    }
-    /* 전체화면을 못 쓰는 브라우저(iOS Safari 등)에서는 버튼을 숨긴다 */
-    .no-fullscreen #fullscreenBtn { display: none; }
-
-    .reveal .slide-number {
-      color: #E6D9FF;
-      right: auto;
-      left: 50%;
-      bottom: 14px;
-      transform: translateX(-50%);
-      background: rgba(20, 22, 44, 0.6);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left,
-    .reveal .controls[data-controls-layout="edges"] .navigate-right {
-      top: auto;
-      bottom: 8px;
-      margin-top: 0;
-    }
-    .reveal .controls[data-controls-layout="edges"] .navigate-left { left: 20px; }
-    .reveal .controls[data-controls-layout="edges"] .navigate-right { right: 20px; }
-    .reveal .controls .controls-arrow { opacity: 0.55; transition: opacity 0.3s ease; }
-    .reveal .controls .controls-arrow:hover { opacity: 1; }
-    .reveal .progress { color: #B5A1FF; }
 
     /* utility */
     .reveal .accent  { color: #B5A1FF !important; }
@@ -443,7 +344,6 @@
         transform: none !important;
         max-height: none !important;
       }
-      .dl-toolbar { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal .autoshow {
@@ -555,18 +455,11 @@
     }
   </style>
   <link rel="stylesheet" href="../assets/core.css">
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
-
-<div class="dl-toolbar">
-  <select id="tocSelect" class="transition-select" aria-label="목차 — 슬라이드로 바로 이동" title="목차 — 슬라이드로 바로 이동"></select>
-  <a class="dl-btn" href="../index.html" title="바이브 코딩 세미나 시리즈 전체 보기">
-    <span aria-hidden="true">↗</span><span>모든 세미나</span>
-  </a>
-  <button id="fullscreenBtn" class="dl-btn" title="전체화면 전환 (F)">
-    <span aria-hidden="true">⛶</span><span>FULL</span>
-  </button>
-</div>
 
 <div class="reveal">
   <div class="slides">
@@ -623,10 +516,10 @@
     </section>
 
     <!-- ============= 2. 한 장 지도 ============= -->
-    <section>
+    <section style="--fit: 1.3">
       <div class="vfill">
         <div class="chip">MAP · 한 장으로</div>
-        <h2>여섯 진영, <span class="grad">여섯 가지 전략</span></h2>
+        <h2>여섯 진영이 <span class="grad">서로 다른 전략</span>에 걸었습니다</h2>
         <div class="map-grid" style="margin-top:.5rem;">
           <div class="map-tile autoshow fade-in" style="--c:#FFD46B;">
             <span class="mt-name">Google DeepMind</span>
@@ -665,14 +558,14 @@
       </div>
       <aside class="notes">
         이 한 장이 덱의 요약. 시간이 없으면 이 장만 보여 주고 끝내도 된다.
-        나머지 장은 진영별 상세 — 청중이 관심 있는 회사만 골라 넘겨도 좋다.
+        나머지는 지도와 같은 순서(1/6~6/6)의 진영별 상세다. "요즘 어느 회사 이름을 가장 자주 들으세요?"를 묻고 그 장만 골라 봐도 좋다. 그때도 마지막 흐름 세 가지는 꼭 본다.
       </aside>
     </section>
 
     <!-- ============= 3. Google DeepMind ============= -->
     <section>
-      <div class="chip">LABS 1/4 · GOOGLE DEEPMIND</div>
-      <h2><span class="accent4">Google</span> — 3.5 Pro를 건너뛰고 Gemini 4로 넘어갔습니다</h2>
+      <div class="chip">진영 1/6 · GOOGLE DEEPMIND</div>
+      <h2><span class="accent4">Google</span> — Gemini 4로 세대를 바꾸고, 도구와 기기로 넓힙니다</h2>
       <div class="grid-2" style="margin-top: 1.1rem; gap: 1.1rem; align-items:stretch;">
         <div class="card autoshow fade-in" style="border-color: rgba(255,212,107,0.6);">
           <span class="pill amber">신모델 · 2026.09.30</span>
@@ -682,8 +575,8 @@
         </div>
         <div class="card autoshow fade-in">
           <span class="pill green">정리된 라인업</span>
-          <h3 style="margin-top:.5rem;">3.5 Pro는 취소, <span class="accent2">3.8 Flash</span>로 메움</h3>
-          <p>7월로 밀렸던 3.5 Pro는 끝내 나오지 않았고, 9월 2일 <span class="accent2">Gemini 3.8 Flash</span>(9월 중 Live · Cyber 변형 추가)가 자리를 채웠습니다.</p>
+          <h3 style="margin-top:.5rem;">3.5 Pro는 취소(보도 기준), <span class="accent2">3.8 Flash</span>로 메움</h3>
+          <p>7월로 밀렸던 3.5 Pro는 출시 계획이 접혔다고 보도됐고(Google 공식 발표는 없음), 9월 2일 <span class="accent2">Gemini 3.8 Flash</span>(9월 중 Live · Cyber 변형 추가)가 자리를 채웠습니다.</p>
         </div>
         <div class="card autoshow fade-in">
           <span class="pill">강점</span>
@@ -698,7 +591,7 @@
       </div>
       <aside class="notes">
         구글의 전략은 "넓게". 연구 조직이 만드는 전문가 모델(날씨·유전체)과, 모든 제품에 Gemini를 심는 확산.
-        눈여겨볼 점: 최상위 모델(Argon)을 사이버 방어 조직에 먼저 풀었다 — OpenAI도 같은 방식(OpenAI 장).
+        지도 장의 "전문가 모델 + 전방위 확산"을 이 장에서 확인한다. 눈여겨볼 점: 최상위 모델(Argon)을 사이버 방어 조직에 먼저 풀었다 — OpenAI도 같은 방식(OpenAI 장).
         3.5 Pro는 6월→7월로 연기된 뒤 결국 출시 계획이 접혔다는 보도(Google 공식 발표는 없음 — "보도 기준"으로 말할 것).
         출처: Argon 발표(9.30, 64K→1M) https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/ ·
         Argon 전 세계 출시(10.13) https://9to5google.com/2026/10/13/gemini-app-4-argon/ ·
@@ -711,11 +604,17 @@
 
     <!-- ============= 4. Anthropic ============= -->
     <section>
-      <div class="chip">LABS 2/4 · ANTHROPIC</div>
+      <div class="chip">진영 2/6 · ANTHROPIC</div>
       <h2><span class="accent3">Anthropic</span> — 한 달 만에 5.5 패밀리, "같은 지능을 더 싸게"</h2>
       <div class="card autoshow fade-in" style="margin-top: 0.9rem;">
         <span class="pill pink">2026.09~11 — 10주 동안 5개 모델</span>
-        <p style="margin-top:.6rem; font-size:1.2rem;"><span class="accent3">Fable 5.1</span>(9.1) → <span class="accent3">Opus 5.5</span>(9.22, 작업당 비용 Opus 5보다 <span class="accent2">약 40%↓</span>) → <span class="accent3">Sonnet 5.5</span>(9.28) → <span class="accent3">Haiku 5.5</span>(10.7, 4.5보다 <span class="accent2">약 75%↓</span>) → <span class="accent3">Fable 5.2</span>(11.9, 5.1보다 <span class="accent2">약 20%↓</span>)</p>
+        <div class="map-grid" style="margin-top:.6rem; gap:.6rem; grid-template-columns: repeat(5, 1fr);">
+          <div class="map-tile" style="--c:#FF94AC; padding:.7rem .9rem;"><span class="mt-name">9.1</span><b>Fable 5.1</b></div>
+          <div class="map-tile" style="--c:#FF94AC; padding:.7rem .9rem;"><span class="mt-name">9.22</span><b>Opus 5.5</b><p>작업당 비용 Opus 5보다 <span class="accent2">약 40%↓</span></p></div>
+          <div class="map-tile" style="--c:#FF94AC; padding:.7rem .9rem;"><span class="mt-name">9.28</span><b>Sonnet 5.5</b></div>
+          <div class="map-tile" style="--c:#FF94AC; padding:.7rem .9rem;"><span class="mt-name">10.7</span><b>Haiku 5.5</b><p>4.5보다 <span class="accent2">약 75%↓</span></p></div>
+          <div class="map-tile" style="--c:#FF94AC; padding:.7rem .9rem;"><span class="mt-name">11.9</span><b>Fable 5.2</b><p>5.1보다 <span class="accent2">약 20%↓</span></p></div>
+        </div>
       </div>
       <div class="grid-3" style="margin-top: 0.8rem; gap: 1rem;">
         <div class="card autoshow fade-in">
@@ -751,51 +650,9 @@
       </aside>
     </section>
 
-    <!-- ============= 5. 중국 AI Labs ============= -->
-    <section>
-      <div class="chip">LABS 3/4 · CHINA</div>
-      <h2><span class="accent2">중국 AI 랩</span> — 싸게, 공개하고, 바짝 쫓습니다</h2>
-      <div class="grid-2" style="margin-top: 1.1rem; gap: 1.1rem; align-items:stretch;">
-        <div class="card autoshow fade-in">
-          <span class="pill green">DeepSeek · 2026.09.10</span>
-          <h3 style="margin-top:.5rem;"><span class="accent2">V4.1 Flash</span> — 오픈 웨이트(MIT)</h3>
-          <p>552B 중 일부(보도에 따라 8~16B)만 켜는 MoE, 컨텍스트 1M. 출시와 함께 <span class="accent4">API 가격 인하</span>, 10.17 업데이트판. 상위 모델 V4.1 Pro는 아직 발표 없음.</p>
-        </div>
-        <div class="card autoshow fade-in">
-          <span class="pill">Alibaba · Moonshot</span>
-          <h3 style="margin-top:.5rem;">Qwen 3.8 → <span class="accent2">Qwen4-Max</span> · Kimi K3</h3>
-          <p>Qwen 3.8(8월, 소형 27B는 Apache 2.0), 9.22 행사에서 Qwen 4 예고 → 11.16 <span class="accent2">Qwen4-Max</span> 출시(폐쇄형). Moonshot <span class="accent2">Kimi K3</span>(7월) — 2.8조 파라미터, 컨텍스트 1M.</p>
-        </div>
-        <div class="card autoshow fade-in">
-          <span class="pill amber">놀라운 숫자</span>
-          <h3 style="margin-top:.5rem;">하루 140조 토큰 <span class="muted" style="font-size: .9rem;">(2026.03)</span></h3>
-          <p>2년 전 하루 1,000억 토큰에서 <span class="accent4">1,400배</span>. 화웨이 <span class="accent2">Ascend</span>로 NVIDIA 의존을 줄이며 비용을 깎는 중.</p>
-        </div>
-        <div class="card autoshow fade-in" style="border-color: rgba(255,148,172,0.6);">
-          <span class="pill pink">격차</span>
-          <h3 style="margin-top:.5rem;">최고 폐쇄형 모델과 <span class="accent3">몇 달 차</span></h3>
-          <p>오픈 모델이 약 4개월 뒤에서 쫓는다는 분석과 함께, 다른 모델의 답을 대량 수집해 학습했다는 <span class="accent3">"증류" 논란</span>도 커지는 중(2월 Anthropic 공개 비판).</p>
-        </div>
-      </div>
-      <p class="small muted autoshow fade-up" style="margin-top:.9rem; text-align:center;">
-        "많이 · 싸게 · 모두에게" — 개인 에이전트 붐을 받치는 건 결국 값싼 토큰입니다. <span class="muted">(중국 랩 수치는 보도 기준)</span>
-      </p>
-      <aside class="notes">
-        사내 관점 한마디: 오픈 웨이트 모델은 사내 서버에 직접 올릴 수 있다는 점에서 관심이 크다. 다만 도입 여부는 보안·라이선스 검토가 먼저(../security/).
-        격차는 잣대마다 다르다: Epoch AI는 약 4개월, Artificial Analysis 지수 v5(10.27)에선 공개 웨이트 최고 32 vs 폐쇄형 최고 58로 26점 차, 9월 Mozilla 보고서에선 3점 차까지. 그래서 슬라이드엔 "몇 달 차"로만 적었다.
-        출처: DeepSeek V4.1 Flash https://artificialanalysis.ai/models/deepseek-v4-1-flash · 가격 인하 https://apidog.com/blog/deepseek-v4-1-flash-pricing/ ·
-        Qwen 3.8 라이선스 https://the-decoder.com/alibabas-qwen-team-releases-qwen-3-8-models-with-open-weights-under-the-apache-2-0-license/ ·
-        Qwen4-Max(11.16) https://www.technology.org/2026/11/16/alibaba-qwen4-max-flagship-ai-model-safety-cost/ ·
-        Kimi K3 https://www.datacamp.com/blog/kimi-k3 ·
-        하루 140조 토큰(국가데이터국 류례홍, 3.24) https://www.ecns.cn/cns-wire/2026-03-24/detail-ihfaytev9463369.shtml ·
-        격차 https://dealroom.co/news/167512-china-s-open-ai-models-fall-26-points-behind-as-new-index-hides-the-answ/ ·
-        증류 논란(2.23) https://siliconangle.com/2026/02/23/anthropic-slams-chinese-ai-firms-harvesting-data-claude-chatbot/
-      </aside>
-    </section>
-
     <!-- ============= 6. OpenAI ============= -->
     <section>
-      <div class="chip">LABS 4/4 · OPENAI</div>
+      <div class="chip">진영 3/6 · OPENAI</div>
       <h2><span class="accent2">OpenAI</span> — GPT-6를 방어 조직부터, 단계적으로 풀었습니다</h2>
       <div class="grid-2" style="margin-top: 1.1rem; gap: 1.2rem; align-items:stretch;">
         <div class="card autoshow fade-in">
@@ -827,9 +684,52 @@
       </aside>
     </section>
 
+    <!-- ============= 5. 중국 AI Labs ============= -->
+    <section>
+      <div class="chip">진영 4/6 · 중국 AI 랩</div>
+      <h2><span class="accent2">중국 AI 랩</span> — 싸게, 공개하고, 바짝 쫓습니다</h2>
+      <div class="grid-2" style="margin-top: 1.1rem; gap: 1.1rem; align-items:stretch;">
+        <div class="card autoshow fade-in">
+          <span class="pill green">DeepSeek · 2026.09.10</span>
+          <h3 style="margin-top:.5rem;"><span class="accent2">V4.1 Flash</span> — 오픈 웨이트(MIT)</h3>
+          <p>552B 중 일부(보도에 따라 8~16B)만 켜는 MoE, 컨텍스트 1M. 출시와 함께 <span class="accent4">API 가격 인하</span>, 10.17 업데이트판. 상위 모델 V4.1 Pro는 아직 발표 없음.</p>
+        </div>
+        <div class="card autoshow fade-in">
+          <span class="pill">Alibaba · Moonshot</span>
+          <h3 style="margin-top:.5rem;">Qwen 3.8 → <span class="accent2">Qwen4-Max</span> · Kimi K3</h3>
+          <p>Qwen 3.8(8월, 소형 27B는 Apache 2.0), 9.22 행사에서 Qwen 4 예고 → 11.16 <span class="accent2">Qwen4-Max</span> 출시(폐쇄형). Moonshot <span class="accent2">Kimi K3</span>(7월) — 2.8조 파라미터, 컨텍스트 1M.</p>
+        </div>
+        <div class="card autoshow fade-in">
+          <span class="pill amber">놀라운 숫자</span>
+          <h3 style="margin-top:.5rem;">하루 140조 토큰 <span class="muted" style="font-size: .9rem;">(2026.03)</span></h3>
+          <p>2년 전 하루 1,000억 토큰에서 <span class="accent4">1,400배</span>. 화웨이 <span class="accent2">Ascend</span>로 NVIDIA 의존을 줄이며 비용을 깎는 중.</p>
+        </div>
+        <div class="card autoshow fade-in" style="border-color: rgba(255,148,172,0.6);">
+          <span class="pill pink">격차</span>
+          <h3 style="margin-top:.5rem;">최고 폐쇄형 모델과 <span class="accent3">몇 달 차</span></h3>
+          <p>오픈 모델이 약 4개월 뒤에서 쫓는다는 분석과 함께, 다른 모델의 답을 대량 수집해 학습했다는 <span class="accent3">"증류" 논란</span>도 커지는 중(2월 Anthropic 공개 비판).</p>
+        </div>
+      </div>
+      <p class="small muted autoshow fade-up" style="margin-top:.9rem; text-align:center;">
+        "많이 · 싸게 · 모두에게" — 개인 에이전트 붐을 받치는 건 결국 값싼 토큰입니다. <span class="muted">(중국 랩 수치는 보도 기준)</span><br/>
+        오픈 웨이트 모델은 사내 서버에 올릴 수 있지만, <strong class="accent2">보안·라이선스 검토가 먼저</strong>입니다. → <a href="../security/">보안 덱</a>
+      </p>
+      <aside class="notes">
+        사내 관점 한마디: 오픈 웨이트 모델은 사내 서버에 직접 올릴 수 있다는 점에서 관심이 크다. 다만 도입 여부는 보안·라이선스 검토가 먼저(../security/).
+        격차는 잣대마다 다르다: Epoch AI는 약 4개월, Artificial Analysis 지수 v5(10.27)에선 공개 웨이트 최고 32 vs 폐쇄형 최고 58로 26점 차, 9월 Mozilla 보고서에선 3점 차까지. 그래서 슬라이드엔 "몇 달 차"로만 적었다.
+        출처: DeepSeek V4.1 Flash https://artificialanalysis.ai/models/deepseek-v4-1-flash · 가격 인하 https://apidog.com/blog/deepseek-v4-1-flash-pricing/ ·
+        Qwen 3.8 라이선스 https://the-decoder.com/alibabas-qwen-team-releases-qwen-3-8-models-with-open-weights-under-the-apache-2-0-license/ ·
+        Qwen4-Max(11.16) https://www.technology.org/2026/11/16/alibaba-qwen4-max-flagship-ai-model-safety-cost/ ·
+        Kimi K3 https://www.datacamp.com/blog/kimi-k3 ·
+        하루 140조 토큰(국가데이터국 류례홍, 3.24) https://www.ecns.cn/cns-wire/2026-03-24/detail-ihfaytev9463369.shtml ·
+        격차 https://dealroom.co/news/167512-china-s-open-ai-models-fall-26-points-behind-as-new-index-hides-the-answ/ ·
+        증류 논란(2.23) https://siliconangle.com/2026/02/23/anthropic-slams-chinese-ai-firms-harvesting-data-claude-chatbot/
+      </aside>
+    </section>
+
     <!-- ============= 7. Meta · xAI ============= -->
     <section>
-      <div class="chip">LABS · BONUS · META &amp; xAI</div>
+      <div class="chip">진영 5/6 · META &amp; xAI</div>
       <h2><span class="grad">Meta · xAI</span> — 모델보다 "AI가 들어갈 기기"를 다툽니다</h2>
       <div class="grid-2" style="margin-top: 1.2rem; gap: 1.3rem; align-items:stretch;">
         <div class="card autoshow fade-in">
@@ -861,7 +761,7 @@
 
     <!-- ============= 8. 얀 르쿤 ============= -->
     <section>
-      <div class="chip">EPILOGUE · 한 명의 이단아</div>
+      <div class="chip">진영 6/6 · 얀 르쿤 · AMI LABS</div>
       <h2><span class="accent3">얀 르쿤</span> — "LLM 다음"에 걸고 Meta를 떠났습니다</h2>
       <div class="grid-2" style="margin-top: 1.1rem; gap: 1.2rem; align-items:stretch;">
         <div class="card autoshow fade-in">
@@ -881,7 +781,7 @@
         <p>다음 단어 예측 대신 <span class="accent2">영상 · 소리 · 센서 데이터</span>로 물리 세계를 이해하는 모델. 당장 팔 제품보다 연구가 먼저인 장기 베팅입니다.</p>
       </div>
       <aside class="notes">
-        intro 덱 9장에서 "LLM은 다음 단어만 예측한다"고 비판한 그 사람. 비판을 말로만 하지 않고 회사를 차렸다.
+        intro 덱의 얀 르쿤 장에서 "LLM은 다음 단어만 예측한다"고 비판한 그 사람. 비판을 말로만 하지 않고 회사를 차렸다.
         누가 맞을지는 아무도 모른다 — 그래서 도구 이름보다 "AI가 무엇을 잘하고 못하는가"를 아는 게 오래간다(intro의 결론).
         퇴사 발표는 2025년 11월(연말 퇴사), Meta는 투자 없이 파트너로만. AMI 공식 출범은 2026.3.10, CEO는 Alexandre LeBrun, 르쿤은 회장.
         출처: 퇴사 https://www.tomshardware.com/tech-industry/metas-godfather-of-ai-departs-the-company-to-form-his-own-startup-turing-award-winner-yann-lecun-advocates-for-the-development-of-world-models-over-llms ·
@@ -891,17 +791,17 @@
     </section>
 
     <!-- ============= 9. 마무리 ============= -->
-    <section>
+    <section style="--fit: 1.14">
       <div class="vfill">
         <div class="chip">CLOSING</div>
-        <h2>이 지도는 <span class="grad">3개월이면</span> 바뀝니다</h2>
+        <h2>이름은 3개월이면 바뀌어도, <span class="grad">흐름 세 가지</span>는 한동안 갑니다</h2>
         <div class="grid-2" style="margin-top:.6rem; gap:1.4rem; align-items:start;">
           <div class="stack" style="gap:.8rem;">
-            <p class="autoshow fade-in" style="margin:0;">이름은 바뀌어도, 오늘 본 <strong class="accent2">흐름</strong>은 한동안 갑니다.</p>
+            <p class="autoshow fade-in" style="margin:0;">오늘 가져갈 <strong class="accent2">흐름</strong>은 이 세 가지입니다.</p>
             <ul class="close-list autoshow fade-in">
               <li>더 똑똑하게 → <strong>같은 지능을 더 싸게</strong></li>
               <li>최상위 모델은 <strong>방어하는 쪽에 먼저</strong></li>
-              <li>챗봇 밖 — <strong>기기 · 물리 세계</strong>로</li>
+              <li><strong>중국 오픈 모델</strong>은 싸게 쫓아오고, Meta·xAI는 <strong>기기</strong>로</li>
             </ul>
             <p class="small muted autoshow fade-in" style="margin:0;">새 소식은 늘 <strong>공식 발표</strong>로 확인하세요. 보도와 발표는 다를 때가 많습니다.</p>
           </div>
@@ -922,7 +822,7 @@
         </div>
       </div>
       <aside class="notes">
-        마무리. "어떤 모델이 최고예요?"라는 질문에는 "3개월 뒤엔 다를 것"이 정답이다. 대신 갱신하는 프롬프트를 남긴다.
+        마무리. 흐름 세 가지를 다시 짚는다. "어떤 모델이 최고예요?"라는 질문에는 "3개월 뒤엔 다를 것"이 정답이다. 대신 갱신하는 프롬프트를 남긴다.
         intro의 메시지와 연결: 표면(모델 이름)은 바뀌고, 본질(AI가 무엇인지 · 어떻게 고르는지)은 남는다.
       </aside>
     </section>
@@ -935,6 +835,8 @@
 <script src="../vendor/reveal/reveal.js"></script>
 <!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
 <script src="../assets/core.js"></script>
+<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
+<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
 <script>
   Reveal.initialize({
@@ -980,42 +882,6 @@
         setTimeout(() => { btn.textContent = '복사'; }, 1600);
       });
       card.appendChild(btn);
-    });
-  })();
-
-  // ===== 목차 드롭다운 =====
-  (function () {
-    const sel = document.getElementById('tocSelect');
-    if (!sel) return;
-    const slides = Array.from(document.querySelectorAll('.reveal .slides > section'));
-    const clean = (t) => (t || '').replace(/\s+/g, ' ').trim().slice(0, 34);
-    // <br/>는 textContent 에서 사라져 단어가 붙는다 — 공백으로 바꿔 읽는다
-    const brText = (el) => { const c = el.cloneNode(true); c.querySelectorAll('br').forEach((b) => b.replaceWith(' ')); return c.textContent; };
-    slides.forEach((s, i) => {
-      const h = s.querySelector('h1, h2');
-      const label = clean(h ? brText(h) : '') || ('페이지 ' + (i + 1));
-      const opt = document.createElement('option');
-      opt.value = String(i);
-      opt.textContent = (i + 1) + '. ' + label;
-      sel.appendChild(opt);
-    });
-    sel.addEventListener('change', () => {
-      const i = Number(sel.value);
-      if (!Number.isNaN(i)) Reveal.slide(i);
-      sel.blur(); // 방향키가 다시 슬라이드 내비게이션으로 가도록
-    });
-    Reveal.on('slidechanged', (e) => { sel.value = String(e.indexh); });
-    Reveal.on('ready', (e) => { sel.value = String(e.indexh); });
-  })();
-
-  // ===== 전체화면 =====
-  (function () {
-    const fsBtn = document.getElementById('fullscreenBtn');
-    if (!fsBtn) return;
-    if (!document.fullscreenEnabled) { document.documentElement.classList.add('no-fullscreen'); return; }
-    fsBtn.addEventListener('click', () => {
-      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
-      else document.exitFullscreen?.();
     });
   })();
 </script>
