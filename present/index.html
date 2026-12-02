@@ -101,6 +101,9 @@
   #offline pre { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; }
   body.offline main, body.offline header.bar .linkbox, body.offline header.bar .chip { display: none; }
 </style>
+<link rel="stylesheet" href="../assets/deck.css">
+<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+<script src="../assets/theme.js"></script>
 </head>
 <body>
 
@@ -114,6 +117,7 @@
     청중 링크 <code id="join-url">—</code>
     <button id="copy-url" type="button">복사</button>
   </span>
+  <div data-toolbar></div>
 </header>
 
 <section id="offline" class="panel">
@@ -152,6 +156,7 @@
   </section>
 </main>
 
+<script src="../assets/deck.js"></script>
 <script src="../assets/decks.js"></script>
 <script>
 (function () {

@@ -843,18 +843,24 @@
       animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
     }
 
+    /* 공용 툴바(테마 버튼만) — 히어로 우측 상단. 스크롤하면 히어로와 함께 올라간다 */
+    .hero-tools { position: absolute; z-index: 5; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
   </style>
+  <link rel="stylesheet" href="assets/deck.css">
+  <!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
+  <script src="assets/theme.js"></script>
 </head>
 <body>
 
-<canvas id="fx" aria-hidden="true"></canvas>
+<canvas id="fx" class="theme-invert" aria-hidden="true"></canvas>
 <div class="gridlines" aria-hidden="true"></div>
 
 <div class="page">
 
 <header class="hero" id="top">
+  <div class="hero-tools" data-toolbar="theme"></div>
   <!-- 제목 입자 레이어: 빌드 장면에선 터미널에서 흘러나와 제목을 조립하고, 이후엔 커서가 닿은 자리만 입자로 풀린다 -->
-  <canvas id="title-fx" aria-hidden="true"></canvas>
+  <canvas id="title-fx" class="theme-invert" aria-hidden="true"></canvas>
 
   <div class="wrap hero-inner">
     <p class="eyebrow" data-build><span class="dot"></span>VIBE CODING SEMINAR SERIES<span class="eb-line"></span><span class="eb-ver">2026.11</span></p>
@@ -1100,6 +1106,7 @@
 </footer>
 
 <!-- 로컬 실시간 서버로 열었을 때만 발표자 콘솔 링크를 노출한다 (GitHub Pages에서는 동작하지 않음). -->
+<script src="assets/deck.js"></script>
 <script>
 (function () {
   // assets/qa.js 와 같은 기준 — 사설 IP 대역만 보던 것을 뒤집어, 서버가 있을 리 없는
@@ -2176,6 +2183,7 @@
     { ico: "🗺️", label: "AI 업계 지도 — 2026.11", meta: "ai-map/", run: function () { location.href = "ai-map/"; } },
     { ico: "⭐", label: "GitHub 저장소 열기", meta: "external", run: function () { window.open("https://github.com/geniuskey/vibe-coding", "_blank", "noopener"); } },
     { ico: "↻", label: "빌드 장면 다시 보기", meta: "?intro", run: function () { Intro.replay(); } },
+    { ico: "🌗", label: "라이트/다크 테마 바꾸기", meta: "T", run: function () { VibeTheme.toggle(); } },
     { ico: "🎞️", label: motionOn ? "애니메이션 끄기" : "애니메이션 켜기", meta: "motion", run: function () { toggleMotion(); } },
     { ico: "🌈", label: "vibe --overload", meta: "easter egg", run: function () { enterVibemode(); } },
     { ico: "✨", label: "particles --burst", meta: "easter egg", run: function () { burstParticles(); toast("✨ particle burst"); } },

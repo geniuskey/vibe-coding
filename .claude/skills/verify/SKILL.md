@@ -78,7 +78,28 @@ Flows worth driving:
 - Slow machines: `Emulation.setCPUThrottlingRate` 4–6 should keep
   `__fxPerf.flightAvg` near 24–33 ms; the scene length is time-based.
 
+### Shared toolbar and theme
+
+`assets/deck.js` builds the only toolbar (TOC, home, theme, fullscreen) and
+`assets/theme.js` derives light colors from each deck's dark CSS. After touching
+either file, or a deck's colors:
+
+- Check **both** themes: `?theme=light` / `?theme=dark` force one without saving it.
+- Toggle light → dark: every `<style>` must be byte-identical to the original.
+- `#tocSelect`, `#homeBtn`, `#themeBtn`, `#fullscreenBtn` must have the same
+  bounding boxes in every deck at 1440×900.
+- `style="--fit: N"` on a section zooms only the body (never the title). After editing
+  such a slide, check it still fits at 1280×800; lower or remove the value if not.
+- Colors that carry meaning (e.g. the black/white Go stones in `intro/`) must not be
+  converted. The contrast check can't catch this, so look at them in light.
+- `?full` hides the TL;DR slide, so also check `?core`. The depth toggle itself only
+  appears on the public host or `file://`. `core.css` and `qa.css` are linked, not
+  converted: their light colors are hand-written.
+
 ## Gotchas
+
+- Don't load many decks in parallel from `python3 -m http.server`: it drops requests,
+  which looks like "Reveal is not defined" or an unstyled toolbar. Load them one by one.
 
 - The deck needs ~2s after `load` before the canvas/HUD activate (Reveal
   `ready` + fade-in).

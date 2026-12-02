@@ -103,3 +103,29 @@
   line-height: 1.5;
   text-align: center;
 }
+
+/* 라이트 테마 — 포스트잇은 원래 밝아서 그대로 두고, 어두운 면만 바꾼다 */
+html[data-theme="light"] .qa-dock { background: rgba(255,255,255,0.94); border-color: rgba(91,63,214,0.32); box-shadow: 0 8px 24px rgba(40,32,90,0.14); }
+html[data-theme="light"] .qa-dock input,
+html[data-theme="light"] .qa-dock button { background: #F1F0FA; color: #23243A; }
+html[data-theme="light"] .qa-dock .qa-follow.on,
+html[data-theme="light"] .qa-modal-box button { background: #5B3FD6; color: #fff; }
+html[data-theme="light"] .qa-modal { background: rgba(40,36,70,0.45); }
+html[data-theme="light"] .qa-modal-box,
+html[data-theme="light"] .qa-panel { background: #fff; border-color: rgba(91,63,214,0.3); }
+html[data-theme="light"] .qa-modal-box h3,
+html[data-theme="light"] .qa-panel-head,
+html[data-theme="light"] .qa-panel-head button,
+html[data-theme="light"] .qa-history-text { color: #1B1B30; }
+html[data-theme="light"] .qa-modal-box input { background: #F6F6FC; border-color: #CBCBE0; color: #1B1B30; }
+html[data-theme="light"] .qa-panel-head,
+html[data-theme="light"] .qa-history-item { border-bottom-color: #E4E4F0; }
+html[data-theme="light"] .qa-panel-head button { border-color: #CBCBE0; }
+html[data-theme="light"] .qa-history-meta,
+html[data-theme="light"] .qa-history-empty { color: #4A5068; }
+html[data-theme="light"] #qa-history-toggle,
+html[data-theme="light"] .qa-presenter-tally { background: rgba(255,255,255,0.92); color: #23243A; box-shadow: inset 0 0 0 1px rgba(91,63,214,0.22); }
+html[data-theme="light"] #qa-console-link { background: #E9E4FF; color: #3B2F78; }
+html[data-theme="light"] #qa-console-link:hover { background: #DAD1FF; }
+html[data-theme="light"] .qa-dot { background: #9A9AB0; }
+html[data-theme="light"] .qa-dot.on { background: #12A594; box-shadow: 0 0 8px rgba(18,165,148,0.5); }

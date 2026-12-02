@@ -11,7 +11,7 @@
 | 핵심 경로 2 | `intro/` | 바이브 코딩이란 무엇인가? (원본 입문 세미나 — 왜·무엇) |
 | 핵심 경로 3 | `workshop/` | 바이브 코딩 실습 워크숍 (90분·3시간·8시간 코스 선택형 핸즈온 · 업무 레시피 11개 · 심화 트랙 — 강사용 런북은 `workshop/README.md`) |
 | 01 기본기 | `prompt/` | AI에게 일 시키는 법 — 프롬프트 엔지니어링 (3요소 프레임 · 패턴 8가지 · 다듬기 루프의 정본: 피드백 공식 · 증상별 복구 문장) |
-| 01 기본기 | `ui-ux/` | 바이브 코더를 위한 UI/UX 용어 사전 (+ 비주얼 치트시트 `ui-ux/cheatsheet.html`) |
+| 01 기본기 | `ui-ux/` | 바이브 코더를 위한 UI/UX 용어 사전 (부품 이름 · 배치 원리 · 데이터 표 · UX 라이팅 · 다크 모드 · 완성 전 점검 · 이름 맞히기 퀴즈 + 비주얼 치트시트 `ui-ux/cheatsheet.html`) |
 | 01 기본기 | `github/` | 바이브 코딩을 위한 최소한의 Git & GitHub (GitHub Pages 배포의 정본) |
 | 01 기본기 | `debugging/` | 고칠수록 꼬일 때 — AI와 함께 디버깅하기 (재현 · 가설 · 한 번에 하나 · 사내 단골 에러 처방 · 실습 파일 `debugging/lab/`) |
 | 02 더 깊이 | `context/` | 컨텍스트 — AI 에이전트의 작업 책상 |
@@ -37,6 +37,42 @@
 
 **목록을 바꿀 때 함께 고칠 곳**: `assets/decks.js`(단일 목록 — 발표자 콘솔·OG 카드가 읽음) · 루트 `index.html`(카드·팔레트·구조화 데이터) ·
 `npm run sitemap`(`sitemap.xml`을 `decks.js`와 git 날짜로 다시 씀) · `assets/og-deck.html`의 `OG` 표 → `npm run og` · 이 표.
+
+### 공용 템플릿 — 툴바와 테마 (`assets/deck.js` · `assets/deck.css` · `assets/theme.js`)
+
+우측 상단 메뉴는 `deck.js` 한 곳에서만 만든다. 순서는 어디서나 **목차 · 시리즈 홈 · 테마 · 전체화면**이고,
+쪽번호·화살표·진행바의 모양은 `deck.css` 에 있다. 덱 HTML에 같은 버튼이나 스타일을 다시 쓰지 않는다(`npm test` 가 확인한다).
+
+```html
+  …마지막 <style> 다음…
+  <link rel="stylesheet" href="../assets/deck.css">
+  <script src="../assets/theme.js"></script>
+</head>
+…
+<script src="../vendor/reveal/reveal.js"></script>
+<script src="../assets/core.js"></script>   <!-- 쓰는 덱만 -->
+<script src="../assets/deck.js"></script>   <!-- Reveal.initialize() 보다 앞 -->
+```
+
+- **덱 전용 버튼**은 `<template id="deckTools">` 에 쓴다. 목차 왼쪽에 붙으므로 공용 버튼의 자리는 바뀌지 않는다.
+  `data-menu` 를 붙이면 `⋯` 메뉴로 접힌다(예: `intro/`).
+- **라이트/다크**: 버튼이나 `T` 키로 바꾼다. 기본은 다크이고, 고른 값(`localStorage.vibe-theme`)은 모든 덱에서 이어진다.
+  `?theme=light` · `?theme=dark` 는 그 화면에만 적용하고 저장하지 않는다. 발표자와 청중은 각자 고른다.
+- **색은 다크 한 벌만 쓴다.** 라이트에서는 `theme.js` 가 덱의 `<style>` · `style=""` · SVG 색을 글자·배경·테두리·그림자에 맞게 바꾼다.
+  다크에서는 원본을 건드리지 않는다. 자동 변환으로 부족할 때만 아래를 쓴다.
+
+  | 상황 | 방법 |
+  | --- | --- |
+  | 색을 바꾸면 안 되는 예시 화면의 CSS | `/* @keep-colors */` … `/* @end-keep */` 로 감싼다 |
+  | 그 안의 `style=""` · SVG 색 | 요소에 `data-keep-colors`, 여럿이면 `<html data-keep-in=".uic, .demo">` |
+  | 라이트에서만 다른 색 | `html[data-theme="light"] .foo { … }` (변환하지 않음) |
+  | 투명한 배경의 캔버스 | `class="theme-invert"`. 색을 직접 고르려면 `VibeTheme.get()` 과 `vibe:theme` 이벤트 |
+  | `assets/*.css` 처럼 링크로 부르는 CSS | 자동 변환이 안 되므로 라이트 색을 직접 쓴다 |
+  | 원래 밝은 덱 (`forChildren/`) | `<style data-theme-skip>` + 라이트 규칙 직접 작성(밤하늘 → 낮하늘) |
+
+- **본문 크기**: 내용이 적은 장은 `<section style="--fit: 1.2">` 로 본문만 키운다(제목 크기는 모든 장이 같다). `.vfill` 로 감싼 장에만 적용된다.
+  장을 고쳐 내용이 넘치면 값을 줄이거나 지운다.
+- `film/` 은 어두운 화면을 전제로 만든 WebGL 영상이라 공용 툴바와 테마를 쓰지 않는다.
 
 ### 핵심만 보기 (`assets/core.js` · `assets/core.css`)
 

@@ -62,3 +62,28 @@
 .reveal .tldr .tldr-when ul { margin: 0; padding: 0; list-style: none; }
 .reveal .tldr .tldr-when li { font-size: 1.02rem; color: #E2E6F0; line-height: 1.5; padding-left: 1.1em; position: relative; }
 .reveal .tldr .tldr-when li::before { content: '→'; position: absolute; left: 0; color: #FFD46B; }
+
+/* ---------- 라이트 테마 ----------
+   theme.js 는 덱 안의 <style> 만 변환한다. 이 파일처럼 링크로 불러오는 CSS 는 라이트 색을 직접 적는다. */
+html[data-theme="light"] .depth-toggle {
+  color: #3B2F78; background: rgba(255, 255, 255, .92); border-color: rgba(91, 63, 214, .34);
+}
+html[data-theme="light"] .depth-toggle b { color: #0B6B60; }
+html[data-theme="light"] .depth-toggle u { color: #5B3FD6; border-bottom-color: rgba(91, 63, 214, .5); }
+html[data-theme="light"] .depth-toggle .dt-dot { background: #12A594; box-shadow: none; }
+html[data-theme="light"] .depth-toggle .dt-dot.full { background: #D98A00; }
+html[data-theme="light"] .reveal .tldr .tldr-lede,
+html[data-theme="light"] .reveal .tldr ol.tldr-points li span.sub { color: #4A5068; }
+html[data-theme="light"] .reveal .tldr ol.tldr-points li {
+  background: linear-gradient(135deg, #F3F0FF, #F0FBF9); border-color: rgba(91, 63, 214, .25);
+}
+html[data-theme="light"] .reveal .tldr ol.tldr-points li .n { color: #0B7A6D; text-shadow: none; }
+html[data-theme="light"] .reveal .tldr ol.tldr-points li strong { color: #1B1B30; }
+html[data-theme="light"] .reveal .tldr .tldr-prompt { background: #FFFFFF; border-color: rgba(11, 122, 109, .5); }
+html[data-theme="light"] .reveal .tldr .tldr-label { color: #0B6B60; }
+html[data-theme="light"] .reveal .tldr .tldr-prompt pre { color: #23243A; }
+html[data-theme="light"] .reveal .tldr .tldr-copy { color: #FFFFFF; background: #0B7A6D; }
+html[data-theme="light"] .reveal .tldr .tldr-when { background: #FFF9EA; border-color: rgba(184, 110, 0, .4); }
+html[data-theme="light"] .reveal .tldr .tldr-when .tldr-label,
+html[data-theme="light"] .reveal .tldr .tldr-when li::before { color: #8F5600; }
+html[data-theme="light"] .reveal .tldr .tldr-when li { color: #23243A; }
