@@ -1135,7 +1135,9 @@
       if (!s || !s.visitors) return;
       const fmt = new Intl.NumberFormat('ko-KR');
       for (const k of ['visitors', 'returning', 'pageviews']) box.querySelector(`[data-k="${k}"]`).textContent = fmt.format(s[k] || 0);
-      box.querySelector('[data-k="range"]').textContent = `${md(s.from)}~${md(s.to)}`;
+      const y = (d) => d.slice(0, 4);
+      box.querySelector('[data-k="range"]').textContent = y(s.from) === y(s.to)
+        ? `${md(s.from)}~${md(s.to)}` : `${y(s.from)}년 ${md(s.from)}~${y(s.to)}년 ${md(s.to)}`;
       box.hidden = false;
     })
     .catch(() => {});
