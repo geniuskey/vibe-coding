@@ -1,0 +1,38 @@
+# 매일 GA4 방문 통계를 assets/stats.json 으로 받아 커밋한다 (홈 하단 숫자).
+# 필요한 저장소 설정: Secrets → GA4_CREDENTIALS(scripts/ga4-auth.js 로 만든 로그인 토큰 JSON),
+#                    Variables → GA4_PROPERTY_ID(숫자 속성 ID), GA4_START_DATE(선택)
+name: GA4 방문 통계
+
+on:
+  schedule:
+    - cron: '0 21 * * *'   # 매일 06:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stats
+  cancel-in-progress: true
+
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/build-stats.js
+        env:
+          GA4_CREDENTIALS: ${{ secrets.GA4_CREDENTIALS }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_START_DATE: ${{ vars.GA4_START_DATE }}
+      - name: 바뀌었으면 커밋
+        run: |
+          git diff --quiet -- assets/stats.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898699+github-actions[bot]@users.noreply.github.com'
+          git add assets/stats.json
+          git commit -m 'chore(stats): GA4 방문 통계 갱신'
+          git push

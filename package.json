@@ -8,6 +8,8 @@
     "start": "node server.js",
     "test": "node --test",
     "og": "node scripts/build-og.js",
-    "sitemap": "node scripts/build-sitemap.js"
+    "sitemap": "node scripts/build-sitemap.js",
+    "stats": "node scripts/build-stats.js",
+    "stats:auth": "node scripts/ga4-auth.js"
   }
 }

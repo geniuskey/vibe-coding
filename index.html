@@ -729,6 +729,16 @@
     }
     footer .foot-motion:hover { text-decoration: underline; }
 
+    /* 방문 통계 — GA4 콘솔에서 옮겨 적는 정적 숫자 */
+    .visit-stats { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem 2.2rem; margin-bottom: 1.4rem; }
+    .visit-stats[hidden] { display: none; }
+    .visit-stats dl { display: contents; }
+    .visit-stats .vs { display: flex; flex-direction: column; gap: .15rem; }
+    .visit-stats dt { font-size: .78rem; color: var(--fg-soft); }
+    .visit-stats dd { margin: 0; font-size: 1.5rem; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+    .visit-stats dd small { font-size: .8rem; font-weight: 500; color: var(--fg-soft); margin-left: .15rem; }
+    .visit-stats .vs-note { padding-bottom: .3rem; font-family: var(--mono); font-size: .72rem; color: var(--fg-soft); }
+
     /* ── 커맨드 팔레트 ────────────────────────────── */
     #palette {
       position: fixed;
@@ -1095,6 +1105,15 @@
 
 <footer>
   <div class="wrap">
+    <!-- GA4 방문 통계: assets/stats.json 은 GitHub Actions 가 매일 갱신 (scripts/build-stats.js) -->
+    <div class="visit-stats" id="visit-stats" aria-label="방문 통계" hidden>
+      <dl>
+        <div class="vs"><dt>다녀간 분</dt><dd><span data-k="visitors"></span><small>명</small></dd></div>
+        <div class="vs"><dt>다시 찾은 분</dt><dd><span data-k="returning"></span><small>명</small></dd></div>
+        <div class="vs"><dt>페이지 조회</dt><dd><span data-k="pageviews"></span><small>회</small></dd></div>
+      </dl>
+      <span class="vs-note"><span data-k="range"></span> · GA4 집계</span>
+    </div>
     reveal.js 기반, 빌드 없는 단일 HTML 슬라이드
     · 이 페이지도 물론 바이브 코딩으로 만들었습니다
     · 마지막 업데이트: 2026-11 (AI 도구는 빨리 바뀝니다 — 설치 명령이 안 맞으면 공식 문서를 우선하세요)
@@ -1104,6 +1123,24 @@
     <span id="present-entry" hidden> · <a href="present/">🎛️ 발표자 콘솔 열기</a></span>
   </div>
 </footer>
+
+<script>
+// 방문 통계 — 파일이 없거나 읽기에 실패하면 블록을 숨긴 채로 둔다.
+(function () {
+  const box = document.getElementById('visit-stats');
+  const md = (d) => { const [, m, day] = d.split('-').map(Number); return `${m}월 ${day}일`; };
+  fetch('assets/stats.json', { cache: 'no-cache' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((s) => {
+      if (!s || !s.visitors) return;
+      const fmt = new Intl.NumberFormat('ko-KR');
+      for (const k of ['visitors', 'returning', 'pageviews']) box.querySelector(`[data-k="${k}"]`).textContent = fmt.format(s[k] || 0);
+      box.querySelector('[data-k="range"]').textContent = `${md(s.from)}~${md(s.to)}`;
+      box.hidden = false;
+    })
+    .catch(() => {});
+})();
+</script>
 
 <!-- 로컬 실시간 서버로 열었을 때만 발표자 콘솔 링크를 노출한다 (GitHub Pages에서는 동작하지 않음). -->
 <script src="assets/deck.js"></script>
