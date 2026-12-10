@@ -9,7 +9,7 @@
  *   GA4_CREDENTIALS   인증 JSON 전체 내용. 둘 중 하나:
  *                     - authorized_user: 내 Google 계정으로 로그인해 받은 토큰 (`npm run stats:auth` 가 만든다)
  *                     - service_account: 서비스 계정 키 (그 계정을 속성에 "뷰어"로 추가해 둬야 한다)
- *   GA4_START_DATE    집계 시작일 YYYY-MM-DD (기본 2026-10-30)
+ *   GA4_START_DATE    집계 시작일 YYYY-MM-DD (선택). 비우면 GA4 에 기록이 처음 남은 날부터 센다.
  *
  * 외부 패키지 없이 Node 내장 fetch · crypto 만 쓴다.
  */
@@ -64,6 +64,22 @@ function parse(reports) {
   return { visitors: num(total, 0), pageviews: num(total, 1), returning: num(returning, 0) };
 }
 
+// GA4 Data API 가 받는 가장 이른 날짜. 기록이 남기 전 날짜는 행이 없으므로 첫 행이 곧 최초 기록일이다.
+const EARLIEST = '2015-08-14';
+function firstDayRequest() {
+  return {
+    dateRanges: [{ startDate: EARLIEST, endDate: 'today' }],
+    dimensions: [{ name: 'date' }],
+    metrics: [{ name: 'screenPageViews' }],
+    orderBys: [{ dimension: { dimensionName: 'date' } }],
+    limit: 1,
+  };
+}
+function parseFirstDay(report) {
+  const d = report.rows?.[0]?.dimensionValues?.[0]?.value; // YYYYMMDD
+  return d ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}` : null;
+}
+
 function todayKST() {
   return new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 }
@@ -71,17 +87,22 @@ function todayKST() {
 async function main() {
   const property = process.env.GA4_PROPERTY_ID;
   const raw = process.env.GA4_CREDENTIALS;
-  const start = process.env.GA4_START_DATE || '2026-10-30';
   if (!property || !raw) throw new Error('GA4_PROPERTY_ID 와 GA4_CREDENTIALS 를 설정하세요.');
 
   const access = await accessToken(JSON.parse(raw));
-  const res = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:batchRunReports`, {
-    method: 'POST',
-    headers: { authorization: `Bearer ${access}`, 'content-type': 'application/json' },
-    body: JSON.stringify({ requests: requests(start) }),
-  });
-  if (!res.ok) throw new Error(`GA4 요청 실패 ${res.status}: ${await res.text()}`);
-  const stats = { from: start, to: todayKST(), ...parse((await res.json()).reports) };
+  const api = async (method, body) => {
+    const res = await fetch(`https://analyticsdata.googleapis.com/v1beta/properties/${property}:${method}`, {
+      method: 'POST',
+      headers: { authorization: `Bearer ${access}`, 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) throw new Error(`GA4 요청 실패 ${res.status}: ${await res.text()}`);
+    return res.json();
+  };
+
+  const start = process.env.GA4_START_DATE || parseFirstDay(await api('runReport', firstDayRequest()));
+  if (!start) throw new Error('GA4 에 아직 기록이 없습니다.');
+  const stats = { from: start, to: todayKST(), ...parse((await api('batchRunReports', { requests: requests(start) })).reports) };
 
   fs.writeFileSync(OUT, JSON.stringify(stats, null, 2) + '\n');
   console.log(`assets/stats.json 갱신: ${JSON.stringify(stats)}`);
@@ -91,4 +112,4 @@ if (require.main === module) {
   main().catch((e) => { console.error(e.message); process.exit(1); });
 }
 
-module.exports = { parse, requests, SCOPE };
+module.exports = { parse, requests, firstDayRequest, parseFirstDay, SCOPE };
