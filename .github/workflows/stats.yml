@@ -1,6 +1,6 @@
 # 매일 GA4 방문 통계를 assets/stats.json 으로 받아 커밋한다 (홈 하단 숫자).
 # 필요한 저장소 설정: Secrets → GA4_CREDENTIALS(scripts/ga4-auth.js 로 만든 로그인 토큰 JSON),
-#                    Variables → GA4_PROPERTY_ID(숫자 속성 ID), GA4_START_DATE(선택)
+#                    GA4_PROPERTY_ID(숫자 속성 ID, Variable 또는 Secret), GA4_START_DATE(선택)
 name: GA4 방문 통계
 
 on:
@@ -26,7 +26,7 @@ jobs:
       - run: node scripts/build-stats.js
         env:
           GA4_CREDENTIALS: ${{ secrets.GA4_CREDENTIALS }}
-          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID }}
+          GA4_PROPERTY_ID: ${{ vars.GA4_PROPERTY_ID || secrets.GA4_PROPERTY_ID }}
           GA4_START_DATE: ${{ vars.GA4_START_DATE }}
       - name: 바뀌었으면 커밋
         run: |
