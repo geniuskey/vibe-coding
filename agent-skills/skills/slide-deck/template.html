@@ -1,356 +1,271 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>발표 제목 — 부제 | 시리즈명</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B제품 수율 보고</title>
+<!--
+  발표 자료 본보기. 이 파일을 복사해 내용만 바꾼다.
 
-  <!--
-    slide-deck 스킬의 레퍼런스 템플릿.
-    · 이 파일을 <발표폴더>/index.html 로 복사한 뒤 내용만 교체해서 쓴다.
-    · 디자인 토큰/컴포넌트/애니메이션은 그대로 두고, <section> 안쪽만 바꾼다.
-    · reveal.js: 아래는 편의상 CDN. 오프라인 발표 확정본은 로컬 vendor/ 로
-      내려받아 두 링크와 <script src>를 교체할 것.
-  -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+  - 인터넷에서 불러오는 것이 없다. 이 파일 하나만 옮기면 어디서나 똑같이 열린다.
+  - 장 하나가 <section> 하나다. 쓰지 않는 장은 지운다.
+  - 넘기기 ← →, 노트 N, 전체 화면 F. PDF는 인쇄(Ctrl P)에서 저장한다.
+  - 주소 끝에 ?check 를 붙이면 넘친 곳과 작은 글자를 찾아 준다.
+  - 우리 팀 서식으로 바꿀 때는 :root 의 색과 글꼴부터 바꾼다. 강조색은 하나만 둔다.
+-->
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --ink: #17191E;
+    --ink-2: #454A55;
+    --ink-3: #696E7A;
+    --line: #DDDFE4;
+    --soft: #F3F5F9;
+    --gray: #AEB3BD;     /* 견줄 대상 */
+    --accent: #1D3F94;   /* 말하려는 것 하나에만 쓴다 */
+    --font: 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 26px/1.5 var(--font); word-break: keep-all; overflow-wrap: anywhere; -webkit-font-smoothing: antialiased; }
 
-  <style>
-    /* ===== 디자인 토큰 — 바꾸려면 여기서만 (회사 CI 적용 지점) ===== */
-    :root {
-      --bg-0: #06080F;
-      --bg-1: #0E1220;
-      --bg-2: #161B30;
-      --fg: #FFFFFF;
-      --fg-soft: #B8BFD0;
-      --accent: #9B82FF;   /* 보라 — 주 강조 */
-      --accent-2: #2BEAD0; /* 청록 — 긍정/코드 */
-      --accent-3: #FF7A95; /* 분홍 — 경고/문제 */
-      --accent-4: #FFD46B; /* 노랑 — 주의/보조 */
-    }
+  /* 장 하나는 1280×720. 화면 크기에 맞춰 통째로 늘고 준다 */
+  section { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px; padding: 60px 80px 48px; display: grid; grid-template-rows: auto 1fr auto; gap: 28px; transform: translate(-50%, -50%) scale(var(--k, 1)); }
+  section[hidden] { display: none; }
+  h1, h2, p, ol, ul, figure { margin: 0; }
+  h1 { max-width: 17em; font-size: 62px; font-weight: 750; line-height: 1.22; letter-spacing: -.025em; text-wrap: balance; }
+  h2 { font-size: 42px; font-weight: 750; line-height: 1.28; letter-spacing: -.02em; text-wrap: balance; }
+  .body { align-self: center; }
+  .foot { font-size: 18px; color: var(--ink-3); }
+  .sub { color: var(--ink-2); }
+  .cover { grid-template-rows: 1fr auto; }
+  .cover .sub { margin-top: 24px; font-size: 28px; }
+  .two { display: grid; grid-template-columns: 1.25fr 1fr; gap: 64px; align-items: center; }
+  .two p + p { margin-top: .7em; }
 
-    html { color-scheme: dark; }
-    html, body { background: var(--bg-0) !important; }
-    /* 은은한 배경 글로우 + 모눈 */
-    body::before {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%);
-      animation: bgFloat 18s ease-in-out infinite alternate;
-    }
-    @keyframes bgFloat { 100% { transform: translate(-2%, 2%) scale(1.05); } }
-    body::after {
-      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-    }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th { padding: 0 16px 12px 0; text-align: left; font-size: 19px; font-weight: 600; color: var(--ink-3); }
+  td { padding: 16px 16px 16px 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .n { text-align: right; white-space: nowrap; }
+  tr.on td { color: var(--accent); font-weight: 700; }
+  table.small { font-size: 22px; }
+  table.small td { padding-block: 12px; }
 
-    .reveal { background: transparent; position: relative; z-index: 1; }
-    .reveal { font-family: 'Pretendard', system-ui, -apple-system, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; color: var(--fg); }
-    .reveal .slides { text-align: left; }
-    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
-    .reveal section, .reveal section :is(p, li, span, em, strong, h1, h2, h3, h4) { color: var(--fg); }
+  ol.steps { padding: 0; list-style: none; counter-reset: s; }
+  ol.steps li { position: relative; padding: 0 0 26px 60px; counter-increment: s; }
+  ol.steps li:last-child { padding-bottom: 0; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 20px; font-weight: 700; line-height: 38px; text-align: center; }
+  ol.steps b { display: block; }
+  ol.steps span { font-size: 22px; color: var(--ink-2); }
+  .ask { padding: 28px 32px; border-radius: 14px; background: var(--soft); }
+  .ask b { display: block; margin-bottom: 6px; }
 
-    .reveal :is(h1, h2, h3, h4) {
-      font-weight: 800; letter-spacing: -0.02em; text-transform: none;
-      margin: 0 0 .4em 0; line-height: 1.15; color: var(--fg) !important;
-      text-shadow: 0 1px 0 rgba(0,0,0,.85), 0 2px 4px rgba(0,0,0,.55);
-    }
-    .reveal h1 { font-size: 4.2rem; }
-    .reveal h2 { font-size: 2.9rem; }
-    .reveal h3 { font-size: 2.0rem; }
-    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; text-shadow: 0 1px 2px rgba(0,0,0,.75); }
-    .reveal a { color: #5BFFE0 !important; }
-    .reveal em { color: #FFE08A !important; font-style: italic; }
+  figure svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { font: 400 20px var(--font); fill: var(--ink-3); }
+  svg .name { font-weight: 700; fill: var(--ink-2); }
+  svg .main { font-weight: 700; fill: var(--accent); }
 
-    .reveal .slide-number {
-      color: #E6D9FF; right: auto; left: 50%; bottom: 14px; transform: translateX(-50%);
-      background: rgba(20,22,44,.6); padding: 4px 14px; border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .reveal .controls { color: #B5A1FF; }
-    .reveal .progress { color: #B5A1FF; }
+  aside { display: none; }
+  .notes aside { display: block; position: absolute; inset: auto 0 0; padding: 20px 80px 26px; background: var(--ink); color: #fff; font-size: 22px; }
+  nav { position: fixed; right: 16px; bottom: 12px; display: flex; align-items: center; gap: 4px; font-size: 14px; color: var(--ink-3); }
+  nav button { padding: 6px 12px; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+  nav button:focus-visible { outline: 2px solid var(--accent); }
+  #check { position: fixed; left: 16px; top: 16px; max-height: 80vh; margin: 0; padding: 16px 20px; overflow: auto; background: #17191E; color: #fff; font: 15px/1.6 ui-monospace, monospace; white-space: pre-wrap; }
 
-    /* ===== 유틸리티 ===== */
-    .reveal .accent  { color: #B5A1FF !important; }
-    .reveal .accent2 { color: #5BFFE0 !important; }
-    .reveal .accent3 { color: #FF94AC !important; }
-    .reveal .accent4 { color: #FFE08A !important; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .center { text-align: center; }
-    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .small { font-size: 1.18rem; }
-    .tiny  { font-size: 1.0rem; }
-    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
-    .vfill > .chip { align-self: flex-start; }
-    .vfill.center > .chip { align-self: center; }
-
-    /* 그라데이션 강조 — 제목의 핵심 키워드에만 */
-    .reveal .grad {
-      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
-      background-size: 250% 250% !important;
-      -webkit-background-clip: text !important; background-clip: text !important;
-      color: transparent !important;
-      animation: gradMove 7s ease infinite;
-      font-weight: 800;
-      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
-      text-shadow: 0 1px 0 rgba(0,0,0,0.5) !important;
-    }
-    @keyframes gradMove { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-
-    /* 슬라이드 상단 라벨 */
-    .chip {
-      display: inline-block; padding: .35em 1em; border-radius: 6px;
-      font-family: 'JetBrains Mono', monospace; font-size: .95rem; font-weight: 700;
-      letter-spacing: .05em; color: var(--fg) !important;
-      background: #2A2150; border: 1px solid rgba(155,130,255,.8); margin-bottom: 1.5rem;
-    }
-    .pill {
-      display: inline-block; padding: .35em .9em; border-radius: 999px;
-      background: #2A2150; border: 1px solid rgba(155,130,255,.8);
-      color: #E1D9FF !important; font-size: 1.02rem; font-weight: 700;
-    }
-    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,.85); color: #C5FFF5 !important; }
-    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,.85); color: #FFD0DA !important; }
-    .pill.amber { background: #463817; border-color: rgba(255,212,107,.85); color: #FFEFC2 !important; }
-
-    /* 내용 카드 — good/bad 변형 포함 */
-    .card {
-      background: linear-gradient(160deg, rgba(40,30,80,.55), rgba(20,50,60,.45));
-      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(155,130,255,.45); border-radius: 18px;
-      padding: 1.6rem 1.8rem;
-      box-shadow: 0 30px 60px -20px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.10);
-      transition: transform .4s ease, border-color .4s ease;
-    }
-    .card:hover { transform: translateY(-4px); border-color: rgba(155,130,255,.9); }
-    .card h3 { font-size: 1.5rem; margin: 0 0 .8rem 0; }
-    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
-    .card.bad  { border-color: rgba(255,122,149,.55); background: linear-gradient(160deg, rgba(80,25,45,.5), rgba(45,18,35,.45)); }
-    .card.good { border-color: rgba(43,234,208,.6); background: linear-gradient(160deg, rgba(15,60,55,.55), rgba(12,42,48,.45)); }
-
-    .quote {
-      font-size: 1.7rem; line-height: 1.5; padding: 1.4rem 1.8rem;
-      border-left: 4px solid var(--accent-2); background: #131829;
-      border-radius: 0 12px 12px 0; color: var(--fg) !important; font-style: italic;
-    }
-    .quote * { color: var(--fg) !important; }
-    .quote .grad { color: transparent !important; }
-
-    pre.code {
-      background: #131829; border: 1px solid rgba(255,255,255,.16); border-radius: 14px;
-      padding: 1.1rem 1.3rem; font-family: 'JetBrains Mono', monospace;
-      font-size: 1.02rem; line-height: 1.6; overflow-x: auto; color: var(--fg);
-      margin: 0; white-space: pre-wrap;
-    }
-    .code .kw { color: var(--accent); font-weight: 600; }
-    .code .st { color: var(--accent-2); }
-    .code .cm { color: #E6D9FF; font-style: italic; }
-    .code .nm { color: var(--accent-4); }
-
-    /* 프롬프트 카드 (복사 버튼은 하단 스크립트가 자동으로 붙인다) */
-    .prompt-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(38,30,82,.72), rgba(16,22,44,.72));
-      border: 1.5px solid rgba(155,130,255,.65); border-radius: 16px;
-      padding: 1rem 1.25rem 1.1rem; margin: .7rem 0;
-      box-shadow: 0 24px 48px -22px rgba(0,0,0,.6);
-    }
-    .prompt-card .pc-label {
-      display: flex; align-items: center; gap: .5rem;
-      font-family: 'JetBrains Mono', monospace; font-size: .92rem; font-weight: 800;
-      letter-spacing: .06em; color: #CBBDFF !important; margin-bottom: .5rem;
-    }
-    .prompt-card pre.code {
-      border: 0; background: rgba(6,8,15,.55);
-      font-family: inherit; font-size: 1.32rem; font-weight: 600;
-      line-height: 1.6; word-break: keep-all;
-    }
-    .copy-btn {
-      position: absolute; top: 10px; right: 12px;
-      border: 1px solid rgba(155,130,255,.55); background: rgba(20,22,44,.85);
-      color: #E1D9FF; border-radius: 999px; font-family: 'JetBrains Mono', monospace;
-      font-size: .78rem; font-weight: 700; padding: 4px 12px; cursor: pointer;
-      opacity: .7; transition: opacity .25s ease;
-    }
-    .copy-btn:hover { opacity: 1; }
-
-    /* 단계 흐름 (프로세스 표현) */
-    .flow { display: flex; align-items: stretch; gap: .6rem; }
-    .flow .fstep {
-      flex: 1; border: 1.5px solid rgba(155,130,255,.5); border-radius: 14px;
-      background: rgba(42,33,80,.35); padding: .8rem .9rem; text-align: center;
-      display: flex; flex-direction: column; gap: .25rem; align-items: center; justify-content: center;
-    }
-    .flow .fstep .ic { font-size: 1.7rem; }
-    .flow .fstep b { font-size: 1.08rem; }
-    .flow .fstep small { font-size: .88rem; color: var(--fg-soft) !important; }
-    .flow .farr { align-self: center; font-size: 1.5rem; color: #7DFFDF !important; flex: 0 0 auto; }
-
-    /* ===== 자동 순차 등장 — 요소에 .autoshow + 방향 클래스만 붙이면 됨 ===== */
-    .autoshow { opacity: 0; }
-    section.present .autoshow.fade-up    { animation: asFadeUp .6s ease forwards; }
-    section.present .autoshow.fade-in    { animation: asFadeIn .6s ease forwards; }
-    section.present .autoshow.fade-left  { animation: asFadeLeft .6s ease forwards; }
-    section.present .autoshow.fade-right { animation: asFadeRight .6s ease forwards; }
-    section.present .autoshow.zoom-in    { animation: asZoomIn .6s ease forwards; }
-    @keyframes asFadeUp    { from { opacity:0; transform: translateY(18px); } to { opacity:1; transform:none; } }
-    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
-    @keyframes asFadeLeft  { from { opacity:0; transform: translateX(-26px); } to { opacity:1; transform:none; } }
-    @keyframes asFadeRight { from { opacity:0; transform: translateX(26px); } to { opacity:1; transform:none; } }
-    @keyframes asZoomIn    { from { opacity:0; transform: scale(.85); } to { opacity:1; transform:scale(1); } }
-    .autoshow:nth-child(1) { animation-delay: .05s; }
-    .autoshow:nth-child(2) { animation-delay: .2s; }
-    .autoshow:nth-child(3) { animation-delay: .35s; }
-    .autoshow:nth-child(4) { animation-delay: .5s; }
-    .autoshow:nth-child(5) { animation-delay: .65s; }
-    .autoshow:nth-child(6) { animation-delay: .8s; }
-
-    @media (prefers-reduced-motion: reduce) {
-      body::before { animation: none; }
-      .reveal .grad { animation: none; }
-      .autoshow { opacity: 1 !important; animation: none !important; }
-    }
-  </style>
+  /* 폰에서는 넘기지 않고 아래로 이어서 읽는다 */
+  @media (max-width: 700px) {
+    body { font-size: 17px; }
+    section, section[hidden] { position: relative; left: 0; top: 0; display: block; width: auto; height: auto; padding: 36px 20px; transform: none; border-bottom: 1px solid var(--line); }
+    h1 { font-size: 32px; } h2 { font-size: 25px; } .cover .sub { margin-top: 12px; font-size: 18px; }
+    .body { margin-top: 20px; } .two { grid-template-columns: 1fr; gap: 24px; }
+    .foot { margin-top: 20px; font-size: 14px; } th { font-size: 14px; } td { padding-block: 10px; }
+    table.small, ol.steps span { font-size: 15.5px; } ol.steps li { padding-left: 48px; } ol.steps li::before { width: 32px; height: 32px; font-size: 16px; line-height: 32px; }
+    .ask { padding: 18px 20px; }
+    aside, .notes aside { display: block; position: static; margin-top: 20px; padding: 0; background: none; color: var(--ink-2); font-size: 16px; }
+    nav { display: none; }
+  }
+  @page { size: 1280px 720px; margin: 0; }
+  @media print {
+    section, section[hidden] { position: relative; left: 0; top: 0; display: grid; transform: none; break-after: page; }
+    section:last-of-type { break-after: auto; }
+    aside, nav, #check { display: none !important; }
+  }
+</style>
 </head>
 <body>
 
-<div class="reveal">
-  <div class="slides">
-
-    <!-- ============= 1. 타이틀 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">SERIES · 카테고리</div>
-        <h1 style="font-size:3.4rem;">발표 제목,<br/><span class="grad">핵심 키워드</span>는 여기에</h1>
-        <p class="small" style="color:#D5DAE8 !important; margin-top:.6rem;">
-          부제 한 줄 — 이 발표가 청중에게 약속하는 것.
-        </p>
-        <p class="tiny" style="color:#9BA6C0 !important; margin-top:1.2rem;">발표자 · 날짜</p>
-      </div>
-      <aside class="notes">인사 + 오늘의 약속 한 문장.</aside>
-    </section>
-
-    <!-- ============= 2. 훅 (공감/문제 제기) ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">WHY</div>
-        <h2>청중이 <span class="accent3">공감할 문제</span>로 시작</h2>
-        <div class="grid-3" style="margin-top:.8rem;">
-          <div class="card autoshow fade-up"><h3>😀 항목 1</h3><p>본문은 짧게 — 카드당 2문장 이내.</p></div>
-          <div class="card bad autoshow fade-up"><h3>😫 항목 2</h3><p>문제/고통은 <b class="accent3">bad 카드</b>로.</p></div>
-          <div class="card good autoshow fade-up"><h3>✅ 항목 3</h3><p>해결/희망은 <b class="accent2">good 카드</b>로.</p></div>
-        </div>
-        <p class="autoshow fade-up" style="margin-top:1.4rem;">이 슬라이드의 <em>한 줄 결론</em>을 여기에.</p>
-      </div>
-      <aside class="notes">발표자 노트 — 청중에게 물어볼 질문 등.</aside>
-    </section>
-
-    <!-- ============= 3. 본론: 코드/프롬프트가 있는 장 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">HOW</div>
-        <h2>코드·프롬프트는 <span class="mono accent2">전용 블록</span>으로</h2>
-        <div class="grid-2" style="gap:2rem; align-items:start; margin-top:.4rem;">
-          <div class="prompt-card">
-            <div class="pc-label">PROMPT</div>
-            <pre class="code">복사해 갈 수 있는 프롬프트는
-prompt-card에 — 복사 버튼이 자동으로 붙는다.</pre>
-          </div>
-          <pre class="code"><span class="cm"># 코드는 pre.code + 수동 하이라이트</span>
-<span class="kw">def</span> <span class="nm">hello</span>():
-    <span class="kw">return</span> <span class="st">"세미나"</span></pre>
-        </div>
-        <p class="small autoshow fade-up" style="margin-top:.9rem; color:#B8BFD0 !important;">
-          본문 6줄 이하 — 넘치면 장을 나눈다.
-        </p>
-      </div>
-      <aside class="notes">코드는 읽어주지 말고 형광펜 친 부분만 짚기.</aside>
-    </section>
-
-    <!-- ============= 4. 프로세스/요약 장 ============= -->
-    <section>
-      <div class="vfill center">
-        <div class="chip">TAKEAWAY</div>
-        <h2 style="font-size:3rem;">정리는 <span class="grad">세 개</span>가 좋다</h2>
-        <div class="flow" style="max-width:1000px; margin:1.4rem auto 0; text-align:left;">
-          <div class="fstep autoshow zoom-in"><span class="ic">1️⃣</span><b>첫 번째</b><small>부연 한 줄</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow zoom-in"><span class="ic">2️⃣</span><b>두 번째</b><small>부연 한 줄</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow zoom-in"><span class="ic">3️⃣</span><b>세 번째</b><small>부연 한 줄</small></div>
-        </div>
-        <p class="quote autoshow fade-up" style="margin-top:1.6rem; text-align:left;">
-          기억에 남길 한 문장은 <b class="accent2">quote 블록</b>으로.
-        </p>
-      </div>
-      <aside class="notes">3줄 요약 + 클로징 멘트.</aside>
-    </section>
-
-    <!-- ============= 5. Q&A ============= -->
-    <section>
-      <div class="vfill center">
-        <div class="chip">WRAP-UP</div>
-        <h2 style="font-size:3.1rem;">감사합니다 — Q&amp;A 🙋</h2>
-        <p class="tiny autoshow fade-up" style="color:#9BA6C0 !important; margin-top:1rem;">
-          연락처 · 자료 링크
-        </p>
-      </div>
-      <aside class="notes">마무리.</aside>
-    </section>
-
+<!-- 표지. 자료 이름 대신 결론을 쓴다 -->
+<section class="cover">
+  <div class="body" style="align-self:center">
+    <h1>B제품 수율이 6월 22일 주부터 떨어졌습니다</h1>
+    <p class="sub">월요일 수율 회의 · 2026년 7월 13일</p>
   </div>
-</div>
+  <p class="foot">연습 데이터로 만든 본보기입니다. 모든 값은 지어낸 것입니다.</p>
+  <aside>오늘은 원인을 말하는 자리가 아니라 무엇부터 조사할지 정하는 자리입니다. 3분이면 됩니다.</aside>
+</section>
 
-<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<!-- 시간에 따라 변한 것. 숫자는 아래 JSON 에서 바꾼다. "main": true 인 선만 강조색이 된다 -->
+<section>
+  <h2>B제품 수율이 6월 22일 주부터 3.1%p 떨어졌습니다</h2>
+  <figure class="body" data-chart="line" aria-label="주별 평균 수율. B제품은 6월 22일 주부터 92% 안팎에서 89% 안팎으로 떨어졌고 A제품은 그대로다">
+    <script type="application/json">{
+      "x": ["5/18", "5/25", "6/1", "6/8", "6/15", "6/22", "6/29", "7/6"],
+      "ticks": [86, 88, 90, 92, 94], "unit": "%",
+      "mark": { "at": 5, "text": "6월 22일 주" },
+      "lines": [
+        { "name": "A제품", "y": [92.0, 92.2, 92.4, 92.0, 92.4, 92.8, 92.2, 93.0] },
+        { "name": "B제품", "y": [92.4, 92.0, 91.8, 92.1, 93.2, 89.2, 89.3, 89.2], "main": true }
+      ]
+    }</script>
+  </figure>
+  <p class="foot">주별 로트 평균. 세로축은 86%부터 시작합니다.</p>
+  <aside>세로축이 86부터라 크게 보입니다. 떨어진 폭은 3.1%p라고 숫자로 함께 말합니다.</aside>
+</section>
+
+<!-- 견주는 표. 말하려는 줄 하나에만 class="on" -->
+<section>
+  <h2>A제품은 떨어지지 않아, 라인 전체의 일은 아닙니다</h2>
+  <div class="body two">
+    <table>
+      <tr><th>제품</th><th class="n">그 전</th><th class="n">6월 22일 주부터</th><th class="n">차이</th></tr>
+      <tr><td>A제품</td><td class="n">92.2%</td><td class="n">92.7%</td><td class="n">+0.5%p</td></tr>
+      <tr class="on"><td>B제품</td><td class="n">92.3%</td><td class="n">89.2%</td><td class="n">−3.1%p</td></tr>
+    </table>
+    <div>
+      <p>라인 전체의 문제였다면 두 제품이 함께 떨어졌을 것입니다.</p>
+      <p>B제품만 거치는 단계를 먼저 봅니다.</p>
+    </div>
+  </div>
+  <p class="foot">제품마다 앞 25로트, 뒤 15로트의 평균</p>
+  <aside>A제품이 왜 조금 올랐는지는 따로 보지 않았습니다. 로트마다 오르내리는 폭 안입니다.</aside>
+</section>
+
+<!-- 항목끼리 견주기. 막대는 지금, 세로 선은 그 전 -->
+<section>
+  <h2>늘어난 불량은 4번 빈 하나뿐입니다</h2>
+  <figure class="body" data-chart="bar" aria-label="빈별 로트당 불량 개수. 4번 빈만 3.7개에서 20.4개로 늘고 나머지는 그대로다">
+    <script type="application/json">{
+      "legend": ["6월 22일 주부터", "그 전"],
+      "rows": [
+        { "name": "4번 빈", "now": 20.4, "was": 3.7, "main": true },
+        { "name": "2번 빈", "now": 8.8, "was": 8.6 },
+        { "name": "3번 빈", "now": 6.5, "was": 6.8 },
+        { "name": "5번 빈", "now": 6.1, "was": 6.6 },
+        { "name": "6번 빈", "now": 5.1, "was": 5.3 },
+        { "name": "8번 빈", "now": 3.8, "was": 4.3 },
+        { "name": "7번 빈", "now": 3.3, "was": 3.2 }
+      ]
+    }</script>
+  </figure>
+  <p class="foot">B제품, 로트마다 나온 불량 개수의 평균</p>
+  <aside>나머지 여섯 빈은 앞뒤가 거의 같습니다. 그래서 볼 곳이 하나로 좁혀집니다.</aside>
+</section>
+
+<!-- 할 일. 셋을 넘기지 않는다. 마지막 장에는 듣는 사람이 정할 것을 적는다 -->
+<section>
+  <h2>4번 빈이 웨이퍼 어디에 몰렸는지부터 보겠습니다</h2>
+  <div class="body two">
+    <ol class="steps">
+      <li><b>웨이퍼 맵을 겹쳐 봅니다</b><span>4번 빈이 가장 많은 로트 세 개</span></li>
+      <li><b>모양으로 장비를 좁힙니다</b><span>한쪽에 몰려 있으면 그 자리를 지나는 장비부터</span></li>
+      <li><b>그 주에 바뀐 것을 찾습니다</b><span>6월 22일 앞뒤의 정비 기록과 레시피 변경</span></li>
+    </ol>
+    <div class="ask"><b>오늘 정할 것</b>첫 번째 일을 누가, 언제까지 볼까요</div>
+  </div>
+  <p class="foot">원인은 아직 모릅니다. 이 데이터로 알 수 있는 것은 언제, 무엇이 늘었는지까지입니다.</p>
+  <aside>원인을 묻는 질문이 나오면 모른다고 답하고 첫 번째 일로 돌아옵니다.</aside>
+</section>
+
+<!-- 숫자의 출처. 발표할 때는 넘기지 않고 질문이 나오면 연다 -->
+<section>
+  <h2>참고: 숫자는 모두 yield.csv에서 계산했습니다</h2>
+  <table class="body small">
+    <tr><th>장표에 적은 말</th><th>계산</th><th>확인</th></tr>
+    <tr><td>수율이 3.1%p 떨어졌다</td><td>B제품 로트 평균 92.3 → 89.2</td><td>원본 80줄로 다시 계산</td></tr>
+    <tr><td>6월 22일 주부터</td><td>주별 평균이 처음 90 아래로 내려간 주</td><td>그 뒤 세 주 모두 89대</td></tr>
+    <tr><td>4번 빈만 늘었다</td><td>로트마다 3.7개 → 20.4개</td><td>나머지 여섯 빈은 ±0.5개 안</td></tr>
+    <tr><td>원인</td><td>파일에 없음</td><td>조사할 것으로 남김</td></tr>
+  </table>
+  <p class="foot">data/yield.csv, 2026-05-18부터 2026-07-10까지</p>
+  <aside>“이 숫자는 어디서 나왔어요?”라는 질문에 여는 장입니다.</aside>
+</section>
+
+<nav aria-label="넘기기"><button type="button" aria-label="이전 장">←</button><span></span><button type="button" aria-label="다음 장">→</button></nav>
+
 <script>
-  Reveal.initialize({
-    hash: true,
-    hashOneBasedIndex: true,
-    controls: true,
-    controlsLayout: 'edges',
-    progress: true,
-    slideNumber: 'c/t',
-    transition: 'fade',
-    backgroundTransition: 'fade',
-    width: 1280,
-    height: 800,
-    margin: 0.04,
-    minScale: 0.2,
-    maxScale: 2.0,
-    center: false,
-  });
-
-  // 프롬프트 카드 복사 버튼 자동 부착
-  (function () {
-    document.querySelectorAll('.prompt-card').forEach((card) => {
-      const pre = card.querySelector('pre');
-      if (!pre) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'copy-btn';
-      btn.textContent = '복사';
-      btn.setAttribute('aria-label', '프롬프트 복사');
-      btn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(pre.innerText.trim());
-          btn.textContent = '복사됨 ✓';
-        } catch {
-          btn.textContent = 'Ctrl+C로 복사';
-        }
-        setTimeout(() => { btn.textContent = '복사'; }, 1600);
-      });
-      card.appendChild(btn);
+/* ── 그래프. 안쪽 JSON 의 숫자만 바꾸면 다시 그린다 ── */
+const el = (n, a, t) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; return e; };
+const css = (k) => `var(--${k})`;
+const charts = {
+  line(svg, d, W) {
+    const H = 400, x0 = 58, x1 = W - 120, lo = d.ticks[0], hi = d.ticks[d.ticks.length - 1];
+    const X = (i) => x0 + 16 + i / (d.x.length - 1) * (x1 - x0 - 16), Y = (v) => 40 + (hi - v) / (hi - lo) * (H - 90);
+    d.ticks.forEach((t) => svg.append(el('line', { x1: x0, x2: x1, y1: Y(t), y2: Y(t), stroke: css('line') }), el('text', { x: x0 - 14, y: Y(t) + 7, 'text-anchor': 'end' }, t + d.unit)));
+    const every = W < 700 ? 2 : 1;
+    d.x.forEach((t, i) => { if (!((d.x.length - 1 - i) % every)) svg.append(el('text', { x: X(i), y: H - 8, 'text-anchor': 'middle' }, t)); });
+    if (d.mark) svg.append(el('line', { x1: X(d.mark.at), x2: X(d.mark.at), y1: 34, y2: H - 50, stroke: css('ink-3'), 'stroke-dasharray': '5 5' }), el('text', { x: X(d.mark.at), y: 22, 'text-anchor': 'middle', class: 'name' }, d.mark.text));
+    d.lines.forEach((l) => {
+      const n = l.y.length - 1;
+      svg.append(el('polyline', { points: l.y.map((v, i) => X(i) + ',' + Y(v)).join(' '), fill: 'none', stroke: css(l.main ? 'accent' : 'gray'), 'stroke-width': l.main ? 4 : 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
+        el('circle', { cx: X(n), cy: Y(l.y[n]), r: 6, fill: css(l.main ? 'accent' : 'gray') }), el('text', { x: X(n) + 16, y: Y(l.y[n]) + 7, class: l.main ? 'main' : 'name' }, l.name));
     });
-  })();
-</script>
+    return H;
+  },
+  bar(svg, d, W) {
+    const x0 = 100, x1 = W - 170, row = 46, top = 46, max = Math.max(...d.rows.flatMap((r) => [r.now, r.was])), X = (v) => x0 + v / max * (x1 - x0);
+    svg.append(el('rect', { x: x0, y: 4, width: 22, height: 18, rx: 4, fill: css('gray') }), el('text', { x: x0 + 32, y: 20 }, d.legend[0]), el('rect', { x: x0 + 206, y: 1, width: 4, height: 24, fill: css('ink') }), el('text', { x: x0 + 222, y: 20 }, d.legend[1]));
+    d.rows.forEach((r, i) => {
+      const y = top + i * row, c = r.main ? 'main' : 'name';
+      svg.append(el('text', { x: 0, y: y + 23, class: c }, r.name), el('path', { d: `M${x0} ${y + 5}H${X(r.now) - 4}q4 0 4 4v14q0 4-4 4H${x0}z`, fill: css(r.main ? 'accent' : 'gray') }),
+        el('rect', { x: X(r.was) - 2, y: y, width: 4, height: 32, fill: css('ink'), stroke: css('bg'), 'stroke-width': 1.5 }), el('text', { x: Math.max(X(r.now), X(r.was)) + 14, y: y + 23, class: r.main ? 'main' : '' }, `${r.was} → ${r.now}`));
+    });
+    return top + d.rows.length * row;
+  },
+};
+const phone = matchMedia('(max-width: 700px)');
+function draw() {
+  document.querySelectorAll('[data-chart]').forEach((f) => {
+    const W = phone.matches ? 560 : 1120, svg = el('svg', { role: 'img', 'aria-label': f.getAttribute('aria-label') });
+    const H = charts[f.dataset.chart](svg, JSON.parse(f.querySelector('script').textContent), W);
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); f.querySelector('svg')?.remove(); f.append(svg);
+  });
+}
+phone.addEventListener('change', draw); draw();
 
+/* ── 넘기기 ── */
+const slides = [...document.querySelectorAll('section')], nav = document.querySelector('nav'); let now = 0;
+function go(n) { now = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((s, i) => { s.hidden = i !== now; }); nav.children[1].textContent = `${now + 1} / ${slides.length}`; if (location.hash !== '#' + (now + 1)) history.replaceState(null, '', '#' + (now + 1)); }
+const fit = () => document.documentElement.style.setProperty('--k', Math.min(innerWidth / 1280, innerHeight / 720));
+nav.children[0].onclick = () => go(now - 1); nav.children[2].onclick = () => go(now + 1);
+addEventListener('resize', fit); addEventListener('hashchange', () => go(parseInt(location.hash.slice(1), 10) - 1 || 0));
+addEventListener('keydown', (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key, act = { ArrowRight: () => go(now + 1), PageDown: () => go(now + 1), ' ': () => go(now + 1), ArrowLeft: () => go(now - 1), PageUp: () => go(now - 1), Home: () => go(0), End: () => go(slides.length - 1),
+    n: () => document.body.classList.toggle('notes'), f: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()) }[k.length === 1 ? k.toLowerCase() : k];
+  if (act && !(k === ' ' && e.target.closest('button, a'))) { e.preventDefault(); act(); }
+});
+let sx = 0; addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - sx; if (!phone.matches && Math.abs(d) > 60) go(now + (d < 0 ? 1 : -1)); });
+fit(); go(parseInt(location.hash.slice(1), 10) - 1 || 0);
+
+/* ── 살피기. 1280×720 화면에서 ?check 로 연다. deckCheck() 는 문제 목록을 돌려준다 ── */
+window.deckCheck = () => {
+  const out = [], keep = now, k = Math.min(innerWidth / 1280, innerHeight / 720);
+  slides.forEach((s, i) => {
+    go(i); const b = s.getBoundingClientRect(), say = (m, t) => out.push(`${i + 1}장 ${m}: ${t.trim().slice(0, 24)}`);
+    const w = document.createTreeWalker(s, NodeFilter.SHOW_TEXT); let n;
+    while ((n = w.nextNode())) {
+      const p = n.parentElement; if (!n.textContent.trim() || p.closest('script, aside')) continue;
+      const r = document.createRange(); r.selectNodeContents(n); const q = r.getBoundingClientRect(); if (!q.width) continue;
+      if (q.right > b.right - 40 * k || q.bottom > b.bottom - 16 * k || q.left < b.left || q.top < b.top) say('넘침', n.textContent);
+      const m = p.ownerSVGElement ? p.getScreenCTM().a / k : 1; if (parseFloat(getComputedStyle(p).fontSize) * m < 17.5) say('작은 글자', n.textContent);
+    }
+    const h = s.querySelector('h1, h2'); if (h && h.getBoundingClientRect().height / k > parseFloat(getComputedStyle(h).lineHeight) * 2.2) say('제목이 세 줄', h.textContent);
+    if (!s.querySelector('aside')) say('노트 없음', h ? h.textContent : '');
+  });
+  go(keep); return out;
+};
+if (/[?&]check\b/.test(location.search)) document.fonts.ready.then(() => { const r = window.deckCheck(), p = document.createElement('pre'); p.id = 'check'; p.textContent = r.length ? r.join('\n') : `${slides.length}장 모두 이상 없음`; document.body.append(p); });
+</script>
 </body>
 </html>

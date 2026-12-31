@@ -54,7 +54,7 @@
     if (!IS_PRESENTER) return;
     const el = document.createElement('div');
     el.id = 'qa-offline-hint';
-    el.textContent = '실시간 Q&A 서버에 연결되지 않았습니다 — 발표용 PC에서 npm run dev 로 실행한 주소로 접속하세요.';
+    el.textContent = '질문을 받는 서버가 꺼져 있습니다. 발표용 컴퓨터에서 npm start 로 띄운 주소로 열면 질문과 반응을 받을 수 있습니다.';
     (document.body || document.documentElement).appendChild(el);
     setTimeout(() => el.remove(), 8000);
   }
@@ -65,27 +65,28 @@
 
   <div id="qa-nick-modal" class="qa-modal qa-hidden">
     <div class="qa-modal-box">
-      <h3>닉네임을 정해주세요</h3>
-      <input id="qa-nick-input" maxlength="24" placeholder="익명" />
-      <button id="qa-nick-go">입장하기 →</button>
+      <h3>질문에 붙일 이름을 정해 주세요</h3>
+      <p>비워 두면 ‘익명’으로 올라갑니다. 화면은 발표자를 따라 넘어갑니다.</p>
+      <input id="qa-nick-input" maxlength="24" placeholder="익명" aria-label="이름" />
+      <button id="qa-nick-go" type="button">들어가기</button>
     </div>
   </div>
 
   <div id="qa-audience-dock" class="qa-dock qa-hidden">
-    <button id="qa-follow-toggle" class="qa-follow on">🔗 발표자 따라가기 ON</button>
-    <input id="qa-question-input" maxlength="280" placeholder="질문을 입력하세요" />
-    <button id="qa-question-send">보내기</button>
-    <button id="qa-react-up">👍 <span id="qa-tally-up">0</span></button>
-    <button id="qa-react-confused">🤔 <span id="qa-tally-confused">0</span></button>
+    <button id="qa-follow-toggle" class="qa-follow on" type="button"></button>
+    <input id="qa-question-input" maxlength="280" placeholder="질문 남기기" aria-label="질문" />
+    <button id="qa-question-send" type="button">보내기</button>
+    <button id="qa-react-up" class="qa-react" type="button" title="좋아요">👍 <span id="qa-tally-up">0</span></button>
+    <button id="qa-react-confused" class="qa-react" type="button" title="어려워요">🤔 <span id="qa-tally-confused">0</span></button>
   </div>
 
   <div id="qa-presenter-bar" class="qa-hidden">
     <span id="qa-conn-dot" class="qa-dot"></span>
-    <a id="qa-console-link" href="/present/">🎛️ 발표자 콘솔</a>
-    <button id="qa-history-toggle">📋 질문 기록 (<span id="qa-history-count">0</span>)</button>
-    <span class="qa-presenter-tally" aria-label="이모지 클릭 수 요약">
-      👍 <span id="qa-presenter-tally-up">0</span>
-      🤔 <span id="qa-presenter-tally-confused">0</span>
+    <a id="qa-console-link" href="/present/">발표자 콘솔</a>
+    <button id="qa-history-toggle" type="button">질문 <b id="qa-history-count">0</b></button>
+    <span class="qa-presenter-tally" aria-label="반응 수">
+      <span>👍 <span id="qa-presenter-tally-up">0</span></span>
+      <span>🤔 <span id="qa-presenter-tally-confused">0</span></span>
     </span>
   </div>
 
@@ -93,8 +94,8 @@
     <div class="qa-panel-head">
       <span>질문 기록</span>
       <div>
-        <button id="qa-history-clear">전체 삭제</button>
-        <button id="qa-history-close">닫기</button>
+        <button id="qa-history-clear" type="button">전체 삭제</button>
+        <button id="qa-history-close" type="button">닫기</button>
       </div>
     </div>
     <div id="qa-history-list"></div>
@@ -117,11 +118,10 @@
     if (IS_PRESENTER) {
       document.getElementById('qa-presenter-bar').classList.remove('qa-hidden');
       claimDeck();
-    } else {
-      document.getElementById('qa-audience-dock').classList.remove('qa-hidden');
     }
     connectSse();
     setupSlideSync();
+    setupPolls();
     setupAudienceUI();
     setupPresenterUI();
   }
@@ -193,6 +193,11 @@
       history = (st.questions || []).slice();
       renderHistory();
       if (followDeck(liveDeck, liveSlide)) return;
+      showAudienceUI();
+      setupPolls();
+      for (const [key, poll] of Object.entries(st.polls || {})) {
+        if (key.startsWith(DECK + '/')) applyPoll(key.slice(DECK.length + 1), poll);
+      }
       if (!IS_PRESENTER && following && liveDeck === DECK) goToSlide(liveSlide);
     });
 
@@ -202,8 +207,15 @@
       liveSlide = h;
       if (IS_PRESENTER) return;
       if (followDeck(liveDeck, liveSlide)) return;
+      showAudienceUI();
+      setupPolls();
       if (following && (!liveDeck || liveDeck === DECK)) goToSlide(h);
       updateFollowUI();
+    });
+
+    es.addEventListener('poll', (e) => {
+      const d = JSON.parse(e.data);
+      if (d.deck === DECK) applyPoll(d.id, d);
     });
 
     es.addEventListener('question', (e) => {
@@ -242,6 +254,7 @@
       shownIds.clear();
       history = [];
       renderHistory();
+      if (window.Slides && Slides.poll) Slides.poll(null, null);
     });
   }
 
@@ -265,13 +278,40 @@
     following = on;
     sessionStorage.setItem('qa_following', on ? '1' : '0');
     updateFollowUI();
+    setupPolls();
+  }
+
+  // 퀴즈가 있는 장(.ask, slides.js)과 잇는다. 따라가는 중인 청중이 고른 것을 모으고, 답은 발표자가 → 를 눌러 연다.
+  // 발표자를 따라가지 않는 사람은 혼자 볼 때처럼 고르는 즉시 답을 본다
+  function setupPolls() {
+    if (!window.Slides || !Slides.live) return;
+    Slides.live({
+      presenter: IS_PRESENTER,
+      on: () => IS_PRESENTER || (following && liveDeck === DECK),
+      pick: (id, choice) => { if (!IS_PRESENTER) api('/qa/pick', { deck: DECK, id, choice, voter: voter() }); },
+      tell: (id, on) => { api('/qa/tell', { deck: DECK, id, on }); },
+    });
+  }
+  function applyPoll(id, poll) {
+    if (window.Slides && Slides.poll) Slides.poll(id, poll);
+  }
+  let voterId;
+  function voter() { // 이름과 상관없는 임의의 값. 한 사람이 두 번 세어지지 않게만 쓴다
+    try { voterId = voterId || localStorage.getItem('qa_voter'); } catch {}
+    if (!voterId) {
+      voterId = Math.random().toString(36).slice(2) + Date.now().toString(36);
+      try { localStorage.setItem('qa_voter', voterId); } catch {}
+    }
+    return voterId;
   }
 
   function updateFollowUI() {
     const btn = document.getElementById('qa-follow-toggle');
     if (!btn) return;
     btn.classList.toggle('on', following);
-    btn.textContent = following ? '🔗 발표자 따라가기 ON' : '🔓 자유 탐색 OFF';
+    btn.setAttribute('aria-pressed', String(following));
+    btn.innerHTML = '<span class="qa-wide">발표자 </span>' + (following ? '따라가는 중' : '따라가기');
+    btn.title = following ? '누르면 내 화면을 따로 넘깁니다' : '누르면 발표자가 보는 장으로 갑니다';
   }
   function showNote(q, force) {
     if (!force && shownIds.has(q.id)) return;
@@ -304,6 +344,9 @@
     // 발표자 화면에서 내린 질문은 청중 화면에서도 같이 내려간다.
     if (close) close.onclick = () => { dismissNote(q.id); api('/qa/questions/hide', { id: q.id }); };
     layer.appendChild(note);
+    // 화면 밖이나 아래 막대 위로 나가지 않게 당겨 놓는다
+    note.style.left = Math.max(8, Math.min(note.offsetLeft, window.innerWidth - note.offsetWidth - 12)) + 'px';
+    note.style.top = Math.max(8, Math.min(note.offsetTop, window.innerHeight - note.offsetHeight - 116)) + 'px';
     const autoDismiss = setTimeout(dismiss, 14000);
     noteTimers.set(q.id, { timer: autoDismiss, dismiss });
     // 발표자가 끌어다 옮긴 질문은 이야기 중이라는 뜻이므로, 청중 화면에서도 붙잡아 둔다.
@@ -394,18 +437,20 @@
     layer.appendChild(el);
     setTimeout(() => el.remove(), 2600);
   }
+  // 발표를 시작하기 전에는 공개 사이트와 같은 읽는 화면이다. 따라갈 발표자도, 질문을 볼 사람도 아직 없다.
+  function showAudienceUI() {
+    if (IS_PRESENTER) return;
+    document.getElementById('qa-audience-dock').classList.toggle('qa-hidden', !liveDeck);
+    document.getElementById('qa-nick-modal').classList.toggle('qa-hidden', !liveDeck || !!getNickname());
+  }
   function setupAudienceUI() {
     if (IS_PRESENTER) return;
 
-    const nick = getNickname();
-    if (!nick) {
-      document.getElementById('qa-nick-modal').classList.remove('qa-hidden');
-      document.getElementById('qa-nick-go').onclick = () => {
-        const v = document.getElementById('qa-nick-input').value.trim().slice(0, 24) || '익명';
-        setNickname(v);
-        document.getElementById('qa-nick-modal').classList.add('qa-hidden');
-      };
-    }
+    document.getElementById('qa-nick-go').onclick = () => {
+      const v = document.getElementById('qa-nick-input').value.trim().slice(0, 24) || '익명';
+      setNickname(v);
+      document.getElementById('qa-nick-modal').classList.add('qa-hidden');
+    };
 
     const input = document.getElementById('qa-question-input');
     const send = () => {
@@ -413,6 +458,7 @@
       if (!text) return;
       api('/qa/questions', { text, name: getNickname() || '익명' });
       input.value = '';
+      input.blur(); // 폰 자판을 내리고, 방향키가 다시 장을 넘기게
     };
     document.getElementById('qa-question-send').onclick = send;
     input.addEventListener('keydown', (e) => {
@@ -434,7 +480,7 @@
       document.getElementById('qa-history-panel').classList.add('qa-hidden');
     };
     document.getElementById('qa-history-clear').onclick = () => {
-      if (confirm('화면의 질문과 질문 기록을 모두 정리할까요?')) api('/qa/clear');
+      if (confirm('질문 기록과 퀴즈 표를 모두 지울까요?')) api('/qa/clear');
     };
   }
 })();

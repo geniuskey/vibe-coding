@@ -1,6 +1,30 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+  <!-- head:start — assets/decks.js 로 만든 부분. 고치려면 그 파일을 고치고 npm run heads -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>바이브 코딩 세미나 — 말로 시켜 내 업무 도구를 만드는 법</title>
+  <meta name="description" content="코드를 몰라도 AI에게 말로 시켜 내 업무 도구를 만들 수 있습니다. 설치부터 실습까지 세 단계와, 막혔을 때 그대로 복사해 쓰는 문장을 모았습니다.">
+  <meta name="author" content="geniuskey">
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="바이브 코딩 세미나">
+  <meta property="og:title" content="바이브 코딩 세미나 — 말로 시켜 내 업무 도구를 만드는 법">
+  <meta property="og:description" content="코드를 몰라도 AI에게 말로 시켜 내 업무 도구를 만들 수 있습니다. 설치부터 실습까지 세 단계와, 막혔을 때 그대로 복사해 쓰는 문장을 모았습니다.">
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/">
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og-image.png?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0C0D11">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"바이브 코딩 세미나","headline":"바이브 코딩 세미나 — 말로 시켜 내 업무 도구를 만드는 법","description":"코드를 몰라도 AI에게 말로 시켜 내 업무 도구를 만들 수 있습니다. 설치부터 실습까지 세 단계와, 막혔을 때 그대로 복사해 쓰는 문장을 모았습니다.","url":"https://vibe-coding.euiyun.com/","image":"https://vibe-coding.euiyun.com/og-image.png?v=6","inLanguage":"ko","author":{"@type":"Person","name":"geniuskey","url":"https://github.com/geniuskey"},"publisher":{"@type":"Organization","name":"Euiyun Lab","url":"https://euiyun.com"},"license":"https://creativecommons.org/licenses/by-nc/4.0/","hasPart":[{"@type":"PresentationDigitalDocument","name":"이것도 바이브 코딩으로 됩니다","url":"https://vibe-coding.euiyun.com/use-cases/"},{"@type":"PresentationDigitalDocument","name":"설치와 기본 조작","url":"https://vibe-coding.euiyun.com/setup/"},{"@type":"PresentationDigitalDocument","name":"바이브 코딩이란 무엇인가","url":"https://vibe-coding.euiyun.com/intro/"},{"@type":"PresentationDigitalDocument","name":"바이브 코딩 실습 워크숍","url":"https://vibe-coding.euiyun.com/workshop/"},{"@type":"PresentationDigitalDocument","name":"AI에게 일 시키는 법","url":"https://vibe-coding.euiyun.com/prompt/"},{"@type":"PresentationDigitalDocument","name":"UI/UX 용어 사전","url":"https://vibe-coding.euiyun.com/ui-ux/"},{"@type":"PresentationDigitalDocument","name":"AI로 슬라이드 만들기","url":"https://vibe-coding.euiyun.com/making-slides/"},{"@type":"PresentationDigitalDocument","name":"최소한의 Git & GitHub","url":"https://vibe-coding.euiyun.com/github/"},{"@type":"PresentationDigitalDocument","name":"긴 작업을 맡기는 법","url":"https://vibe-coding.euiyun.com/context/"},{"@type":"PresentationDigitalDocument","name":"내 노하우를 AI에게 물려주는 법","url":"https://vibe-coding.euiyun.com/agent-skills/"},{"@type":"PresentationDigitalDocument","name":"AI에게 어디까지 맡길까","url":"https://vibe-coding.euiyun.com/trust/"},{"@type":"PresentationDigitalDocument","name":"herdr","url":"https://vibe-coding.euiyun.com/herdr/"},{"@type":"PresentationDigitalDocument","name":"바이브 코딩 필름","url":"https://vibe-coding.euiyun.com/film/"}]}</script>
+  <link rel="stylesheet" href="vendor/fonts/pretendard.css">
+  <link rel="stylesheet" href="assets/home-fonts.css">
+  <!-- head:end -->
+
   <!-- Google tag (gtag.js) — 사내 보안 프록시로 차단되는 환경에서도 콘솔을 더럽히지 않도록 방어적으로 로드 -->
   <script>
     // 보안 인트라넷의 프록시가 애널리틱스 요청을 가로채 사내 인터스티셜(예: warmup.html)로
@@ -23,7 +47,9 @@
     gtag('config', 'G-DXE9T8VSVP');
 
     // gtag.js 를 동적으로 붙이되, 로드 실패(차단)는 조용히 무시한다.
+    // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다.
     (function () {
+      if (location.hostname !== "vibe-coding.euiyun.com") return;
       try {
         var g = document.createElement("script");
         g.async = true;
@@ -46,116 +72,22 @@
         var on = choice !== "off";
         document.documentElement.classList.add("js");
         document.documentElement.classList.toggle("reduce-motion", !on);
-
-        // 첫 방문(세션당 1회)에만 "프롬프트 → 페이지" 빌드 장면을 튼다. 렌더 전에 정해야
-        // 완성된 화면이 한 프레임 비쳤다가 사라지는 깜빡임이 없다.
-        // 해시로 바로 들어왔거나 이미 본 세션이면 건너뛰고, ?intro 로는 언제든 다시 볼 수 있다.
-        var seen = false;
-        try { seen = sessionStorage.getItem("vibe-intro-seen") === "1"; } catch (_) {}
-        var force = /[?&]intro(=|&|$)/.test(location.search);
-        if (on && (force || (!seen && !location.hash))) document.documentElement.classList.add("intro");
       } catch (_) {}
     })();
   </script>
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>바이브 코딩 세미나 — AI와 생산성 시리즈</title>
-
-  <!-- SEO -->
-  <meta name="description" content="바이브 코딩(vibe coding) 세미나 시리즈 모음 — 설치와 입문 세미나부터 프롬프트 엔지니어링, UI/UX 용어, Git & GitHub, 디버깅, 컨텍스트 엔지니어링, 검증, 보안, CLAUDE.md·Agent Skills, 연결·자동화, 코스 선택형 실습 워크숍까지." />
-  <meta name="keywords" content="바이브 코딩, vibe coding, AI, LLM, 생산성, Claude Code, 에이전트, 세미나, 워크숍, RAG, 컨텍스트 엔지니어링, UI/UX 용어" />
-  <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://vibe-coding.euiyun.com/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="바이브 코딩 세미나" />
-  <meta property="og:title" content="바이브 코딩 세미나 — AI와 생산성 시리즈" />
-  <meta property="og:description" content="설치·입문부터 프롬프트, 디버깅, 컨텍스트, 검증, 보안, Agent Skills, 자동화, 실습 워크숍까지 — 바이브 코딩 세미나 시리즈 모음." />
-  <meta property="og:url" content="https://vibe-coding.euiyun.com/" />
-  <meta property="og:image" content="https://vibe-coding.euiyun.com/og-image.png?v=3" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="바이브 코딩 세미나 — AI와 생산성 시리즈" />
-  <meta property="og:locale" content="ko_KR" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="바이브 코딩 세미나 — AI와 생산성 시리즈" />
-  <meta name="twitter:description" content="설치·입문부터 디버깅, 컨텍스트, 검증, 보안, Agent Skills, 자동화, 실습 워크숍까지 — 바이브 코딩 세미나 시리즈 모음." />
-  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og-image.png?v=3" />
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "바이브 코딩 세미나",
-    "headline": "바이브 코딩 세미나 — AI와 생산성 시리즈",
-    "description": "바이브 코딩(vibe coding) 세미나 시리즈 모음 — 설치·입문부터 프롬프트, 디버깅, 컨텍스트, 검증, 보안, Agent Skills, 자동화, 실습 워크숍까지.",
-    "url": "https://vibe-coding.euiyun.com/",
-    "image": "https://vibe-coding.euiyun.com/og-image.png?v=3",
-    "inLanguage": "ko",
-    "author": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
-    "license": "https://creativecommons.org/licenses/by-nc/4.0/",
-    "copyrightHolder": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
-    "hasPart": [
-      { "@type": "PresentationDigitalDocument", "name": "이것도 바이브 코딩으로 됩니다", "url": "https://vibe-coding.euiyun.com/use-cases/" },
-      { "@type": "PresentationDigitalDocument", "name": "0교시 — 설치와 기본 조작", "url": "https://vibe-coding.euiyun.com/setup/" },
-      { "@type": "PresentationDigitalDocument", "name": "바이브 코딩이란 무엇인가?", "url": "https://vibe-coding.euiyun.com/intro/" },
-      { "@type": "PresentationDigitalDocument", "name": "바이브 코딩 실습 워크숍", "url": "https://vibe-coding.euiyun.com/workshop/" },
-      { "@type": "PresentationDigitalDocument", "name": "AI에게 일 시키는 법 — 프롬프트 엔지니어링", "url": "https://vibe-coding.euiyun.com/prompt/" },
-      { "@type": "PresentationDigitalDocument", "name": "바이브 코더를 위한 UI/UX 용어 사전", "url": "https://vibe-coding.euiyun.com/ui-ux/" },
-      { "@type": "WebPage", "name": "UI/UX 비주얼 치트시트", "url": "https://vibe-coding.euiyun.com/ui-ux/cheatsheet.html" },
-      { "@type": "PresentationDigitalDocument", "name": "최소한의 Git & GitHub", "url": "https://vibe-coding.euiyun.com/github/" },
-      { "@type": "PresentationDigitalDocument", "name": "고칠수록 꼬일 때 — AI와 함께 디버깅하기", "url": "https://vibe-coding.euiyun.com/debugging/" },
-      { "@type": "PresentationDigitalDocument", "name": "컨텍스트 — AI 에이전트의 작업 책상", "url": "https://vibe-coding.euiyun.com/context/" },
-      { "@type": "PresentationDigitalDocument", "name": "LLM에게 지식을 가르치는 법", "url": "https://vibe-coding.euiyun.com/knowledge/" },
-      { "@type": "PresentationDigitalDocument", "name": "AI가 쓴 코드를 믿는 법 — 검증과 테스트", "url": "https://vibe-coding.euiyun.com/verification/" },
-      { "@type": "PresentationDigitalDocument", "name": "서브에이전트와 오케스트레이션", "url": "https://vibe-coding.euiyun.com/orchestration/" },
-      { "@type": "PresentationDigitalDocument", "name": "사내 환경에서의 AI — 보안과 거버넌스", "url": "https://vibe-coding.euiyun.com/security/" },
-      { "@type": "PresentationDigitalDocument", "name": "내 노하우를 AI에게 물려주는 법 — CLAUDE.md · Agent Skills", "url": "https://vibe-coding.euiyun.com/agent-skills/" },
-      { "@type": "PresentationDigitalDocument", "name": "바이브 코딩으로 슬라이드 자료 만들기", "url": "https://vibe-coding.euiyun.com/making-slides/" },
-      { "@type": "PresentationDigitalDocument", "name": "내 도구가 혼자 돌게 — 연결 · 예약 실행 · 팀 공유", "url": "https://vibe-coding.euiyun.com/automation/" },
-      { "@type": "PresentationDigitalDocument", "name": "herdr — 에이전트를 무리로", "url": "https://vibe-coding.euiyun.com/herdr/" },
-      { "@type": "PresentationDigitalDocument", "name": "바이브 코딩 — 10분 필름", "url": "https://vibe-coding.euiyun.com/film/" },
-      { "@type": "PresentationDigitalDocument", "name": "나만의 게임 만들기", "url": "https://vibe-coding.euiyun.com/forChildren/" },
-      { "@type": "PresentationDigitalDocument", "name": "AI 업계 지도 — 2026.11", "url": "https://vibe-coding.euiyun.com/ai-map/" }
-    ]
-  }
-  </script>
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-
-  <!-- 히어로 제목용 Pretendard 서브셋(수 KB) + 터미널용 JetBrains Mono — scripts/build-home-fonts.py 가 만든다 -->
-  <link rel="stylesheet" href="assets/home-fonts.css" />
-
   <style>
     :root {
-      --bg-0: #06080F;
-      --bg-1: #0E1220;
-      --bg-2: #161B30;
-      --fg: #FFFFFF;
-      --fg-dim: #E2E6F0;
-      --fg-soft: #B8BFD0;
-      --accent: #9B82FF;
-      --accent-2: #2BEAD0;
-      --accent-3: #FF7A95;
-      --accent-4: #FFD46B;
-      --line: rgba(155, 130, 255, 0.18);
       --mono: "JetBrains Mono", "Fira Code", "SF Mono", Menlo, Monaco, "Cascadia Code", "D2Coding", Consolas, "Courier New", monospace;
       --display: "VibeDisplay", "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       --ease-out: cubic-bezier(.16, 1, .3, 1);
-      --ease-io: cubic-bezier(.65, 0, .2, 1);
     }
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
       overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html, body { background: var(--bg-0); color: var(--fg-dim); }
+    html, body { background: #0C0D11; color: #C6CAD4; }
     body {
       font-family: "Pretendard", "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       line-height: 1.6;
@@ -163,583 +95,265 @@
       min-height: 100vh;
       overflow-x: hidden;
     }
-    ::selection { background: rgba(155,130,255,.45); color: var(--fg); }
+    ::selection { background: #17130F; color: #D8F24A; }
     .wrap { max-width: 1120px; margin: 0 auto; padding: 0 1.5rem; }
-    kbd {
-      font-family: var(--mono);
-      font-size: .72em;
-      padding: .1em .45em;
-      border-radius: 5px;
-      border: 1px solid rgba(184,191,208,.35);
-      border-bottom-width: 2px;
-      background: rgba(22,27,48,.9);
-      color: var(--fg-dim);
-      white-space: nowrap;
-    }
 
-    /* ── 파티클 캔버스 ─────────────────────────────── */
-    #fx {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
+    /* ── 히어로 아래 ────────────────────────────────
+       덱(assets/slides.css)과 같은 색, 같은 부품을 쓴다. 색마다 뜻이 하나씩 있다.
+       보라 = 내가 하는 말 · 민트 = AI가 만든 것 · 분홍 = 눈여겨볼 곳
+       밝은 테마 색도 여기서 직접 정하므로 자동 변환(theme.js)에서 뺀다. */
+    /* @keep-colors */
+    .below {
+      --bg: #0C0D11; --bg-2: #15171D; --bg-3: #1F222B; --line: #2A2E38; --line-2: #444A58;
+      --ink: #F4F5F7; --ink-2: #C6CAD4; --ink-3: #959CAB;
+      --me: #B3A2FF; --me-bg: #1C1833; --me-line: #43396F; --ai: #4ADEC4; --bad: #FF93A3;
+      background: var(--bg); color: var(--ink-2); word-break: keep-all; overflow-wrap: break-word;
     }
-    /* 은은한 그리드 — 엔지니어의 모눈종이 */
-    .gridlines {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(155,130,255,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(155,130,255,.045) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(90rem 50rem at 50% 0%, rgba(0,0,0,.9), transparent 75%);
-      -webkit-mask-image: radial-gradient(90rem 50rem at 50% 0%, rgba(0,0,0,.9), transparent 75%);
+    html[data-theme="light"] .below {
+      --bg: #FCFCFB; --bg-2: #F2F2F0; --bg-3: #E6E6E3; --line: #DFDFDB; --line-2: #B9B9B4;
+      --ink: #16171B; --ink-2: #42454E; --ink-3: #696D78;
+      --me: #5638D0; --me-bg: #F0ECFF; --me-line: #CDC1FA; --ai: #08715F; --bad: #BB2C46;
     }
-    .page { position: relative; z-index: 1; }
+    .below a { color: var(--me); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+    .below :focus-visible { outline: 2px solid var(--me); outline-offset: 3px; border-radius: 4px; }
+    .below kbd { padding: .05em .45em; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 5px; background: var(--bg-2); color: var(--ink-2); font-family: inherit; font-size: .84em; }
+    main.wrap { padding-top: 5rem; padding-bottom: 5.5rem; }
+    main section + section { margin-top: 6.5rem; }
+    main section { scroll-margin-top: 3.2rem; }
+    main h2 { font-size: clamp(1.65rem, 3.4vw, 2.15rem); font-weight: 780; line-height: 1.3; letter-spacing: -.028em; color: var(--ink); text-wrap: balance; }
+    main .lead { margin-top: .5rem; font-size: 1.08rem; line-height: 1.65; text-wrap: pretty; }
+    main .lead .keys { color: var(--ink-3); }
+    @media (hover: none) { main .lead .keys { display: none; } }
 
-    /* ── 히어로 — "프롬프트 한 줄이 페이지가 되는 순간" ─────────
-       첫 방문에는 터미널이 무대 가운데서 프롬프트를 받고, Enter 와 함께 입자가
-       흘러나와 제목을 조립한다(스크립트 6. 빌드 장면). 다 지어지면 멈춘다 —
-       그다음부터 스스로 움직이는 건 터미널 하나, 제목은 커서가 닿을 때만 반응한다. */
-    header.hero {
-      position: relative;
-      isolation: isolate;
-      min-height: 100vh;
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding: 4.6rem 0 2.8rem;
-      overflow: hidden;
-      background:
-        radial-gradient(72rem 34rem at 24% -14%, rgba(155,130,255,.16), transparent 64%),
-        radial-gradient(46rem 30rem at 96% 106%, rgba(43,234,208,.08), transparent 62%);
-      border-bottom: 1px solid var(--line);
-    }
-    /* 필름 그레인 — 정지 이미지라 비용이 없다 */
-    header.hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      opacity: .06;
-      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    }
-    .hero-inner { position: relative; z-index: 1; width: 100%; }
+    /* 5분 맛보기 — 시간을 들이기 전에 구경부터 */
+    .taste { position: relative; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) auto; align-items: center; gap: 0 1.1rem; margin-top: 2.2rem; padding: 1.05rem 0; border-block: 1px solid var(--line); }
+    .taste svg { width: 2.6rem; height: 2.6rem; }
+    .taste circle { fill: var(--bg-3); } .taste path { fill: var(--ink); }
+    .taste a { color: var(--ink); font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+    .taste a::after, .step h3 a::after, .fix a::after { content: ""; position: absolute; inset: 0; }   /* 줄 전체가 링크 */
+    .taste span { display: block; color: var(--ink-3); font-size: .97rem; }
+    .taste small { color: var(--ink-3); font-size: .97rem; white-space: nowrap; }
+    .taste:hover a { color: var(--me); }
 
-    .hero .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: .7rem;
-      font-family: var(--mono);
-      font-size: .72rem;
-      letter-spacing: .22em;
-      color: var(--accent-2);
-      margin-bottom: 1rem;
-      white-space: nowrap;
-    }
-    .eyebrow .dot {
-      width: .42rem; height: .42rem;
-      border-radius: 50%;
-      background: var(--accent-2);
-      box-shadow: 0 0 10px rgba(43,234,208,.7);
-      flex: none;
-    }
-    .eyebrow .eb-line { flex: 0 1 6rem; height: 1px; background: linear-gradient(90deg, rgba(43,234,208,.55), transparent); }
-    .eyebrow .eb-ver { color: #6B7390; letter-spacing: .1em; }
-    @media (max-width: 420px) { .eyebrow .eb-line, .eyebrow .eb-ver { display: none; } }
+    /* 세 단계 — 이렇게 말하면, 이것이 나온다 */
+    .path { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.2rem; margin-top: 2.6rem; }
+    .step { position: relative; grid-row: span 4; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+    .below .say { position: relative; padding: .72em 1em .74em 2.1em; border-radius: 10px; background: var(--me-bg); color: var(--ink); font-size: 1rem; line-height: 1.55; text-wrap: pretty; }
+    .below .say::before { content: ""; position: absolute; left: .95em; top: 1.12em; width: .45em; height: .78em; background: var(--me); clip-path: polygon(0 0, 42% 0, 100% 50%, 42% 100%, 0 100%, 58% 50%); }
+    .step .say { margin-top: 1rem; }
+    .win { margin-top: .6rem; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg); overflow: hidden; transition: border-color .2s ease; }
+    .step:hover .win { border-color: var(--me); }
+    .win header { display: flex; align-items: center; gap: .5rem; padding: .42rem .8rem; border-bottom: 1px solid var(--line); background: var(--bg-2); color: var(--ink-3); font: 500 .8rem/1.5 var(--mono); }
+    .win header::before { content: ""; width: 34px; height: 8px; background: radial-gradient(circle at 4px 4px, var(--line-2) 4px, transparent 4.5px) 0 0 / 13px 8px repeat-x; }
+    .win > div { display: grid; align-content: center; height: 12.4rem; }
+    .step .end { margin-top: .95rem; font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
+    .w-hello { justify-items: center; background: var(--me-bg); }
+    .w-hello b { color: var(--me); font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; line-height: 1.3; }
+    .w-hello span { color: var(--ink-3); font-size: .86rem; }
+    .w-timer { justify-items: center; background: #12141A; }              /* "어두운 바탕에"라고 시켰으니 밝은 테마에서도 어둡다 */
+    .w-timer svg { width: 10.4rem; height: 10.4rem; }
+    .w-timer circle { fill: none; stroke: #2A2E38; stroke-width: 7; }
+    .w-timer .arc { stroke: #4ADEC4; stroke-linecap: round; }
+    .w-timer text { fill: #fff; font: 700 34px/1 var(--mono); text-anchor: middle; letter-spacing: -.02em; }
+    .w-timer .cap { fill: #9AA1B1; font: 500 11px/1 "Pretendard", sans-serif; letter-spacing: 0; }
+    .w-fab { padding: 0 1.05rem; }
+    .w-fab dl { display: flex; justify-content: space-between; margin-bottom: .75rem; }
+    .w-fab dt { color: var(--ink-3); font-size: .8rem; line-height: 1.4; }
+    .w-fab dd { color: var(--ink); font-size: 1.16rem; font-weight: 750; line-height: 1.35; letter-spacing: -.01em; }
+    .w-fab p { display: grid; grid-template-columns: 5.1rem minmax(0, 1fr) 2.8rem; align-items: center; gap: .6rem; font-size: .8rem; line-height: 1.62; font-variant-numeric: tabular-nums; }
+    .w-fab p i { height: .66rem; width: var(--w); border-radius: 0 3px 3px 0; background: var(--line-2); }
+    .w-fab p em { font-style: normal; text-align: right; color: var(--ink-3); }
+    .w-fab p.hi { color: var(--ink); font-weight: 700; } .w-fab p.hi i { background: var(--bad); } .w-fab p.hi em { color: var(--bad); }
 
-    /* 거대한 제목 — 글자 자리는 DOM 이 정하고, 캔버스(#title-fx)가 같은 자리에 입자로 그린다.
-       글꼴은 히어로 글자만 뽑은 Pretendard 서브셋(--display). 문구를 바꾸면 build-home-fonts.py 를 다시 돌린다. */
-    .hero h1 { position: relative; z-index: 0; margin: 0; font-weight: inherit; }
-    .t-main {
-      display: block;
-      font-family: var(--display);
-      font-weight: 900;
-      font-size: clamp(3.6rem, min(15.4vw, 26vh), 15rem);
-      line-height: 1;
-      letter-spacing: -.045em;
-      white-space: nowrap;
-      margin-left: -.045em;   /* 큰 글자의 왼쪽 사이드베어링 보정 — 아래 문단과 세로줄을 맞춘다 */
-      padding: .02em 0 .06em;
-      color: #fff;
-      background-image:
-        linear-gradient(100deg, transparent 38%, rgba(43,234,208,.95) 46%, #fff 50%, rgba(155,130,255,.95) 54%, transparent 62%),
-        linear-gradient(180deg, #FFFFFF 30%, #CFC6FF 100%);
-      background-size: 280% 100%, 100% 100%;
-      background-position: 150% 0, 0 0;
-      background-repeat: no-repeat;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .t-main .w { display: inline-block; }
-    .t-main .bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
-    @media (max-width: 640px) {
-      .t-main { font-size: clamp(3.4rem, 27vw, 8rem); line-height: .96; }
-      .t-main .w { display: block; }
-    }
-    /* 다 지어진 순간 한 번 지나가는 홀로그램 광택 */
-    .t-main.sheen { animation: sheen 1.3s cubic-bezier(.3, .1, .15, 1) .05s both; }
-    @keyframes sheen { from { background-position: 150% 0, 0 0; } to { background-position: -50% 0, 0 0; } }
-    /* 커서 렌즈 — 커서 주변 글자를 지우고, 그 자리를 캔버스 입자가 채운다 */
-    .t-main.lens {
-      -webkit-mask-image: radial-gradient(circle at var(--mx, -999px) var(--my, -999px), transparent calc(var(--lr, 0px) * .35), #000 var(--lr, 0px));
-              mask-image: radial-gradient(circle at var(--mx, -999px) var(--my, -999px), transparent calc(var(--lr, 0px) * .35), #000 var(--lr, 0px));
-    }
-    /* 제목 뒤 후광 — 입자가 도착할수록 차오르고, 다 지어지면 은은하게 남는다 */
-    .t-glow {
-      position: absolute;
-      z-index: -1;
-      left: -6%; right: 22%; top: -40%; bottom: -50%;
-      background: radial-gradient(closest-side, rgba(155,130,255,.32), rgba(43,234,208,.10) 60%, transparent);
-      filter: blur(28px);
-      opacity: .5;
-      pointer-events: none;
-    }
+    .copy { flex: none; padding: .26em .75em; border: 1px solid var(--line-2); border-radius: 7px; background: var(--bg); color: var(--ink-2); font: 600 .86rem/1.5 inherit; font-family: inherit; cursor: pointer; }
+    .copy:hover { color: var(--ink); border-color: var(--me); }
+    .copy.done { color: var(--ai); border-color: var(--ai); }
+    .more { margin-top: 2.2rem; color: var(--ink-3); font-size: .97rem; line-height: 1.7; text-wrap: pretty; }
+    .more + .more { margin-top: .7rem; }
+    .more a { color: var(--ink-2); }
 
-    #title-fx {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      pointer-events: none;
-      visibility: hidden;
-    }
-
-    .hero-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 29rem);
-      gap: 2.6rem;
-      align-items: start;
-      margin-top: 1.5rem;
-    }
-    @media (max-width: 900px) { .hero-row { grid-template-columns: 1fr; gap: 1.9rem; margin-top: 1.3rem; } }
-    .t-sub {
-      position: relative;
-      display: inline-block;
-      font-family: var(--display);
-      font-weight: 800;
-      font-size: clamp(1.4rem, 2.9vw, 2.35rem);
-      line-height: 1.25;
-      letter-spacing: -.03em;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      padding-right: .08em;
-      margin-bottom: .5rem;
-    }
-    .hero p.lede { max-width: 34rem; color: var(--fg-soft); font-size: 1.04rem; }
-    .hero p.lede b { color: var(--fg); }
-    .hero .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-top: 1.35rem; }
-    .hero .cta {
-      display: inline-block;
-      padding: .74rem 1.55rem;
-      border-radius: 12px;
-      font-weight: 700;
-      color: #0B0E1A;
-      text-decoration: none;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      box-shadow: 0 6px 24px rgba(155,130,255,.35);
-      transition: transform .15s ease, box-shadow .15s ease;
-    }
-    .hero .cta:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(155,130,255,.45); }
-    .hero .cta-ghost {
-      display: inline-flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .72rem 1.2rem;
-      border-radius: 12px;
-      font-weight: 600;
-      font-size: .95rem;
-      color: var(--fg-dim);
-      text-decoration: none;
-      border: 1px solid var(--line);
-      background: rgba(14,18,32,.6);
-      cursor: pointer;
-      transition: border-color .15s ease, transform .15s ease;
-      font-family: inherit;
-    }
-    .hero .cta-ghost:hover { border-color: rgba(155,130,255,.5); transform: translateY(-2px); }
-    @media (hover: none) { .hero .cta-ghost kbd { display: none; } }
-
-    /* 빌드 영수증 — 이 화면이 무엇으로, 얼마 만에 지어졌는지 */
-    .hero-receipt {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: .4rem .9rem;
-      margin-top: 2.3rem;
-      font-family: var(--mono);
-      font-size: .72rem;
-      letter-spacing: .02em;
-      color: #6B7390;
-    }
-    .hero-receipt .ok { color: var(--accent-2); }
-    @media (max-width: 640px) { .hero-receipt { margin-top: 1.6rem; } .hero-receipt .rc-long { display: none; } }
-    .hero-receipt button {
-      font: inherit;
-      color: var(--fg-soft);
-      cursor: pointer;
-      background: transparent;
-      border: 1px solid rgba(155,130,255,.28);
-      border-radius: 999px;
-      padding: .22rem .75rem;
-      transition: border-color .15s ease, color .15s ease;
-    }
-    .hero-receipt button:hover { color: var(--fg); border-color: rgba(155,130,255,.6); }
-
-    /* 스크롤 안내 — 빌드가 끝나면 화면 아래에 떠서 "아래에 더 있다"를 알려 주고, 한 번 내리면 사라진다 */
-    .scroll-cue {
-      position: fixed;
-      left: 50%;
-      bottom: max(1.1rem, env(safe-area-inset-bottom));
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: .3rem;
-      padding: .4rem .9rem .5rem;
-      font-family: var(--mono);
-      font-size: .7rem;
-      letter-spacing: .08em;
-      color: var(--fg-soft);
-      text-decoration: none;
-      border-radius: 999px;
-      opacity: 0;
-      visibility: hidden;
-      transform: translate(-50%, 10px);
-      transition: opacity .6s ease, transform .6s var(--ease-out), visibility 0s linear .6s, color .15s ease;
-    }
-    .scroll-cue.show { opacity: 1; visibility: visible; transform: translate(-50%, 0); transition-delay: 0s; }
-    .scroll-cue:hover { color: var(--fg); }
-    .scroll-cue .chev {
-      width: .7rem; height: .7rem;
-      border-right: 2px solid var(--accent-2);
-      border-bottom: 2px solid var(--accent-2);
-      transform: rotate(45deg);
-      animation: cue-bob 1.6s ease-in-out infinite;
-    }
-    @keyframes cue-bob { 0%, 100% { transform: translateY(-2px) rotate(45deg); opacity: .55; } 50% { transform: translateY(4px) rotate(45deg); opacity: 1; } }
-
-    /* ── 빌드 장면 상태 (html.intro) ─────────────── */
-    html.intro .hero [data-build] { opacity: 0; transform: translateY(16px); }
-    html.intro .hero [data-build].built {
-      opacity: 1;
-      transform: none;
-      transition: opacity .7s ease, transform .9s var(--ease-out);
-      transition-delay: var(--d, 0s);
-    }
-    /* 부제는 왼쪽부터 쓸어 내듯 나타나고, 가장자리를 빛줄기가 따라간다 */
-    html.intro .t-sub[data-build] { opacity: 1; transform: none; clip-path: inset(-25% 100% -25% 0); }
-    html.intro .t-sub[data-build].built { clip-path: inset(-25% -6% -25% 0); transition: clip-path .8s var(--ease-io); }
-    html.intro .t-sub.built::after {
-      content: "";
-      position: absolute;
-      top: 6%; bottom: 6%;
-      width: 2px;
-      background: #fff;
-      box-shadow: 0 0 14px 3px rgba(43,234,208,.8);
-      animation: wipebar .8s var(--ease-io) both;
-    }
-    @keyframes wipebar { 0% { left: 0; opacity: 1; } 80% { opacity: 1; } 100% { left: 100%; opacity: 0; } }
-    html.intro .hero [data-build]:not(.built) { pointer-events: none; }   /* 안 보이는 버튼은 눌리지 않게 */
-    html.intro .t-main:not(.on) { opacity: 0; }
-    html.intro .t-glow { opacity: 0; }
-    .t-main.on { transition: opacity .32s ease; }
-    html.intro .term:not(.staged) { opacity: 0; }
-    /* 스크립트가 아예 돌지 못했을 때를 위한 안전장치 — 4초 뒤엔 무조건 다 보인다 */
-    html.intro:not(.fx-ready) .hero [data-build],
-    html.intro:not(.fx-ready) .t-main,
-    html.intro:not(.fx-ready) .term { animation: failsafe .01s 4s both; }
-    @keyframes failsafe { to { opacity: 1; transform: none; clip-path: none; } }
-
-    /* ── 터미널 ───────────────────────────────────── */
-    .term {
-      position: relative;
-      z-index: 4;
-      border-radius: 16px;
-      border: 1px solid rgba(255,255,255,.085);
-      background: linear-gradient(180deg, rgba(21,25,44,.9), rgba(8,10,19,.94));
-      box-shadow:
-        inset 0 1px 0 rgba(255,255,255,.06),
-        0 40px 90px -30px rgba(0,0,0,.85),
-        0 0 0 1px rgba(155,130,255,.07);
-      overflow: hidden;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-    }
-    .term-head {
-      display: flex;
-      align-items: center;
-      gap: .5rem;
-      padding: .62rem .9rem;
-      border-bottom: 1px solid rgba(255,255,255,.06);
-      font-family: var(--mono);
-      font-size: .7rem;
-      color: var(--fg-soft);
-    }
-    .term-head .light { width: .66rem; height: .66rem; border-radius: 50%; }
-    .light.r { background: #FF5F57; } .light.y { background: #FEBC2E; } .light.g { background: #28C840; }
-    .term-head .title { margin: 0 auto; letter-spacing: .04em; color: #8A91AB; }
-    .term-head .state { color: #6B7390; min-width: 5.5em; text-align: right; }
-    .term-body {
-      font-family: var(--mono);
-      font-size: .78rem;
-      line-height: 1.72;
-      padding: .85rem 1rem 1rem;
-      height: 13rem;
-      overflow-y: auto;
-      scrollbar-width: thin;
-      scrollbar-color: rgba(155,130,255,.4) transparent;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-    @media (max-width: 900px) { .term-body { height: 12.2rem; font-size: .74rem; } }
-    .term-body::-webkit-scrollbar { width: 6px; }
-    .term-body::-webkit-scrollbar-thumb { background: rgba(155,130,255,.35); border-radius: 3px; }
-    .t-welcome {
-      display: block;
-      border: 1px solid rgba(155,130,255,.38);
-      border-radius: 8px;
-      padding: .4rem .75rem .45rem;
-      margin-bottom: .65rem;
-      color: var(--fg-soft);
-      line-height: 1.6;
-    }
-    .t-welcome.folded {
-      max-height: 0 !important; opacity: 0; margin-bottom: 0; padding-top: 0; padding-bottom: 0; border-width: 0;
-      overflow: hidden;
-      transition: max-height .4s var(--ease-io), opacity .25s ease, margin .4s var(--ease-io), padding .4s var(--ease-io);
-    }
-    .t-welcome b { color: var(--accent); font-weight: 600; }
-    .t-welcome .cwd { display: block; color: #6B7390; }
-    .t-line { display: block; min-height: 1.3em; }
-    .t-cmd { color: var(--fg); font-weight: 600; }
-    .t-comp { color: var(--fg); font-weight: 600; text-decoration: underline; text-decoration-color: var(--accent-2); text-underline-offset: 3px; }
-    .t-prompt { color: var(--accent-2); font-weight: 700; }
-    .t-dim { color: #6B7390; }
-    .t-tool { color: var(--accent); }
-    .t-spin { color: var(--accent-4); }
-    .t-ok { color: var(--accent-2); }
-    .t-err { color: var(--accent-3); }
-    .t-warn { color: var(--accent-4); }
-    .t-add { color: #5BE49B; }
-    .t-del { color: var(--accent-3); }
-    .t-cursor {
-      display: inline-block;
-      width: .55em; height: 1.05em;
-      margin-left: 1px;
-      background: var(--accent-2);
-      vertical-align: text-bottom;
-      animation: blink 1s steps(1) infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-
-    /* ── 본문 섹션 ────────────────────────────────── */
-    /* .wrap(클래스)이 main(요소)보다 특이도가 높아 상하 패딩이 0으로
-       덮이던 문제 — main.wrap 으로 좌우 패딩까지 함께 지정한다. */
-    main.wrap { padding: 2.3rem 1.5rem 3.4rem; }
-    section + section { margin-top: 3rem; }
-    h2.sec {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--fg);
-      margin-bottom: 1.1rem;
-      display: flex;
-      align-items: center;
-      gap: .6rem;
-    }
-    h2.sec::before {
-      content: "";
-      width: .55rem; height: .55rem;
-      border-radius: 3px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    }
-    h2.sec .hint {
-      margin-left: auto;
-      font-size: .72rem;
-      font-weight: 500;
-      color: #6B7390;
-      font-family: var(--mono);
-      letter-spacing: .02em;
-    }
-    @media (max-width: 700px) { h2.sec .hint { display: none; } }
-
-    /* ── 세미나 보드: 트랙 3열, 한 화면에 전부 ───── */
-    .tracks {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-      gap: 1.1rem 1.2rem;
-      align-items: start;
-    }
-    .track { display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
-    .track-head {
-      display: flex;
-      align-items: center;
-      gap: .55rem;
-      font-family: var(--mono);
-      font-size: .74rem;
-      letter-spacing: .1em;
-      color: var(--fg-soft);
-      padding: 0 .15rem .1rem;
-    }
-    .track-head .tno { font-weight: 700; }
-    .track-head .tline { flex: 1; height: 1px; }
-    .th-start .tno { color: var(--accent-2); }
-    .th-start .tline { background: linear-gradient(90deg, rgba(43,234,208,.45), transparent); }
-    .th-deep .tno { color: var(--accent); }
-    .th-deep .tline { background: linear-gradient(90deg, rgba(155,130,255,.5), transparent); }
-    .th-hands .tno { color: var(--accent-4); }
-    .th-hands .tline { background: linear-gradient(90deg, rgba(255,212,107,.45), transparent); }
-    a.card {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: .55rem;
-      background: linear-gradient(180deg, var(--bg-2), var(--bg-1));
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1.35rem 1.3rem 1.25rem;
-      text-decoration: none;
-      color: inherit;
-      transition: border-color .2s ease, transform .2s ease;
-      overflow: hidden;
-    }
-    a.card:hover { border-color: rgba(155,130,255,.55); transform: translateY(-2px); }
-    .card .top { display: flex; align-items: center; gap: .6rem; }
-    .card .emoji { font-size: 1.5rem; line-height: 1; }
-    .card h3 { font-size: 1.08rem; font-weight: 700; color: var(--fg); line-height: 1.4; }
-    .card p { font-size: .9rem; color: var(--fg-soft); flex: 1; }
-    .card .foot { display: flex; align-items: center; }
-    .card .go { font-size: .85rem; font-weight: 600; color: var(--accent-2); }
-    .card .key {
-      display: none;
-      font-family: var(--mono);
-      font-size: .68rem;
-      color: #6B7390;
-      border: 1px solid rgba(107,115,144,.4);
-      border-radius: 6px;
-      padding: .05rem .45rem;
-    }
-    /* 키보드를 쓰는 동안엔 이모지 자리에 숫자 키가 뜬다 — 레이아웃은 그대로 */
-    body.keys-on .card .key { display: block; }
-    body.keys-on a.card.mini[data-key] .emoji { visibility: hidden; }
-
-    /* 컴팩트 카드 — 트랙 보드용 한 줄 카드 */
-    a.card.mini {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      align-items: center;
-      gap: .4rem .75rem;
-      padding: .85rem 1rem;
-      border-radius: 13px;
-    }
-    .mini .emoji { font-size: 1.35rem; grid-column: 1; grid-row: 1; }
-    .mini .mini-main { grid-column: 2; grid-row: 1; }
-    .mini .key { grid-column: 1; grid-row: 1; justify-self: center; font-size: .78rem; }
-    .mini h3 { font-size: .96rem; line-height: 1.35; }
-    .mini .mini-main { display: flex; flex-direction: column; gap: .3rem; min-width: 0; }
-    .mini .sym { font-size: .8rem; color: var(--fg-soft); line-height: 1.4; }
-    .mini .mdesc { grid-column: 1 / -1; font-size: .84rem; color: var(--fg-soft); margin: 0; }
-    /* 데스크톱(호버 가능)에서는 설명을 접어뒀다가, 호버하면 카드가
-       아래로 늘어나며 펼친다. 카드 높이가 커지는 만큼 아래 카드들이
-       자연스럽게 밀려 내려간다. */
-    @media (min-width: 720px) and (hover: hover) {
-      .mini .mdesc {
-        max-height: 0;
-        opacity: 0;
-        overflow: hidden;
-        margin-top: -.4rem; /* 접힌 상태에서 그리드 행 간격(.4rem)까지 상쇄 */
-        transition: max-height .32s ease, opacity .22s ease, margin-top .32s ease;
+    @media (max-width: 900px) {
+      main.wrap { padding-top: 3.6rem; padding-bottom: 4rem; }
+      main section + section { margin-top: 4.6rem; }
+      .path { grid-template-columns: minmax(0, 34rem); gap: 3rem; margin-top: 2.2rem; }
+      .step { grid-row: auto; grid-template-rows: none; }
       }
-      a.card.mini:hover .mdesc,
-      a.card.mini:focus-visible .mdesc {
-        max-height: 9em;
-        opacity: 1;
-        margin-top: 0;
-      }
+    @media (max-width: 520px) {
+      .taste { grid-template-columns: 2.6rem minmax(0, 1fr); }
+      .taste small { grid-column: 2; }
     }
 
-    /* ── 핵심 경로 3단계 ───── */
-    .path-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.1rem; counter-reset: step; }
-    @media (max-width: 1000px) { .path-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 620px) { .path-grid { grid-template-columns: 1fr; } }
-    /* STEP 0 — 설치 전 5분 맛보기. 본 과정과 구분되게 점선 테두리 */
-    a.card.step.s0 { border-style: dashed; border-color: rgba(43,234,208,.35); background: rgba(43,234,208,.035); }
-    a.card.step.s0:hover { border-color: rgba(43,234,208,.7); }
-    a.card.step { padding: 1.4rem 1.35rem 1.3rem; gap: .5rem; }
-    a.card.step .step-no {
-      font-family: var(--mono); font-size: .74rem; font-weight: 700; letter-spacing: .12em; color: var(--accent-2);
-      display: flex; align-items: center; gap: .5rem;
-    }
-    a.card.step .step-no .dur { margin-left: auto; color: var(--fg-soft); font-weight: 500; letter-spacing: .02em; }
-    a.card.step h3 { font-size: 1.28rem; }
-    a.card.step .emoji { font-size: 2rem; }
-    a.card.step .go { margin-top: .3rem; }
-    .path-note { margin-top: .9rem; font-size: .92rem; color: var(--fg-soft); }
-    .path-note b { color: var(--fg); }
-    .path-note.extras { margin-top: 1.2rem; }
-    .path-note a { color: var(--accent-2); text-decoration: none; border-bottom: 1px dashed rgba(43,234,208,.5); }
+    /* 화면에 들어올 때 한 박자씩 떠오른다 (--i 는 스크립트가 매긴다) */
+    .js .reveal:not(.in) > :is(h2, .lead, .taste, .more), .js .reveal:not(.in) :is(.step, .fix li) { opacity: 0; }
+    .reveal.in > :is(h2, .lead, .taste, .more), .reveal.in :is(.step, .fix li) { animation: rise .7s var(--ease-out) backwards; animation-delay: calc(var(--i, 0) * 50ms); }
+    @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+    @media print { .js .reveal :is(h2, .lead, .taste, .more, .step, .fix li) { opacity: 1 !important; } }
 
-    /* ── 한 장 요약 ───── */
-    .rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; counter-reset: rule; }
-    @media (max-width: 900px) { .rules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 560px) { .rules { grid-template-columns: 1fr; } }
-    .rule {
-      position: relative; padding: 1rem 1.05rem .95rem 3.1rem; border-radius: 13px;
-      background: var(--bg-1); border: 1px solid var(--line);
-    }
-    .rule::before {
-      counter-increment: rule; content: counter(rule, decimal-leading-zero);
-      position: absolute; left: 1rem; top: 1rem;
-      font-family: var(--mono); font-weight: 700; font-size: .9rem; color: var(--accent-2);
-    }
-    .rule b { display: block; color: var(--fg); font-size: 1rem; line-height: 1.4; }
-    .rule span { display: block; font-size: .84rem; color: var(--fg-soft); margin-top: .25rem; line-height: 1.5; }
-    .rule a { font-family: var(--mono); font-size: .72rem; color: var(--accent); text-decoration: none; }
-    .rule a:hover { color: var(--accent-2); }
-
-    /* 스크롤 리빌 — 섹션 제목 → 카드 순서로 한 박자씩 (--i 는 스크립트가 매긴다).
-       animation(backwards)으로 걸어서 끝나면 원래 hover 트랜지션이 그대로 살아 있다. */
-    .js .reveal:not(.in) > h2, .js .reveal:not(.in) .track-head, .js .reveal:not(.in) .card,
-    .js .reveal:not(.in) .rule, .js .reveal:not(.in) .path-note { opacity: 0; }
-    .reveal.in > h2, .reveal.in .track-head, .reveal.in .card,
-    .reveal.in .rule, .reveal.in .path-note {
-      animation: rise .75s var(--ease-out) backwards;
-      animation-delay: calc(var(--i, 0) * 55ms);
-    }
-    @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
-
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 2rem 0 2.5rem;
-      color: var(--fg-soft);
-      font-size: .85rem;
-    }
-    footer a { color: var(--accent); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-
-    footer .foot-motion {
-      font: inherit; color: var(--accent); background: none; border: 0;
-      padding: 0; cursor: pointer;
-    }
-    footer .foot-motion:hover { text-decoration: underline; }
-
-    /* 방문 통계 — GA4 콘솔에서 옮겨 적는 정적 숫자 */
-    .visit-stats { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem 2.2rem; margin-bottom: 1.4rem; }
+    footer { padding: 2.2rem 0 3rem; border-top: 1px solid var(--line); color: var(--ink-3); font-size: .92rem; line-height: 1.8; }
+    .below footer a { color: var(--ink-2); }
+    footer .foot-motion { padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; cursor: pointer; }
+    footer .foot-motion:hover, .below footer a:hover { color: var(--ink); }
+    /* 방문 통계 — GitHub Actions 가 매일 GA4 에서 받아 assets/stats.json 에 적는다 */
+    .visit-stats { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem 2.2rem; margin-bottom: 1.5rem; }
     .visit-stats[hidden] { display: none; }
     .visit-stats dl { display: contents; }
-    .visit-stats .vs { display: flex; flex-direction: column; gap: .15rem; }
-    .visit-stats dt { font-size: .78rem; color: var(--fg-soft); }
-    .visit-stats dd { margin: 0; font-size: 1.5rem; font-weight: 700; color: var(--fg); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-    .visit-stats dd small { font-size: .8rem; font-weight: 500; color: var(--fg-soft); margin-left: .15rem; }
-    .visit-stats .vs-note { padding-bottom: .3rem; font-family: var(--mono); font-size: .72rem; color: var(--fg-soft); }
+    .visit-stats .vs { display: flex; flex-direction: column; gap: .1rem; }
+    .visit-stats dt { font-size: .86rem; }
+    .visit-stats dd { color: var(--ink); font-size: 1.5rem; font-weight: 700; line-height: 1.4; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .visit-stats dd small { margin-left: .15rem; color: var(--ink-3); font-size: .86rem; font-weight: 500; }
+    .visit-stats .vs-note { padding-bottom: .28rem; font-size: .86rem; }
+    /* @end-keep */
 
-    /* ── 커맨드 팔레트 ────────────────────────────── */
+    /* ── 모션 최소화 존중 ───────────────────────────
+       시스템의 prefers-reduced-motion + 사용자의 모션 토글 선택을 종합해
+       <html> 에 .reduce-motion 클래스를 (렌더 전에) 붙인다. 미디어쿼리 대신
+       클래스로 게이팅해야 토글로 강제 ON 했을 때 CSS 애니메이션까지 되살아난다. */
+    :root.reduce-motion *, :root.reduce-motion *::before, :root.reduce-motion *::after {
+      animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
+    }
+  </style>
+  <link rel="stylesheet" href="assets/deck.css">
+  <link rel="stylesheet" href="assets/toys.css">
+    <!-- 포스터 — 덱 색은 decks.js 에서 온다. 밝은 테마에서도 같은 색이라 theme.js 가 건드리지 않게 따로 둔다 -->
+  <style data-theme-skip>
+    .poster { --k: #17130F; position: relative; isolation: isolate; overflow: hidden; border-radius: 22px; background: var(--c, #C4A6FF); color: var(--k); transition: transform .25s cubic-bezier(.3, 1.5, .5, 1); }
+    .poster:hover { transform: translateY(-5px) rotate(-.5deg); }
+    .poster:hover .toy { transform: scale(1.05); }
+    .poster .toy { z-index: -1; transition: transform .35s cubic-bezier(.3, 1.5, .5, 1); transform-origin: 50% 80%; pointer-events: none; }
+    .below .poster a { color: var(--k); text-decoration: none; }
+    .below .poster :focus-visible { outline-color: var(--k); outline-offset: -5px; }
+    .step .poster { display: flex; flex-direction: column; height: 25.5rem; padding: 1.4rem 1.5rem 0; }
+    .step .no { display: flex; align-items: center; gap: .6rem; font-size: 1rem; font-weight: 650; }
+    .step .no b { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; background: var(--k); color: #FFFDF8; font-size: 1.05rem; line-height: 1; }
+    .step h3 { margin-top: .8rem; font-size: clamp(1.75rem, 2.7vw, 2.15rem); font-weight: 930; line-height: 1.16; letter-spacing: -.055em; text-wrap: balance; }
+    .step .toy { position: absolute; left: 50%; bottom: .6rem; width: 14.2rem; height: 15rem; margin-left: -7.1rem; }
+
+    .fix { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-top: 2.2rem; }
+    .fix .poster { display: flex; flex-direction: column; min-height: 26.5rem; padding: 1.35rem 1.4rem 1.25rem; }
+    .fix i { font-style: normal; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; background: var(--k); color: #FFFDF8; font-size: .95rem; font-weight: 750; line-height: 1; }
+    .fix .poster > b { margin-top: .75rem; font-size: 1.55rem; font-weight: 900; line-height: 1.24; letter-spacing: -.045em; text-wrap: balance; }
+    .fix .toy { align-self: flex-end; width: 10.6rem; height: 11.2rem; margin: auto .2rem .7rem 0; }
+    .fix .toy.face { width: 9rem; height: 9rem; }
+    .below .fix .say { z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem; min-height: 6.6rem; padding: .85em .85em .85em 2em; border-radius: 14px; background: var(--k); color: #FFFDF8; font-size: .98rem; line-height: 1.5; }
+    .below .fix .say::before { top: 1.22em; background: var(--c); }
+    .fix .say u { text-decoration: none; color: var(--c); }
+    .fix .copy { border-color: #FFFDF84D; background: none; color: #FFFDF8; }
+    .fix .copy:hover, .fix .copy.done { border-color: var(--c); color: var(--c); }
+    .fix a { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; margin-top: .85rem; font-size: 1.02rem; font-weight: 750; line-height: 1.4; }
+    .fix a small { flex: none; font-size: .92rem; font-weight: 600; }
+    .still-toys .poster, .still-toys .poster .toy { transition: none; }
+    @media (max-width: 1000px) { .fix { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) {
+      .fix { grid-template-columns: minmax(0, 1fr); }
+      .fix .poster { min-height: 0; }
+      .fix .poster > b { padding-right: 6.6rem; }
+      .fix .toy, .fix .toy.face { position: absolute; right: .9rem; top: .9rem; width: 6.6rem; height: 7rem; margin: 0; }
+      .fix .toy svg { overflow: hidden; }
+      .below .fix .say { min-height: 0; margin-top: 3.2rem; }
+    }
+    @media print { .poster { break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+  </style>
+
+  <!-- 첫 화면 — 덱 표지와 같은 말투다. 단색 바탕, 먹색 큰 글씨, 만질 수 있는 친구 하나.
+       "방향은 내가"를 읽기 전에 해 보게 한다: 말을 고르면 친구가 이 화면을 말 그대로 고친다. -->
+  <style data-theme-skip>
+    .hero {
+      --k: #17130F; --w: #FFFDF8; --c: #D8F24A; --c2: #6E8500;
+      position: relative; isolation: isolate; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: center;
+      min-height: calc(100svh - 3.4rem); padding: 4.4rem 0 5.4rem;
+      background: var(--c); color: var(--k); word-break: keep-all; transition: background-color .45s ease;
+    }
+    .hero :focus-visible { outline: 3px solid var(--k); outline-offset: 3px; }
+    .hero-inner { position: relative; z-index: 1; width: 100%; }
+    .hero .when { font-size: 1.05rem; font-weight: 650; transition: opacity .2s; }
+    .hero h1 { margin: .5rem 0 0 -.03em; font-weight: inherit; }
+    .t-main {
+      display: block; width: max-content; font-family: var(--display); font-weight: 930;
+      font-size: clamp(4rem, min(19.6vw, 34svh), 16.2rem); line-height: 1.02; letter-spacing: -.06em; white-space: nowrap;
+      transform-origin: 0 92%; transition: transform .6s cubic-bezier(.3, 1.45, .5, 1);
+    }
+    .t-main b { display: inline-block; font-weight: inherit; transform-origin: 50% 90%; }
+    .hero-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 37rem); gap: 2.4rem; align-items: start; margin-top: 1.9rem; }
+    .t-sub { font-family: var(--display); font-weight: 900; font-size: clamp(1.75rem, 3vw, 2.4rem); line-height: 1.22; letter-spacing: -.05em; }
+    .t-sub span { display: inline-block; }
+    .hero .lede { margin-top: .7rem; font-size: 1.12rem; font-weight: 550; line-height: 1.6; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+    .cta, .cta-ghost {
+      display: inline-flex; align-items: center; gap: .5rem; padding: .68rem 1.3rem .74rem; border: 2.5px solid var(--k); border-radius: 999px;
+      background: var(--k); color: var(--w); font: 750 1.06rem/1.4 "Pretendard", sans-serif; text-decoration: none; cursor: pointer; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1);
+    }
+    .cta-ghost { background: none; color: var(--k); }
+    .cta:hover, .cta-ghost:hover { transform: translateY(-3px); }
+    .cta-ghost kbd { padding: .1em .5em; border: 1.5px solid; border-radius: 6px; background: none; color: inherit; font: 650 .8rem/1.5 "Pretendard", sans-serif; }
+    .cta-ghost kbd + kbd { margin-left: -.25rem; }
+    @media (hover: none) { .cta-ghost kbd { display: none; } }
+
+    /* 말하는 자리와 친구 */
+    .talk { position: relative; min-height: 15.6rem; padding-right: 15.8rem; }
+    .reply {
+      position: relative; display: grid; align-items: center; min-height: 5.1rem; padding: .8rem 1.1rem .85rem; border-radius: 18px;
+      background: var(--w); font-size: 1.12rem; font-weight: 700; line-height: 1.5; text-wrap: balance;
+    }
+    .reply span { display: block; }
+    .reply::after { content: ""; position: absolute; right: -.95rem; top: 2rem; border: .55rem solid transparent; border-left: 1rem solid var(--w); border-right: 0; }
+    .orders { display: grid; justify-items: start; gap: .5rem; margin-top: .8rem; }
+    .orders button {
+      position: relative; padding: .56rem 1.05rem .6rem 2.1rem; border: 0; border-radius: 12px; background: var(--k); color: var(--w);
+      font: 650 1.04rem/1.45 "Pretendard", sans-serif; text-align: left; cursor: pointer; transition: transform .2s cubic-bezier(.3, 1.6, .5, 1);
+    }
+    .orders button::before { content: ""; position: absolute; left: .95rem; top: 1.02rem; width: .5rem; height: .8rem; background: var(--c); clip-path: polygon(0 0, 42% 0, 100% 50%, 42% 100%, 0 100%, 58% 50%); transition: background-color .45s ease; }
+    .orders button:hover { transform: translateX(6px); }
+    .orders button:active { transform: scale(.97); }
+    .hero .toy.me { position: absolute; right: -1.6rem; top: -1.4rem; width: 17.5rem; height: 17.5rem; }
+    .pals { position: absolute; z-index: 0; inset: auto 0 0; height: 0; }
+    .pals .toy { position: absolute; left: calc(var(--x) * 1%); bottom: -5.4rem; width: 9rem; height: 9rem; margin-left: -4.5rem; }
+    .pals .toy:nth-child(even) { bottom: -4.7rem; }
+
+    /* 시킨 대로 된 모습 */
+    .hero.big .t-main { transform: scale(1.75); }
+    .hero.big .when { opacity: 0; }
+    .hero.party .t-main b { transform: rotate(calc((var(--i) - 2) * 5deg)) translateY(calc((var(--i) - 2) * (var(--i) - 2) * -.018em)); }
+    .js:not(.reduce-motion) .hero.party .t-main b { animation: jig .52s calc(var(--i) * -.13s) ease-in-out infinite alternate; }
+    @keyframes jig { from { transform: translateY(.05em) rotate(-7deg); } to { transform: translateY(-.09em) rotate(7deg); } }
+
+    /* 첫 등장 — 글자가 하나씩 내려앉고 친구가 솟는다. 1초 안에 끝난다 */
+    .js:not(.reduce-motion) .hero:not(.party) .t-main b { animation: land .55s calc(var(--i) * 60ms) cubic-bezier(.25, 1.35, .5, 1) backwards; }
+    .js:not(.reduce-motion) .toy.me { animation: rise-up .6s .42s cubic-bezier(.25, 1.35, .5, 1) backwards; }
+    .js:not(.reduce-motion) .pals .toy { animation: rise-up .5s calc(var(--n) * 45ms) cubic-bezier(.25, 1.35, .5, 1) backwards; }
+    .js:not(.reduce-motion) .reply.new { animation: puff .32s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 100% 40%; }
+    @keyframes land { from { transform: translateY(-60svh) rotate(-9deg); } }
+    @keyframes rise-up { from { transform: translateY(110%); } }
+    @keyframes puff { from { transform: scale(.86); } }
+
+    /* 테마 단추도 표지 색에 맞춘다 */
+    .hero-tools { position: absolute; z-index: 5; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
+    .hero .dl-btn { border: 2px solid var(--k); background: var(--c); color: var(--k) !important; opacity: 1; -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .hero .dl-btn:hover { background: var(--k); color: var(--w) !important; }
+
+    @media (max-width: 1040px) {
+      .hero-row { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .talk { max-width: 37rem; }
+    }
+    @media (max-width: 640px) {
+      .hero { min-height: 0; padding: 4.2rem 0 4.6rem; }
+      .t-main { font-size: 32vw; line-height: .98; }
+      .hero .lede { font-size: min(1.02rem, 4.1vw); }
+      .orders { display: flex; flex-wrap: wrap; }
+      .orders button { padding-right: .85rem; font-size: .97rem; }
+      .t-main .w { display: block; }
+      .hero-row { margin-top: 1.2rem; }
+      .hero.big .t-main { transform: scale(1.45); }
+      .talk { min-height: 0; padding-right: 0; }
+      .reply { min-height: 6rem; margin-right: 7.1rem; font-size: 1.05rem; }
+      .hero .toy.me { right: -1.1rem; top: -1.5rem; width: 8.6rem; height: 8.6rem; }
+      .pals .toy { width: 6.4rem; height: 6.4rem; margin-left: -3.2rem; bottom: -3.6rem; }
+      .pals .toy:nth-child(even) { bottom: -3.1rem; }
+    }
+    @media (min-width: 1600px) and (min-height: 900px) { .hero-inner { zoom: 1.25; } }
+    @media print { .hero { min-height: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+
+    /* ── 세미나 찾기 ──────────────────────────────── */
     #palette {
       position: fixed;
       inset: 0;
@@ -747,65 +361,62 @@
       display: none;
       align-items: flex-start;
       justify-content: center;
-      padding: 12vh 1rem 0;
-      background: rgba(4,6,12,.6);
+      padding: 11vh 1rem 0;
+      background: #17130F99;
       backdrop-filter: blur(4px);
+      word-break: keep-all;
     }
     #palette.open { display: flex; }
     .pal-box {
       width: 100%;
       max-width: 560px;
       border-radius: 14px;
-      border: 1px solid rgba(155,130,255,.35);
-      background: rgba(14,18,32,.97);
-      box-shadow: 0 24px 80px rgba(0,0,0,.6), 0 0 40px rgba(155,130,255,.15);
+      border: 2px solid #FFFDF82E;
+      background: #17130F;
+      box-shadow: 0 24px 80px rgba(0,0,0,.6);
       overflow: hidden;
       animation: palin .16s ease;
     }
     @keyframes palin { from { opacity: 0; transform: translateY(-8px) scale(.985); } }
     .pal-box input {
       width: 100%;
-      padding: .95rem 1.1rem;
+      padding: 1rem 1.2rem;
       background: transparent;
       border: none;
       outline: none;
-      color: var(--fg);
-      font-size: 1rem;
-      font-family: var(--mono);
-      border-bottom: 1px solid rgba(155,130,255,.2);
+      color: #FFFDF8;
+      font: inherit;
+      font-size: 1.06rem;
+      border-bottom: 1px solid #FFFDF82E;
     }
-    .pal-box input::placeholder { color: #5A6178; }
-    .pal-list { max-height: 46vh; overflow-y: auto; padding: .4rem; }
+    .pal-box input::placeholder { color: #A8A29A; }
+    .pal-list { max-height: 58vh; overflow-y: auto; padding: .4rem; overscroll-behavior: contain; }
     .pal-item {
       display: flex;
       align-items: center;
-      gap: .7rem;
-      padding: .6rem .8rem;
+      gap: 1rem;
+      padding: .5rem .8rem .55rem;
       border-radius: 9px;
       cursor: pointer;
-      font-size: .92rem;
-      color: var(--fg-dim);
+      font-size: 1rem;
+      line-height: 1.45;
+      color: #FFFDF8;
     }
-    .pal-item .ico { width: 1.4rem; text-align: center; flex: none; }
-    .pal-item .lab b { color: var(--accent-2); font-weight: 700; }
-    .pal-item .meta {
-      margin-left: auto;
-      font-family: var(--mono);
-      font-size: .68rem;
-      color: #6B7390;
-      flex: none;
-    }
-    .pal-item.sel { background: rgba(155,130,255,.16); color: var(--fg); }
-    .pal-empty { padding: 1.2rem; text-align: center; color: #6B7390; font-size: .9rem; font-family: var(--mono); }
+    .pal-item .lab { font-weight: 600; min-width: 0; }
+    .pal-item .lab b { color: #D8F24A; font-weight: 700; }
+    .pal-item .lab small { display: block; font-size: .86rem; font-weight: 400; color: #B5AFA6; }
+    .pal-item .meta { margin-left: auto; font-size: .86rem; color: #B5AFA6; flex: none; }
+    .pal-item.sel { background: #FFFDF81F; }
+    .pal-empty { padding: 1.6rem 1.2rem; text-align: center; color: #B5AFA6; font-size: .95rem; }
     .pal-foot {
       display: flex;
       gap: 1rem;
-      padding: .5rem .9rem;
-      border-top: 1px solid rgba(155,130,255,.16);
-      font-size: .68rem;
-      color: #6B7390;
-      font-family: var(--mono);
+      padding: .5rem 1.1rem;
+      border-top: 1px solid #FFFDF82E;
+      font-size: .8rem;
+      color: #B5AFA6;
     }
+    @media (hover: none) { .pal-foot { display: none; } }
 
     /* ── 토스트 ───────────────────────────────────── */
     #toast {
@@ -816,289 +427,142 @@
       z-index: 90;
       padding: .6rem 1.2rem;
       border-radius: 10px;
-      border: 1px solid rgba(43,234,208,.4);
-      background: rgba(14,18,32,.95);
-      color: var(--fg);
-      font-family: var(--mono);
+      border: 2px solid #FFFDF82E;
+      background: #17130F;
+      color: #FFFDF8;
+      font-family: inherit;
       font-size: .8rem;
       opacity: 0;
       pointer-events: none;
       transition: opacity .25s ease, transform .25s ease;
     }
     #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    /* ── VIBE OVERLOAD 모드 (코나미 코드) ─────────── */
-    body.vibemode .t-sub,
-    body.vibemode .t-glow,
-    body.vibemode h2.sec::before,
-    body.vibemode .hero .cta {
-      animation: hue 2.2s linear infinite;
-    }
-    @keyframes hue { to { filter: hue-rotate(360deg); } }
-    body.vibemode #fx { filter: saturate(1.6) brightness(1.25); }
-    body.vibemode .term { animation: shake .4s ease 1; }
-    @keyframes shake {
-      20% { transform: translate(-2px, 1px) rotate(-.3deg); }
-      40% { transform: translate(2px, -1px) rotate(.3deg); }
-      60% { transform: translate(-1px, -1px); }
-      80% { transform: translate(1px, 1px); }
-    }
-
-    /* ── 모션 최소화 존중 ───────────────────────────
-       시스템의 prefers-reduced-motion + 사용자의 모션 토글 선택을 종합해
-       <html> 에 .reduce-motion 클래스를 (렌더 전에) 붙인다. 미디어쿼리 대신
-       클래스로 게이팅해야 토글로 강제 ON 했을 때 CSS 애니메이션까지 되살아난다.
-       #fx(파티클 배경)는 숨기지 않는다 — 대신 JS가 움직임 없는 정적 프레임을 그린다. */
-    :root.reduce-motion *, :root.reduce-motion *::before, :root.reduce-motion *::after {
-      animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important;
-    }
-
-    /* 공용 툴바(테마 버튼만) — 히어로 우측 상단. 스크롤하면 히어로와 함께 올라간다 */
-    .hero-tools { position: absolute; z-index: 5; top: max(16px, env(safe-area-inset-top)); right: max(16px, env(safe-area-inset-right)); }
   </style>
-  <link rel="stylesheet" href="assets/deck.css">
+
   <!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
   <script src="assets/theme.js"></script>
 </head>
 <body>
 
-<canvas id="fx" class="theme-invert" aria-hidden="true"></canvas>
-<div class="gridlines" aria-hidden="true"></div>
-
 <div class="page">
 
 <header class="hero" id="top">
   <div class="hero-tools" data-toolbar="theme"></div>
-  <!-- 제목 입자 레이어: 빌드 장면에선 터미널에서 흘러나와 제목을 조립하고, 이후엔 커서가 닿은 자리만 입자로 풀린다 -->
-  <canvas id="title-fx" class="theme-invert" aria-hidden="true"></canvas>
-
   <div class="wrap hero-inner">
-    <p class="eyebrow" data-build><span class="dot"></span>VIBE CODING SEMINAR SERIES<span class="eb-line"></span><span class="eb-ver">2026.11</span></p>
+    <p class="when">바이브 코딩 세미나 · 2026년 12월 고쳐 씀</p>
 
-    <!-- 문구를 바꾸면 scripts/build-home-fonts.py 를 다시 돌린다 (data-display 글자만 폰트에 담긴다) -->
+    <!-- 문구를 바꾸면 scripts/build-fonts.py 를 다시 돌린다 (data-display 글자만 폰트에 담긴다) -->
     <h1>
-      <span class="t-glow" aria-hidden="true"></span>
-      <span class="t-main" id="t-main" data-display><span class="w">바이브<i class="bl"></i></span> <span class="w">코딩<i class="bl"></i></span></span>
-      <span class="sr-only"> 세미나</span>
+      <span class="sr-only">바이브 코딩 세미나</span>
+      <span class="t-main" data-display aria-hidden="true"><span class="w"><b style="--i:0">바</b><b style="--i:1">이</b><b style="--i:2">브</b></span> <span class="w"><b style="--i:3">코</b><b style="--i:4">딩</b></span></span>
     </h1>
 
     <div class="hero-row">
       <div class="hero-copy">
-        <p class="t-sub" data-build data-display>코드는 AI가, 방향은 내가</p>
-        <p class="lede" data-build>설치부터 내 업무 도구 완성까지, <b>세 단계</b>면 됩니다.</p>
-        <div class="cta-row" data-build style="--d: .1s">
-          <a class="cta" href="#path">▶ 3단계로 시작하기</a>
-          <button class="cta-ghost" id="palette-btn" type="button">
-            세미나 찾기 <kbd id="kbd-mod">Ctrl</kbd><kbd>K</kbd>
-          </button>
+        <p class="t-sub" data-display><span>코드는 AI가,</span> <span>방향은 내가</span></p>
+        <p class="lede">설치부터 내 업무 도구 완성까지, 세 단계면 됩니다.</p>
+        <div class="cta-row">
+          <a class="cta" href="#path">3단계로 시작하기</a>
+          <button class="cta-ghost" id="palette-btn" type="button">세미나 찾기 <kbd id="kbd-mod">Ctrl</kbd><kbd>K</kbd></button>
         </div>
       </div>
 
-      <div class="term" id="term" aria-label="Claude Code 에이전트 세션 데모 (자동 재생)">
-        <div class="term-head">
-          <span class="light r"></span><span class="light y"></span><span class="light g"></span>
-          <span class="title">claude — ~/vibe-coding</span>
-          <span class="state" id="term-status">idle</span>
-        </div>
-        <div class="term-body" id="term-body"></div>
+      <div class="talk">
+        <p class="reply" id="reply" role="status">이 화면, 말씀만 하시면 바로 고치겠습니다.</p>
+        <div class="orders" id="orders" role="group" aria-label="AI에게 시켜 보기"></div>
+        <div class="toy me" data-toy="bot" data-arms="down"></div>
       </div>
     </div>
-
-    <p class="hero-receipt" data-build style="--d: .2s">
-      <span><span class="ok">✓</span> <span id="rc-text">HTML 한 장 · 프레임워크 0 · 빌드 0단계</span></span>
-      <button type="button" id="rebuild">▶ 빌드 장면 보기</button>
-    </p>
   </div>
+  <div class="pals" id="pals" aria-hidden="true"></div>
 </header>
 
-<a class="scroll-cue" id="scroll-cue" href="#path" aria-label="아래로 내려 세미나 둘러보기"><span>아래로 스크롤</span><i class="chev" aria-hidden="true"></i></a>
-
+<div class="below">
 <main class="wrap">
 
   <section class="reveal" id="path">
-    <h2 class="sec">처음이라면, 딱 이 순서로 <span class="hint">5분 맛보기 + 세 단계면 충분합니다</span></h2>
-    <div class="path-grid">
-      <a class="card step s0" href="use-cases/">
-        <span class="step-no">STEP 0 <span class="dur">5분</span></span>
-        <span class="emoji">💡</span>
-        <h3>이걸 왜 하는지, 먼저 보기</h3>
-        <p>경품 추첨기 10분 · 엑셀→실시간 대시보드 · 주간보고 3시간→15분 — 내레이션이 흐르는 맛보기 덱과 상황별 처방표.</p>
-        <span class="go">맛보기 덱 열기 →</span>
-      </a>
-      <a class="card step s1" href="setup/">
-        <span class="step-no">STEP 1 <span class="dur">40분</span></span>
-        <span class="emoji">🧰</span>
-        <h3>설치하고, 손에 익히기</h3>
-        <p>설치 한 줄 → 로그인 → hello.html 만들기 → Esc·@·권한 모드·꼭 쓰는 명령어 6개. 막히면 에러 TOP 5.</p>
-        <span class="go">0교시 열기 →</span>
-      </a>
-      <a class="card step s2" href="intro/">
-        <span class="step-no">STEP 2 <span class="dur">60분</span></span>
-        <span class="emoji">🚀</span>
-        <h3>바이브 코딩이 뭔지, 감 잡기</h3>
-        <p>AI가 어떻게 답을 고르는지, 에이전트가 어떻게 일하는지, 왜 "사용법보다 도메인 지식 × AI"인지 — 시리즈의 출발점.</p>
-        <span class="go">입문 세미나 열기 →</span>
-      </a>
-      <a class="card step s3" href="workshop/">
-        <span class="step-no">STEP 3 <span class="dur">90분 · 3시간 · 8시간</span></span>
-        <span class="emoji">🛠️</span>
-        <h3>직접 만들어서, 내 도구 하나 들고 가기</h3>
-        <p>단위 변환기·회의록으로 손을 풀고, 고장 난 앱 고치기·웨이퍼 맵 보스전을 거쳐 마지막엔 4가지 유형 × 3단계 사다리로 내 업무 도구를 완성.</p>
-        <span class="go">실습 워크숍 열기 →</span>
-      </a>
+    <h2>처음이라면 이 순서로</h2>
+    <p class="lead">세 단계를 마치면 내 업무에 쓸 도구가 하나 남습니다. 모두 합쳐 두 시간 반이면 됩니다.</p>
+
+    <div class="taste">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20"/><path d="M16 12.6v14.8L28 20z"/></svg>
+      <p><a href="use-cases/">아직 와닿지 않는다면 5분만 구경하세요</a><span>경품 추첨기, 실적 취합, 주간보고를 말로 시키는 장면입니다.</span></p>
+      <small>소리가 나옵니다</small>
     </div>
-    <p class="path-note">나머지 세미나는 순서 없이, <a href="#board">막혔을 때 펼쳐 보는 처방전</a>입니다 — 어느 덱이든 3분 요약부터 시작합니다.</p>
+
+    <ol class="path">
+      <li class="step">
+        <div class="poster" data-deck="setup"><p class="no"><b>1</b>40분</p><h3><a href="setup/">설치와 기본 조작</a></h3><div class="toy" data-toy="setup" aria-hidden="true"></div></div>
+        <p class="say">hello.html 파일에 “설치 성공!”이라고 크게 적어 줘</p>
+        <div class="win" aria-hidden="true"><header>hello.html</header><div class="w-hello"><b>설치 성공!</b><span>Claude Code와 함께 만든 첫 페이지</span></div></div>
+        <p class="end">내 폴더에 첫 파일이 생깁니다. 멈추고 되돌리는 법까지 익히니 마음 놓고 시킬 수 있습니다.</p>
+      </li>
+      <li class="step">
+        <div class="poster" data-deck="intro"><p class="no"><b>2</b>20분</p><h3><a href="intro/">바이브 코딩이란 무엇인가</a></h3><div class="toy" data-toy="intro" aria-hidden="true"></div></div>
+        <p class="say">뒷자리에서도 보이게 어두운 바탕에 숫자를 크게 해 줘</p>
+        <div class="win" aria-hidden="true"><header>timer.html</header><div class="w-timer"><svg viewBox="0 0 160 160"><circle cx="80" cy="80" r="70"/><circle class="arc" cx="80" cy="80" r="70" pathLength="100" stroke-dasharray="21 79" transform="rotate(-90 80 80)"/><text class="cap" x="80" y="56">회의</text><text x="80" y="92">01:03</text></svg></div></div>
+        <p class="end">AI가 왜 그럴듯하게 틀리는지, 무엇을 맡기고 무엇을 내가 정할지 감이 잡힙니다.</p>
+      </li>
+      <li class="step">
+        <div class="poster" data-deck="workshop"><p class="no"><b>3</b>90분부터</p><h3><a href="workshop/">바이브 코딩 실습 워크숍</a></h3><div class="toy" data-toy="workshop" aria-hidden="true"></div></div>
+        <p class="say">장비별 실패율을 그리고, 가장 높은 장비를 먼저 보여 줘</p>
+        <div class="win" aria-hidden="true"><header>fab.html</header><div class="w-fab">
+          <dl><div><dt>전체 런</dt><dd>823</dd></div><div><dt>실패율</dt><dd>5.2%</dd></div><div><dt>가장 높은 장비</dt><dd>PHOTO-02</dd></div></dl>
+          <p class="hi">PHOTO-02<i style="--w:100%"></i><em>14.8%</em></p>
+          <p>ETCH-02<i style="--w:45.8%"></i><em>6.8%</em></p>
+          <p>PHOTO-01<i style="--w:38.5%"></i><em>5.7%</em></p>
+          <p>IMP-01<i style="--w:34.7%"></i><em>5.1%</em></p>
+        </div></div>
+        <p class="end">연습 데이터로 손을 푼 뒤 내 업무 도구를 만듭니다. 문장과 확인할 것이 다 적혀 있어 혼자서도 됩니다.</p>
+      </li>
+    </ol>
   </section>
 
   <section class="reveal" id="board">
-    <h2 class="sec">막혔을 때 펼쳐 보는 처방전 <span class="hint">증상으로 고르기 · 숫자 키 1–0 · - · = 바로 이동</span></h2>
+    <h2>막혔을 때는 증상으로 고르세요</h2>
+    <p class="lead">문장은 그대로 복사해 쓰고, 이유가 궁금하면 덱을 여세요. <span class="keys">숫자 키 <kbd>1</kbd>–<kbd>9</kbd>로도 열립니다.</span></p>
 
-    <div class="tracks">
-      <div class="track">
-        <div class="track-head th-start"><span class="tno">01</span>기본기<span class="tline"></span></div>
-        <a class="card mini" href="prompt/" data-key="1">
-          <span class="emoji">🗣️</span>
-          <span class="mini-main">
-            <h3>AI에게 일 시키는 법 — 프롬프트 엔지니어링</h3>
-            <span class="sym">결과가 엉뚱하거나 밋밋하다</span>
-          </span>
-          <span class="key">1</span>
-          <p class="mdesc">목표·맥락·제약 3요소 + 패턴 8가지 + 다듬기 루프(좌표·증상·원하는 상태 피드백, 증상별 복구 문장) — 신입에게 일 시키듯 AI에게 시키는 법.</p>
-        </a>
-        <a class="card mini" href="ui-ux/" data-key="2">
-          <span class="emoji">🎨</span>
-          <span class="mini-main">
-            <h3>바이브 코더를 위한 UI/UX 용어 사전</h3>
-            <span class="sym">원하는 화면을 말로 설명 못 하겠다</span>
-          </span>
-          <span class="key">2</span>
-          <p class="mdesc">레이아웃 · 사이드바 · 랜딩/대시보드 해부 · 엘리먼트 50종 · 상태 · 타이포 · 테마(머티리얼/쿠퍼티노) — 웹을 안 해봐서 화면을 주문하지 못하는 사람을 위한 용어집.</p>
-        </a>
-        <a class="card mini" href="github/" data-key="3">
-          <span class="emoji">🌿</span>
-          <span class="mini-main">
-            <h3>바이브 코딩을 위한 최소한의 Git &amp; GitHub</h3>
-            <span class="sym">AI가 고친 뒤 더 망가졌다 · 링크로 공유하고 싶다</span>
-          </span>
-          <span class="key">3</span>
-          <p class="mdesc">커밋 = 세이브 포인트, 망가지면 한 문장으로 복구. GitHub Pages로 링크 하나 배포와 배포가 깨지는 6가지 원인까지 — 꼭 필요한 만큼만.</p>
-        </a>
-        <a class="card mini" href="debugging/" data-key="4">
-          <span class="emoji">🐛</span>
-          <span class="mini-main">
-            <h3>고칠수록 꼬일 때 — AI와 함께 디버깅하기</h3>
-            <span class="sym">고쳐 달라고 해도 같은 에러가 반복된다</span>
-          </span>
-          <span class="key">4</span>
-          <p class="mdesc">재현 → 전달 → 가설 → 한 번에 하나 → 확인 — 같은 수정만 맴도는 루프를 끊는 법. 한글 깨짐·모듈 없음·포트 사용 중 처방, AI의 말을 알아듣는 최소 용어, 고장 난 랏 리포트 실습.</p>
-        </a>
-      </div>
+    <ol class="fix">
+      <li class="poster" data-key="1" data-deck="prompt"><i>1</i><b>시켜도 결과가 엉뚱하다</b>
+        <div class="toy" data-toy="prompt" aria-hidden="true"></div>
+        <p class="say"><span>만들기 전에 결과가 크게 달라지는 것만 하나씩 물어봐 줘. 보기도 같이 줘</span></p>
+        <a href="prompt/">AI에게 일 시키는 법 <small>15분</small></a></li>
+      <li class="poster" data-key="2" data-deck="ui-ux"><i>2</i><b>원하는 화면을 말로 못 하겠다</b>
+        <div class="toy" data-toy="ui-ux" aria-hidden="true"></div>
+        <p class="say"><span>캡처에 적은 1, 2, 3번을 각각 뭐라고 불러? 쓰는 때도 한 줄씩 알려 줘</span></p>
+        <a href="ui-ux/">UI/UX 용어 사전 <small>20분</small></a></li>
+      <li class="poster" data-key="3" data-deck="making-slides"><i>3</i><b>발표 자료를 만들어야 한다</b>
+        <div class="toy" data-toy="making-slides" aria-hidden="true"></div>
+        <p class="say"><span>꾸미지 말고, 장마다 제목만 먼저 보여 줘</span></p>
+        <a href="making-slides/">AI로 슬라이드 만들기 <small>15분</small></a></li>
+      <li class="poster" data-key="4" data-deck="prompt"><i>4</i><b>고쳐 달라고 해도 그대로다</b>
+        <div class="toy face" data-toy="bot" data-mood="dizzy" aria-hidden="true"></div>
+        <p class="say"><span>아직 고치지 마. 원인 후보 세 가지와 확인 방법부터 알려 줘</span></p>
+        <a href="prompt/#/loop">AI에게 일 시키는 법 <small>13쪽부터</small></a></li>
+      <li class="poster" data-key="5" data-deck="github"><i>5</i><b>고치다가 망가질까 걱정된다</b>
+        <div class="toy" data-toy="github" aria-hidden="true"></div>
+        <p class="say"><span>이 폴더를 git 저장소로 만들고 “첫 버전”으로 커밋해 줘. 망가지면 여기로 되돌릴 거야</span></p>
+        <a href="github/">최소한의 Git &amp; GitHub <small>15분</small></a></li>
+      <li class="poster" data-key="6" data-deck="context"><i>6</i><b>대화가 길어지니 앞 내용을 잊는다</b>
+        <div class="toy" data-toy="context" aria-hidden="true"></div>
+        <p class="say"><span>정한 것과 이유, 확인한 숫자, 버린 방법, 남은 일을 NOTES.md에 적어 줘</span></p>
+        <a href="context/">긴 작업을 맡기는 법 <small>20분</small></a></li>
+      <li class="poster" data-key="7" data-deck="agent-skills"><i>7</i><b>매주 같은 설명을 되풀이한다</b>
+        <div class="toy" data-toy="agent-skills" aria-hidden="true"></div>
+        <p class="say"><span>방금 한 일을 스킬로 만들어 줘. 내가 중간에 고쳐 준 것은 규칙으로 넣어 줘</span></p>
+        <a href="agent-skills/">내 노하우를 AI에게 물려주는 법 <small>20분</small></a></li>
+      <li class="poster" data-key="8" data-deck="trust"><i>8</i><b>이 숫자를 믿어도 될지 모르겠다</b>
+        <div class="toy" data-toy="trust" aria-hidden="true"></div>
+        <p class="say"><span>결과 아래에 확인표를 붙여 줘. 원본이 몇 줄이고 몇 줄을 썼는지, 뺀 줄은 왜 뺐는지</span></p>
+        <a href="trust/">AI에게 어디까지 맡길까 <small>20분</small></a></li>
+      <li class="poster" data-key="9" data-deck="trust"><i>9</i><b>회사 데이터를 넣어도 될지 모르겠다</b>
+        <div class="toy face" data-toy="bot" data-mood="shy" aria-hidden="true"></div>
+        <p class="say"><span>열이 <u>lot, step, yield</u>인 가짜 CSV를 30줄 만들고, 그걸로 도구부터 만들어 줘</span></p>
+        <a href="trust/#/data">AI에게 어디까지 맡길까 <small>11쪽부터</small></a></li>
+    </ol>
 
-      <div class="track">
-        <div class="track-head th-deep"><span class="tno">02</span>더 깊이<span class="tline"></span></div>
-        <a class="card mini" href="context/" data-key="5">
-          <span class="emoji">🧠</span>
-          <span class="mini-main">
-            <h3>컨텍스트 — AI 에이전트의 작업 책상</h3>
-            <span class="sym">대화가 길어지니 앞 내용을 잊는다</span>
-          </span>
-          <span class="key">5</span>
-          <p class="mdesc">긴 작업이 산으로 가는 이유는 대부분 컨텍스트 때문. 컨텍스트 창의 원리와 컨텍스트 엔지니어링 기법을 다룹니다.</p>
-        </a>
-        <a class="card mini" href="knowledge/" data-key="6">
-          <span class="emoji">📚</span>
-          <span class="mini-main">
-            <h3>LLM에게 지식을 가르치는 법</h3>
-            <span class="sym">AI가 우리 팀 용어·문서를 모르고 지어낸다</span>
-          </span>
-          <span class="key">6</span>
-          <p class="mdesc">LLM 위키 · RAG · 지식 그래프 · 온톨로지 — 문서 10개로 작게 시작해 신호가 올 때만 한 칸씩. 실습 5개로 우리 팀 위키·FAQ·용어집을 남깁니다.</p>
-        </a>
-        <a class="card mini" href="verification/" data-key="7">
-          <span class="emoji">⚖️</span>
-          <span class="mini-main">
-            <h3>AI가 쓴 코드를 믿는 법 — 검증과 테스트</h3>
-            <span class="sym">"다 됐어요"를 믿어도 될지 모르겠다</span>
-          </span>
-          <span class="key">7</span>
-          <p class="mdesc">돌아간다 ≠ 맞는다. 검증의 사다리 · 분석 숫자 믿는 법(정답·개수·출처) · 테스트 먼저 · AI 리뷰 · 신뢰 다이얼 — AI가 낸 결과에 대한 신뢰를 설계하는 법.</p>
-        </a>
-        <a class="card mini" href="orchestration/" data-key="8">
-          <span class="emoji">🤖</span>
-          <span class="mini-main">
-            <h3>서브에이전트와 오케스트레이션</h3>
-            <span class="sym">일이 너무 커서 AI가 길을 잃는다</span>
-          </span>
-          <span class="key">8</span>
-          <p class="mdesc">위임 → 격리 → 보고, 팀을 짜는 패턴 4가지, 팀이냐 혼자냐 판단 플로차트 — 에이전트를 혼자가 아니라 팀으로 부리는 법. 심화로 파이프라인·Workflow.</p>
-        </a>
-        <a class="card mini" href="security/" data-key="9">
-          <span class="emoji">🔐</span>
-          <span class="mini-main">
-            <h3>사내 환경에서의 AI — 보안과 거버넌스</h3>
-            <span class="sym">회사 데이터를 넣어도 되는지 헷갈린다</span>
-          </span>
-          <span class="key">9</span>
-          <p class="mdesc">시리즈 공통 보안 약속 3개의 정본 · 데이터는 어디로 가나 · 프롬프트 인젝션 · 권한 설계 · 민감 파일 차단 실습 — 막연한 불안을 구체적 질문과 판단 기준으로.</p>
-        </a>
-      </div>
-
-      <div class="track">
-        <div class="track-head th-hands"><span class="tno">03</span>직접 해보기<span class="tline"></span></div>
-        <a class="card mini" href="agent-skills/" data-key="0">
-          <span class="emoji">🧬</span>
-          <span class="mini-main">
-            <h3>내 노하우를 AI에게 물려주는 법 — CLAUDE.md · Agent Skills</h3>
-            <span class="sym">매주 같은 설명을 반복하고 있다</span>
-          </span>
-          <span class="key">0</span>
-          <p class="mdesc">세 번 반복한 설명은 CLAUDE.md로, 절차는 SKILL.md로 — 요청이 한 줄이 되는 승격 사다리. DRM 엑셀·주간보고 PPT·GDS·RTL·TCAD 반도체 실무 예제 7종과 실습.</p>
-        </a>
-        <a class="card mini" href="making-slides/" data-key="-">
-          <span class="emoji">🎬</span>
-          <span class="mini-main">
-            <h3>바이브 코딩으로 슬라이드 자료 만들기</h3>
-            <span class="sym">발표자료를 빨리 만들어야 한다</span>
-          </span>
-          <span class="key">-</span>
-          <p class="mdesc">레퍼런스 HTML로 품질 앵커링 → 좌표+증상 피드백 → 스스로 검사하게 하기 → 스킬로 굳히기 — 발표자료가 "요청 한 줄"이 되기까지. 이 사이트가 그 증거물.</p>
-        </a>
-        <a class="card mini" href="automation/" data-key="=">
-          <span class="emoji">🔌</span>
-          <span class="mini-main">
-            <h3>내 도구가 혼자 돌게 — 연결 · 예약 실행 · 팀 공유</h3>
-            <span class="sym">매번 내가 직접 돌리고, 데이터를 손으로 옮긴다</span>
-          </span>
-          <span class="key">=</span>
-          <p class="mdesc">파일 하나 → 정적 공유 → 커넥터(MCP)로 연결 → 사람 없이 예약 실행 → 팀이 같이 쓰는 앱. 단계마다 언제 필요한지, 무엇이 위험한지.</p>
-        </a>
-        <a class="card mini" href="herdr/">
-          <span class="emoji">🐑</span>
-          <span class="mini-main">
-            <h3>herdr — 에이전트를 무리로</h3>
-            <span class="sym">에이전트를 여럿 띄우니 정신이 없다</span>
-          </span>
-          <p class="mdesc">space → tab 두 단계로 정리하고, 작업 중 · 답변 대기 · 완료를 사이드바에서 한눈에 — 에이전트가 쉬지 않고 일하는 터미널 작업 공간. 창을 닫아도 계속 돕니다.</p>
-        </a>
-      </div>
-    </div>
-    <p class="path-note extras">번외 — <a href="film/">🎞️ 바이브 코딩 — 10분 필름</a> (장면마다 움직이는 그림으로 · PC 권장) · <a href="forChildren/">🎮 나만의 게임 만들기</a> (주말에 아이와 · 어린이 × 부모) · <a href="ai-map/">🗺️ AI 업계 지도 2026.11</a> (각 진영의 전략 — 3개월마다 바뀝니다)</p>
-
-  </section>
-
-  <section class="reveal" id="summary">
-    <h2 class="sec">바이브 코딩, 한 장 요약 <span class="hint">시리즈 전체에서 9줄만 남기면</span></h2>
-    <div class="rules">
-      <div class="rule"><b>시키기 전에 세 칸을 채운다 — 목표 · 맥락 · 제약</b><span>비어 있는 칸은 AI가 "평균"으로 채웁니다.</span><a href="prompt/">→ 프롬프트</a></div>
-      <div class="rule"><b>바로 만들게 하지 말고, 계획부터 받는다</b><span>"시작 전에 3줄 계획, 불분명하면 먼저 질문해줘."</span><a href="prompt/">→ 프롬프트</a></div>
-      <div class="rule"><b>한 방은 없다 — 증상을 콕 집어, 한 번에 하나씩</b><span>"3번 화면 제목이 두 줄로 넘침" + 스크린샷이 최고의 피드백.</span><a href="prompt/">→ 프롬프트</a></div>
-      <div class="rule"><b>잘 되면 바로 "커밋해줘"</b><span>세이브 포인트가 있으면 과감해질 수 있습니다. 망가지면 한 문장으로 복구.</span><a href="github/">→ Git &amp; GitHub</a></div>
-      <div class="rule"><b>"다 했어요" 대신 증거를 받는다</b><span>실행 결과 · 로그 · 스크린샷. 정답을 아는 값을 심어 검산합니다.</span><a href="verification/">→ 검증과 테스트</a></div>
-      <div class="rule"><b>한 세션엔 한 가지 일, 기억은 파일로</b><span>대화가 길어질수록 흐려집니다. 결정은 NOTES.md에 남기고 새로 시작.</span><a href="context/">→ 컨텍스트</a></div>
-      <div class="rule"><b>세 번 반복한 설명은 CLAUDE.md로, 그다음엔 스킬로</b><span>매번 하던 설명이 폴더 하나가 되면 요청은 한 줄이 됩니다.</span><a href="agent-skills/">→ CLAUDE.md · Skills</a></div>
-      <div class="rule"><b>회사 데이터는 "어디로 가는지"부터</b><span>올린 것 = 이미 전송한 것. 키·.env·고객 데이터는 AI가 읽기 전에 뺍니다.</span><a href="security/">→ 보안</a></div>
-      <div class="rule"><b>도구 사용법보다 내 도메인 지식 × AI</b><span>도구는 3개월마다 바뀝니다. 무엇을 만들지 아는 사람이 이깁니다.</span><a href="intro/">→ 입문 세미나</a></div>
-    </div>
+    <p class="more">더 볼거리로 <a href="film/">바이브 코딩 필름</a>(움직이는 그림으로 보는 10분, PC 권장)과 <a href="herdr/">herdr</a>(여러 에이전트를 한 화면에서 돌보는 도구)가 있습니다.</p>
+    <p class="more">2026년 12월에 스무 개를 열세 개로 합쳤습니다. 디버깅은 ‘AI에게 일 시키는 법’, 서브에이전트는 ‘긴 작업을 맡기는 법’, 지식 폴더와 RAG는 ‘내 노하우를 AI에게 물려주는 법’, 검증과 보안, 자동화는 ‘AI에게 어디까지 맡길까’에 들어 있습니다.</p>
   </section>
 
 </main>
@@ -1114,15 +578,14 @@
       </dl>
       <span class="vs-note"><span data-k="range"></span> · GA4 집계</span>
     </div>
-    reveal.js 기반, 빌드 없는 단일 HTML 슬라이드
-    · 이 페이지도 물론 바이브 코딩으로 만들었습니다
-    · 마지막 업데이트: 2026-11 (AI 도구는 빨리 바뀝니다 — 설치 명령이 안 맞으면 공식 문서를 우선하세요)
-    · 만든 사람: <a href="https://github.com/geniuskey" target="_blank" rel="noopener">geniuskey</a>
-    · <a href="https://github.com/geniuskey/vibe-coding" target="_blank" rel="noopener">GitHub 저장소</a>
-    · <button class="foot-motion" id="motion-toggle" type="button" aria-pressed="false">애니메이션 끄기</button>
-    <span id="present-entry" hidden> · <a href="present/">🎛️ 발표자 콘솔 열기</a></span>
+    <p>2026년 12월 기준입니다. 도구는 빨리 바뀌니 설치 명령이 다르면 공식 문서를 따르세요. 출처를 밝히면 사내 세미나에 그대로 쓰셔도 됩니다.</p>
+    <p>© 2026 <a href="https://euiyun.com" target="_blank" rel="noopener">Euiyun Lab</a>
+      · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ko" target="_blank" rel="noopener license">CC BY-NC 4.0</a>
+      · <a href="https://github.com/geniuskey/vibe-coding" target="_blank" rel="noopener">GitHub 저장소</a>
+      · <button class="foot-motion" id="motion-toggle" type="button" aria-pressed="false">애니메이션 끄기</button><span id="present-entry" hidden> · <a href="present/">발표자 콘솔 열기</a></span></p>
   </div>
 </footer>
+</div><!-- /.below -->
 
 <script>
 // 방문 통계 — 파일이 없거나 읽기에 실패하면 블록을 숨긴 채로 둔다.
@@ -1145,6 +608,8 @@
 </script>
 
 <!-- 로컬 실시간 서버로 열었을 때만 발표자 콘솔 링크를 노출한다 (GitHub Pages에서는 동작하지 않음). -->
+<script src="assets/decks.js"></script>
+<script src="assets/toys.js"></script>
 <script src="assets/deck.js"></script>
 <script>
 (function () {
@@ -1161,14 +626,14 @@
 
 </div><!-- /.page -->
 
-<!-- 커맨드 팔레트 -->
-<div id="palette" role="dialog" aria-modal="true" aria-label="커맨드 팔레트">
+<!-- 세미나 찾기 -->
+<div id="palette" role="dialog" aria-modal="true" aria-label="세미나 찾기">
   <div class="pal-box">
-    <input id="pal-input" type="text" placeholder="세미나 검색 또는 명령 입력…" autocomplete="off" spellcheck="false" />
+    <input id="pal-input" type="text" placeholder="보안, 엑셀, 에러처럼 찾아보세요" autocomplete="off" spellcheck="false" />
     <div class="pal-list" id="pal-list"></div>
     <div class="pal-foot">
       <span><kbd>↑</kbd><kbd>↓</kbd> 이동</span>
-      <span><kbd>Enter</kbd> 실행</span>
+      <span><kbd>Enter</kbd> 열기</span>
       <span><kbd>Esc</kbd> 닫기</span>
     </div>
   </div>
@@ -1201,125 +666,6 @@
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2600);
   }
 
-  /* ═══════════════════════════════════════════════════
-     1. 파티클 컨스텔레이션 배경
-        — 마우스가 다가가면 밀려나고, 서로 가까우면 선으로 잇는다
-  ═══════════════════════════════════════════════════ */
-  var canvas = $("#fx");
-  var ctx = canvas.getContext("2d");
-  var particles = [];
-  var GLYPHS = ["{", "}", "<", ">", "/", ";", "λ", "∴", "0", "1", "*", "="];
-  var mouse = { x: -9999, y: -9999 };
-  var vibemode = false;
-  var animateUntil = 0; // 이스터에그(폭죽·오버로드) 동안만 파티클을 움직인다
-  var W = 0, H = 0, DPR = Math.min(window.devicePixelRatio || 1, 2);
-
-  function resize() {
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * DPR; canvas.height = H * DPR;
-    canvas.style.width = W + "px"; canvas.style.height = H + "px";
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    var target = Math.min(120, Math.floor((W * H) / 16000));
-    while (particles.length < target) particles.push(makeParticle(true));
-    particles.length = target;
-  }
-
-  function makeParticle(anywhere) {
-    return {
-      x: Math.random() * W,
-      y: anywhere ? Math.random() * H : -10,
-      vx: (Math.random() - .5) * .35,
-      vy: (Math.random() - .5) * .35,
-      r: Math.random() * 1.6 + .6,
-      hue: Math.random() < .5 ? 255 : 168,          // 보라 / 청록 계열
-      glyph: Math.random() < .05 ? GLYPHS[(Math.random() * GLYPHS.length) | 0] : null,
-      tw: Math.random() * Math.PI * 2               // 반짝임 위상
-    };
-  }
-
-  function stepParticles() {
-    ctx.clearRect(0, 0, W, H);
-    var linkDist = 110;
-    for (var i = 0; i < particles.length; i++) {
-      var p = particles[i];
-      // 마우스 반발력 — 커서 주변이 살짝 비켜난다
-      var dx = p.x - mouse.x, dy = p.y - mouse.y;
-      var d2 = dx * dx + dy * dy;
-      if (d2 < 140 * 140 && d2 > 0.01) {
-        var f = (vibemode ? 4.5 : 1.6) / Math.sqrt(d2);
-        p.vx += dx * f * .02;
-        p.vy += dy * f * .02;
-      }
-      p.vx *= .985; p.vy *= .985;                    // 감쇠
-      p.vx += (Math.random() - .5) * .012;           // 브라운 운동 양념
-      p.vy += (Math.random() - .5) * .012;
-      p.x += p.vx; p.y += p.vy;
-      if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
-      if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
-      p.tw += .03;
-
-      var alpha = (.35 + Math.sin(p.tw) * .2) * (vibemode ? 1 : .45);
-      var hue = vibemode ? (p.tw * 40) % 360 : p.hue;
-      if (p.glyph) {
-        ctx.font = "10px monospace";
-        ctx.fillStyle = "hsla(" + hue + ",80%,72%," + (alpha * .9) + ")";
-        ctx.fillText(p.glyph, p.x, p.y);
-      } else {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-        ctx.fillStyle = "hsla(" + hue + ",80%,70%," + alpha + ")";
-        ctx.fill();
-      }
-      // 근접 파티클 연결선 (i<j 만 검사)
-      for (var j = i + 1; j < particles.length; j++) {
-        var q = particles[j];
-        var lx = p.x - q.x, ly = p.y - q.y;
-        if (Math.abs(lx) > linkDist || Math.abs(ly) > linkDist) continue;
-        var ld = Math.sqrt(lx * lx + ly * ly);
-        if (ld < linkDist) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = "hsla(" + hue + ",80%,70%," + ((1 - ld / linkDist) * .13) + ")";
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
-    }
-  }
-
-  function burstParticles() {
-    // VIBE OVERLOAD: 화면 중앙에서 파티클 폭죽
-    for (var i = 0; i < 40; i++) {
-      var a = Math.random() * Math.PI * 2, s = Math.random() * 6 + 2;
-      var p = makeParticle(true);
-      p.x = W / 2; p.y = H / 2.5;
-      p.vx = Math.cos(a) * s; p.vy = Math.sin(a) * s;
-      particles.push(p);
-    }
-    animateUntil = Math.max(animateUntil, performance.now() + 4500);
-    setTimeout(function () { resize(); }, 4000); // 개수 원상 복구
-  }
-
-  window.addEventListener("mousemove", function (e) { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-  window.addEventListener("mouseout", function () { mouse.x = -9999; mouse.y = -9999; });
-  window.addEventListener("resize", resize);
-
-  /* ═══════════════════════════════════════════════════
-     2. 배경 루프 — 평소엔 정지 프레임 한 장, 이스터에그 동안만 애니메이션
-        (첫 화면에서 움직이는 건 터미널 하나로 충분하다)
-  ═══════════════════════════════════════════════════ */
-  var wasAnimating = false;
-  function loop(now) {
-    var animating = !reduceMotion && now < animateUntil;
-    if (!document.hidden && (animating || wasAnimating)) stepParticles();
-    wasAnimating = animating;
-    requestAnimationFrame(loop);
-  }
-  resize();
-  stepParticles();
-  window.addEventListener("resize", function () { if (!wasAnimating) stepParticles(); });
-  requestAnimationFrame(loop);
-
   // 애니메이션 토글(footer) — 선택을 저장하고 새로고침해 전 애니메이션에 일관 적용
   function toggleMotion() {
     try { localStorage.setItem("vibe-motion", motionOn ? "off" : "on"); } catch (_) {}
@@ -1334,960 +680,147 @@
   })();
 
   /* ═══════════════════════════════════════════════════
-     3. 한글 IME 재현 — 두벌식 입력기가 보여 주는 중간 화면 그대로
-        다음 초성이 잠깐 앞 글자의 받침으로 붙었다가, 모음이 오면 떨어져 나간다
-        ("바" → "방" → "바이",  "렬" → "렳" → "렬하")
+     1. 첫 화면 — 말을 고르면 친구가 이 화면을 말 그대로 고친다
+        기준 없이 시키면 넘치고, 기준을 주면 맞는다. 단추의 말은 [시키는 말, 대답] 을 번갈아 쓴다
   ═══════════════════════════════════════════════════ */
-  var CHO = "ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ";
-  var JUNG = "ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ";
-  var JONG = "_ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
-  var VOWEL_KEYS = { "ㅘ": "ㅗㅏ", "ㅙ": "ㅗㅐ", "ㅚ": "ㅗㅣ", "ㅝ": "ㅜㅓ", "ㅞ": "ㅜㅔ", "ㅟ": "ㅜㅣ", "ㅢ": "ㅡㅣ" };
-  var FINAL_KEYS = { "ㄳ": "ㄱㅅ", "ㄵ": "ㄴㅈ", "ㄶ": "ㄴㅎ", "ㄺ": "ㄹㄱ", "ㄻ": "ㄹㅁ", "ㄼ": "ㄹㅂ", "ㄽ": "ㄹㅅ", "ㄾ": "ㄹㅌ", "ㄿ": "ㄹㅍ", "ㅀ": "ㄹㅎ", "ㅄ": "ㅂㅅ" };
-  var FINAL_JOIN = {};
-  Object.keys(FINAL_KEYS).forEach(function (k) { FINAL_JOIN[FINAL_KEYS[k]] = k; });
+  var Hero = (function () {
+    var hero = $(".hero"), reply = $("#reply"), pals = $("#pals"), boards = [], calm;
+    var COLORS = ["#FF9BC8", "#5CC8FF", "#FFB83A", "#C4A6FF", "#5FDCA8", "#D8F24A"], color = 0;
+    var meEl = $(".toy.me"), me = window.Toys && Toys.mount(meEl);
+    if (me && motionOn) watch(me, meEl);
 
-  function hsplit(ch) {
-    var c = ch.charCodeAt(0) - 0xAC00;
-    return c >= 0 && c < 11172 ? [(c / 588) | 0, ((c % 588) / 28) | 0, c % 28] : null;
-  }
-  function hjoin(l, v, t) { return String.fromCharCode(0xAC00 + (l * 21 + v) * 28 + (t || 0)); }
-
-  // → [{ s: 화면에 보이는 문자열, comp: 마지막 글자가 아직 조합 중인가 }] — 한 칸이 키 한 번
-  function imeFrames(text) {
-    var out = "", frames = [], live = false;
-    function push(s, comp) { frames.push({ s: s, comp: comp }); }
-    for (var i = 0; i < text.length; i++) {
-      var ch = text.charAt(i), d = hsplit(ch);
-      if (!d) { out += ch; live = false; push(out, false); continue; }
-      var L = CHO.charAt(d[0]), V = JUNG.charAt(d[1]);
-      var p = live ? hsplit(out.slice(-1)) : null, head = out.slice(0, -1), shown = out + L;
-      if (p && !p[2] && JONG.indexOf(L) > 0) shown = head + hjoin(p[0], p[1], JONG.indexOf(L));
-      else if (p && p[2] && FINAL_JOIN[JONG.charAt(p[2]) + L]) shown = head + hjoin(p[0], p[1], JONG.indexOf(FINAL_JOIN[JONG.charAt(p[2]) + L]));
-      push(shown, true);
-      var vk = VOWEL_KEYS[V] || V;
-      push(out + hjoin(d[0], JUNG.indexOf(vk.charAt(0)), 0), true);
-      if (vk.length > 1) push(out + hjoin(d[0], d[1], 0), true);
-      if (d[2]) {
-        var tk = FINAL_KEYS[JONG.charAt(d[2])] || JONG.charAt(d[2]);
-        push(out + hjoin(d[0], d[1], JONG.indexOf(tk.charAt(0))), true);
-        if (tk.length > 1) push(out + hjoin(d[0], d[1], d[2]), true);
-      }
-      out += ch;
-      live = true;
+    function watch(board, el) {
+      if (!("IntersectionObserver" in window)) return board.start();
+      new IntersectionObserver(function (en) { board[en[0].isIntersecting ? "start" : "stop"](); }).observe(el);
     }
-    return frames;
-  }
-
-  // 탭이 숨겨져 있으면 진행을 멈추고 기다린다 — 배터리를 아끼는 세심함
-  function waitVisible() {
-    return new Promise(function (res) {
-      if (!document.hidden) return res();
-      var h = function () {
-        if (!document.hidden) { document.removeEventListener("visibilitychange", h); res(); }
-      };
-      document.addEventListener("visibilitychange", h);
-    });
-  }
-
-  /* ═══════════════════════════════════════════════════
-     4. 라이브 에이전트 터미널
-        — 첫 장면은 바로 이 화면을 짓는 세션(6. 빌드 장면과 같은 박자),
-          그다음은 실제 바이브 코딩 세션들을 자율 재생한다
-  ═══════════════════════════════════════════════════ */
-  var CANCEL = { cancelled: true };
-  var Term = (function () {
-    var box = $("#term"), body = $("#term-body"), stat = $("#term-status");
-    var gen = 0, timers = [];
-    var SPIN = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"];
-    var STARS = ["✻", "✳", "✢", "·", "✢", "✳"];
-    var VERBS = ["Vibing", "Pondering", "Brewing", "Noodling", "Cogitating"];
-    var PROMPT = "첫 화면, 강렬하게. 과하지 않게.";
-
-    function status(s) { stat.textContent = s; }
-    function scroll() { body.scrollTop = body.scrollHeight; }
-    function line(cls, text) {
-      var el = document.createElement("span");
-      el.className = "t-line" + (cls ? " " + cls : "");
-      if (text != null) el.textContent = text;
-      body.appendChild(el);
-      while (body.children.length > 120) body.removeChild(body.firstChild);
-      scroll();
-      return el;
-    }
-
-    // 세대(gen)가 바뀌면 진행 중인 대기가 즉시 CANCEL 로 끊긴다 — 건너뛰기가 바로 먹는다
-    function sleep(ms, g) {
-      return new Promise(function (res, rej) {
-        if (g !== gen) return rej(CANCEL);
-        var t = { rej: rej };
-        t.id = setTimeout(function () {
-          var k = timers.indexOf(t);
-          if (k >= 0) timers.splice(k, 1);
-          g !== gen ? rej(CANCEL) : res();
-        }, ms);
-        timers.push(t);
+    function mood(m) { if (me) me.$(".bot").dataset.mood = m; }
+    function say(text) {
+      reply.textContent = "";                       // 문장 단위로 줄을 바꾼다
+      (text.match(/[^.!?]+[.!?]+/g) || [text]).forEach(function (t, i) {
+        if (i) reply.appendChild(document.createTextNode(" "));
+        reply.appendChild(document.createElement("span")).textContent = t.trim();
       });
+      reply.classList.remove("new"); void reply.offsetWidth; reply.classList.add("new");
+      if (!me) return;
+      var b = me.$(".bot");
+      mood("joy"); b.classList.remove("hop"); void b.getBoundingClientRect(); b.classList.add("hop");
+      clearTimeout(calm);
+      calm = setTimeout(function () { mood("look"); }, 1500);
     }
-    function check(g) { if (g !== gen) throw CANCEL; }
-    async function awake(g) { await waitVisible(); check(g); }
-    function cancel() {
-      gen++;
-      timers.splice(0).forEach(function (t) { clearTimeout(t.id); t.rej(CANCEL); });
-      return gen;
-    }
-    function reset() { var g = cancel(); body.textContent = ""; status("idle"); return g; }
-
-    function welcome() {
-      var w = document.createElement("span");
-      w.className = "t-welcome";
-      w.innerHTML = '<b>✻</b> Welcome to <b>Claude Code</b><span class="cwd">cwd: ~/vibe-coding</span>';
-      body.appendChild(w);
-    }
-    // 프롬프트를 보내면 환영 상자는 접혀 빌드 기록에 자리를 내준다
-    function fold() {
-      var w = body.querySelector(".t-welcome");
-      if (!w) return;
-      w.style.maxHeight = w.offsetHeight + "px";
-      void w.offsetHeight;
-      w.classList.add("folded");
-      setTimeout(function () { if (w.parentNode) w.parentNode.removeChild(w); }, 450);
-    }
-    function prompt(text) {
-      var el = line();
-      el.innerHTML = '<span class="t-prompt">❯ </span><span class="t-cmd"></span>';
-      el.lastChild.textContent = text;
-      return el;
-    }
-    async function type(text, g, speed) {
-      status("typing");
-      var el = line();
-      el.innerHTML = '<span class="t-prompt">❯ </span><span class="t-cmd"></span><span class="t-comp"></span><span class="t-cursor"></span>';
-      var cmd = el.children[1], comp = el.children[2], frames = imeFrames(text);
-      for (var i = 0; i < frames.length; i++) {
-        await awake(g);
-        var f = frames[i];
-        cmd.textContent = f.comp ? f.s.slice(0, -1) : f.s;
-        comp.textContent = f.comp ? f.s.slice(-1) : "";   // 조합 중인 글자엔 밑줄 — 실제 입력기처럼
-        scroll();
-        var ms = speed * (.55 + Math.random() * .9);
-        if (!f.comp && /[,.]$/.test(f.s)) ms += speed * 3;
-        await sleep(ms, g);
+    function crowd(n) {
+      boards.forEach(function (b) { b.stop(); });
+      boards = []; pals.textContent = "";
+      for (var i = 0; i < n; i++) {
+        var el = document.createElement("div");
+        el.className = "toy"; el.dataset.toy = "bot";
+        el.style.setProperty("--x", (100 / n * (i + .5)).toFixed(1)); el.style.setProperty("--n", i);
+        pals.appendChild(el);
+        var b = window.Toys && Toys.mount(el, { mini: true });
+        if (b) { boards.push(b); if (motionOn) b.start(); }
       }
-      await sleep(120, g);
-      el.removeChild(el.lastChild);
-      comp.textContent = "";
-      cmd.textContent = text;
-      return el;
     }
-    function spinner(verb, g) {
-      var el = line("t-spin"), k = 0, t0 = performance.now();
-      function draw() {
-        el.textContent = STARS[k++ % STARS.length] + " " + verb + "… (" + ((performance.now() - t0) / 1000).toFixed(1) + "s · esc to interrupt)";
-      }
-      draw();
-      var iv = setInterval(function () { g === gen ? draw() : clearInterval(iv); }, 120);
-      return function stop() { clearInterval(iv); if (el.parentNode) el.parentNode.removeChild(el); };
-    }
-    async function tool(label, g, work, fail) {
-      status("working");
-      var el = line("t-tool", "● " + label), f = 0;
-      var iv = setInterval(function () { el.textContent = "● " + label + " " + SPIN[f++ % SPIN.length]; }, 90);
-      try {
-        if (typeof work === "function") await work(el); else await sleep(work || 700, g);
-        check(g);
-      } finally { clearInterval(iv); }
-      el.textContent = "● " + label;
-      if (fail) el.classList.add("t-err");
-      return el;
-    }
-    function result(text, cls) { return line(cls || "t-dim", "  ⎿  " + text); }
+    function paint() { hero.style.setProperty("--c", COLORS[color++ % COLORS.length]); }
 
-    // 무대 가운데로 (FLIP) — 제자리를 재 두고, 그 자리에서 화면 가운데까지 옮겨 둔다
-    function stage() {
-      box.style.transition = "none";
-      box.style.transform = "";
-      var r = box.getBoundingClientRect(), hr = box.closest(".hero").getBoundingClientRect();
-      var top = Math.max(hr.top, 0), bottom = Math.min(hr.bottom, window.innerHeight);
-      var dx = document.documentElement.clientWidth / 2 - (r.left + r.width / 2);
-      var dy = (top + bottom) / 2 - (r.top + r.height / 2);
-      box.style.transform = "translate(" + dx.toFixed(1) + "px," + dy.toFixed(1) + "px)";
-      void box.offsetWidth;
-      box.style.transition = "opacity .5s ease";
-      box.classList.add("staged");
-    }
-    function dock(instant) {
-      box.style.transition = instant ? "none" : "transform .66s var(--ease-io), opacity .5s ease";
-      box.style.transform = "";
-      box.classList.add("staged");
-    }
-
-    // 재방문·건너뛰기·모션 끔: 빌드 세션을 끝난 모습 그대로 한 장에
-    function buildTranscript(count) {
-      prompt(PROMPT);
-      line("t-tool", "● Write(index.html)");
-      result(count ? '"바이브 코딩" — 입자 ' + count + "개로 조립" : '"바이브 코딩"');
-      line("t-tool", "● Update(index.html)");
-      result("+ 코드는 AI가, 방향은 내가", "t-add");
-      line("t-tool", "● Update(index.html)");
-      result("+ 버튼 두 개 · 나머지는 덜어냄", "t-add");
-      line("t-ok", "✓ 지금 보고 계신 바로 이 페이지입니다");
-      status("done");
-    }
-
-    // 스텝: cmd(IME 타이핑) · think(✻ 스피너) · tool(⠋ 스피너 → ⎿ 결과) · line · pause
-    var SCENARIOS = [
-      [ // 워크숍: 웨이퍼 데이터 분석
-        { t: "cmd", text: "wafer_map.csv 불량 패턴 분류하고 리포트 만들어줘" },
-        { t: "think", ms: 900 },
-        { t: "tool", text: "Read(wafer_map.csv)", result: "25,000 rows × 12 cols", ms: 700 },
-        { t: "tool", text: "Write(classify.py)", result: "Wrote 84 lines", ms: 900 },
-        { t: "tool", text: "Bash(python classify.py)", result: "KeyError: 'die_x'", ms: 800, fail: true },
-        { t: "line", cls: "t-dim", text: "  실제 헤더는 'DieX' — 스펙과 달라서 스스로 고칩니다" },
-        { t: "tool", text: "Update(classify.py)", result: "+2 −2", ms: 600 },
-        { t: "tool", text: "Bash(python classify.py)", result: "edge-ring 62% · scratch 21% · random 17%", ms: 1000 },
-        { t: "tool", text: "Write(report.html)", result: "차트 3개 포함", ms: 700 },
-        { t: "line", cls: "t-ok", text: "✓ 8시간 걸리던 일, 커피 식기 전에 끝" },
-        { t: "pause", ms: 4200 }
-      ],
-      [ // 어린이 세미나: 고양이 게임
-        { t: "cmd", text: "고양이가 장애물 점프하는 게임 만들어줘" },
-        { t: "think", ms: 700 },
-        { t: "line", cls: "t-dim", text: "  스펙 확인: 점프 = 스페이스바 · 고양이 = 🐱 · 목숨 3개" },
-        { t: "tool", text: "Write(cat-jump.html)", result: "파일 1개, 의존성 0개", ms: 1000 },
-        { t: "tool", text: "Bash(open cat-jump.html)", result: "게임 실행됨", ms: 700 },
-        { t: "line", cls: "t-warn", text: "  QA 리포트(8세): \"고양이가 너무 느려요\"" },
-        { t: "tool", text: "Update(cat-jump.html)", result: "SPEED 5 → 9", ms: 600 },
-        { t: "line", cls: "t-ok", text: "✓ 동생 테스트 통과 — 출시 승인" },
-        { t: "pause", ms: 4200 }
-      ],
-      [ // 컨텍스트 세미나 티저
-        { t: "cmd", text: "3시간째 같은 버그인데 자꾸 산으로 가" },
-        { t: "think", ms: 800 },
-        { t: "line", cls: "t-dim", text: "  진단: 컨텍스트 94% — 초반 대화가 밀려나는 중" },
-        { t: "tool", text: "Write(PROGRESS.md)", result: "지금까지의 결론 12줄", ms: 900 },
-        { t: "line", cls: "t-warn", text: "  처방: /clear → 새 세션에 PROGRESS.md 만 들고 시작" },
-        { t: "tool", text: "Read(PROGRESS.md)", result: "깨끗한 컨텍스트에서 재시작", ms: 800 },
-        { t: "line", cls: "t-ok", text: "✓ 12분 만에 해결 — 원리는 context/ 세미나에서" },
-        { t: "pause", ms: 4200 }
-      ]
+    var ORDERS = [
+      [["제목을 더 크게 해 줘", "키웠습니다! 얼마나 키울지는 말씀이 없으셔서요.", function () { hero.classList.add("big"); }],
+       ["화면 안에 다 들어오게 해 줘", "맞췄습니다. 기준을 주시니 한 번에 되네요.", function () { hero.classList.remove("big"); }]],
+      [["배경색 좀 바꿔 줘", "골랐습니다. 이유는 없습니다.", paint],
+       ["다른 색으로 해 줘", "이번에도 제 마음대로 골랐습니다.", paint]],
+      [["친구들 좀 불러 줘", "열 명 불렀습니다. 몇 명인지 안 정해 주셔서요.", function () { crowd(10); }],
+       ["너 혼자만 있어 줘", "다 돌려보냈습니다. 조금 허전합니다.", function () { crowd(0); }]],
+      [["좀 신나게 해 줘", "신나게… 이런 뜻이 맞을까요?", function () { hero.classList.add("party"); }],
+       ["글자는 가만히 있게 해 줘", "멈췄습니다. 저는 신났었습니다.", function () { hero.classList.remove("party"); }]]
     ];
-
-    async function run(sc, g) {
-      for (var i = 0; i < sc.length; i++) {
-        var s = sc[i];
-        await awake(g);
-        if (s.t === "cmd") await type(s.text, g, 38);
-        else if (s.t === "think") {
-          status("thinking…");
-          var stop = spinner(VERBS[(Math.random() * VERBS.length) | 0], g);
-          try { await sleep(s.ms, g); } finally { stop(); }
-        } else if (s.t === "tool") {
-          await tool(s.text, g, s.ms, s.fail);
-          if (s.result) result(s.result, s.fail ? "t-err" : "t-dim");
-          await sleep(170, g);
-        } else if (s.t === "line") {
-          line(s.cls, s.text);
-          await sleep(280 + Math.random() * 240, g);
-        } else if (s.t === "pause") {
-          status("idle");
-          await sleep(s.ms, g);
-        }
-      }
-    }
-    async function loop(g, delay) {
-      try {
-        await sleep(delay || 0, g);
-        for (var r = 0; ; r++) { line(); await run(SCENARIOS[r % SCENARIOS.length], g); }
-      } catch (e) { if (e !== CANCEL) throw e; }
-    }
-
-    return {
-      PROMPT: PROMPT, status: status, line: line, result: result, sleep: sleep, check: check,
-      cancel: cancel, reset: reset, welcome: welcome, fold: fold, type: type, spinner: spinner, tool: tool,
-      stage: stage, dock: dock, buildTranscript: buildTranscript, loop: loop
-    };
-  })();
-
-  /* ═══════════════════════════════════════════════════
-     5. 제목 입자
-        flight — 터미널의 Write 줄에서 흘러나와 제목 글자 자리로 날아가 앉는다
-        lens   — 이후엔 커서가 닿은 자리만 입자로 풀렸다가 제자리로 돌아온다
-        평소(idle)엔 캔버스를 비우고 숨긴다: 보이는 제목은 언제나 진짜 DOM 글자다
-  ═══════════════════════════════════════════════════ */
-  var FX = (function () {
-    var hero = $(".hero"), cv = $("#title-fx"), title = $("#t-main"), glow = $(".t-glow");
-    var ctx = !reduceMotion && cv && cv.getContext ? cv.getContext("2d") : null;
-    if (!ctx || !title) return null;
-
-    // 사양에 맞춰 입자 수를 정한다 — 저사양·VDI 는 적게, 그래도 느리면 비행 중엔 절반만 그린다
-    var weak = (navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2;
-    var touch = window.matchMedia("(hover: none)").matches;
-    var TARGET = weak ? 2400 : touch ? 4200 : 7800;
-    var MAX_DPR = weak ? 1 : 2;
-    var SHADE = ["#FFFFFF", "#F0EDFF", "#E0DAFF", "#D2C9FF"];   // 제목 세로 그라데이션을 4단으로
-
-    var W = 0, H = 0, N = 0, step = 3, dot = 2, RAD = 110, spread = 1;
-    var HX, HY, X, Y, VX, VY, SX, SY, AX, AY, BX, BY, DL, DU, PH, OX, OY, KIND, SH, GL;
-    // 입자 50개 중 하나는 점이 아니라 코드 글자 — 흘러가는 빛 속에 { } < / ; 가 섞여 보인다
-    var CODE = "{}<>/;=()[]01λ*#", sprites = null, spriteDpr = 0;
-    // 글자마다 작은 캔버스에 한 번만 그려 두고 drawImage 로 찍는다 — [색][글자]: 보라 · 청록 · 흰색
-    function makeSprites(dpr) {
-      var mono = getComputedStyle(document.documentElement).getPropertyValue("--mono").trim() || "monospace";
-      return ["#B9A8FF", "#7FF3E1", "#FFFFFF"].map(function (color) {
-        return CODE.split("").map(function (ch) {
-          var c = document.createElement("canvas"), g = c.getContext("2d");
-          c.width = 12 * dpr; c.height = 16 * dpr;
-          g.scale(dpr, dpr);
-          g.font = "600 12px " + mono;
-          g.textAlign = "center";
-          g.textBaseline = "middle";
-          g.fillStyle = color;
-          g.fillText(ch, 6, 8.5);
-          return c;
-        });
+    ORDERS.forEach(function (steps) {
+      var at = 0, btn = document.createElement("button");
+      btn.type = "button"; btn.textContent = steps[0][0];
+      btn.addEventListener("click", function () {
+        steps[at][2](); say(steps[at][1]);
+        // 폰에서는 바뀐 곳이 화면 밖일 수 있다
+        var where = steps === ORDERS[2] ? pals : steps === ORDERS[1] ? null : $(".t-main");
+        if (where && !overloaded) where.scrollIntoView({ block: "nearest", behavior: motionOn ? "smooth" : "auto" });
+        at = 1 - at; btn.textContent = steps[at][0];
       });
-    }
-    var box = { x: 0, y: 0, w: 1, h: 1 }, tb = { x: 0, y: 0, w: 1, h: 1 };
-    var mode = "idle", raf = 0, settle = null, dirty = false;
-    var perf = window.__fxPerf = { n: 0, flightFrames: 0, flightAvg: 0, flightWorst: 0, thin: 1, lensFrames: 0, lensAvg: 0 };
-
-    // 제목을 DOM 이 그린 그 자리 그대로 오프스크린에 다시 쓰고, 잉크가 묻은 곳마다 입자를 심는다
-    function layout() {
-      var hr = hero.getBoundingClientRect();
-      W = hero.clientWidth; H = hero.clientHeight;
-      spread = Math.min(1, W / 1100);
-      var dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
-      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-      cv.style.width = W + "px"; cv.style.height = H + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      var cs = getComputedStyle(title);
-      var font = cs.fontStyle + " " + cs.fontWeight + " " + cs.fontSize + " " + cs.fontFamily;
-      var tr = title.getBoundingClientRect();
-      tb = { x: tr.left - hr.left, y: tr.top - hr.top, w: tr.width, h: tr.height };
-      RAD = Math.max(60, Math.min(140, parseFloat(cs.fontSize) * .5));
-
-      // 글자마다 DOM 이 정한 x(자간·줄바꿈 반영)와 줄의 기준선(baseline 표식)을 읽는다
-      var glyphs = [], x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
-      Array.prototype.forEach.call(title.querySelectorAll(".w"), function (w) {
-        var base = w.querySelector(".bl").getBoundingClientRect().top - hr.top, tn = w.firstChild;
-        for (var i = 0; i < tn.length; i++) {
-          var rg = document.createRange();
-          rg.setStart(tn, i); rg.setEnd(tn, i + 1);
-          var r = rg.getBoundingClientRect();
-          glyphs.push({ ch: tn.data.charAt(i), x: r.left - hr.left, y: base });
-          x0 = Math.min(x0, r.left - hr.left); x1 = Math.max(x1, r.right - hr.left);
-          y0 = Math.min(y0, r.top - hr.top); y1 = Math.max(y1, r.bottom - hr.top);
-        }
-      });
-      var pad = 8;
-      box = { x: Math.floor(x0) - pad, y: Math.floor(y0) - pad, w: Math.ceil(x1 - x0) + pad * 2, h: Math.ceil(y1 - y0) + pad * 2 };
-      var off = document.createElement("canvas");
-      off.width = box.w; off.height = box.h;
-      var o = off.getContext("2d", { willReadFrequently: true });
-      o.font = font;
-      o.textBaseline = "alphabetic";
-      o.fillStyle = "#fff";
-      glyphs.forEach(function (g) { o.fillText(g.ch, g.x - box.x, g.y - box.y); });
-      var img = o.getImageData(0, 0, box.w, box.h).data, ink = 0;
-      for (var k = 3; k < img.length; k += 4) if (img[k] > 127) ink++;
-
-      // 엇갈린(육각) 격자 — 바둑판보다 결이 고르다
-      step = Math.max(1.4, Math.sqrt(ink / (TARGET * .866)));
-      var pts = [], rowH = step * .866;
-      for (var y = rowH / 2, row = 0; y < box.h; y += rowH, row++) {
-        for (var x = (row & 1) ? step : step / 2; x < box.w; x += step) {
-          var jx = x + (Math.random() - .5) * step * .3, jy = y + (Math.random() - .5) * step * .3;
-          var ix = Math.max(0, Math.min(box.w - 1, jx | 0)), iy = Math.max(0, Math.min(box.h - 1, jy | 0));
-          if (img[(iy * box.w + ix) * 4 + 3] > 127) pts.push(box.x + jx, box.y + jy);
-        }
-      }
-      N = pts.length >> 1;
-      dot = Math.max(1.1, step * .62);
-      var F = function () { return new Float32Array(N); };
-      HX = F(); HY = F(); X = F(); Y = F(); VX = F(); VY = F(); SX = F(); SY = F();
-      AX = F(); AY = F(); BX = F(); BY = F(); DL = F(); DU = F(); PH = F(); OX = F(); OY = F();
-      KIND = new Uint8Array(N); SH = new Uint8Array(N); GL = new Uint8Array(N);
-      var cx = box.x + box.w / 2, rise = Math.min(1, H / 800);
-      for (var i = 0; i < N; i++) {
-        HX[i] = X[i] = pts[i * 2];
-        HY[i] = Y[i] = pts[i * 2 + 1];
-        KIND[i] = Math.random() < .5 ? 0 : 1;
-        SH[i] = Math.max(0, Math.min(3, Math.floor(((HY[i] - tb.y) / tb.h - .3) / .7 * 4)));
-        PH[i] = Math.random() * 6.2832;
-        GL[i] = Math.random() < .02 ? 1 + ((Math.random() * CODE.length) | 0) : 0;
-        // 스크롤로 흩어질 때의 방향 — 위로 떠오르며 바깥으로 살짝 퍼진다
-        OX[i] = ((Math.random() - .5) * 200 + (HX[i] - cx) * .2) * spread;
-        OY[i] = -(70 + Math.random() * 300) * rise;
-      }
-      if (spriteDpr !== dpr) { sprites = makeSprites(dpr); spriteDpr = dpr; }
-      perf.n = N;
-      dirty = false;
-      return N;
-    }
-
-    function home() { for (var i = 0; i < N; i++) { X[i] = HX[i]; Y[i] = HY[i]; VX[i] = VY[i] = 0; } }
-    function show() { cv.style.transition = "none"; cv.style.opacity = "1"; cv.style.visibility = "visible"; }
-    function hide() { ctx.clearRect(0, 0, W, H); cv.style.visibility = "hidden"; }
-
-    // 점으로 된 제목 한 장 — 빌드의 마지막 프레임 (곧 진짜 글자와 교차하며 사라진다)
-    function drawDots() {
-      ctx.globalCompositeOperation = "source-over";
-      ctx.globalAlpha = 1;
-      ctx.clearRect(0, 0, W, H);
-      for (var s = 0; s < 4; s++) {
-        ctx.fillStyle = SHADE[s];
-        for (var i = 0; i < N; i++) if (SH[i] === s) ctx.fillRect(HX[i] - dot / 2, HY[i] - dot / 2, dot, dot);
-      }
-    }
-
-    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-    function fly(t, kind, thin, ex, ey) {
-      for (var i = 0; i < N; i += thin) {
-        if (KIND[i] !== kind) continue;
-        var p = (t - DL[i]) / DU[i];
-        if (p <= 0 || p >= 1) continue;
-        if (SX[i] !== SX[i]) {                               // 막 출발: 그 순간의 터미널 자리에서
-          SX[i] = ex + (Math.random() - .5) * 24;
-          SY[i] = ey + (Math.random() - .5) * 8;
-          AX[i] = Math.max(8, SX[i] - (30 + Math.random() * 190) * spread);   // 위로 솟구쳤다가
-          AY[i] = SY[i] - 150 - Math.random() * 230;
-        }
-        var e = ease(p), m = 1 - e, a = m * m * m, b = 3 * m * m * e, c = 3 * m * e * e, d = e * e * e;
-        var w = Math.sin(p * 3.1416) * Math.sin(p * 9 + PH[i]) * 12;   // 흐름에 살짝 결을 준다
-        var x = a * SX[i] + b * AX[i] + c * BX[i] + d * HX[i] + w * .7, y = a * SY[i] + b * AY[i] + c * BY[i] + d * HY[i] + w;
-        if (GL[i] && sprites) ctx.drawImage(sprites[kind][GL[i] - 1], x - 6, y - 8, 12, 16);
-        else ctx.fillRect(x - .8, y - .8, 1.6, 1.6);
-      }
-    }
-    function land(t) {
-      var n = 0, big = dot * 1.7;
-      for (var i = 0; i < N; i++) {
-        var age = t - DL[i] - DU[i];
-        if (age < 0) continue;
-        n++;
-        var s = age < .14 ? big - (big - dot) * age / .14 : dot;   // 도착하는 순간 톡 — 한 번 커졌다 앉는다
-        ctx.fillRect(HX[i] - s / 2, HY[i] - s / 2, s, s);
-      }
-      return n;
-    }
-
-    // src(): 지금 이 순간 입자가 나오는 화면 좌표 — 도킹하며 움직이는 터미널의 ● Write 줄을 따라간다
-    function flight(src) {
-      stop();
-      return new Promise(function (resolve) {
-        if (!N) return resolve();
-        var end = 0, fire = 0;
-        for (var i = 0; i < N; i++) {
-          var u = (HX[i] - box.x) / box.w;               // 왼쪽 글자부터 차례로 — 프린터 헤드가 지나가듯
-          DL[i] = u * .42 + Math.random() * .1;
-          DU[i] = .5 + Math.random() * .22;
-          SX[i] = NaN;                                   // 출발점은 출발하는 순간에 정한다
-          BX[i] = HX[i] + (Math.random() - .35) * 150 * spread;   // 아래에서 자리로 파고든다
-          BY[i] = HY[i] + 70 + Math.random() * 170;
-          end = Math.max(end, DL[i] + DU[i]);
-          fire = Math.max(fire, DL[i]);
-        }
-        mode = "flight";
-        show();
-        ctx.clearRect(0, 0, W, H);
-        var t0 = performance.now(), prev = t0, fc = 0, ema = 16, thin = 1;
-        settle = function () {
-          cancelAnimationFrame(raf); raf = 0; settle = null;
-          home(); drawDots();
-          mode = "idle";
-          resolve();
-        };
-        function frame(now) {
-          raf = 0;
-          var dt = now - prev, t = (now - t0) / 1000;
-          prev = now;
-          fc++;
-          perf.flightFrames++;
-          perf.flightAvg += (dt - perf.flightAvg) / perf.flightFrames;
-          if (fc > 2) perf.flightWorst = Math.max(perf.flightWorst, dt);
-          ema = ema * .8 + dt * .2;
-          if (fc > 6 && ema > 27) thin = perf.thin = 2;             // 느린 기기: 남은 비행은 절반만 그린다
-          // 잔상 — 앞 프레임을 지우지 않고 옅게만 걷어 내서 빛줄기처럼 보이게
-          ctx.globalCompositeOperation = "destination-out";
-          ctx.fillStyle = "rgba(0,0,0,.26)";
-          ctx.fillRect(0, 0, W, H);
-          ctx.globalCompositeOperation = "lighter";
-          var hr = hero.getBoundingClientRect(), at = src(), ex = at.x - hr.left, ey = at.y - hr.top;
-          if (t < fire + .1) {                            // 발사구 — 입자가 뿜어져 나오는 동안 빛난다
-            var k = Math.min(1, t / .08) * Math.min(1, (fire + .1 - t) / .2);
-            var gr = ctx.createRadialGradient(ex, ey, 0, ex, ey, 26);
-            gr.addColorStop(0, "rgba(225,215,255," + (.5 * k).toFixed(3) + ")");
-            gr.addColorStop(1, "rgba(155,130,255,0)");
-            ctx.fillStyle = gr;
-            ctx.fillRect(ex - 26, ey - 26, 52, 52);
-          }
-          ctx.fillStyle = "rgba(155,130,255,.9)"; fly(t, 0, thin, ex, ey);
-          ctx.fillStyle = "rgba(43,234,208,.85)"; fly(t, 1, thin, ex, ey);
-          ctx.fillStyle = "rgba(255,255,255,.95)";
-          var arrived = land(t);
-          ctx.globalCompositeOperation = "source-over";
-          if (glow) glow.style.opacity = (.1 + .9 * arrived / N).toFixed(3);
-          if (t > end + .05) { settle(); return; }
-          raf = requestAnimationFrame(frame);
-        }
-        raf = requestAnimationFrame(frame);
-      });
-    }
-
-    // 빌드 끝: 점 제목은 사라지고 진짜 글자가 남는다
-    function fadeOut() {
-      cv.style.transition = "opacity .55s ease";
-      cv.style.opacity = "0";
-      setTimeout(function () { if (mode === "idle") { hide(); if (dirty) layout(); } }, 600);
-      if (glow) { glow.style.transition = "opacity 1.8s ease"; glow.style.opacity = ".5"; }   // CSS 기본값과 같은 쉼 상태로
-    }
-
-    // 무엇을 하던 중이든 멈추고 제자리 — 건너뛰기·다시 빌드에서 쓴다
-    function stop() {
-      if (settle) settle();
-      cancelAnimationFrame(raf); raf = 0;
-      mode = "idle";
-      if (N) home();
-      hide();
-      lensR = burstR = lensT = 0;
-      live = false;
-      sp = 0;
-      title.style.opacity = "";
-      title.classList.remove("lens");
-      if (glow) { glow.style.transition = ""; glow.style.opacity = ""; }
-      if (dirty && N) layout();
-    }
-
-    /* ── 렌즈: 커서 주변 글자를 지우고(.t-main.lens 마스크) 그 자리를 입자가 채운다 ── */
-    var mx = -1e4, my = -1e4, lensR = 0, lensT = 0, burstR = 0, armed = false, live = false, rainbowUntil = 0;
-    var sp = 0;                       // 스크롤 진행도 — 0: 제자리, 1: 다 흩어져 사라짐
-    var vis = [], vA = [];
-    function sstep(a, b, x) { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); }
-
-    function enableLens() {
-      if (!N) return;
-      live = true;
-      if (!armed) {
-        armed = true;
-        hero.addEventListener("pointermove", onMove, { passive: true });
-        hero.addEventListener("pointerleave", function () { lensT = 0; if (live && lensR > .5) wake(); });
-        hero.addEventListener("pointerdown", onDown);
-        window.addEventListener("scroll", onScroll, { passive: true });
-      }
-      onScroll();
-    }
-    // 히어로를 벗어날수록 제목은 입자로 풀려 위로 흩어지고, 돌아오면 다시 모인다
-    function onScroll() {
-      if (!live) return;
-      var hr = hero.getBoundingClientRect();
-      var p = Math.max(0, Math.min(1, -hr.top / Math.max(240, hr.height * .55)));
-      if (Math.abs(p - sp) < .001 && (p > 0 || sp === 0)) return;
-      sp = p;
-      if (p > 0) lensT = 0;
-      wake();
-    }
-    function onMove(e) {
-      if (!live || (e.pointerType && e.pointerType !== "mouse")) return;
-      var hr = hero.getBoundingClientRect(), m = RAD * .5;
-      mx = e.clientX - hr.left; my = e.clientY - hr.top;
-      lensT = sp < .001 && mx > box.x - m && mx < box.x + box.w + m && my > box.y - m && my < box.y + box.h + m ? RAD : 0;
-      if (lensT || lensR > .5) wake();
-    }
-    function onDown(e) {
-      if (!live) return;
-      var hr = hero.getBoundingClientRect(), x = e.clientX - hr.left, y = e.clientY - hr.top;
-      if (x > box.x && x < box.x + box.w && y > box.y && y < box.y + box.h) burst(x, y, 1);
-    }
-    // 클릭·탭: 그 자리에서 입자가 터졌다가 다시 모인다
-    function burst(x, y, power, rainbow) {
-      if (!N || !live || mode === "flight") return;
-      mx = x; my = y;
-      var RR = RAD * 2.4;
-      for (var i = 0; i < N; i++) {
-        var dx = X[i] - x, dy = Y[i] - y, d = Math.sqrt(dx * dx + dy * dy) + .01;
-        if (d < RR) {
-          var f = (1 - d / RR) * 10 * (power || 1) * (.6 + Math.random() * .8);
-          VX[i] += dx / d * f;
-          VY[i] += dy / d * f;
-        }
-      }
-      burstR = Math.max(burstR, RR * .8);
-      if (rainbow) rainbowUntil = performance.now() + 2600;
-      wake();
-    }
-    function wake() {
-      if (mode === "flight" || raf || !N) return;
-      mode = "lens";
-      title.classList.add("lens");
-      show();
-      raf = requestAnimationFrame(tick);
-    }
-    function tick(now) {
-      raf = 0;
-      var c0 = performance.now(), scatter = sp > .001;
-      title.style.opacity = scatter ? (1 - sstep(0, .2, sp)).toFixed(3) : "";
-      lensR += (lensT - lensR) * .14;
-      burstR = burstR > .5 ? burstR * .955 : 0;
-      var R = Math.max(lensR, burstR), inner = R * .35, span = Math.max(1, R * .65);
-      title.style.setProperty("--mx", (mx - tb.x).toFixed(1) + "px");
-      title.style.setProperty("--my", (my - tb.y).toFixed(1) + "px");
-      title.style.setProperty("--lr", R.toFixed(1) + "px");
-
-      var reach = RAD * 1.15, reach2 = reach * reach, push = 2.3 * lensR / RAD, moving = 0;
-      vis.length = 0; vA.length = 0;
-      for (var i = 0; i < N; i++) {
-        var x = X[i], y = Y[i], vx = VX[i], vy = VY[i], dx = x - mx, dy = y - my, d2 = dx * dx + dy * dy;
-        if (push > .02 && d2 < reach2 && d2 > .01) {          // 밀어내되 살짝 소용돌이치게
-          var d = Math.sqrt(d2), f = 1 - d / reach;
-          f = f * f * push / d;
-          vx += (dx - dy * .55) * f;
-          vy += (dy + dx * .55) * f;
-        }
-        var ox = x - HX[i], oy = y - HY[i];
-        if (ox || oy || vx || vy) {                             // 용수철처럼 제자리로
-          vx = (vx - ox * .055) * .86;
-          vy = (vy - oy * .055) * .86;
-          x += vx; y += vy;
-          if (Math.abs(x - HX[i]) + Math.abs(y - HY[i]) < .06 && Math.abs(vx) + Math.abs(vy) < .03) { x = HX[i]; y = HY[i]; vx = vy = 0; }
-          else moving++;
-          X[i] = x; Y[i] = y; VX[i] = vx; VY[i] = vy;
-        }
-        // 보일지: 글자가 지워진 구멍 안이거나, 제자리에서 밀려난 입자
-        var a = (Math.abs(x - HX[i]) + Math.abs(y - HY[i])) * .09;
-        var hx = HX[i] - mx, hy = HY[i] - my;
-        if (R > .5 && hx < R && hx > -R && hy < R && hy > -R) {
-          a += 1 - Math.min(1, Math.max(0, (Math.sqrt(hx * hx + hy * hy) - inner) / span));
-        }
-        if (a > .04) { vis.push(i); vA.push(a > 1 ? 3 : (a * 4) | 0); }
-      }
-
-      ctx.clearRect(0, 0, W, H);
-      var rainbow = now < rainbowUntil;
-      if (scatter) {                                             // 스크롤: 글자 전체가 입자가 되어 떠오른다
-        var e = sp * sp * (3 - 2 * sp), ga = sstep(0, .08, sp) * (1 - sstep(.45, 1, sp));
-        ctx.globalAlpha = ga;
-        for (var s2 = 0; ga > .01 && s2 < 4; s2++) {
-          ctx.fillStyle = SHADE[s2];
-          for (var n = 0; n < N; n++) {
-            if (SH[n] !== s2) continue;
-            var px = X[n] + OX[n] * e, py = Y[n] + OY[n] * e;
-            if (GL[n] && sprites && e > .08) ctx.drawImage(sprites[2][GL[n] - 1], px - 6, py - 8, 12, 16);
-            else ctx.fillRect(px - dot / 2, py - dot / 2, dot, dot);
-          }
-        }
-        vis.length = 0;
-      }
-      for (var q = 0; q < 4; q++) {                              // 알파 4단 × 명암 4단으로 묶어 그린다
-        ctx.globalAlpha = (q + 1) / 4;
-        for (var s = 0; s < 4; s++) {
-          ctx.fillStyle = rainbow ? "hsl(" + ((now / 5 + s * 90) % 360).toFixed(0) + ",95%,70%)" : SHADE[s];
-          for (var j = 0; j < vis.length; j++) {
-            var k = vis[j];
-            if (vA[j] !== q || SH[k] !== s) continue;
-            if (GL[k] && sprites && !rainbow && Math.abs(X[k] - HX[k]) + Math.abs(Y[k] - HY[k]) > 6) ctx.drawImage(sprites[2][GL[k] - 1], X[k] - 6, Y[k] - 8, 12, 16);
-            else ctx.fillRect(X[k] - dot / 2, Y[k] - dot / 2, dot, dot);
-          }
-        }
-      }
-      ctx.globalAlpha = 1;
-      perf.lensFrames++;
-      perf.lensAvg += (performance.now() - c0 - perf.lensAvg) / perf.lensFrames;
-
-      if (R < .5 && !lensT && !moving && (!scatter || sp >= 1)) { // 다 돌아왔으면 잠든다 — 평소엔 0 프레임
-        mode = "idle";
-        hide();
-        title.classList.remove("lens");
-        if (dirty) layout();
-        return;
-      }
-      raf = requestAnimationFrame(tick);
-    }
-
-    var rt = 0;
-    window.addEventListener("resize", function () {
-      dirty = true;
-      clearTimeout(rt);
-      rt = setTimeout(function () { if (mode === "idle" && N) layout(); }, 200);
+      $("#orders").appendChild(btn);
     });
-
-    return {
-      layout: layout, flight: flight, fadeOut: fadeOut, stop: stop, enableLens: enableLens, burst: burst,
-      count: function () { return N; },
-      center: function () { return { x: box.x + box.w / 2, y: box.y + box.h / 2 }; }
-    };
+    return { all: function () { [].forEach.call($("#orders").children, function (b, i) { if (i !== 1) b.click(); }); }, paint: paint, say: say };
   })();
-
-  /* ═══════════════════════════════════════════════════
-     6. 빌드 장면 — 터미널의 도구 호출과 화면이 실제로 같은 박자로 지어진다
-        첫 방문(세션당 1회) · ?intro · "↻ 다시 빌드" 에서만 튼다.
-        재생 중 아무 키·클릭·휠이면 그 자리에서 완성 상태로 건너뛴다.
-  ═══════════════════════════════════════════════════ */
-  /* 스크롤 안내 — 인트로가 끝나면 보이고, 사용자가 한 번 내리면 다시 나오지 않는다 */
-  var Cue = (function () {
-    var el = $("#scroll-cue"), done = false, t = 0;
-    function past() { return window.scrollY > 40; }
-    function onScroll() { if (past()) { done = true; hide(); window.removeEventListener("scroll", onScroll); } }
-    function hide() { clearTimeout(t); if (el) el.classList.remove("show"); }
-    function show(delay) {
-      if (!el || done) return;
-      clearTimeout(t);
-      t = setTimeout(function () { if (!done && !past()) el.classList.add("show"); }, delay || 0);
-    }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    if (el) el.addEventListener("click", function () { done = true; hide(); });
-    return { show: show, hide: hide };
-  })();
-
-  var Intro = (function () {
-    var title = $("#t-main"), rcText = $("#rc-text"), rebuildBtn = $("#rebuild");
-    var builds = [].slice.call(document.querySelectorAll(".hero [data-build]"));
-    var playing = false, playId = 0, count = 0;
-
-    function fontsReady() {
-      if (!document.fonts || !document.fonts.load) return Promise.resolve();
-      var loads = Promise.all([
-        document.fonts.load('900 100px "VibeDisplay"', "바이브 코딩"),
-        document.fonts.load('400 14px "JetBrains Mono"'),
-        document.fonts.load('600 14px "JetBrains Mono"')
-      ]);
-      return Promise.race([loads, new Promise(function (r) { setTimeout(r, 1500); })]).catch(function () {});
-    }
-    function build(sel) {
-      [].forEach.call(document.querySelectorAll(".hero " + sel), function (el) { el.classList.add("built"); });
-    }
-    function fmt(n) { return Number(n).toLocaleString("ko-KR"); }
-    function receipt(secs) {
-      rcText.innerHTML = "";
-      rcText.appendChild(document.createTextNode((secs ? secs + "초 · 입자 " + fmt(count) + "개 · " : "") + "HTML 한 장 · 프레임워크 0"));
-      var tail = document.createElement("span");
-      tail.className = "rc-long";
-      tail.textContent = " · 빌드 0단계";
-      rcText.appendChild(tail);
-      rebuildBtn.textContent = secs ? "↻ 다시 빌드" : "▶ 빌드 장면 보기";
-    }
-
-    var SKIP = ["keydown", "pointerdown", "wheel", "touchstart"];
-    function onSkip(e) {
-      if (e.type === "keydown" && /^(Shift|Control|Alt|Meta|CapsLock)$/.test(e.key)) return;
-      arm(false);
-      Term.cancel();     // 진행 중인 대기를 모두 끊는다 → play() 의 catch 가 완성 상태로 마무리
-      if (FX) FX.stop();
-    }
-    function arm(on) {
-      SKIP.forEach(function (ev) {
-        (on ? window.addEventListener : window.removeEventListener).call(window, ev, onSkip, { capture: true, passive: true });
-      });
-    }
-
-    async function play() {
-      if (playing) return;
-      playing = true;
-      var id = ++playId;
-      Cue.hide();
-      try { sessionStorage.setItem("vibe-intro-seen", "1"); } catch (_) {}
-      root.classList.add("intro");
-      builds.forEach(function (el) { el.classList.remove("built"); });
-      title.classList.remove("on", "sheen");
-      if (FX) FX.stop();
-      var g = Term.reset();
-      arm(true);
-      try {
-        await fontsReady();
-        Term.check(g);
-        count = FX ? FX.layout() : 0;
-        Term.welcome();
-        Term.stage();
-        await Term.sleep(220, g);
-        var t0 = performance.now();
-        await Term.type(Term.PROMPT, g, 28);
-        await Term.sleep(90, g);
-        Term.fold();                                    // Enter — 환영 상자는 접히고 생각이 시작된다
-        Term.status("thinking…");
-        var stopSpin = Term.spinner("Vibing", g);
-        try { await Term.sleep(340, g); } finally { stopSpin(); }
-        // Write 와 동시에 터미널은 제자리로 미끄러지고, 입자는 그 터미널에서 뿜어져 나와 제목이 된다
-        await Term.tool("Write(index.html)", g, function (el) {
-          Term.dock();
-          if (!FX) return Term.sleep(900, g);
-          return FX.flight(function () {
-            var r = el.getBoundingClientRect();
-            return { x: r.left + 6, y: r.top + r.height / 2 };
-          });
-        });
-        title.classList.add("on", "sheen");
-        if (FX) FX.fadeOut();
-        Term.result('"바이브 코딩" — 입자 ' + fmt(count) + "개로 조립");
-        await Term.sleep(140, g);
-        await Term.tool("Update(index.html)", g, function () { build(".t-sub"); return Term.sleep(440, g); });
-        Term.result("+ 코드는 AI가, 방향은 내가", "t-add");
-        await Term.tool("Update(index.html)", g, function () {
-          build(".eyebrow"); build(".lede"); build(".cta-row");
-          return Term.sleep(380, g);
-        });
-        Term.result("+ 버튼 두 개 · 나머지는 덜어냄", "t-add");
-        var secs = ((performance.now() - t0) / 1000).toFixed(1);
-        Term.line("t-ok", "✓ " + secs + "s — 지금 보고 계신 바로 이 페이지입니다");
-        Term.status("done");
-        receipt(secs);
-        build(".hero-receipt");
-        Cue.show(1400);
-        arm(false);
-        playing = false;
-        setTimeout(function () { if (id === playId) root.classList.remove("intro"); }, 1000);
-        if (FX) FX.enableLens();
-        Term.loop(g, 5200);
-      } catch (e) {
-        if (e !== CANCEL) { try { console.error(e); } catch (_) {} }
-        if (id === playId) finish();
-      }
-    }
-
-    // 남은 장면 없이 완성 상태로 — 건너뛰기 · 재방문 · 오류 공통
-    function finish() {
-      arm(false);
-      playing = false;
-      playId++;
-      if (FX) FX.stop();
-      Term.dock(true);
-      var g = Term.reset();
-      Term.buildTranscript(count ? fmt(count) : "");
-      builds.forEach(function (el) { el.classList.add("built"); });
-      title.classList.add("on");
-      root.classList.remove("intro");
-      receipt(null);
-      Cue.show(900);
-      if (FX) FX.enableLens();
-      Term.loop(g, 4200);
-    }
-
-    function replay() {
-      if (playing) return;
-      if (window.scrollY > 4) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        setTimeout(play, 650);
-      } else play();
-    }
-
-    function init() {
-      root.classList.add("fx-ready");
-      receipt(null);
-      if (reduceMotion) {            // 모션을 끈 사람: 완성된 세션 한 장을 정지 화면으로
-        root.classList.remove("intro");
-        rebuildBtn.hidden = true;
-        Term.buildTranscript("");
-        Cue.show(600);
-        return;
-      }
-      rebuildBtn.addEventListener("click", replay);
-      var want = root.classList.contains("intro") && window.scrollY < 40;
-      if (want) { waitVisible().then(play); return; }
-      root.classList.remove("intro");
-      fontsReady().then(function () {
-        count = FX ? FX.layout() : 0;
-        finish();
-      });
-    }
-
-    return { init: init, replay: replay };
-  })();
-  Intro.init();
 
   // 맥에서는 단축키 표기를 ⌘ 로
   if (/Mac|iPhone|iPad|iPod/.test(navigator.platform || "")) { var km = $("#kbd-mod"); if (km) km.textContent = "⌘"; }
 
   /* ═══════════════════════════════════════════════════
-     7. 커맨드 팔레트 (Ctrl/⌘+K, /)
+     2. 세미나 찾기 (Ctrl/⌘+K, /)
   ═══════════════════════════════════════════════════ */
-  var COMMANDS = [
-    { ico: "🧰", label: "0교시 — 설치와 기본 조작", meta: "setup/", run: function () { location.href = "setup/"; } },
-    { ico: "🚀", label: "바이브 코딩이란 무엇인가?", meta: "intro/", run: function () { location.href = "intro/"; } },
-    { ico: "💡", label: "이것도 바이브 코딩으로 됩니다 — 상황별 활용 가이드", meta: "use-cases/", run: function () { location.href = "use-cases/"; } },
-    { ico: "🗣️", label: "AI에게 일 시키는 법 — 프롬프트 엔지니어링", meta: "prompt/", run: function () { location.href = "prompt/"; } },
-    { ico: "🎨", label: "바이브 코더를 위한 UI/UX 용어 사전", meta: "ui-ux/", run: function () { location.href = "ui-ux/"; } },
-    { ico: "🌿", label: "최소한의 Git & GitHub", meta: "github/", run: function () { location.href = "github/"; } },
-    { ico: "🐛", label: "고칠수록 꼬일 때 — AI와 함께 디버깅하기", meta: "debugging/", run: function () { location.href = "debugging/"; } },
-    { ico: "🧠", label: "컨텍스트 — AI 에이전트의 작업 책상", meta: "context/", run: function () { location.href = "context/"; } },
-    { ico: "📚", label: "LLM에게 지식을 가르치는 법", meta: "knowledge/", run: function () { location.href = "knowledge/"; } },
-    { ico: "⚖️", label: "AI가 쓴 코드를 믿는 법 — 검증과 테스트", meta: "verification/", run: function () { location.href = "verification/"; } },
-    { ico: "🤖", label: "서브에이전트와 오케스트레이션", meta: "orchestration/", run: function () { location.href = "orchestration/"; } },
-    { ico: "🔐", label: "사내 환경에서의 AI — 보안과 거버넌스", meta: "security/", run: function () { location.href = "security/"; } },
-    { ico: "🛠️", label: "바이브 코딩 실습 워크숍", meta: "workshop/", run: function () { location.href = "workshop/"; } },
-    { ico: "🧬", label: "내 노하우를 AI에게 물려주는 법 — CLAUDE.md · Agent Skills", meta: "agent-skills/", run: function () { location.href = "agent-skills/"; } },
-    { ico: "🎬", label: "바이브 코딩으로 슬라이드 자료 만들기", meta: "making-slides/", run: function () { location.href = "making-slides/"; } },
-    { ico: "🔌", label: "내 도구가 혼자 돌게 — 연결 · 예약 실행 · 팀 공유", meta: "automation/", run: function () { location.href = "automation/"; } },
-    { ico: "🐑", label: "herdr — 에이전트를 무리로", meta: "herdr/", run: function () { location.href = "herdr/"; } },
-    { ico: "🎞️", label: "바이브 코딩 — 10분 필름", meta: "film/", run: function () { location.href = "film/"; } },
-    { ico: "🎮", label: "나만의 게임 만들기 (어린이 × 부모)", meta: "forChildren/", run: function () { location.href = "forChildren/"; } },
-    { ico: "🗺️", label: "AI 업계 지도 — 2026.11", meta: "ai-map/", run: function () { location.href = "ai-map/"; } },
-    { ico: "⭐", label: "GitHub 저장소 열기", meta: "external", run: function () { window.open("https://github.com/geniuskey/vibe-coding", "_blank", "noopener"); } },
-    { ico: "↻", label: "빌드 장면 다시 보기", meta: "?intro", run: function () { Intro.replay(); } },
-    { ico: "🌗", label: "라이트/다크 테마 바꾸기", meta: "T", run: function () { VibeTheme.toggle(); } },
-    { ico: "🎞️", label: motionOn ? "애니메이션 끄기" : "애니메이션 켜기", meta: "motion", run: function () { toggleMotion(); } },
-    { ico: "🌈", label: "vibe --overload", meta: "easter egg", run: function () { enterVibemode(); } },
-    { ico: "✨", label: "particles --burst", meta: "easter egg", run: function () { burstParticles(); toast("✨ particle burst"); } },
-    { ico: "🥪", label: "sudo make me a sandwich", meta: "xkcd 149", run: function () { toast("🥪 Okay. (root 권한 확인됨)"); } }
-  ];
+  // 덱은 assets/decks.js 에서 읽는다. egg 는 검색해야만 나온다
+  var COMMANDS = (window.SEMINAR_DECKS || []).map(function (d) {
+    return { label: d.title, sub: d.line, meta: d.min + "분", find: [d.title, d.line, d.id, d.find, d.desc].join(" "), run: function () { location.href = d.id + "/"; } };
+  }).concat([
+    { label: "GitHub 저장소 열기", meta: "새 탭", find: "github source 소스 코드 저장소", run: function () { window.open("https://github.com/geniuskey/vibe-coding", "_blank", "noopener"); } },
+    { label: "밝은 화면 · 어두운 화면 바꾸기", meta: "", find: "라이트 다크 테마 theme light dark", run: function () { VibeTheme.toggle(); } },
+    { label: motionOn ? "애니메이션 끄기" : "애니메이션 켜기", meta: "", find: "motion 모션 움직임", run: function () { toggleMotion(); } },
+    { label: "vibe --overload", meta: "easter egg", egg: true, run: function () { enterVibemode(); } },
+    { label: "sudo make me a sandwich", meta: "xkcd 149", egg: true, run: function () { toast("🥪 Okay. (root 권한 확인됨)"); } }
+  ]);
 
   var paletteEl = $("#palette"), palInput = $("#pal-input"), palList = $("#pal-list");
   var palSel = 0, palItems = [];
 
-  // 퍼지 매칭: 부분 문자열 순서만 맞으면 통과, 연속 매치에 가산점
-  function fuzzy(query, target) {
-    query = query.toLowerCase(); target = target.toLowerCase();
-    if (!query) return { score: 0, marks: [] };
-    var qi = 0, score = 0, streak = 0, marks = [];
-    for (var ti = 0; ti < target.length && qi < query.length; ti++) {
-      if (target[ti] === query[qi]) {
-        marks.push(ti);
-        streak++;
-        score += 1 + streak * 2;
-        qi++;
-      } else streak = 0;
+  // 띄어 쓴 낱말이 모두 들어 있는 것만. 제목에서 걸리면 앞으로 보낸다
+  function match(c, words) {
+    var name = c.label.toLowerCase(), all = (c.label + " " + (c.find || "")).toLowerCase(), score = 0;
+    for (var i = 0; i < words.length; i++) {
+      if (all.indexOf(words[i]) < 0) return -1;
+      score += name.indexOf(words[i]) >= 0 ? 10 : (c.find || "").toLowerCase().slice(0, 90).indexOf(words[i]) >= 0 ? 4 : 1;
     }
-    return qi === query.length ? { score: score, marks: marks } : null;
+    return score;
+  }
+  // 걸린 글자만 색을 바꾼다
+  function paint(el, text, words) {
+    var low = text.toLowerCase(), i = 0;
+    while (i < text.length) {
+      var at = -1, len = 0;
+      words.forEach(function (w) { var k = low.indexOf(w, i); if (k >= 0 && (at < 0 || k < at)) { at = k; len = w.length; } });
+      if (at < 0) break;
+      el.appendChild(document.createTextNode(text.slice(i, at)));
+      el.appendChild(document.createElement("b")).textContent = text.slice(at, at + len);
+      i = at + len;
+    }
+    el.appendChild(document.createTextNode(text.slice(i)));
   }
 
   function renderPalette() {
-    var q = palInput.value.trim();
+    var q = palInput.value.trim(), words = q.toLowerCase().split(/\s+/).filter(Boolean);
     palItems = COMMANDS
-      .map(function (c) {
-        var m = fuzzy(q, c.label + " " + c.meta);
-        return m ? { cmd: c, score: m.score, marks: m.marks } : null;
-      })
-      .filter(Boolean)
-      .sort(function (a, b) { return b.score - a.score; });
+      .filter(function (c) { return q || !c.egg; })
+      .map(function (c, i) { return { cmd: c, score: match(c, words), i: i }; })
+      .filter(function (it) { return it.score >= 0; })
+      .sort(function (a, b) { return b.score - a.score || a.i - b.i; });
     palSel = Math.min(palSel, Math.max(0, palItems.length - 1));
     palList.innerHTML = "";
     if (!palItems.length) {
       var empty = document.createElement("div");
       empty.className = "pal-empty";
-      empty.textContent = "command not found: " + q;
+      empty.textContent = "“" + q + "”에 맞는 덱이 없습니다. 프롬프트, 보안, 엑셀처럼 짧게 찾아보세요.";
       palList.appendChild(empty);
       return;
     }
     palItems.forEach(function (it, idx) {
       var row = document.createElement("div");
       row.className = "pal-item" + (idx === palSel ? " sel" : "");
-      var ico = document.createElement("span"); ico.className = "ico"; ico.textContent = it.cmd.ico;
       var lab = document.createElement("span"); lab.className = "lab";
-      // 매치 글자 하이라이트
-      var text = it.cmd.label;
-      var markSet = {};
-      it.marks.forEach(function (m) { if (m < text.length) markSet[m] = true; });
-      for (var i = 0; i < text.length; i++) {
-        var node = markSet[i] ? document.createElement("b") : document.createTextNode(text[i]);
-        if (markSet[i]) { node.textContent = text[i]; }
-        lab.appendChild(node);
-      }
+      paint(lab, it.cmd.label, words);
+      if (it.cmd.sub) { var sub = document.createElement("small"); sub.textContent = it.cmd.sub; lab.appendChild(sub); }
       var meta = document.createElement("span"); meta.className = "meta"; meta.textContent = it.cmd.meta;
-      row.appendChild(ico); row.appendChild(lab); row.appendChild(meta);
+      row.appendChild(lab); row.appendChild(meta);
       row.addEventListener("click", function () { closePalette(); it.cmd.run(); });
       row.addEventListener("mousemove", function () {
         if (palSel !== idx) { palSel = idx; renderPalette(); }
       });
       palList.appendChild(row);
     });
+    var sel = palList.children[palSel];
+    if (sel && sel.scrollIntoView) sel.scrollIntoView({ block: "nearest" });
   }
 
   function openPalette() {
@@ -2309,31 +842,22 @@
   });
 
   /* ═══════════════════════════════════════════════════
-     8. 전역 키보드: Ctrl+K / "/" 팔레트, 1–9·0 바로가기, 코나미
+     3. 전역 키보드: Ctrl+K / "/" 찾기, 1–9 바로가기, 코나미
   ═══════════════════════════════════════════════════ */
   var KONAMI = ["ArrowUp","ArrowUp","ArrowDown","ArrowDown","ArrowLeft","ArrowRight","ArrowLeft","ArrowRight","b","a"];
   var konamiPos = 0;
 
+  // 네 가지를 한꺼번에 시키고, 잠시 뒤 되돌린다
+  var overloaded = false;
   function enterVibemode() {
-    vibemode = true;
-    animateUntil = Math.max(animateUntil, performance.now() + 12000);
-    document.body.classList.add("vibemode");
-    burstParticles();
-    if (FX) { var c = FX.center(); FX.burst(c.x, c.y, 2.2, true); }   // 제목이 무지개로 터졌다가 다시 모인다
-    toast("🌈 VIBE OVERLOAD — 최대 출력 모드");
-    Term.status("overloaded");
-    setTimeout(function () {
-      vibemode = false;
-      document.body.classList.remove("vibemode");
-      Term.status("idle");
-    }, 12000);
+    if (overloaded) return;
+    overloaded = true;
+    window.scrollTo(0, 0);
+    Hero.all();
+    Hero.say("전부 다 했습니다! 말리셨어야죠.");
+    var spin = motionOn ? setInterval(Hero.paint, 700) : (Hero.paint(), 0);
+    setTimeout(function () { clearInterval(spin); Hero.all(); overloaded = false; }, 8000);
   }
-
-  // 숫자 키 배지는 키보드를 쓰기 시작하면 보이고, 마우스/터치로 돌아오면 숨긴다
-  document.addEventListener("keydown", function (e) {
-    if (!e.ctrlKey && !e.metaKey && !e.altKey) document.body.classList.add("keys-on");
-  }, true);
-  document.addEventListener("pointerdown", function () { document.body.classList.remove("keys-on"); }, true);
 
   document.addEventListener("keydown", function (e) {
     var inPalette = paletteEl.classList.contains("open");
@@ -2347,10 +871,10 @@
     if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
     if (e.key === "/") { e.preventDefault(); openPalette(); return; }
 
-    // 숫자 바로가기 (1–9, 0, -, =) — 키보드 맨 윗줄 순서
-    if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[0-9=-]$/.test(e.key)) {
-      var card = document.querySelector('a.card[data-key="' + e.key + '"]');
-      if (card) location.href = card.getAttribute("href");
+    // 숫자 바로가기 — "막혔을 때" 목록의 번호
+    if (!e.ctrlKey && !e.metaKey && !e.altKey && /^[1-9]$/.test(e.key)) {
+      var go = document.querySelector('.fix [data-key="' + e.key + '"] a');
+      if (go) location.href = go.getAttribute("href");
       return;
     }
 
@@ -2366,10 +890,38 @@
   });
 
   /* ═══════════════════════════════════════════════════
-     9. 스크롤 리빌 — 섹션마다 위→아래, 왼→오른 물결로 한 박자씩
+     4. 복사 단추와 스크롤 리빌
   ═══════════════════════════════════════════════════ */
+  [].forEach.call(document.querySelectorAll(".fix .say"), function (say) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "copy"; b.textContent = "복사";
+    b.addEventListener("click", function () {
+      var text = say.firstElementChild.textContent.trim();
+      function done(msg) { b.textContent = msg; b.classList.add("done"); setTimeout(function () { b.textContent = "복사"; b.classList.remove("done"); }, 1600); }
+      function old() {   // 보안 연결이 아닌 주소(사내 http 등)에서는 예전 방식으로
+        var ta = document.createElement("textarea"), ok = false;
+        ta.value = text; ta.style.cssText = "position:fixed;opacity:0";
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (_) {}
+        ta.remove(); b.focus(); done(ok ? "복사됨" : "직접 복사");
+      }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done("복사됨"); }, old);
+      else old();
+    });
+    say.appendChild(b);
+  });
+  // 포스터의 색과 그림. 화면에 보이는 것만 눈을 움직인다
+  root.classList.toggle("still-toys", !motionOn);
+  var tint = document.createElement("style");
+  tint.setAttribute("data-theme-skip", "");   // 요소에 직접 적으면 theme.js 가 밝은 테마에서 색을 바꾼다
+  tint.textContent = (window.SEMINAR_DECKS || []).map(function (d) { return '[data-deck="' + d.id + '"] { --c: ' + d.color + "; --c2: " + d.deep + "; }"; }).join("\n");
+  document.head.appendChild(tint);
+  [].forEach.call(document.querySelectorAll(".poster"), function (el) {
+    var board = window.Toys && Toys.mount(el.querySelector(".toy"), { mini: true });
+    if (board && motionOn && "IntersectionObserver" in window) new IntersectionObserver(function (en) { board[en[0].isIntersecting ? "start" : "stop"](); }).observe(el);
+  });
   [].forEach.call(document.querySelectorAll(".reveal"), function (sec) {
-    var els = [].slice.call(sec.querySelectorAll(":scope > h2, .track-head, .card, .rule, .path-note"));
+    var els = [].slice.call(sec.querySelectorAll(":scope > h2, :scope > .lead, .taste, .step, .fix li, .more"));
     var rows = [], cols = [], at = els.map(function (el) {
       var r = el.getBoundingClientRect(), t = Math.round(r.top / 24), l = Math.round(r.left / 24);
       if (rows.indexOf(t) < 0) rows.push(t);
@@ -2394,13 +946,13 @@
   }
 
   /* ═══════════════════════════════════════════════════
-     10. 개발자 콘솔 인사 — 여기까지 열어본 당신을 위해
+     5. 개발자 콘솔 인사 — 여기까지 열어본 당신을 위해
   ═══════════════════════════════════════════════════ */
   try {
     console.log(
       "%c VIBE CODING %c 콘솔까지 열어보셨군요. 당신 같은 분을 위한 세미나입니다 → intro/ ",
-      "background:linear-gradient(90deg,#9B82FF,#2BEAD0);color:#0B0E1A;font-weight:bold;padding:4px 8px;border-radius:4px 0 0 4px;",
-      "background:#161B30;color:#E2E6F0;padding:4px 8px;border-radius:0 4px 4px 0;"
+      "background:#D8F24A;color:#17130F;font-weight:bold;padding:4px 8px;border-radius:4px 0 0 4px;",
+      "background:#17130F;color:#FFFDF8;padding:4px 8px;border-radius:0 4px 4px 0;"
     );
     console.log("힌트: ↑↑↓↓←→←→BA");
   } catch (_) {}

@@ -16,13 +16,8 @@ const ctx = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/decks.js'), 'utf8'), ctx);
 const decks = ctx.window.SEMINAR_DECKS;
 
-// [URL 경로, 원본 파일, priority]
-const PRIORITY = { intro: '0.9', forChildren: '0.7', 'ai-map': '0.7', herdr: '0.7' };
-const pages = [['/', 'index.html', '1.0']];
-for (const d of decks) {
-  pages.push([`/${d.id}/`, `${d.id}/index.html`, PRIORITY[d.id] || '0.8']);
-  if (d.id === 'ui-ux') pages.push(['/ui-ux/cheatsheet.html', 'ui-ux/cheatsheet.html', '0.7']);
-}
+// [URL 경로, 원본 파일] — 목록에서 뺀 옛 덱(noindex)과 넘김 페이지는 넣지 않는다
+const pages = [['/', 'index.html'], ...decks.map((d) => [`/${d.id}/`, `${d.id}/index.html`])];
 
 const now = new Date();
 const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -33,13 +28,11 @@ function lastmod(file) {
   return d || today;
 }
 
-const body = pages.map(([loc, file, priority]) => {
+const body = pages.map(([loc, file]) => {
   if (!fs.existsSync(path.join(ROOT, file))) throw new Error(`sitemap: ${file} 이(가) 없습니다`);
   return `  <url>
     <loc>${ORIGIN}${loc}</loc>
     <lastmod>${lastmod(file)}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>${priority}</priority>
   </url>`;
 }).join('\n');
 

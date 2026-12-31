@@ -2,13 +2,11 @@
 <html lang="ko">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
 
   <meta charset="UTF-8" />
@@ -19,7 +17,7 @@
   <meta name="description" content="LLM 시대의 지식 정리 세미나. LLM 위키로 담고, RAG로 찾고, 지식 그래프로 잇고, 온톨로지로 다듬는 법 — 개념 소개와, 결과물이 남는 에이전트 프롬프트 실습 5개." />
   <meta name="keywords" content="LLM wiki, 지식 정리, RAG, 검색 증강 생성, knowledge graph, 지식 그래프, ontology, 온톨로지, 임베딩, 벡터 DB, GraphRAG, 바이브 코딩, vibe coding, Claude Code" />
   <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://vibe-coding.euiyun.com/knowledge/" />
 
   <!-- Open Graph -->
@@ -560,6 +558,7 @@
 <script src="../assets/theme.js"></script>
 </head>
 <body>
+<a class="moved" href="../agent-skills/">새로 고쳐 쓴 덱이 있습니다. <b>내 노하우를 AI에게 물려주는 법</b> 보기</a>
 
 <div class="reveal">
   <div class="slides">

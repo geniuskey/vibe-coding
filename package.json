@@ -6,7 +6,9 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "test": "node --test",
+    "test": "node --test test/*.test.js",
+    "heads": "node scripts/build-heads.js",
+    "zips": "node scripts/build-zips.js",
     "og": "node scripts/build-og.js",
     "sitemap": "node scripts/build-sitemap.js",
     "stats": "node scripts/build-stats.js",

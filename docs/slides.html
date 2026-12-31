@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>덱 견본 — 새 장을 쓸 때 베껴 가는 곳</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
+  <link rel="stylesheet" href="../assets/toys.css">
+  <style data-theme-skip>html:root { --c: #C4A6FF; --c2: #6B3FE4; }</style>
+  <script src="../assets/toys.js" defer></script>
+  <link rel="stylesheet" href="../assets/slides.css">
+  <style>
+    /* 이 장에서만 쓰는 모양은 덱 안에 둔다. 두 덱 이상이 쓰면 assets/slides.css 로 옮긴다 */
+    .mini p { font-size: 22px; } .mini .num { font-size: 58px; font-weight: 780; line-height: 1.15; color: var(--ink); } .mini[data-big] .num { font-size: 104px; } .mini[data-why] .why { visibility: visible; } .mini .why { visibility: hidden; color: var(--ink-3); }
+  </style>
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/slides.js"></script>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<section id="start" class="cover">
+  <h1>덱 견본</h1>
+  <p class="sub">새 장을 쓸 때<br>여기서 베껴 갑니다.</p>
+  <p class="hint">장난감 만지는 법 한마디</p>
+  <p class="meta">바이브 코딩 세미나 · 몇 분 · 언제 고쳐 씀</p>
+  <div class="toy" data-toy="bot"></div>
+  <aside class="notes"><p>표지에는 제목, 두 줄, 그리고 <b>만져 볼 것 하나</b>를 둡니다. 장난감은 그 덱의 핵심 생각을 말보다 먼저 손으로 겪게 하는 그림입니다. 덱마다 하나씩 <code>assets/toys.js</code>에 있고, 홈의 포스터와 공유 카드(<code>npm run og</code>)도 같은 그림을 씁니다. 덱 색은 <code>assets/decks.js</code>에서 정합니다.</p></aside>
+</section>
+
+<section id="quiz" class="ask">
+  <h2>답을 말하기 전에 <em>먼저 고르게</em> 하면 무엇이 달라질까요?</h2>
+  <div class="stage opts">
+    <button class="opt">달라지는 것이 없다</button>
+    <button class="opt" data-yes>내 짐작이 틀렸는지 궁금해진다</button>
+    <button class="opt">발표가 길어질 뿐이다</button>
+  </div>
+  <p class="tell" data-lead="고르기 전에는 제가 이 말로 부추깁니다.">고르면 답이 열리고 <b>제가 털어놓습니다.</b> 발표 중에는 청중이 폰으로 고른 수가 막대로 쌓입니다.</p>
+  <aside class="notes"><p><code>ask</code> 장에는 정답(<code>data-yes</code>)이 하나, 고르기 전 말(<code>data-lead</code>)이 하나 있어야 합니다. 보기 배치는 <code>opts</code>, <code>two</code>, <code>three</code>, <code>four</code>입니다. 보기마다 붙일 근거는 <code>why</code>, 답이 열린 뒤에 나올 덩어리는 <code>late</code>입니다. 한 덱에 두 개에서 다섯 개가 알맞습니다.</p></aside>
+</section>
+
+<section id="shout" class="flood shout">
+  <h2>한 문장만<br>크게</h2>
+  <p class="sub">앞 이야기가 끝나고 다음 이야기가 시작되는 곳에 둡니다.</p>
+  <aside class="notes"><p>표와 문장이 네댓 장 이어지면 이런 장으로 숨을 고릅니다. 바탕을 덱 색으로 채우는 것은 <code>flood</code>, 숫자 하나를 크게 세는 것은 <code>flood num</code>입니다. 마지막 장도 <code>flood</code>로 하고, 등장인물이 내일 할 일 하나를 말하게 합니다.</p></aside>
+</section>
+
+<section id="frame">
+  <h2>제목은 주장, 본문은 근거 하나, 해설은 아래로</h2>
+  <div class="stage c2 r mid">
+    <ul class="list">
+      <li><b>제목</b>만 이어 읽어도 이야기가 됩니다</li>
+      <li>본문에는 예시, 표, 그림 중 <b>하나만</b> 둡니다</li>
+      <li>말로 풀 내용은 <b>해설</b>에 두세 문장으로 씁니다</li>
+    </ul>
+    <figure class="file" data-copy><figcaption>장 하나</figcaption><pre>&lt;section id="영어-이름"&gt;
+  &lt;h2&gt;한 문장으로 된 주장&lt;/h2&gt;
+  &lt;div class="stage c2"&gt;…&lt;/div&gt;
+  &lt;p class="foot"&gt;출처&lt;/p&gt;
+  &lt;aside class="notes"&gt;&lt;p&gt;해설&lt;/p&gt;&lt;/aside&gt;
+&lt;/section&gt;</pre></figure>
+  </div>
+  <aside class="notes"><p><code>id</code>는 다른 덱에서 거는 주소가 되므로 한 번 정하면 바꾸지 않습니다. 열 배치는 <code>c2</code>(반반), <code>c2 l</code>·<code>c2 r</code>(7:5), <code>c3</code>, <code>c4</code>입니다.</p><p>18px보다 작은 글자는 쓰지 않습니다. 넘치면 글자를 줄이지 말고 장을 나눕니다.</p></aside>
+</section>
+
+<section id="pair">
+  <h2>전후 비교는 말과 결과를 나란히 둡니다</h2>
+  <div class="stage c2 pair">
+    <div class="stack"><div class="say weak">보고서 만들어 줘</div><div class="res fail">표지, 목차, 배경 설명이 있는 12쪽 문서를 만들었습니다.</div><p class="cap dim">약한 쪽은 회색, 실패한 결과는 분홍 점입니다.</p></div>
+    <div class="stack"><div class="say" data-copy>팀장이 <mark>1분 안에</mark> 읽게 줄여 줘. 결론 한 줄, 숫자 세 개.</div><div class="res">결론과 숫자 세 개만 남겨 한 화면으로 줄였습니다.</div><p class="cap dim">권하는 쪽에만 복사 단추를 답니다.</p></div>
+  </div>
+  <aside class="notes"><p>보라는 내가 하는 말, 민트는 AI가 한 일입니다. 색의 뜻은 시리즈 전체에서 하나뿐이라 장식으로 쓰지 않습니다. <code>pair</code>를 붙이면 양쪽의 말·결과·설명 높이가 서로 맞습니다.</p></aside>
+</section>
+
+<section id="rows">
+  <h2>카드 세 장 대신 이름과 설명을 줄로 둡니다</h2>
+  <div class="stage c2 mid">
+    <dl class="rows">
+      <div><dt>rows</dt><dd>이름과 설명. 나란한 것 세 개에서 다섯 개</dd></div>
+      <div><dt>list</dt><dd>짧은 글머리. 넷을 넘기지 않습니다</dd></div>
+      <div><dt>check</dt><dd>눈으로 확인할 것</dd></div>
+    </dl>
+    <ol class="steps">
+      <li><b>번호는 순서가 있을 때만</b>먼저 해야 다음이 되는 일</li>
+      <li><b>한 단계에 한 동작</b>누르는 것과 확인하는 것을 나눕니다</li>
+      <li><b>끝은 결과로</b>무엇이 보이면 된 것인지 적습니다</li>
+    </ol>
+  </div>
+  <aside class="notes"><p>아이콘과 카드 상자는 읽을 것을 늘릴 뿐이라 쓰지 않습니다. 가로로 놓을 때는 <code>steps h</code>입니다. 폰에서는 저절로 세로가 됩니다.</p></aside>
+</section>
+
+<section id="table">
+  <h2>표에서는 볼 줄 하나만 칠합니다</h2>
+  <div class="stage">
+    <table class="t">
+      <thead><tr><th>장비</th><th class="n">런</th><th class="n">불량</th><th class="n">불량률</th></tr></thead>
+      <tbody>
+        <tr><td>PHOTO-01</td><td class="n">142</td><td class="n">5</td><td class="n">3.5%</td></tr>
+        <tr class="on"><td>PHOTO-02</td><td class="n">135</td><td class="n">20</td><td class="n">14.8%</td></tr>
+        <tr><td>ETCH-01</td><td class="n">139</td><td class="n">4</td><td class="n">2.9%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="foot">숫자 칸에는 <code>n</code>을 붙여 오른쪽으로 맞춥니다. 강조할 줄에는 <code>on</code>.</p>
+  <aside class="notes"><p>폰에서는 표가 화면 폭을 채우고, 넓은 표만 옆으로 밀립니다. 네 칸을 넘으면 표를 나누는 편이 낫습니다.</p></aside>
+</section>
+
+<section id="screen">
+  <h2>파일, 터미널, 결과 화면은 실제처럼 보여 줍니다</h2>
+  <div class="stage c3">
+    <figure class="file" data-copy><figcaption>CLAUDE.md</figcaption><pre>- 답은 한국어로
+- 원본 파일은
+  고치지 않기</pre></figure>
+    <div class="term tui"><p class="u">hello.html 만들어 줘</p><p class="d">hello.html을 만듦</p><p class="a">브라우저로 열어 보세요.</p></div>
+    <div class="win"><header>hello.html</header><div><b>안녕하세요</b><p class="dim">버튼을 누르면 색이 바뀝니다.</p></div></div>
+  </div>
+  <aside class="notes"><p>화면을 찍은 그림 대신 글자로 그립니다. 그래야 폰에서도 읽히고, 복사할 수 있고, 판이 바뀌어도 고치기 쉽습니다. 터미널은 밝은 테마에서도 어둡습니다.</p></aside>
+</section>
+
+<section id="press">
+  <h2>말로 설명할 것을 눌러 보게 합니다</h2>
+  <div class="stage c2 mid">
+    <div class="stack loose">
+      <div class="turns"><button class="turn" data-set="big">숫자를 더 크게</button><button class="turn" data-set="why">왜 그런지 한 줄 붙여 줘</button></div>
+      <div class="seg"><button data-show="a">이번 주</button><button data-show="b">지난주</button></div>
+    </div>
+    <div class="win"><header>report.html</header><div class="mini" data-demo><p>불량률</p><p class="num" data-when="a">5.2%</p><p class="num" data-when="b">4.1%</p><p class="why">PHOTO-02의 야간 런이 대부분입니다</p></div></div>
+  </div>
+  <aside class="notes"><p><code>data-set</code>은 켜고 끄는 단추, <code>data-show</code>는 하나를 고르는 단추입니다. 둘 다 같은 장의 <code>data-demo</code>에 표시를 붙이고, 모양은 덱의 CSS가 정합니다. 자바스크립트는 쓰지 않습니다.</p></aside>
+</section>
+
+<section id="ask">
+  <h2>답은 생각해 본 뒤에 눌러서 봅니다</h2>
+  <div class="stage c2 mid">
+    <div>
+      <details class="quiz"><summary>평균 90%, 80%의 전체 평균은?</summary><p>85%가 아닐 수 있습니다. 두 묶음의 개수가 다르면 큰 쪽으로 기웁니다.</p></details>
+      <details class="quiz"><summary>이 표에서 빠진 것은?</summary><p>몇 건 중 몇 건인지가 없습니다.</p></details>
+    </div>
+    <figure class="fig hunt"><svg viewBox="0 0 520 220" role="img" aria-label="막대 다섯 개 가운데 네 번째만 축의 시작이 다르다"><g class="f-l"><rect x="20" y="110" width="60" height="90" rx="4"/><rect x="120" y="96" width="60" height="104" rx="4"/><rect x="220" y="104" width="60" height="96" rx="4"/><rect x="320" y="30" width="60" height="170" rx="4"/><rect x="420" y="112" width="60" height="88" rx="4"/></g><g class="hid"><rect x="312" y="20" width="76" height="188" rx="8" class="f-0 s-warn" stroke-width="3"/></g></svg><button type="button">이상한 곳 보기</button><p>네 번째만 두 배 가까이 높습니다. 원본 줄부터 확인합니다.</p></figure>
+  </div>
+  <aside class="notes"><p><code>quiz</code>는 글로 된 답, <code>hunt</code>는 그림에서 찾는 답입니다. 답이 펼쳐져도 나머지가 움직이지 않습니다.</p></aside>
+</section>
+
+<section id="chart">
+  <h2>그림은 회색으로 그리고 볼 것 하나만 칠합니다</h2>
+  <div class="stage c2 l mid">
+    <figure class="fig"><svg viewBox="0 0 560 250" role="img" aria-label="장비별 불량률 막대. PHOTO-02가 14.8%로 가장 높다">
+      <g text-anchor="end"><text x="112" y="32">PHOTO-01</text><text x="112" y="92" class="tx">PHOTO-02</text><text x="112" y="152">ETCH-01</text><text x="112" y="212">CMP-01</text></g>
+      <g class="f-l"><path d="M126 14h80a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-80z"/><path d="M126 134h66a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-66z"/><path d="M126 194h82a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-82z"/></g>
+      <path class="f-bad" d="M126 74h351a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-351z"/>
+      <text x="220" y="32">3.5%</text><text x="491" y="92" class="tx">14.8%</text><text x="206" y="152">2.9%</text><text x="222" y="212">3.6%</text>
+    </svg></figure>
+    <ul class="list">
+      <li>숫자는 막대 끝에 직접 씁니다</li>
+      <li>범례가 필요 없게 그립니다</li>
+      <li>폭 560짜리 그림이면 폰에서도 글자가 읽힙니다</li>
+    </ul>
+  </div>
+  <aside class="notes"><p>색은 <code>f-me</code>, <code>f-ai</code>, <code>f-bad</code>, <code>f-warn</code>, <code>f-l</code>(회색)만 씁니다. 두 테마에서 저절로 바뀝니다. 그림 안의 글자도 화면에서 18px보다 작아지지 않게 합니다.</p></aside>
+</section>
+
+<section id="never">
+  <h2>이 시리즈에서 쓰지 않는 것</h2>
+  <div class="stage">
+    <dl class="rows wide">
+      <div><dt>꾸미는 그림글자와 그라데이션</dt><dd>재미는 장식이 아니라 만지고, 고르고, 틀려 보는 데서 냅니다.</dd></div>
+      <div><dt>“왼쪽 그림처럼”</dt><dd>폰에서는 위아래로 놓입니다. 자리 대신 이름으로 가리킵니다.</dd></div>
+      <div><dt>“혁신적인”, “놀라운”</dt><dd>숫자나 예시로 바꿉니다. 없으면 그 문장을 지웁니다.</dd></div>
+      <div><dt>출처 없는 수치</dt><dd>누가 언제 잰 것인지 <code>foot</code>에 씁니다.</dd></div>
+    </dl>
+  </div>
+  <aside class="notes"><p>고친 다음에는 <code>npm test</code>가 끊긴 링크와 빠진 해설을 찾아 줍니다. 모양은 두 테마와 폰 화면을 직접 찍어서 봅니다.</p></aside>
+</section>
+
+</div></div>
+<script src="../vendor/reveal/reveal.js"></script>
+<script src="../vendor/reveal/notes.js"></script>
+</body>
+</html>

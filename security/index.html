@@ -2,13 +2,11 @@
 <html lang="ko">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
 
   <meta charset="UTF-8" />
@@ -19,7 +17,7 @@
   <meta name="description" content="회사에서 AI 써도 되나요? 답이 없는 질문을 답이 있는 4개 질문으로. 데이터 경로·프롬프트 인젝션·권한 설계·거버넌스 — 사내 환경에서 AI 에이전트를 안전하게 쓰기 위한 실무 프레젠테이션." />
   <meta name="keywords" content="AI 보안, 프롬프트 인젝션, prompt injection, 거버넌스, 데이터 보안, 권한 설계, 바이브 코딩, vibe coding, AI 에이전트, 사내 AI, OWASP LLM" />
   <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://vibe-coding.euiyun.com/security/" />
 
   <!-- Open Graph -->
@@ -534,6 +532,7 @@
 <script src="../assets/theme.js"></script>
 </head>
 <body>
+<a class="moved" href="../trust/#/data">새로 고쳐 쓴 덱이 있습니다. <b>AI에게 어디까지 맡길까</b> 보기</a>
 
 <div class="reveal">
   <div class="slides">

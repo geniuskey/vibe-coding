@@ -4,101 +4,91 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>발표자 콘솔 — 바이브 코딩 세미나</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
 <style>
   :root {
-    --bg: #06080F;
-    --panel: #0E1220;
-    --line: rgba(155,130,255,0.28);
-    --accent: #9B82FF;
-    --accent-2: #2BEAD0;
-    --muted: #B8BFD0;
+    --bg: #0C0D11;
+    --panel: #15171D;
+    --line: #2A2E38;
+    --line-2: #444A58;
+    --accent: #B3A2FF;
+    --accent-2: #4ADEC4;
+    --ink-2: #C6CAD4;
+    --muted: #959CAB;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; background: var(--bg); color: #fff;
-    font-family: 'Pretendard', system-ui, -apple-system, sans-serif;
+    margin: 0; background: var(--bg); color: #F4F5F7;
+    font-family: 'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    font-size: 15px; line-height: 1.5; word-break: keep-all;
     -webkit-font-smoothing: antialiased;
   }
-  a { color: var(--accent-2); }
+  a { color: var(--accent); }
+  button { font-family: inherit; }
 
   header.bar {
     position: sticky; top: 0; z-index: 5;
-    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
-    padding: 14px 20px; background: rgba(6,8,15,0.92); backdrop-filter: blur(10px);
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px;
+    padding: 14px 22px; background: var(--bg);
     border-bottom: 1px solid var(--line);
   }
-  .brand { font-weight: 900; font-size: 17px; letter-spacing: -0.02em; }
-  .brand span { color: var(--accent); }
-  .dot { width: 9px; height: 9px; border-radius: 50%; background: #55606f; display: inline-block; }
-  .dot.on { background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
-  .chip {
-    display: inline-flex; align-items: center; gap: 7px;
-    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1);
-    border-radius: 999px; padding: 6px 13px; font-size: 13px; font-weight: 700;
-  }
-  .chip b { color: var(--accent-2); }
+  .brand { font-weight: 750; font-size: 18px; letter-spacing: -0.02em; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #55606F; display: inline-block; }
+  .dot.on { background: var(--accent-2); }
+  .chip { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); }
+  .chip b { color: #F4F5F7; font-weight: 700; font-variant-numeric: tabular-nums; }
   .bar .spacer { flex: 1 1 auto; }
-  .linkbox {
-    display: inline-flex; align-items: center; gap: 8px;
-    background: rgba(155,130,255,0.14); border: 1px solid var(--line);
-    border-radius: 999px; padding: 5px 6px 5px 14px; font-size: 13px;
-  }
-  .linkbox code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; color: #fff; }
-  .linkbox button { border: 0; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer; background: var(--accent); color: #06080F; }
+  .linkbox { display: inline-flex; align-items: center; gap: 10px; color: var(--muted); }
+  .linkbox code { font-family: 'JetBrains Mono', ui-monospace, Menlo, monospace; font-size: 15px; color: #F4F5F7; }
+  .linkbox button { border: 1px solid var(--line-2); border-radius: 8px; padding: 5px 12px; font-size: 14px; font-weight: 600; cursor: pointer; background: transparent; color: var(--ink-2); }
+  .linkbox button:hover { border-color: var(--accent); color: #F4F5F7; }
 
-  main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; padding: 18px 20px 40px; align-items: start; }
-  @media (max-width: 900px) { main { grid-template-columns: 1fr; } }
+  main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 0 44px; max-width: 1360px; margin: 0 auto; padding: 26px 22px 48px; align-items: start; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; gap: 44px; } }
 
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; }
-  .panel > h2 {
-    margin: 0 0 12px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase;
-    color: var(--muted); display: flex; align-items: center; gap: 10px;
-  }
+  .panel > h2 { margin: 0 0 14px; font-size: 20px; font-weight: 750; letter-spacing: -.02em; display: flex; align-items: center; gap: 10px; }
   .panel > h2 .spacer { flex: 1 1 auto; }
+  .panel > h2 small { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+  .tallies + h2 { margin-top: 34px; }
 
-  .track-label { margin: 16px 0 8px; font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: .06em; }
+  .track-label { margin: 24px 0 4px; font-size: 14px; font-weight: 650; color: var(--muted); }
   .track-label:first-of-type { margin-top: 0; }
 
-  .deck {
-    display: flex; align-items: center; gap: 12px;
-    padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08);
-    background: rgba(255,255,255,0.03); margin-bottom: 8px;
-  }
-  .deck.live { border-color: var(--accent-2); background: rgba(43,234,208,0.09); }
-  .deck .emoji { font-size: 22px; line-height: 1; }
+  .deck { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .deck.live { margin: 0 -14px; padding: 12px 14px; border-radius: 12px; border-color: transparent; background: rgba(74,222,196,0.10); }
   .deck .meta { flex: 1 1 auto; min-width: 0; }
-  .deck .meta h3 { margin: 0; font-size: 14px; font-weight: 800; }
-  .deck .meta p { margin: 3px 0 0; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .deck .live-tag { font-size: 11px; font-weight: 900; color: #06080F; background: var(--accent-2); border-radius: 999px; padding: 3px 9px; }
-  .deck .go {
-    border: 0; border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 800;
-    cursor: pointer; background: var(--accent); color: #06080F; white-space: nowrap;
-  }
-  .deck .go.secondary { background: rgba(255,255,255,0.12); color: #fff; }
+  .deck .meta h3 { margin: 0; font-size: 16px; font-weight: 700; }
+  .deck .meta p { margin: 2px 0 0; font-size: 14px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .deck .min { flex: none; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .deck .live-tag { flex: none; font-size: 14px; font-weight: 700; color: var(--accent-2); }
+  .deck .go { flex: none; border: 1px solid var(--line-2); border-radius: 9px; padding: 7px 14px; font-size: 14px; font-weight: 650; cursor: pointer; background: transparent; color: #F4F5F7; white-space: nowrap; }
+  .deck .go:hover { border-color: var(--accent); }
+  .deck .go.secondary { background: var(--accent-2); border-color: transparent; color: #0C0D11; }
   .deck .go:disabled { opacity: .5; cursor: not-allowed; }
 
-  .tallies { display: flex; gap: 10px; margin-bottom: 14px; }
-  .tally { flex: 1 1 0; text-align: center; background: rgba(255,255,255,0.05); border-radius: 12px; padding: 12px 8px; }
-  .tally .num { display: block; font-size: 28px; font-weight: 900; line-height: 1.1; }
-  .tally .lbl { font-size: 12px; color: var(--muted); }
+  .tallies { display: flex; gap: 12px; }
+  .tally { flex: 1 1 0; background: var(--panel); border-radius: 12px; padding: 14px 18px; }
+  .tally .num { display: block; font-size: 32px; font-weight: 750; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .tally .lbl { font-size: 14px; color: var(--muted); }
 
-  button.ghost { border: 1px solid rgba(255,255,255,0.2); background: transparent; color: #fff; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  button.ghost:hover { background: rgba(255,255,255,0.08); }
-  button.ghost.on { background: var(--accent); color: #06080F; border-color: transparent; }
+  button.ghost { border: 1px solid var(--line-2); background: transparent; color: var(--ink-2); border-radius: 8px; padding: 5px 12px; font-size: 14px; font-weight: 600; letter-spacing: 0; cursor: pointer; }
+  button.ghost:hover { border-color: var(--accent); color: #F4F5F7; }
+  button.ghost.on { background: var(--accent); color: #0C0D11; border-color: transparent; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .q { padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
-  .q:last-child { border-bottom: 0; }
-  .q-meta { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+  .q { padding: 14px 0; border-top: 1px solid var(--line); }
+  .q-meta { display: flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); margin-bottom: 3px; }
   .q-meta .spacer { flex: 1 1 auto; }
-  .q-text { font-size: 14px; line-height: 1.45; word-break: break-word; }
-  .q-actions { margin-top: 7px; display: flex; gap: 6px; }
-  .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 28px 0; }
+  .q-text { font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
+  .q-actions { margin-top: 9px; display: flex; gap: 8px; }
+  .empty { color: var(--muted); padding: 22px 0; border-top: 1px solid var(--line); }
 
-  #offline { display: none; margin: 40px auto; max-width: 620px; }
+  #offline { display: none; margin: 56px auto; max-width: 640px; padding: 0 22px; }
   #offline.show { display: block; }
-  #offline pre { background: rgba(255,255,255,0.06); border-radius: 10px; padding: 12px 14px; overflow-x: auto; font-size: 13px; }
+  #offline p { margin: 0 0 14px; font-size: 16px; line-height: 1.7; color: var(--ink-2); }
+  #offline pre { margin: 0 0 18px; background: var(--panel); border-radius: 10px; padding: 14px 18px; overflow-x: auto; font: 500 15px/1.6 'JetBrains Mono', ui-monospace, Menlo, monospace; }
   body.offline main, body.offline header.bar .linkbox, body.offline header.bar .chip { display: none; }
 </style>
 <link rel="stylesheet" href="../assets/deck.css">
@@ -108,10 +98,10 @@
 <body>
 
 <header class="bar">
-  <span class="brand">🎛️ 발표자 <span>콘솔</span></span>
+  <span class="brand">발표자 콘솔</span>
   <span class="chip"><span id="conn" class="dot"></span> <span id="conn-label">연결 확인 중</span></span>
-  <span class="chip">👥 청중 <b id="viewers">0</b>명</span>
-  <span class="chip">🎬 <b id="now-deck">발표 전</b></span>
+  <span class="chip">청중 <b id="viewers">0</b>명</span>
+  <span class="chip">지금 <b id="now-deck">발표 전</b></span>
   <span class="spacer"></span>
   <span class="linkbox">
     청중 링크 <code id="join-url">—</code>
@@ -122,20 +112,14 @@
 
 <section id="offline" class="panel">
   <h2>실시간 서버가 꺼져 있습니다</h2>
-  <p style="color:var(--muted); font-size:14px; line-height:1.6">
-    발표자 콘솔은 로컬 실시간 서버가 있어야 동작합니다. 저장소 루트에서 아래를 실행한 뒤
-    <a href="/present/">이 페이지를 새로고침</a>하세요.
-  </p>
-  <pre>npm run dev        # http://localhost:8080/present/</pre>
-  <p style="color:var(--muted); font-size:13px">
-    GitHub Pages 등 정적 호스팅에서는 슬라이드만 열람할 수 있고 질문·반응 기능은 동작하지 않습니다.
-    <a href="../">세미나 목록으로 가기 →</a>
-  </p>
+  <p>발표자 콘솔은 내 컴퓨터에서 도는 서버가 있어야 움직입니다. 저장소 폴더에서 아래를 실행한 뒤 <a href="/present/">이 페이지를 새로고침</a>하세요.</p>
+  <pre>npm start        # http://localhost:8080/present/</pre>
+  <p>웹에 공개된 주소에서는 슬라이드만 볼 수 있고, 질문과 반응은 받지 못합니다. <a href="../">세미나 목록으로 가기</a></p>
 </section>
 
 <main>
   <section class="panel">
-    <h2>세미나 선택 <span class="spacer"></span> <span style="text-transform:none;letter-spacing:0">덱을 바꿔도 질문·이모지는 이어집니다</span></h2>
+    <h2>세미나 고르기 <span class="spacer"></span> <small>덱을 바꿔도 질문과 반응은 이어집니다</small></h2>
     <div id="deck-list"></div>
   </section>
 
@@ -235,10 +219,10 @@
       row.className = 'deck';
       row.dataset.deck = d.id;
       row.innerHTML =
-        '<span class="emoji">' + d.emoji + '</span>' +
-        '<span class="meta"><h3>' + esc(d.title) + '</h3><p>' + esc(d.desc) + '</p></span>' +
+        '<div class="meta"><h3>' + esc(d.title) + '</h3><p>' + esc(d.line) + '</p></div>' +
         '<span class="live-tag" hidden>발표 중</span>' +
-        '<button class="go" type="button">발표 시작 →</button>';
+        '<span class="min">' + d.min + '분</span>' +
+        '<button class="go" type="button">발표 시작</button>';
       row.querySelector('.go').onclick = () => startDeck(d.id);
       wrap.appendChild(row);
     }
@@ -266,7 +250,7 @@
       row.classList.toggle('live', live);
       row.querySelector('.live-tag').hidden = !live;
       const btn = row.querySelector('.go');
-      btn.textContent = live ? '발표자 화면 열기' : '발표 시작 →';
+      btn.textContent = live ? '발표자 화면 열기' : '발표 시작';
       btn.classList.toggle('secondary', live);
     });
   }

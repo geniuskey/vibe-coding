@@ -1,0 +1,6 @@
+ETCH-01 식각 가동중
+etch02 / Etch / PM예정(금요일)
+CVD 3번장비 - 증착 - idle
+cvd-04, 증착, 가동 중, 신규셋업
+PHOTO_7 노광 다운 (파츠 대기)
+photo8 노광 가동중

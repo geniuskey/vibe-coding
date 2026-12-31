@@ -21,7 +21,7 @@
  *   - 배경이 투명한 <canvas> 는  class="theme-invert"  — 라이트에서 명암만 뒤집는다.
  *   - JS 에서:  VibeTheme.get() / .set('light') / .toggle() ,  window 의 'vibe:theme' 이벤트
  *
- * 고르는 순서: ?theme=light|dark (저장 안 함) → 사용자가 고른 값(localStorage) → 다크
+ * 고르는 순서: ?theme=light|dark (저장 안 함) → 인쇄(?print-pdf)면 라이트 → 사용자가 고른 값(localStorage) → 다크
  */
 (function () {
   'use strict';
@@ -355,7 +355,7 @@
     if (next === 'light') refresh();
     else if (!first) restore();
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) {
+    if (meta && !('fixed' in meta.dataset)) { // 덱 색을 쓰는 덱은 두 테마의 표지가 같다
       if (!meta.dataset.dark) meta.dataset.dark = meta.content;
       meta.content = next === 'light' ? '#F6F7FC' : meta.dataset.dark;
     }
@@ -373,8 +373,8 @@
     refresh: refresh,
   };
 
-  var forced = valid(new URLSearchParams(location.search).get('theme'));
-  apply(forced || saved() || 'dark');
+  var query = new URLSearchParams(location.search);
+  apply(valid(query.get('theme')) || (query.has('print-pdf') && 'light') || saved() || 'dark');
   document.addEventListener('DOMContentLoaded', refresh);
   // 다른 탭에서 바꾸면 같이 바뀐다
   window.addEventListener('storage', function (e) { if (e.key === KEY && valid(e.newValue)) apply(e.newValue); });

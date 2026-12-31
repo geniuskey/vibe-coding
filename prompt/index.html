@@ -1,1619 +1,508 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <!-- head:start — assets/decks.js 로 만든 부분. 고치려면 그 파일을 고치고 npm run heads -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI에게 일 시키는 법 — 지금도 통하는 프롬프트와 막혔을 때 빠져나오는 법</title>
+  <meta name="description" content="역할 놀이와 주문은 잊어도 됩니다. 목적, 자료, 완료 기준을 말하는 법과 AI가 같은 곳에서 맴돌 때 원인을 찾게 하는 법을 전후 비교로 보여 줍니다.">
+  <meta name="author" content="geniuskey">
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/prompt/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="바이브 코딩 세미나">
+  <meta property="og:title" content="AI에게 일 시키는 법 — 지금도 통하는 프롬프트와 막혔을 때 빠져나오는 법">
+  <meta property="og:description" content="역할 놀이와 주문은 잊어도 됩니다. 목적, 자료, 완료 기준을 말하는 법과 AI가 같은 곳에서 맴돌 때 원인을 찾게 하는 법을 전후 비교로 보여 줍니다.">
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/prompt/">
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/prompt.png?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FF8A6B" data-fixed>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"PresentationDigitalDocument","name":"AI에게 일 시키는 법","headline":"AI에게 일 시키는 법 — 지금도 통하는 프롬프트와 막혔을 때 빠져나오는 법","description":"역할 놀이와 주문은 잊어도 됩니다. 목적, 자료, 완료 기준을 말하는 법과 AI가 같은 곳에서 맴돌 때 원인을 찾게 하는 법을 전후 비교로 보여 줍니다.","url":"https://vibe-coding.euiyun.com/prompt/","image":"https://vibe-coding.euiyun.com/og/prompt.png?v=6","inLanguage":"ko","timeRequired":"PT15M","author":{"@type":"Person","name":"geniuskey","url":"https://github.com/geniuskey"},"publisher":{"@type":"Organization","name":"Euiyun Lab","url":"https://euiyun.com"},"license":"https://creativecommons.org/licenses/by-nc/4.0/","isPartOf":{"@type":"WebSite","name":"바이브 코딩 세미나","url":"https://vibe-coding.euiyun.com/"}}</script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI에게 일 시키는 법 — 프롬프트 엔지니어링 | 바이브 코딩 세미나</title>
-
-  <!-- SEO -->
-  <meta name="description" content="비개발자를 위한 프롬프트 엔지니어링 세미나. 목표·맥락·제약의 3요소 프레임, 바로 쓰는 프롬프트 패턴 8가지, 좌표+증상 피드백과 복구 문장으로 도는 다듬기 루프까지." />
-  <meta name="keywords" content="프롬프트 엔지니어링, prompt engineering, 바이브 코딩, vibe coding, 프롬프트 패턴, AI 지시, Claude Code, 비개발자, LLM" />
-  <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://vibe-coding.euiyun.com/prompt/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="바이브 코딩 세미나" />
-  <meta property="og:title" content="AI에게 일 시키는 법 — 프롬프트 엔지니어링" />
-  <meta property="og:description" content="주문(呪文)이 아니라 업무 지시서. 3요소 프레임 + 패턴 8가지 + 다듬기 루프로 결과물의 품질을 바꿉니다." />
-  <meta property="og:url" content="https://vibe-coding.euiyun.com/prompt/" />
-  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/prompt.png?v=3" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:locale" content="ko_KR" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="AI에게 일 시키는 법 — 프롬프트 엔지니어링" />
-  <meta name="twitter:description" content="목표·맥락·제약 3요소, 바로 쓰는 패턴 8가지, 다듬기 루프 — 신입에게 일 시키듯 AI에게 시키는 법." />
-  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/prompt.png?v=3" />
-
-  <meta name="theme-color" content="#06080F" />
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "PresentationDigitalDocument",
-    "name": "AI에게 일 시키는 법 — 프롬프트 엔지니어링",
-    "headline": "AI에게 일 시키는 법 — 프롬프트 엔지니어링 | 바이브 코딩 세미나",
-    "description": "비개발자를 위한 프롬프트 엔지니어링. 목표·맥락·제약 3요소 프레임, 프롬프트 패턴 8가지, 다듬기 루프(피드백 공식·복구 문장).",
-    "url": "https://vibe-coding.euiyun.com/prompt/",
-    "image": "https://vibe-coding.euiyun.com/og/prompt.png?v=3",
-    "inLanguage": "ko",
-    "author": { "@type": "Person", "name": "geniuskey" },
-    "isPartOf": { "@type": "WebSite", "name": "바이브 코딩 세미나", "url": "https://vibe-coding.euiyun.com/" }
-  }
-  </script>
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
   <link rel="stylesheet" href="../vendor/reveal/reveal.css">
   <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
-
-  <!-- 공용 디자인 시스템 — github/ 덱과 동일한 시각 언어 (각 덱은 자기완결 파일이므로 인라인 유지) -->
+  <link rel="stylesheet" href="../assets/qa.css">
+  <link rel="stylesheet" href="../assets/toys.css">
+  <style data-theme-skip>html:root { --c: #FF8A6B; --c2: #C93A17; }</style>
+  <script src="../assets/toys.js" defer></script>
+  <!-- head:end -->
+  <link rel="stylesheet" href="../assets/slides.css">
   <style>
-    :root {
-      --bg-0: #06080F;
-      --bg-1: #0E1220;
-      --bg-2: #161B30;
-      --fg: #FFFFFF;
-      --fg-dim: #E2E6F0;
-      --fg-soft: #B8BFD0;
-      --accent: #9B82FF;
-      --accent-2: #2BEAD0;
-      --accent-3: #FF7A95;
-      --accent-4: #FFD46B;
-      --danger: #FF4D5E;
-    }
+    /* 부탁 한 덩어리를 네 조각으로 나눠 보여 준다 */
+    .parts { background: var(--me-bg); border-radius: var(--r); padding: 14px 30px 18px; position: relative; }
+    .parts > div { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 24px; padding: 19px 0; border-top: 1px solid var(--me-line); }
+    .parts > div:first-of-type { border-top: 0; }
+    .parts [data-nocopy] { font-size: 21px; line-height: 1.45; color: var(--ink-3); }
+    .parts [data-nocopy] b { display: block; font-size: 26px; color: var(--me); }
+    .parts p { color: var(--ink); }
+    .parts > div:first-of-type p { padding-right: 90px; }
+    .mini { width: 100%; border-collapse: collapse; font-size: 21px; line-height: 1.4; }
+    .mini th { text-align: left; font-size: 18px; font-weight: 600; color: var(--ink-3); padding: 0 12px 8px 0; }
+    .mini td { padding: 8px 12px 8px 0; border-top: 1px solid var(--line); }
+    .mini .r { text-align: right; padding-right: 0; font-variant-numeric: tabular-nums; }
+    .mini .low { color: var(--bad); font-weight: 700; }
+    .chip { display: inline-block; padding: .05em .5em; border-radius: 7px; background: var(--bg-3); color: var(--ink); font-size: .92em; white-space: nowrap; }
 
-    html { color-scheme: dark; }
-    html, body { background: var(--bg-0) !important; }
-    body::before {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
-    }
-    body::after {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-    }
-    .reveal { background: transparent; position: relative; z-index: 1; }
-
-    .reveal { font-family: 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
-    .reveal .slides { text-align: left; }
-    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
-
-    /* HARD RULE: every text descendant defaults to pure white. */
-    .reveal section,
-    .reveal section p,
-    .reveal section li,
-    .reveal section span,
-    .reveal section em,
-    .reveal section strong,
-    .reveal section h1,
-    .reveal section h2,
-    .reveal section h3,
-    .reveal section h4 {
-      color: #FFFFFF;
-    }
-
-    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
-      font-family: 'Pretendard', system-ui, sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: none;
-      margin: 0 0 0.4em 0;
-      line-height: 1.15;
-      color: #FFFFFF !important;
-      text-shadow:
-        0 1px 0 rgba(0,0,0,0.85),
-        0 2px 4px rgba(0,0,0,0.55);
-    }
-    .reveal section p,
-    .reveal section li {
-      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
-    }
-    .reveal .quote, .reveal .quote * {
-      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
-    }
-    .reveal .grad {
-      text-shadow: none !important; /* background-clip:text 위 그림자는 그라데이션을 탁하게 만든다 */
-    }
-    .reveal h1 { font-size: 4.2rem; }
-    .reveal h2 { font-size: 2.9rem; }
-    .reveal h3 { font-size: 2.0rem; }
-    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
-
-    .reveal a { color: #5BFFE0 !important; }
-
-
-    /* utility */
-    .reveal .accent  { color: #B5A1FF !important; }
-    .reveal .accent2 { color: #5BFFE0 !important; }
-    .reveal .accent3 { color: #FF94AC !important; }
-    .reveal .accent4 { color: #FFE08A !important; }
-    .reveal .muted   { color: #E6D9FF !important; }
-    .reveal .danger  { color: #FF8A96 !important; }
-    .reveal em       { color: #FFE08A !important; font-style: italic; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .center { text-align: center; }
-    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
-    .row { display: flex; gap: 2rem; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem; }
-    .small { font-size: 1.18rem; }
-    .tiny  { font-size: 1.0rem; }
-    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
-    .vfill > .chip { align-self: flex-start; }
-    .vfill.center > .chip { align-self: center; }
-
-    /* gradient text — 정지 (무한 흐름 애니메이션 제거) */
-    .reveal .grad, .reveal section .grad {
-      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
-      background-size: 100% 100% !important;
-      -webkit-background-clip: text !important;
-      background-clip: text !important;
-      color: transparent !important;
-      font-weight: 800;
-      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
-    }
-
-    .chip {
-      display:inline-block; padding: .35em 1em;
-      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
-      font-size: .95rem; color: #FFFFFF !important;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      background: #2A2150;
-      border: 1px solid rgba(155, 130, 255, 0.8);
-      margin-bottom: 1.5rem;
-    }
-    .chip.live { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
-    .chip.warn { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
-
-    .pill {
-      display: inline-block;
-      padding: 0.35em 0.9em;
-      border-radius: 999px;
-      background: #2A2150;
-      border: 1px solid rgba(155,130,255,0.8);
-      color: #E1D9FF !important;
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
-    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
-    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
-
-    /* card — glassmorphism */
-    .card {
-      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(155,130,255,0.45);
-      border-radius: 18px;
-      padding: 1.6rem 1.8rem;
-      box-shadow:
-        0 30px 60px -20px rgba(0,0,0,0.6),
-        inset 0 1px 0 rgba(255,255,255,0.10);
-      transition: transform .25s ease-out, border-color .25s ease-out;
-    }
-    .card:hover { transform: translateY(-2px); border-color: rgba(155,130,255,0.9); }
-    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
-    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
-    .card p + p { margin-top: 0.5rem; }
-    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
-    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
-
-    .quote {
-      font-size: 1.7rem;
-      line-height: 1.5;
-      padding: 1.4rem 1.8rem;
-      border-left: 4px solid #2BEAD0;
-      background: #131829;
-      border-radius: 0 12px 12px 0;
-      color: #FFFFFF !important;
-      font-style: italic;
-    }
-    .quote * { color: #FFFFFF !important; }
-    .quote .grad { color: transparent !important; }
-
-    .big {
-      font-size: 7.5rem;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1;
-    }
-
-    /* code / chat block */
-    pre.code {
-      background: #131829;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 14px;
-      padding: 1.1rem 1.3rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.02rem;
-      line-height: 1.6;
-      overflow-x: auto;
-      color: #FFFFFF;
-      margin: 0;
-      white-space: pre-wrap;
-    }
-    .code .kw { color: var(--accent); font-weight: 600; }
-    .code .st { color: var(--accent-2); }
-    .code .cm { color: #E6D9FF; font-style: italic; }
-    .code .nm { color: var(--accent-4); }
-    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
-    pre.code.good { border-color: rgba(43,234,208,0.6); }
-
-    kbd.key {
-      display: inline-block;
-      padding: 0.2em 0.65em;
-      margin: 0 0.1em;
-      border-radius: 7px;
-      background: #201A3D;
-      border: 1px solid rgba(155,130,255,0.6);
-      border-bottom: 3px solid rgba(155,130,255,0.6);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.92em;
-      font-weight: 700;
-      color: #E1D9FF;
-    }
-
-    /* ========= Auto-sequential reveal ========= */
-    .autoshow { opacity: 0; }
-    section.present .autoshow.fade-up    { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
-    section.present .autoshow.fade-in    { animation: asFadeIn .32s cubic-bezier(.2,.7,.3,1) forwards; }
-    section.present .autoshow.fade-left  { animation: asFadeLeft .32s cubic-bezier(.2,.7,.3,1) forwards; }
-    section.present .autoshow.fade-right { animation: asFadeRight .32s cubic-bezier(.2,.7,.3,1) forwards; }
-    section.present .autoshow.zoom-in    { animation: asZoomIn .32s cubic-bezier(.2,.7,.3,1) forwards; }
-    @keyframes asFadeUp    { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
-    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
-    @keyframes asFadeLeft  { from { opacity:0; transform: translateX(-14px); } to { opacity:1; transform:none; } }
-    @keyframes asFadeRight { from { opacity:0; transform: translateX(14px); } to { opacity:1; transform:none; } }
-    @keyframes asZoomIn    { from { opacity:0; transform: scale(.96); } to { opacity:1; transform:scale(1); } }
-    .autoshow:nth-child(1) { animation-delay: .03s; }
-    .autoshow:nth-child(2) { animation-delay: .1s; }
-    .autoshow:nth-child(3) { animation-delay: .17s; }
-    .autoshow:nth-child(4) { animation-delay: .24s; }
-    .autoshow:nth-child(5) { animation-delay: .31s; }
-    .autoshow:nth-child(6) { animation-delay: .38s; }
-    .autoshow:nth-child(7) { animation-delay: .45s; }
-    .autoshow:nth-child(8) { animation-delay: .52s; }
-
-    /* ========= fallbacks: overview / print / reduced-motion ========= */
-    .reveal.overview .autoshow {
-      opacity: 1 !important;
-      animation: none !important;
-      transform: none !important;
-    }
-    .reveal.overview .slides section {
-      display: block !important;
-      cursor: pointer;
-      outline: 1px solid rgba(181, 161, 255, 0.28);
-      outline-offset: -1px;
-      border-radius: 6px;
-    }
-    .reveal.overview .slides section:hover { outline: 2px solid #B5A1FF; }
-    .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
-    @media print {
-      .reveal .autoshow {
-        opacity: 1 !important;
-        animation: none !important;
-        transform: none !important;
-      }
-      .reveal .fragment.custom {
-        opacity: 1 !important;
-        visibility: visible !important;
-        transform: none !important;
-        max-height: none !important;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal .autoshow {
-        opacity: 1 !important;
-        animation: none !important;
-        transform: none !important;
-      }
-      .grad { animation: none !important; }
-      body::before { animation: none !important; }
-    }
+    .cards6 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+    .cards6 .say { font-size: 23px; line-height: 1.5; }
+    html[data-view="read"] .parts { padding: 6px 16px 10px; }
+    html[data-view="read"] .parts > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 13px 0; }
+    html[data-view="read"] .parts [data-nocopy] { font-size: 14px; }
+    html[data-view="read"] .parts [data-nocopy] b { display: inline; font-size: 16px; margin-right: 8px; }
+    html[data-view="read"] .parts > div:first-of-type p { padding-right: 0; }
+    html[data-view="read"] .mini { font-size: 15px; }
+    html[data-view="read"] .mini th { font-size: 13px; }
+    html[data-view="read"] .cards6 { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+    html[data-view="read"] .cards6 .say { font-size: 16.5px; }
+    .big3 { font-size: 27px; } .big3 th { font-size: 20px; } .big3 td { padding-block: 15px; }
+    html[data-view="read"] .big3 { font-size: 16.5px; } html[data-view="read"] .big3 th { font-size: 14px; }
   </style>
-  <!-- 프롬프트 엔지니어링 세미나 전용 컴포넌트 -->
-  <style>
-    /* ===== 프롬프트 카드 ===== */
-    .prompt-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(38,30,82,0.72), rgba(16,22,44,0.72));
-      border: 1.5px solid rgba(155,130,255,0.65);
-      border-radius: 16px;
-      padding: 1.0rem 1.25rem 1.1rem;
-      margin: .7rem 0;
-      box-shadow: 0 24px 48px -22px rgba(0,0,0,0.6);
-    }
-    .prompt-card .pc-label {
-      display: flex; align-items: center; gap: .5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .92rem; font-weight: 800; letter-spacing: .06em;
-      color: #CBBDFF !important;
-      margin-bottom: .5rem;
-    }
-    .prompt-card pre.code {
-      margin: 0;
-      border: 0;
-      background: rgba(6,8,15,0.55);
-      font-family: 'Pretendard', system-ui, sans-serif;
-      font-size: 1.32rem;
-      font-weight: 600;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: keep-all;
-    }
-    .prompt-card.mini pre.code { font-size: 1.08rem; padding: .8rem 1rem; }
-    .prompt-card.mini { padding: .75rem 1rem .85rem; margin: .45rem 0; }
-    .prompt-card.good { border-color: rgba(43,234,208,0.7); }
-    .prompt-card.bad  { border-color: rgba(255,122,149,0.65); }
-    .prompt-card.bad .pc-label { color: #FFB9C7 !important; }
-    .prompt-card.good .pc-label { color: #A9FFF0 !important; }
-    .copy-btn {
-      position: absolute; top: 10px; right: 12px;
-      border: 1px solid rgba(155,130,255,0.55);
-      background: rgba(20,22,44,0.85);
-      color: #E1D9FF; border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .78rem; font-weight: 700;
-      padding: 4px 12px; cursor: pointer;
-      opacity: .7; transition: opacity .25s ease, transform .25s ease;
-    }
-    .copy-btn:hover { opacity: 1; transform: translateY(-1px); }
-
-    /* ===== 3요소 프레임 ===== */
-    .tri-frame { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
-    .tri-frame .tf {
-      display: flex; flex-direction: column; gap: .4rem;
-      border-radius: 16px; padding: 1rem 1.2rem;
-      border: 1.5px solid rgba(155,130,255,0.5);
-      background: rgba(20,22,44,0.6);
-    }
-    .tri-frame .tf .tf-ico { font-size: 2rem; }
-    .tri-frame .tf b { font-size: 1.4rem; }
-    .tri-frame .tf p { font-size: 1.02rem !important; margin: 0; color: #C9D2E4 !important; line-height: 1.5; }
-    .tri-frame .tf .tf-ex {
-      font-size: .98rem; color: #E8ECF5 !important;
-      background: rgba(6,8,15,0.5); border-radius: 9px; padding: .35rem .7rem;
-      border: 1px dashed rgba(255,255,255,0.2);
-    }
-    .tri-frame .tf.t1 { border-color: rgba(155,130,255,0.75); }
-    .tri-frame .tf.t2 { border-color: rgba(43,234,208,0.6); }
-    .tri-frame .tf.t3 { border-color: rgba(255,212,107,0.6); }
-
-    /* ===== 패턴 카드 ===== */
-    .pat-head {
-      display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; margin-bottom: .2rem;
-    }
-    .pat-head h2 { font-size: 2.35rem; line-height: 1.2; }
-    .pat-no {
-      font-family: 'JetBrains Mono', monospace; font-weight: 900;
-      font-size: 1.15rem; letter-spacing: .08em;
-      color: #B5A1FF !important;
-      border: 1.5px solid rgba(155,130,255,0.7); border-radius: 10px;
-      padding: .15em .6em; background: rgba(42,33,80,0.8);
-    }
-    .pat-why {
-      display: flex; gap: .7rem; align-items: baseline;
-      font-size: 1.08rem; color: #C9D2E4 !important;
-      padding: .45rem .9rem; border-radius: 10px;
-      background: rgba(230,236,249,0.06); border: 1px solid rgba(190,200,224,0.25);
-    }
-    .pat-why b { color: #FFE08A !important; white-space: nowrap; }
-
-    /* ===== before → after 쌍 ===== */
-    .ba-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: .8rem; align-items: center; }
-    .ba-pair .ba-arr { font-size: 1.8rem; font-weight: 900; color: #5BFFE0 !important; }
-
-    /* ===== 치트시트 ===== */
-    .cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; }
-    .cheat {
-      display: flex; align-items: baseline; gap: .7rem;
-      font-size: .98rem; line-height: 1.4;
-      padding: .42rem .8rem; border-radius: 10px;
-      background: rgba(20,22,44,0.5);
-      border: 1px solid rgba(155,130,255,0.28);
-    }
-    .cheat .ct { flex: 0 0 8.5em; font-weight: 800; color: #CBBDFF !important; font-size: .9rem; }
-    .cheat .cp { color: #E8ECF5 !important; }
-    .cheat .cp::before { content: "💬 "; }
-
-    /* ===== 경고 배너 ===== */
-    .warn-banner {
-      display: flex; gap: .9rem; align-items: center;
-      background: linear-gradient(90deg, rgba(120,20,35,0.5), rgba(70,18,40,0.35));
-      border: 1.5px solid rgba(255,77,94,0.7);
-      border-radius: 14px;
-      padding: .7rem 1.1rem;
-      font-size: 1.22rem; font-weight: 700;
-    }
-    .warn-banner .wb-icon { font-size: 1.8rem; flex: 0 0 auto; }
-
-    /* ===== 단계 흐름 ===== */
-    .step-flow { display: flex; align-items: stretch; gap: .55rem; margin: .6rem 0; }
-    .step-flow .sf-step {
-      flex: 1; display: flex; flex-direction: column; gap: .3rem;
-      background: rgba(14,18,32,0.72);
-      border: 1px solid rgba(155,130,255,0.4);
-      border-radius: 14px;
-      padding: .75rem .9rem;
-    }
-    .step-flow .sf-step.hot { border-color: rgba(43,234,208,0.7); background: rgba(15,60,55,0.35); }
-    .step-flow .sf-no {
-      display: inline-grid; place-items: center;
-      width: 1.65rem; height: 1.65rem; border-radius: 50%;
-      background: var(--accent); color: #06080F;
-      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: .95rem;
-    }
-    .step-flow .sf-step.hot .sf-no { background: var(--accent-2); }
-    .step-flow .sf-step b { font-size: 1.08rem; line-height: 1.35; }
-    .step-flow .sf-step p { font-size: .95rem !important; line-height: 1.45; margin: 0; color: #C9D2E4 !important; }
-    .step-flow .sf-arrow { align-self: center; color: #B5A1FF !important; font-size: 1.5rem; flex: 0 0 auto; }
-
-    /* ===== 처방전 행 ===== */
-    .rx-list { display: flex; flex-direction: column; gap: .5rem; }
-    .rx-item {
-      display: flex; align-items: center; gap: 1rem;
-      padding: .55rem 1rem;
-      border-radius: 12px;
-      border: 1px solid rgba(155,130,255,0.3);
-      background: rgba(20,22,44,0.55);
-    }
-    .rx-item .rx-q { font-weight: 800; font-size: 1.08rem; flex: 0 0 15.5em; }
-    .rx-item .rx-a {
-      font-size: 1.05rem; color: #E8ECF5 !important;
-      background: rgba(6,8,15,0.5);
-      border: 1px solid rgba(155,130,255,0.35);
-      border-radius: 10px; padding: .3rem .8rem; flex: 1;
-    }
-    .rx-item .rx-a::before { content: "💬 "; }
-    .rx-item.sick .rx-q { color: #FF94AC !important; }
-    .rx-item.sick .rx-a::before { content: "🔧 "; }
-
-    /* ===== 학습 경로 지도 ===== */
-    .path-map { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
-    .path-map .pm-node {
-      display: flex; flex-direction: column; gap: .15rem;
-      padding: .6rem 1rem; border-radius: 12px;
-      border: 1px solid rgba(155,130,255,0.45);
-      background: rgba(20,22,44,0.6);
-      text-decoration: none !important;
-    }
-    .path-map .pm-node b { font-size: 1.05rem; color: #FFFFFF !important; }
-    .path-map .pm-node span { font-size: .82rem; color: #9BA6C0 !important; font-family: 'JetBrains Mono', monospace; }
-    .path-map .pm-node.here { border-color: rgba(43,234,208,0.85); background: rgba(15,60,55,0.4); box-shadow: 0 0 22px rgba(43,234,208,0.18); }
-    .path-map .pm-arrow { color: #8A93B2 !important; font-size: 1.4rem; font-weight: 800; }
-
-    /* ===== 비교 테이블 ===== */
-    .gh-table { width: 100%; border-collapse: collapse; }
-    .gh-table th, .gh-table td {
-      padding: .5rem .9rem; text-align: left;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      font-size: 1.08rem; line-height: 1.45;
-    }
-    .gh-table th { font-family: 'JetBrains Mono', monospace; font-size: .9rem; letter-spacing: .05em; color: #B5A1FF !important; }
-
-    /* ===== 피드백 공식 ===== */
-    .fb-formula { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: .6rem; align-items: stretch; margin-top: .5rem; }
-    .fb-slot { display: flex; flex-direction: column; gap: .2rem; padding: .9rem 1.1rem; border-radius: 14px; background: rgba(20,22,44,0.7); border: 1.5px solid rgba(155,130,255,0.6); }
-    .fb-slot b { font-size: 1.35rem; }
-    .fb-slot span { font-size: 1rem; color: #B8BFD0 !important; }
-    .fb-slot em { font-style: normal; font-size: 1.05rem; color: #E8ECF5 !important; margin-top: .2rem; }
-    .fb-slot.f2 { border-color: rgba(255,122,149,0.65); }
-    .fb-slot.f3 { border-color: rgba(43,234,208,0.7); }
-    .fb-plus { align-self: center; font-size: 1.6rem; font-weight: 900; color: #B5A1FF !important; }
-    .fb-rows { display: flex; flex-direction: column; gap: .55rem; margin-top: 1rem; }
-    .fb-row { display: grid; grid-template-columns: 4em 10em auto 1fr; gap: .8rem; align-items: center; padding: .65rem 1rem; border-radius: 12px; background: rgba(20,22,44,0.55); border: 1px solid rgba(155,130,255,0.25); }
-    .fb-row .fb-k { font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800; color: #CBBDFF !important; }
-    .fb-row .fb-bad { font-size: 1.1rem; color: #FFB9C7 !important; text-decoration: line-through; text-decoration-color: rgba(255,122,149,.6); }
-    .fb-row .fb-arr { color: #5BFFE0 !important; font-weight: 900; }
-    .fb-row .fb-good { font-size: 1.14rem; line-height: 1.45; color: #FFFFFF !important; }
-
-    /* ===== 다른 덱으로 이어지는 카드 ===== */
-    .next-card { display: flex; align-items: center; gap: 1rem; margin-top: 1rem; padding: .8rem 1.2rem; border-radius: 14px;
-      background: rgba(15,60,55,0.35); border: 1.5px solid rgba(43,234,208,0.6); text-decoration: none !important;
-      transition: border-color .2s ease-out, background .2s ease-out; }
-    .next-card:hover { border-color: rgba(91,255,224,0.95); background: rgba(15,60,55,0.55); }
-    .next-card .nc-ico { font-size: 1.8rem; }
-    .next-card b { display: block; font-size: 1.15rem; color: #FFFFFF !important; }
-    .next-card small { display: block; font-size: .95rem; color: #C9D2E4 !important; margin-top: .15rem; }
-    .next-card .nc-go { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: .9rem; font-weight: 800; color: #5BFFE0 !important; white-space: nowrap; }
-    .reveal a.card.nx { display: block; text-decoration: none !important; padding: 1rem 1.2rem; }
-    .reveal a.card.nx h3 { font-size: 1.2rem; margin-bottom: .4rem; }
-    .reveal a.card.nx p { font-size: 1rem; }
-
-    /* ===== 실습 ===== */
-    .lab-grid { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 1rem; margin-top: .5rem; }
-    .lab-col { display: flex; flex-direction: column; gap: .3rem; padding: .9rem 1.1rem; border-radius: 14px; background: rgba(20,22,44,0.6); border: 1px solid rgba(155,130,255,0.4); }
-    .lab-col.done { border-color: rgba(43,234,208,0.65); background: rgba(15,60,55,0.3); }
-    .lab-col b { font-size: 1.1rem; }
-    .lab-col p, .lab-col li { font-size: 1rem !important; line-height: 1.5; margin: 0; color: #E2E6F0 !important; }
-    .lab-col ol { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: .35rem; }
-
-    /* ===== 보안 약속 ===== */
-    .sec-promise { margin-top: 1rem; padding: .7rem 1.1rem; border-radius: 12px; background: rgba(70,56,23,0.35); border: 1px solid rgba(255,212,107,0.55); }
-    .sec-promise b { font-size: 1rem; color: #FFE08A !important; }
-    .sec-promise ol { margin: .3rem 0 0; padding-left: 1.3em; }
-    .sec-promise li { font-size: .95rem !important; line-height: 1.5; }
-
-    /* ===== 결과 비교: 지시에 따라 AI가 실제로 내놓는 것 ===== */
-    .out-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: .7rem; align-items: stretch; }
-    .out { padding: .75rem 1.1rem .85rem; border-radius: 14px; background: rgba(20,22,44,0.6); border: 1.5px dashed rgba(255,122,149,0.6); }
-    .out.good { border-color: rgba(43,234,208,0.65); }
-    .out > b { display: block; font-size: 1rem; margin-bottom: .3rem; color: #FFB9C7 !important; }
-    .out.good > b { color: #A9FFF0 !important; }
-    .out p, .out li { font-size: 1.1rem !important; line-height: 1.55; margin: 0; color: #E8ECF5 !important; }
-    .out ol { margin: 0; padding-left: 1.3em; }
-    .out s { color: #FFB9C7 !important; }
-    .gh-table td:first-child { font-weight: 700; }
-    .prompt-card.bad .copy-btn { display: none; } /* 나쁜 예는 복사할 일이 없다 */
-
-    /* 참고자료 */
-    .ref-col h3 { font-size: 1.3rem; }
-    .ref-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
-    .ref-col li { font-size: 1.02rem !important; line-height: 1.45; }
-    .ref-col li a { font-weight: 700; }
-    .ref-col li .rd { display: block; font-size: .88rem; color: #9BA6C0 !important; }
-  </style>
-  <link rel="stylesheet" href="../assets/core.css">
-<link rel="stylesheet" href="../assets/deck.css">
-<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
-<script src="../assets/theme.js"></script>
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/slides.js"></script>
 </head>
 <body>
+<div class="reveal"><div class="slides">
 
-<div class="reveal">
-  <div class="slides">
+<section class="cover" id="start" data-part="말 거는 법">
+  <h1>AI에게 일 시키는 법</h1>
+  <p class="sub">“알아서 잘”에는<br>과녁이 없습니다.</p>
+  <p class="hint">네 가지를 하나씩 눌러 겨누기</p>
+  <p class="meta">바이브 코딩 세미나 · 15분 · 2026년 12월 고쳐 씀</p>
+  <div class="toy" data-toy="prompt"></div>
+  <aside class="notes">
+    <p>외워야 할 주문은 없습니다. <b>왜 필요한지</b>와 <b>어떻게 되면 끝인지</b>를 말하고, 막히면 원인부터 찾게 하면 됩니다. 2026년 말의 공식 안내서와 실험 결과를 다시 확인해 지금도 통하는 것만 남겼습니다.</p>
+    <p>예시는 모두 로트별 수율표 하나로 이어집니다. 파일은 <a href="#/lab">연습</a> 장에서 받을 수 있습니다.</p>
+  </aside>
+</section>
 
-    <!-- ============= 1. 타이틀 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="grid-2" style="align-items:center; gap:3rem;">
-          <div>
-            <div class="chip">SEMINAR · PROMPT ENGINEERING · FOR EVERYONE</div>
-            <h1 style="font-size:3.9rem;">
-              AI에게<br/><span class="grad">일 시키는 법</span>
-            </h1>
-            <p style="font-size:1.5rem; margin-top:1.1rem; max-width:560px;">
-              프롬프트는 주문(呪文)이 아니라 <em>업무 지시서</em>입니다.<br/>
-              신입에게 일 시키듯, 똑같이.
-            </p>
-            <p class="small muted" style="margin-top:1.4rem;">
-              문장 프레임 1개 + 패턴 8개 + 다듬기 루프 1개 — 60분.
-            </p>
-          </div>
-          <div>
-            <div class="ba-pair">
-              <div class="prompt-card mini bad" style="margin:0;">
-                <div class="pc-label">😕 오늘 이전</div>
-                <pre class="code">보고서 좀 요약해줘</pre>
-              </div>
-              <span class="ba-arr">→</span>
-              <div class="prompt-card mini good" style="margin:0;">
-                <div class="pc-label">😎 오늘 이후</div>
-                <pre class="code">팀장 보고용으로 이 회의록을
-5줄로 요약해줘. 결론 먼저,
-액션 아이템은 담당자와 함께 표로.</pre>
-              </div>
-            </div>
-            <p class="center tiny muted" style="margin-top:.7rem;">같은 AI라도 지시가 달라지면 결과가 달라집니다.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        인사 + 대상: 바이브 코딩 입문을 들었거나 AI 도구를 이미 조금 써 본 사람. 코딩과 비코딩 업무 모두에 적용된다.
-        핵심 메시지 예고: 마법의 문장은 없다 — 좋은 지시의 원리가 있을 뿐.
-      </aside>
-    </section>
-
-    <!-- ============= 2. 오늘 가져가실 것 ============= -->
-    <!-- ============= 3분 요약 (핵심 모드 전용 — assets/core.js) ============= -->
-    <section class="tldr" data-depth="summary">
-      <div class="chip">3분 요약 · TL;DR</div>
-      <h2>결론부터 — 이 세 줄이면 됩니다</h2>
-      <p class="tldr-lede">프롬프트는 주문서입니다. AI는 쓰여 있는 것만 알고, 비어 있는 칸은 "평균"으로 채웁니다.</p>
-      <ol class="tldr-points">
-        <li><span class="n">1</span><div><strong>목표 · 맥락 · 제약 — 세 칸을 채우면 결과가 달라집니다</strong><span class="sub">무엇을 / 누가·어디서 쓰는지 / 지켜야 할 것. 신입에게 일 시키듯 쓰면 됩니다.</span></div></li>
-        <li><span class="n">2</span><div><strong>바로 만들게 하지 말고, 계획부터 받고 모르면 묻게 하세요</strong><span class="sub">"시작 전에 3줄 계획을 보여주고, 불분명한 건 먼저 질문해줘" — 가장 효과 큰 두 패턴.</span></div></li>
-        <li><span class="n">3</span><div><strong>첫 결과가 아쉬우면 — 좌표 + 증상 + 원하는 상태로 한 가지씩</strong><span class="sub">"3번 장 제목이 두 줄로 넘쳐. 한 줄로" · 말로 어려우면 스크린샷 · 더 나빠지면 "직전 버전으로 되돌려줘".</span></div></li>
-      </ol>
-      <div class="tldr-bottom">
-        <div class="tldr-prompt">
-          <div class="tldr-label">지금 바로 써 보는 프롬프트</div>
-          <pre>[목표] ○○을 만들어줘.
-[맥락] 나는 ○○ 업무를 하고, 이걸 ○○할 때 쓸 거야.
-[제약] ○○은 꼭 지키고, ○○은 하지 마.
-시작 전에 3줄 계획을 먼저 보여주고, 불분명한 건 질문해줘.</pre>
-        </div>
-        <div class="tldr-when">
-          <div class="tldr-label">이럴 때 이 덱을 다시 펼치세요</div>
-          <ul>
-            <li>결과가 매번 엉뚱하거나 밋밋할 때</li>
-            <li>"좀 더 좋게"만 반복하고 있을 때</li>
-            <li>고칠수록 꼬여서 대화가 헛돌 때</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">오늘의 여정</div>
-        <h2>오늘은 세 가지만 가져가시면 됩니다</h2>
-        <div class="grid-3" style="margin-top:.4rem;">
-          <div class="card autoshow zoom-in">
-            <h3>🧭 문장 프레임 1개</h3>
-            <p><strong>목표 · 맥락 · 제약</strong> — 어떤 요청이든 이 세 칸을 채우면 지시가 됩니다.</p>
-            <p class="tiny muted">CH 1</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>🃏 패턴 8개</h3>
-            <p>복사해서 바로 쓰는 프롬프트 패턴. 계획 먼저 · 형식 지정 · 예시 주기 · 스스로 검증…</p>
-            <p class="tiny muted">CH 2</p>
-          </div>
-          <div class="card good autoshow zoom-in">
-            <h3>🔁 다듬기 루프</h3>
-            <p>첫 결과가 아쉬울 때 <strong>좌표와 증상으로</strong> 고치는 대화 기술, 그리고 헛돌 때 쓰는 복구 문장.</p>
-            <p class="tiny muted">CH 3</p>
-          </div>
-        </div>
-        <div class="quote autoshow fade-up" style="margin-top:1.2rem;">
-          프롬프트 실력은 <strong class="accent2">일 시키는 실력</strong>입니다.
-          AI가 좋아져도 <strong class="accent">무엇을 원하는지 적는 일</strong>은 내 몫입니다.
-        </div>
-      </div>
-      <aside class="notes">
-        구성 안내. 시리즈 전체에서 "지시를 쓰고, 결과를 보고, 고쳐 달라고 말하는 법"의 정본이 이 덱이다.
-        intro·workshop·making-slides에서 짧게 본 내용을 여기서 원리와 함께 정리한다.
-        청중에게 묻기: "AI 결과가 마음에 안 들어 포기한 적이 있나요?" — 첫 지시가 문제였으면 CH 1·2, 고치는 말이 문제였으면 CH 3이 답이라고 안내한다.
-      </aside>
-    </section>
-
-    <!-- ============= 3. 왜 결과가 다른가 ============= -->
-    <section style="--fit: 1.26">
-      <div class="vfill">
-        <div class="chip">CH 1 · 원리</div>
-        <h2>AI는 적힌 것만 압니다 — <span class="accent3">빈칸은 평균으로 채웁니다</span></h2>
-        <p class="small" style="margin:0 0 .5rem;"><strong>"회의록 요약해줘"</strong>에는 네 가지가 빠져 있습니다. AI는 되묻지 않고 <strong class="accent3">가장 흔한 답</strong>으로 채우곤 합니다.</p>
-        <table class="gh-table autoshow fade-up">
-          <thead><tr><th>적지 않은 것</th><th>AI가 채우는 흔한 답 (예)</th><th>내가 원한 것</th></tr></thead>
-          <tbody>
-            <tr><td>누가 읽나</td><td>누구나</td><td class="accent2">팀장</td></tr>
-            <tr><td>길이</td><td>적당히 길게</td><td class="accent2">5줄</td></tr>
-            <tr><td>순서</td><td>회의가 진행된 순서대로</td><td class="accent2">결론부터</td></tr>
-            <tr><td>모양</td><td>줄글</td><td class="accent2">액션 아이템은 담당자와 함께 표로</td></tr>
-          </tbody>
-        </table>
-        <div class="quote autoshow fade-up" style="margin-top:1.1rem;">
-          좋은 프롬프트는 화려한 문장이 아니라,
-          <strong class="accent2">내 머릿속 정보를 AI의 책상 위로 옮긴 글</strong>입니다.
-        </div>
-        <p class="tiny muted autoshow fade-up" style="margin-top:.6rem;">
-          이 "책상"의 정체(컨텍스트 창)는 <a href="../context/" target="_blank" rel="noopener">컨텍스트 세미나</a>에서 깊게 다룹니다.
-        </p>
-      </div>
-      <aside class="notes">
-        원리는 이 한 장으로 끝 — "빈칸은 평균으로 채워진다"는 표현이 오늘 전체를 관통한다.
-        표의 오른쪽 열은 첫 장의 "오늘 이후" 지시문과 같다 — 첫 장으로 잠깐 돌아가 비교해 보여 주면 좋다.
-        가운데 열은 설명용 예시이고, 실제로는 할 때마다 다르게 채워진다. 그래서 "요약해줘"의 결과가 매번 다르다.
-        making-slides 세미나의 '평균으로의 회귀'와 같은 개념. 다음 장부터는 전부 "빈칸을 어떻게 채우나"의 기술.
-      </aside>
-    </section>
-
-    <!-- ============= 4. 신입 비유 ============= -->
-    <section data-depth="extra" style="--fit: 1.22">
-      <div class="vfill">
-        <div class="chip">CH 1 · 원리</div>
-        <h2>신입에게 일 시키는 법을 <span class="grad">이미 알고 계십니다</span></h2>
-        <div class="grid-2" style="align-items:center; gap:2.5rem; margin-top:.3rem;">
-          <div class="prompt-card autoshow fade-left" style="margin:0;">
-            <div class="pc-label">🧑‍💼 유능한 선배의 업무 지시</div>
-            <pre class="code">"김 프로, 다음 주 고객사 미팅용으로
-이 데이터 정리 좀 부탁해요.
-지난번 A사 보고서 형식이 좋았으니 그대로,
-결론 페이지가 제일 중요하고,
-수요일까지 초안이면 됩니다.
-막히면 중간에 물어봐요."</pre>
-          </div>
-          <div class="stack autoshow fade-right">
-            <p style="margin:0;">이 지시에는 이미 전부 들어 있습니다:</p>
-            <ul class="small" style="margin:0;">
-              <li>🎯 <strong>목표</strong> — 미팅용 데이터 정리</li>
-              <li>🗺️ <strong>맥락</strong> — 다음 주 고객사 미팅</li>
-              <li>📏 <strong>제약</strong> — 수요일까지 초안</li>
-              <li>🃏 <strong>예시</strong> — 지난번 A사 보고서처럼</li>
-              <li>⭐ <strong>우선순위</strong> — 결론 페이지가 핵심</li>
-              <li>🙋 <strong>질문 허용</strong> — 막히면 물어봐요</li>
-            </ul>
-          </div>
-        </div>
-        <div class="quote autoshow fade-up" style="margin-top:1rem;">
-          프롬프트는 <strong class="accent2">이런 지시를 AI에게 글로 쓰는 것</strong>입니다. 새로 배울 것이 생각보다 적습니다.
-        </div>
-      </div>
-      <aside class="notes">
-        심리 장벽 제거 슬라이드. "프롬프트 엔지니어링"이라는 말의 위압감을 없앤다 —
-        직장인은 이미 일을 맡기는 데 익숙하고, 상대가 사람에서 AI로 바뀌었을 뿐.
-        오른쪽 여섯 가지를 청중이 왼쪽 지시에서 직접 찾게 한 뒤 공개해도 좋다. 다음 장은 그중 꼭 필요한 세 가지만 남긴다.
-      </aside>
-    </section>
-
-    <!-- ============= 5. 3요소 프레임 ============= -->
-    <section style="--fit: 1.28">
-      <div class="vfill">
-        <div class="chip">CH 1 · 문장 프레임</div>
-        <h2>세 칸만 채우면 지시가 됩니다 — <span class="accent">목표 · 맥락 · 제약</span></h2>
-        <div class="tri-frame" style="margin-top:.5rem;">
-          <div class="tf t1 autoshow fade-up">
-            <span class="tf-ico">🎯</span>
-            <b>목표</b>
-            <p>무엇을 만들거나 얻고 싶은가. 동사로 분명하게.</p>
-            <span class="tf-ex">"불량 목록을 차트 페이지로 만들어줘"</span>
-          </div>
-          <div class="tf t2 autoshow fade-up">
-            <span class="tf-ico">🗺️</span>
-            <b>맥락</b>
-            <p>누가, 어디서, 왜 쓰는가. 배경 정보.</p>
-            <span class="tf-ex">"월요일 팀 회의 때 화면에 띄울 거야"</span>
-          </div>
-          <div class="tf t3 autoshow fade-up">
-            <span class="tf-ico">📏</span>
-            <b>제약</b>
-            <p>형태 · 조건 · 취향 · 하지 말 것.</p>
-            <span class="tf-ex">"HTML 파일 하나로, 설비별 막대그래프"</span>
-          </div>
-        </div>
-        <div class="ba-pair" style="margin-top:1.1rem;">
-          <div class="prompt-card mini bad" style="margin:0;">
-            <div class="pc-label">😕 목표만</div>
-            <pre class="code">불량 차트 만들어줘</pre>
-          </div>
-          <span class="ba-arr">→</span>
-          <div class="prompt-card mini good" style="margin:0;">
-            <div class="pc-label">😎 3칸 채움</div>
-            <pre class="code">이 엑셀의 불량 목록을 설비별 막대그래프 페이지로
-만들어줘. 월요일 회의 때 화면에 띄울 거야.
-HTML 파일 하나로, 글자는 뒤에서도 보이게 크게.</pre>
-          </div>
-        </div>
-        <p class="tiny muted autoshow fade-up" style="margin-top:.7rem;">
-          단, <strong>완벽한 첫 문장을 쓰려고 5분 고민하지 마세요.</strong> 짧게 시작하고 대화로 채우는 것이 더 빠릅니다 — CH 3에서.
-        </p>
-      </div>
-      <aside class="notes">
-        워크숍의 '좋은 지시 3요소'와 동일한 프레임 — 이 덱이 정본이라 조금 더 깊게 다룬다.
-        3칸을 다 채우는 게 목적이 아니라, 결과가 이상할 때 "어느 칸이 비었나"를 진단하는 도구로 쓰라고 안내.
-      </aside>
-    </section>
-
-    <!-- ============= 6. 패턴 목차 ============= -->
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 2 · 패턴</div>
-        <h2>지금 상황에 맞는 <span class="grad">패턴 하나</span>만 골라도 됩니다</h2>
-        <div class="grid-2" style="align-items:start; gap:2rem; margin-top:.4rem;">
-          <table class="gh-table autoshow fade-left">
-            <thead><tr><th>이럴 때</th><th>이 패턴</th></tr></thead>
-            <tbody>
-              <tr><td>오래 걸리거나 파일이 많은 일</td><td class="accent">① 계획 먼저</td></tr>
-              <tr><td>결과 모양이 매번 다를 때</td><td class="accent">② 형식 지정</td></tr>
-              <tr><td>부탁할 것이 여러 개일 때</td><td class="accent">③ 번호 목록</td></tr>
-              <tr><td>말로 설명하기 어려운 스타일</td><td class="accent">④ 예시 주기</td></tr>
-            </tbody>
-          </table>
-          <table class="gh-table autoshow fade-right">
-            <thead><tr><th>이럴 때</th><th>이 패턴</th></tr></thead>
-            <tbody>
-              <tr><td>읽을 사람이 정해져 있을 때</td><td class="accent">⑤ 역할·독자</td></tr>
-              <tr><td>틀리면 곤란한 숫자나 도구</td><td class="accent">⑥ 스스로 검증</td></tr>
-              <tr><td>나도 아직 정리가 덜 됐을 때</td><td class="accent">⑦ 모르면 묻기</td></tr>
-              <tr><td>한 번에 맡기기엔 큰 일</td><td class="accent">⑧ 쪼개기</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="small muted autoshow fade-up" style="margin-top:1rem;">
-          전부 외울 필요 없습니다 — 마지막에 <strong class="accent2">치트시트 한 장</strong>으로 드립니다. 지금은 "이런 게 있구나"만.
-        </p>
-      </div>
-      <aside class="notes">
-        패턴 파트 목차. 청중에게 요즘 맡기려는 일을 하나 떠올리게 하고, 왼쪽 "이럴 때"에서 고르게 한다 — 그 장에서 더 집중하게 된다.
-        각 패턴은 한 장씩이고, "왜 먹히나 → 복사용 프롬프트 → 결과가 어떻게 달라지나" 순서다. 결과 예시는 모두 가상이다.
-        시간이 없으면 ①②④⑥만 하고 나머지는 치트시트로 넘겨도 된다.
-      </aside>
-    </section>
-
-    <!-- ============= 7. 패턴 1 계획 먼저 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="pat-head"><span class="pat-no">CH 2 · 패턴 1/8</span><h2 style="margin:0;">계획부터 받으면, 어긋남을 만들기 전에 잡습니다</h2></div>
-        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
-          <b>왜 먹히나</b>
-          <span>방향이 어긋난 채 완성되면 되돌리기 비쌉니다. 계획 단계에서는 한 줄만 고치면 됩니다.</span>
-        </div>
-        <div class="prompt-card autoshow fade-up">
-          <div class="pc-label">💬 복사해서 쓰세요</div>
-          <pre class="code">바로 만들지 말고, 먼저 어떻게 만들 계획인지
-단계별로 보여줘. 내가 확인하면 시작하자.</pre>
-        </div>
-        <div class="out-pair">
-          <div class="out autoshow fade-left">
-            <b>AI가 보여 준 계획 (가상 예시)</b>
-            <ol>
-              <li>월별 불량 엑셀 3개를 하나로 합칩니다</li>
-              <li>설비별 불량 건수를 셉니다</li>
-              <li><s>결과를 엑셀 파일로 저장합니다</s></li>
-            </ol>
-          </div>
-          <div class="out good autoshow fade-right">
-            <b>어긋난 한 줄만 고칩니다</b>
-            <p>"3번만 바꿔줘. 엑셀 말고, 회의 때 화면에 띄울 웹페이지로."</p>
-            <p style="margin-top:.4rem;">다 만든 뒤에 알았다면 처음부터 다시 만들 뻔했습니다.</p>
-          </div>
-        </div>
-        <p class="small muted autoshow fade-up" style="margin:.8rem 0 0;">
-          💡 오래 걸리는 일, 파일을 여러 개 만드는 일에 씁니다. Claude Code의 <strong>플랜 모드</strong>도 같은 일을 합니다 → <a href="../setup/" target="_blank" rel="noopener">0교시</a>
-        </p>
-      </div>
-      <aside class="notes">
-        하나만 가져간다면 이 패턴을 권한다. 계획 없이 시작해 엉뚱한 결과를 받은 경험담을 하나 곁들이면 좋다.
-        왼쪽 계획을 먼저 보여 주고 "어느 줄이 어긋났을까요?"를 물어본 뒤 오른쪽을 읽는다.
-        플랜 모드(Shift+Tab) 조작은 setup 덱에서 다룬다 — 여기서는 "계획을 받고, 어긋난 줄만 고친다"는 습관만.
-      </aside>
-    </section>
-
-    <!-- ============= 8. 패턴 2 형식 지정 ============= -->
-    <section style="--fit: 1.14">
-      <div class="vfill">
-        <div class="pat-head"><span class="pat-no">CH 2 · 패턴 2/8</span><h2 style="margin:0;">형식을 정해 주면, 내용에만 집중합니다</h2></div>
-        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
-          <b>왜 먹히나</b>
-          <span>형식이 비면 AI가 형식까지 창작합니다. 모양을 못 박으면 내용에만 집중시킬 수 있습니다.</span>
-        </div>
-        <div class="grid-2" style="align-items:stretch; gap:1rem; margin-top:.7rem;">
-          <div class="stack" style="gap:.7rem;">
-            <div class="prompt-card autoshow fade-left" style="margin:0;">
-              <div class="pc-label">💬 문서 작업이라면</div>
-              <pre class="code">결론 먼저 3줄 → 근거는 표로
-(항목/수치/출처 열) → 마지막에
-리스크 2가지. A4 한 장 이내로.</pre>
-            </div>
-            <div class="prompt-card autoshow fade-left" style="margin:0;">
-              <div class="pc-label">💬 코딩 작업이라면</div>
-              <pre class="code">HTML 파일 하나로 만들어줘.
-설치나 별도 프로그램 없이
-더블클릭으로 열리게.</pre>
-            </div>
-          </div>
-          <div class="stack" style="gap:.7rem;">
-            <div class="out autoshow fade-right">
-              <b>형식이 없으면 (가상 예시)</b>
-              <p>"9월에는 전반적으로 불량이 늘어나는 흐름을 보였으며, 여러 원인이 함께 작용한 것으로 보입니다…"</p>
-            </div>
-            <div class="out good autoshow fade-right" style="flex:1;">
-              <b>형식을 정하면 — 빠진 칸이 바로 보입니다</b>
-              <p><strong>결론</strong> · 9월 불량은 12건으로, 8월보다 4건 늘었습니다. …</p>
-              <table class="gh-table" style="margin:.3rem 0;">
-                <thead><tr><th>항목</th><th>수치</th><th>출처</th></tr></thead>
-                <tbody>
-                  <tr><td>8월 불량</td><td>8건</td><td>8월 시트</td></tr>
-                  <tr><td>9월 불량</td><td>12건</td><td class="accent3">비어 있음 ← 확인</td></tr>
-                </tbody>
-              </table>
-              <p><strong>리스크</strong> · 9월 마지막 주 자료가 아직 들어오지 않았습니다. …</p>
-            </div>
-          </div>
-        </div>
-        <p class="small muted autoshow fade-up" style="margin-top:.9rem;">
-          자주 쓰는 형식 표현: <span class="pill">표로</span> <span class="pill">5줄 이내</span> <span class="pill">번호 목록으로</span>
-          <span class="pill green">파일 하나로</span> <span class="pill amber">전문용어 없이</span>
-        </p>
-      </div>
-      <aside class="notes">
-        오른쪽 두 결과를 나란히 읽어 주고 "어느 쪽이 검토하기 쉬운가요?"를 묻는다.
-        형식을 정하면 보기만 좋아지는 게 아니다. 출처 칸이 비어 있으면 무엇을 확인해야 하는지 바로 보인다. 숫자는 모두 가상이다.
-      </aside>
-    </section>
-
-    <!-- ============= 9. 패턴 3 번호 목록 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="pat-head"><span class="pat-no">CH 2 · 패턴 3/8</span><h2 style="margin:0;">번호를 붙이면, 빠진 요청이 바로 보입니다</h2></div>
-        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
-          <b>왜 먹히나</b>
-          <span>줄글에 섞인 요청은 누락됩니다. 번호가 있으면 AI도 하나씩 처리하고, 나도 하나씩 검수할 수 있습니다.</span>
-        </div>
-        <div class="ba-pair" style="margin-top:.5rem;">
-          <div class="prompt-card mini bad" style="margin:0;">
-            <div class="pc-label">😕 요청이 문장에 매몰</div>
-            <pre class="code">제목 좀 키우고 색은 파란 계열로 바꾸고
-아 그리고 버튼이 안 눌리는 것 같던데
-확인해주고 표도 정렬 좀…</pre>
-          </div>
-          <span class="ba-arr">→</span>
-          <div class="prompt-card mini good" style="margin:0;">
-            <div class="pc-label">😎 하나씩 짚을 수 있음</div>
-            <pre class="code">다음 4가지를 고쳐줘:
-1. 제목 글자 크게
-2. 전체 색을 파란 계열로
-3. 저장 버튼이 안 눌리는 문제
-4. 표를 날짜순 정렬</pre>
-          </div>
-        </div>
-        <div class="out good autoshow fade-up" style="margin-top:.9rem;">
-          <b>끝에 "다 되면 번호별로 뭘 했는지 알려줘"를 붙이면 (가상 예시)</b>
-          <p>1 ✅ 제목을 키웠습니다 · 2 ✅ 파란 계열로 바꿨습니다 · 3 ✅ 저장 버튼을 고쳤습니다</p>
-          <p>4 <strong class="accent4">⚠️ 정렬하지 못했습니다 — 날짜가 빈 행이 2개 있습니다. 맨 아래로 보낼까요?</strong></p>
-        </div>
-      </div>
-      <aside class="notes">
-        번호 목록은 사람끼리 일할 때도 쓰는 방법이라 쉽게 받아들인다. "번호별로 뭘 했는지 알려줘"까지 꼭 붙이게 한다.
-        아래 예시에서는 4번을 짚는다. 줄글로 부탁했다면 빠진 줄도 모르고 넘어갔을 항목이다.
-      </aside>
-    </section>
-
-    <!-- ============= 10. 패턴 4 예시 주기 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="pat-head"><span class="pat-no">CH 2 · 패턴 4/8</span><h2 style="margin:0;">설명 대신 견본 하나를 붙입니다</h2></div>
-        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
-          <b>왜 먹히나</b>
-          <span>형식·톤·스타일은 말로 다 적기 어렵습니다. 견본을 주면 AI가 규칙을 스스로 뽑아냅니다.</span>
-        </div>
-        <div class="prompt-card autoshow fade-up">
-          <div class="pc-label">💬 복사해서 쓰세요</div>
-          <pre class="code">아래 예시와 같은 형식·톤으로 이번 주 것도 만들어줘:
-
-[지난주에 잘 뽑힌 결과물 붙여넣기]</pre>
-        </div>
-        <div class="grid-3" style="margin-top:.5rem;">
-          <div class="card autoshow zoom-in" style="padding:.9rem 1.1rem;"><p style="font-size:1rem;">📄 <strong>주간보고</strong> — 지난주 보고를 붙여넣고 "이 형식 그대로"</p></div>
-          <div class="card autoshow zoom-in" style="padding:.9rem 1.1rem;"><p style="font-size:1rem;">📧 <strong>메일</strong> — 잘 쓴 메일 하나를 견본으로 "이 톤으로"</p></div>
-          <div class="card autoshow zoom-in" style="padding:.9rem 1.1rem;"><p style="font-size:1rem;">🎨 <strong>화면</strong> — 마음에 든 페이지·스크린샷을 붙이고 "이 스타일로"</p></div>
-        </div>
-        <p class="tiny muted autoshow fade-up" style="margin-top:.7rem;">
-          ⚠️ 견본에 기밀·실데이터가 있으면 지우거나 가린 뒤 붙입니다. 견본 하나로 디자인 전체를 옮기는 응용은 <a href="../making-slides/" target="_blank" rel="noopener">슬라이드 덱</a>의 "레퍼런스 앵커링".
-        </p>
-      </div>
-      <aside class="notes">
-        few-shot 프롬프팅을 비개발자 언어로. "여러분에게는 이미 견본이 있다(지난주에 만든 것)"가 실전 포인트.
-        견본을 붙일 때 기밀·실데이터는 지우거나 가린다 — 사내 승인 도구가 아니면 애초에 넣지 않는다.
-      </aside>
-    </section>
-
-    <!-- ============= 11. 패턴 5 역할·독자 ============= -->
-    <section style="--fit: 1.24">
-      <div class="vfill">
-        <div class="pat-head"><span class="pat-no">CH 2 · 패턴 5/8</span><h2 style="margin:0;">읽을 사람을 정하면 어휘와 깊이가 맞춰집니다</h2></div>
-        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
-          <b>왜 먹히나</b>
-          <span>같은 내용도 독자에 따라 완전히 다른 글이 됩니다. 독자를 지정하면 어휘·깊이·톤이 통째로 조정됩니다.</span>
-        </div>
-        <div class="grid-2" style="align-items:start; gap:1rem; margin-top:.7rem;">
-          <div class="prompt-card autoshow fade-left" style="margin:0;">
-            <div class="pc-label">💬 독자 지정</div>
-            <pre class="code">이 장비 이상 분석 결과를
-비엔지니어인 구매팀이 이해할 수 있게
-설명해줘. 전문용어에는 한 줄 설명을 붙여서.</pre>
-          </div>
-          <div class="prompt-card autoshow fade-right" style="margin:0;">
-            <div class="pc-label">💬 역할 지정</div>
-            <pre class="code">너는 깐깐한 품질 감사관이야.
-이 보고서에서 근거가 약한 주장을
-전부 찾아서 지적해줘.</pre>
-          </div>
-        </div>
-        <div class="out-pair">
-          <div class="out autoshow fade-left">
-            <b>독자를 안 정하면 (가상 예시)</b>
-            <p>"RF 반사파가 상승해 식각률 산포가 커졌습니다. 매처 교체가 필요합니다."</p>
-          </div>
-          <div class="out good autoshow fade-right">
-            <b>구매팀이 읽는다고 하면</b>
-            <p>"장비에 보내는 전력이 불안정해서, 웨이퍼를 깎는 속도가 들쭉날쭉했습니다. 전력을 맞춰 주는 부품(매처)을 교체해야 합니다."</p>
-          </div>
-        </div>
-        <p class="small muted autoshow fade-up" style="margin:.8rem 0 0;">
-          💡 역할은 <strong class="accent2">반대편</strong>을 맡길 때 특히 쓸모 있습니다 —
-          "내 계획의 허점을 찾아줘", "메일을 받는 사람 입장에서 기분 나쁠 부분을 짚어줘".
-        </p>
-      </div>
-      <aside class="notes">
-        "너는 ~야"는 마법의 문장이 아니다. 어휘와 깊이, 보는 관점을 정해 줄 뿐이라고 짚는다.
-        두 결과는 내용이 같고 말만 다르다. 우리 팀 용어로 바꿔 읽어 주면 더 와닿는다.
-        쉬운 말로 바꾸다가 뜻이 달라지기도 하니, 보내기 전에는 내용을 아는 사람이 확인한다. 반대편 역할은 시간이 되면 시연한다.
-      </aside>
-    </section>
-
-    <!-- ============= 12. 패턴 6 스스로 검증 ============= -->
-    <section style="--fit: 1.28">
-      <div class="vfill">
-        <div class="pat-head"><span class="pat-no">CH 2 · 패턴 6/8</span><h2 style="margin:0;">"다 됐습니다"를 믿으려면 확인까지 시킵니다</h2></div>
-        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
-          <b>왜 먹히나</b>
-          <span>AI는 확인 없이 "다 됐습니다"라고 말하기도 합니다. 확인 절차를 지시에 넣으면 흔한 오류는 나에게 오기 전에 걸러집니다.</span>
-        </div>
-        <div class="grid-2" style="align-items:start; gap:1rem; margin-top:.7rem;">
-          <div class="prompt-card autoshow fade-left" style="margin:0;">
-            <div class="pc-label">💬 코딩 작업이라면</div>
-            <pre class="code">다 만들면 직접 실행해서
-에러가 없는지 확인하고,
-확인한 결과를 보여줘.</pre>
-          </div>
-          <div class="prompt-card autoshow fade-right" style="margin:0;">
-            <div class="pc-label">💬 데이터 작업이라면</div>
-            <pre class="code">집계가 끝나면 원본 행 수와
-결과 합계가 맞는지 교차 확인하고,
-확인 과정을 함께 보여줘.</pre>
-          </div>
-        </div>
-        <div class="out-pair">
-          <div class="out autoshow fade-left">
-            <b>확인을 안 시키면 (가상 예시)</b>
-            <p>"집계를 완료했습니다. 모든 데이터를 반영했습니다."</p>
-          </div>
-          <div class="out good autoshow fade-right">
-            <b>확인까지 시키면</b>
-            <p>"원본 1,240행 = 집계 1,228행 + 제외 12행(측정값 빈칸)입니다. 제외한 행 목록도 붙입니다."</p>
-          </div>
-        </div>
-        <div class="warn-banner autoshow fade-up" style="margin-top:.8rem;">
-          <span class="wb-icon">⚠️</span>
-          <span>AI의 자체 확인은 <strong>1차 필터</strong>입니다. 숫자·사실의 최종 확인은 사람 몫 — 답을 아는 값을 넣어 보는 "정답 심기"부터 하세요. <a href="../verification/#/numbers" target="_blank" rel="noopener">검증 덱 ↗</a></span>
-        </div>
-      </div>
-      <aside class="notes">
-        가운데 두 결과를 비교한다. 오른쪽에는 내가 직접 세어 볼 수 있는 숫자가 있다 — 1,228 + 12 = 1,240.
-        워크숍의 검증 습관(정답 심기·개수 세기)과 이어진다. AI의 자체 확인도 틀릴 수 있다는 점을 꼭 말한다.
-        더 깊은 내용(검증의 사다리·테스트)은 verification 덱.
-      </aside>
-    </section>
-
-    <!-- ============= 13. 패턴 7 모르면 묻기 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="pat-head"><span class="pat-no">CH 2 · 패턴 7/8</span><h2 style="margin:0;">모르면 묻게 하면, 추측 대신 질문이 옵니다</h2></div>
-        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
-          <b>왜 먹히나</b>
-          <span>AI는 모호한 지시를 받으면 질문 대신 <strong>추측</strong>합니다. 질문을 명시적으로 허용하면 추측 대신 확인하고 시작합니다.</span>
-        </div>
-        <div class="prompt-card autoshow fade-up">
-          <div class="pc-label">💬 복사해서 쓰세요 — 긴 지시 끝에 한 줄</div>
-          <pre class="code">시작하기 전에, 불명확하거나 내가 정해줘야 할 것이
-있으면 먼저 질문해줘.</pre>
-        </div>
-        <div class="out-pair">
-          <div class="out autoshow fade-left">
-            <b>"설비 알람 주간 요약해줘"만 하면 (가상 예시)</b>
-            <p>"최근 7일 알람을 건수가 많은 순서로 요약했습니다."</p>
-            <p style="margin-top:.4rem;">기간도, 세는 방법도 AI가 정했습니다.</p>
-          </div>
-          <div class="out good autoshow fade-right">
-            <b>묻게 하면 — 내 지시의 빈칸이 보입니다</b>
-            <ol>
-              <li>한 주는 월~일인가요, 목~수인가요?</li>
-              <li>같은 알람이 연달아 울리면 한 건으로 세나요?</li>
-              <li>누가 읽는 요약인가요?</li>
-            </ol>
-          </div>
-        </div>
-        <p class="small muted autoshow fade-up" style="margin:.8rem 0 0;">
-          💡 조건이 복잡할 때, 내 생각도 덜 정리됐을 때, 다시 만들기 힘든 큰 결과물일 때 씁니다.
-        </p>
-      </div>
-      <aside class="notes">
-        신입 비유로 설명한다: 일을 잘하는 신입은 애매하면 물어본다. AI에게도 물어봐도 된다고 말해 줘야 한다.
-        오른쪽 질문 세 개를 청중에게 그대로 던져 본다. 팀마다 답이 다르면, 그게 바로 AI가 추측하던 자리다.
-        큰 작업에서는 패턴 ①(계획 먼저)과 함께 쓴다.
-      </aside>
-    </section>
-
-    <!-- ============= 14. 패턴 8 쪼개기 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="pat-head"><span class="pat-no">CH 2 · 패턴 8/8</span><h2 style="margin:0;">큰 일은 눈으로 확인할 수 있는 단위로 쪼갭니다</h2></div>
-        <div class="pat-why autoshow fade-up" style="margin-top:.5rem;">
-          <b>왜 먹히나</b>
-          <span>"대시보드 전부 만들어줘"는 어디서 틀렸는지 찾기도 어렵습니다. 단계마다 눈으로 확인하고 넘어가면 실패가 작아집니다.</span>
-        </div>
-        <div class="step-flow" style="margin-top:.6rem;">
-          <div class="sf-step autoshow fade-up">
-            <span class="sf-no">1</span><b>화면 뼈대만</b>
-            <p>"데이터 없이 레이아웃만 먼저 만들어줘" → 눈으로 확인</p>
-          </div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step autoshow fade-up">
-            <span class="sf-no">2</span><b>데이터 연결</b>
-            <p>"이제 CSV를 읽어서 표에 채워줘" → 숫자 몇 개 검증</p>
-          </div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step autoshow fade-up">
-            <span class="sf-no">3</span><b>차트 추가</b>
-            <p>"표 위에 트렌드 차트를 얹어줘" → 모양 확인</p>
-          </div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step hot autoshow fade-up">
-            <span class="sf-no">4</span><b>다듬기</b>
-            <p>색·정렬·예외 처리 → 하나씩 고치고 확인</p>
-          </div>
-        </div>
-        <div class="quote autoshow fade-up" style="margin-top:.9rem;">
-          쪼개는 기준은 기술이 아니라 <strong class="accent2">"내가 눈으로 확인할 수 있는 단위"</strong>입니다.
-        </div>
-      </div>
-      <aside class="notes">
-        청중에게 묻기: "지금 맡기려는 일의 첫 단계는 무엇이고, 무엇을 보면 됐다고 할 수 있나요?"
-        단계마다 눈으로 확인한 때가 세이브 포인트(커밋)를 남길 때다 — github 덱과 연결.
-        여기까지가 첫 지시를 잘 쓰는 법이다. 그래도 첫 결과는 아쉬울 수 있다 — 다음 장부터 고치는 법.
-      </aside>
-    </section>
-
-    <!-- ============= 15. CH3 다듬기 루프 ============= -->
-    <section id="loop" style="--fit: 1.2">
-      <div class="vfill">
-        <div class="chip">CH 3 · 다듬기 루프</div>
-        <h2>첫 결과가 아쉬운 건 정상 — <span class="grad">몇 바퀴 더 돌리면 됩니다</span></h2>
-        <div class="step-flow" style="margin-top:.6rem;">
-          <div class="sf-step autoshow fade-up">
-            <span class="sf-no">1</span><b>🤖 만든다</b>
-            <p>AI가 초안을 냅니다. 여기까지 몇 분.</p>
-          </div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step autoshow fade-up">
-            <span class="sf-no">2</span><b>👀 열어 본다</b>
-            <p>결과물을 직접 열어 처음부터 끝까지 훑습니다.</p>
-          </div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step hot autoshow fade-up">
-            <span class="sf-no">3</span><b>🗣️ 꼬집어 말한다</b>
-            <p><strong>어디가 · 어떻게 이상하고 · 어떻게 돼야 하는지.</strong> 다음 장의 공식.</p>
-          </div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step autoshow fade-up">
-            <span class="sf-no">4</span><b>🔁 다시 만든다</b>
-            <p>보통 2~4바퀴면 쓸 만해집니다.</p>
-          </div>
-        </div>
-        <table class="gh-table autoshow fade-up" style="margin-top:.8rem;">
-          <thead><tr><th>회의록 정리 (가상 예시)</th><th>열어 보니</th><th>이렇게 말했습니다</th></tr></thead>
-          <tbody>
-            <tr><td>1바퀴</td><td>줄글 12줄이라 누가 할 일인지 안 보인다</td><td>"할 일만 뽑아서 담당자 · 할 일 · 기한 표로 바꿔줘."</td></tr>
-            <tr><td>2바퀴</td><td>표의 세 번째 행에 기한이 없다</td><td>"세 번째 행 기한이 비어 있어. 회의록에 없으면 '미정'이라고 적어줘."</td></tr>
-            <tr><td>3바퀴</td><td class="accent2">회의록과 맞고, 빈칸도 없다</td><td class="accent2">고칠 것이 없으니 공유합니다.</td></tr>
-          </tbody>
-        </table>
-        <p class="small autoshow fade-up" style="margin:.8rem 0 0;">
-          "더 좋게 해봐"에는 고칠 곳이 없습니다. 그러면 AI는 또 <strong class="accent3">평균</strong>으로 채웁니다.
-        </p>
-      </div>
-      <aside class="notes">
-        첫 결과가 완벽하길 기대하는 순간 실망한다. 사람 디자이너와 일할 때도 시안 → 피드백 → 수정을 돈다 — 한 바퀴가 몇 분으로 줄었을 뿐.
-        표는 한 줄씩 "열어 보니 → 이렇게 말했습니다" 순서로 읽는다. 바퀴마다 고친 것은 하나뿐이라는 점을 짚는다.
-        "더 좋게"가 왜 실패하는지는 CH 1의 "빈칸은 평균으로"와 같은 이야기다. 그럼 무엇을 말해야 하나 — 다음 장의 공식.
-      </aside>
-    </section>
-
-    <!-- ============= 16. 좌표 + 증상 + 원하는 상태 ============= -->
-    <section id="feedback" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 3 · 피드백 공식</div>
-        <h2>피드백은 <span class="accent2">좌표 + 증상 + 원하는 상태</span>로</h2>
-        <div class="fb-formula autoshow fade-up">
-          <div class="fb-slot f1"><b>📍 좌표</b><span>어디가</span><em>3번 장 · 오른쪽 차트 · 표의 두 번째 열</em></div>
-          <span class="fb-plus">+</span>
-          <div class="fb-slot f2"><b>🤒 증상</b><span>어떻게 이상한지</span><em>두 줄로 넘친다 · 겹친다 · 숫자가 원본과 다르다</em></div>
-          <span class="fb-plus">+</span>
-          <div class="fb-slot f3"><b>🎯 원하는 상태</b><span>어떻게 돼야 하는지</span><em>한 줄로 · 높이를 맞춰 · 원본 합계와 같게</em></div>
-        </div>
-        <div class="fb-rows">
-          <div class="fb-row autoshow fade-up"><span class="fb-k">화면</span><span class="fb-bad">더 깔끔하게 해줘</span><span class="fb-arr">→</span><span class="fb-good">3번 장 제목이 두 줄로 넘쳐. 한 줄에 들어가게 줄여줘.</span></div>
-          <div class="fb-row autoshow fade-up"><span class="fb-k">문서</span><span class="fb-bad">너무 길어</span><span class="fb-arr">→</span><span class="fb-good">2절 "배경"이 반 페이지야. 3줄로 줄여줘.</span></div>
-          <div class="fb-row autoshow fade-up"><span class="fb-k">데이터</span><span class="fb-bad">숫자가 이상해</span><span class="fb-arr">→</span><span class="fb-good">설비 B-07의 9월 합계가 1,284인데 원본 엑셀은 1,302야. 빠진 행을 찾아서 맞춰줘.</span></div>
-        </div>
-        <p class="small muted autoshow fade-up" style="margin-top:.8rem;">
-          💡 한 번에 하나씩, 그리고 범위를 못 박습니다 — <em>"제목만 고쳐. 나머지는 건드리지 마."</em>
-          화면 부품의 이름(좌표)이 막히면 → <a href="../ui-ux/" target="_blank" rel="noopener">UI/UX 용어 사전</a>
-        </p>
-      </div>
-      <aside class="notes">
-        이 장이 CH3의 핵심. 디자이너 옆에 앉아 모니터를 손가락으로 가리키며 말하듯 — 좌표가 손가락, 증상이 "여기 이상해", 원하는 상태가 "이렇게".
-        세 예시는 청중 업무에 맞게 바꿔 말해도 좋다. 원하는 상태를 빼면 AI가 고치는 방향을 또 추측한다는 점을 강조.
-      </aside>
-    </section>
-
-    <!-- ============= 17. 스크린샷 · 스스로 보게 ============= -->
-    <section id="screenshot" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 3 · 보여 주기</div>
-        <h2>말로 어려우면 <span class="accent2">스크린샷</span>, 그다음은 AI가 직접 보게</h2>
-        <div class="grid-2" style="align-items:start; margin-top:.4rem; gap:1.6rem;">
-          <div class="stack" style="gap:.6rem;">
-            <div class="prompt-card autoshow fade-left" style="margin:0;">
-              <div class="pc-label">📸 ① 캡처해서 붙이고 한 줄</div>
-              <pre class="code">[스크린샷 붙여넣기]
-빨간 동그라미 친 부분에서 범례가
-차트를 가려. 범례를 차트 아래로 옮겨줘.</pre>
-            </div>
-            <p class="small muted autoshow fade-left" style="margin:0;">
-              캡처 위에 <strong>동그라미나 번호</strong>를 그려 넣으면 좌표가 더 정확해집니다. 지금 AI 도구는 대부분 이미지를 읽습니다.
-            </p>
-          </div>
-          <div class="stack" style="gap:.6rem;">
-            <div class="prompt-card good autoshow fade-right" style="margin:0;">
-              <div class="pc-label">🔍 ② AI가 스스로 보고 고치게</div>
-              <pre class="code">다 만들면 브라우저로 열어서 페이지마다
-스크린샷을 찍어 봐. 글자 넘침·겹침·잘림을
-찾아서 고친 다음, 다시 찍어서 확인해줘.</pre>
-            </div>
-            <p class="small muted autoshow fade-right" style="margin:0;">
-              Claude Code 같은 에이전트는 브라우저를 직접 열어 볼 수 있습니다. 내가 매번 확인하던 일을 루프 안으로 넘기는 것 — 마지막 확인만 내 눈으로.
-            </p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        스크린샷 피드백은 실제로 시연하면 반응이 가장 좋다. 캡처 → 그림판/캡처 도구로 동그라미 → 붙여넣기.
-        ②는 에이전트 환경(Claude Code 등)에서 가능하다. 브라우저 자동화 도구가 없는 환경이면 ①만 안내.
-        사내 화면을 캡처할 때는 회사 기밀·실데이터가 찍히지 않았는지 확인하고, 사내 승인 도구에서만.
-      </aside>
-    </section>
-
-    <!-- ============= 18. 복구 문장 사전 ============= -->
-    <section id="rescue" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip warn">CH 3 · 복구 문장</div>
-        <h2>막혔을 때 — <span class="accent3">증상별 복구 문장</span>, 그대로 붙여 넣으세요</h2>
-        <div class="rx-list" style="margin-top:.4rem;">
-          <div class="rx-item sick autoshow fade-left"><span class="rx-q">😵 빨간 에러가 났다</span><span class="rx-a">이 에러 메시지 그대로야: [붙여넣기]. 원인을 한 줄로 말하고 고쳐줘.</span></div>
-          <div class="rx-item sick autoshow fade-left"><span class="rx-q">⬜ 화면이 하얗게만 나온다</span><span class="rx-a">화면이 비어 있어. 브라우저 콘솔 에러를 확인하고 고쳐줘.</span></div>
-          <div class="rx-item sick autoshow fade-left"><span class="rx-q">🎯 엉뚱한 데까지 바뀐다</span><span class="rx-a">표 정렬만 고쳐. 다른 부분은 한 글자도 건드리지 마.</span></div>
-          <div class="rx-item sick autoshow fade-left"><span class="rx-q">↩️ 고쳤더니 더 나빠졌다</span><span class="rx-a">방금 수정은 취소하고, 직전 버전으로 되돌려줘.</span></div>
-          <div class="rx-item sick autoshow fade-left"><span class="rx-q">🔁 같은 실수를 반복한다</span><span class="rx-a">이 방법은 두 번 실패했어. 아직 고치지 말고, 완전히 다른 접근 두 가지를 제안해줘.</span></div>
-          <div class="rx-item sick autoshow fade-left"><span class="rx-q">🧶 대화가 길어져 헷갈려 한다</span><span class="rx-a">지금까지 상황을 5줄로 요약해줘. → 새 대화를 열고 그 요약부터 붙여 넣기</span></div>
-        </div>
-        <p class="tiny muted autoshow fade-up" style="margin-top:.7rem;">
-          🔧 콘솔 여는 법: <kbd class="key">F12</kbd> → Console 탭 → 빨간 줄 복사 &nbsp;·&nbsp;
-          🛟 "되돌려줘"가 확실하려면 세이브 포인트(커밋)가 있어야 합니다 → <a href="../github/" target="_blank" rel="noopener">Git &amp; GitHub</a>
-        </p>
-      </div>
-      <aside class="notes">
-        할 일은 진단이 아니라 전달 — 증상만 정확히 넘기면 원인은 AI가 찾는다. "안 돼요·에러 나요·이상해요"는 아무 정보가 없다.
-        "콘솔 에러 확인하고 고쳐줘"는 화면이 백지일 때(스크립트 오류) 가장 잘 듣는다. F12는 처음 보는 분이 많으니 한 번 시연.
-        다섯 번째 줄은 두 번 실패했을 때 쓰는 말이다. 세 번째도 같은 증상이면 다음 장으로 넘어간다.
-        "새 대화로 다시 시작"이 왜 먹히는지는 context 덱(컨텍스트 창)에서 자세히.
-      </aside>
-    </section>
-
-    <!-- ============= 19. 루프가 헛도는 날 ============= -->
-    <section id="stuck" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip warn">CH 3 · 루프가 헛도는 날</div>
-        <h2>세 바퀴째 같은 증상이면 — <span class="accent3">멈추고 방법을 바꿉니다</span></h2>
-        <div class="grid-2" style="align-items:stretch; margin-top:.4rem; gap:1.4rem;">
-          <div class="card bad autoshow fade-left">
-            <h3>🚨 헛도는 신호</h3>
-            <ul class="small" style="margin:.2rem 0 0; padding-left:1.1em;">
-              <li>같은 에러가 세 번째 나온다</li>
-              <li>하나를 고치면 다른 곳이 깨진다</li>
-              <li>AI가 "이제 해결됐습니다"만 반복한다</li>
-            </ul>
-          </div>
-          <div class="card good autoshow fade-right">
-            <h3>🧭 이 순서로 빠져나옵니다</h3>
-            <ol class="small" style="margin:.2rem 0 0; padding-left:1.2em;">
-              <li><strong>되돌린다</strong> — 마지막으로 잘 되던 버전으로</li>
-              <li><strong>새 대화</strong> — 상황 요약 + 파일만 들고</li>
-              <li><strong>원인부터</strong> — "고치지 말고 먼저 원인 후보 3개와 확인 방법을 알려줘"</li>
-            </ol>
-          </div>
-        </div>
-        <a class="next-card autoshow fade-up" href="../debugging/#/loop" target="_blank" rel="noopener">
-          <span class="nc-ico">🐞</span>
-          <span><b>고칠수록 꼬일 때 — AI와 함께 디버깅하기</b><small>재현 → 가설 → 로그로 원인을 좁히는 법은 디버깅 덱에서 자세히 다룹니다.</small></span>
-          <span class="nc-go">debugging/ ↗</span>
-        </a>
-      </div>
-      <aside class="notes">
-        다듬기 루프는 "무엇을 원하는지"가 문제일 때 듣는다. 같은 증상이 반복되면 문제는 지시가 아니라 원인 — 그때부터는 디버깅이다.
-        여기서는 빠져나오는 순서만 짚고, 재현·가설·로그는 debugging 덱으로 넘긴다.
-      </aside>
-    </section>
-
-    <!-- ============= 20. 나쁜 프롬프트 클리닉 ============= -->
-    <section style="--fit: 1.28">
-      <div class="vfill">
-        <div class="chip live">CLINIC · 같이 해봅시다</div>
-        <h2>나쁜 프롬프트 <span class="accent3">클리닉</span> — 진단을 먼저 맞혀 보세요</h2>
-        <div class="stack" style="margin-top:.4rem; gap:.7rem;">
-          <div class="grid-2" style="gap:1.2rem; align-items:center;">
-            <div class="prompt-card mini bad" style="margin:0;">
-              <div class="pc-label">환자 1</div>
-              <pre class="code">그거 그렇게 말고 아까처럼 해줘</pre>
-            </div>
-            <p class="small fragment fade-in" style="margin:0;">💊 <strong>좌표가 없음</strong> — "그거·그렇게·아까"는 AI가 가리킬 곳이 없습니다. 이름과 상태로: <em>"차트 색을 첫 버전의 파란색으로"</em></p>
-          </div>
-          <div class="grid-2" style="gap:1.2rem; align-items:center;">
-            <div class="prompt-card mini bad" style="margin:0;">
-              <div class="pc-label">환자 2</div>
-              <pre class="code">절대 표를 쓰지 말고, 목록도 쓰지 말고,
-너무 길게 쓰지 말고, 딱딱하게 쓰지 마</pre>
-            </div>
-            <p class="small fragment fade-in" style="margin:0;">💊 <strong>금지어 나열</strong> — 하지 말 것만 있으면 뭘 해야 할지 없습니다. 원하는 것 하나로: <em>"친근한 톤의 짧은 문단 2개로"</em></p>
-          </div>
-          <div class="grid-2" style="gap:1.2rem; align-items:center;">
-            <div class="prompt-card mini bad" style="margin:0;">
-              <div class="pc-label">환자 3</div>
-              <pre class="code">보고서 초안 쓰고, 데이터도 새로 뽑고,
-차트 다시 그리고, 메일도 보내게 써주고,
-아 그리고 다음 분기 계획도…</pre>
-            </div>
-            <p class="small fragment fade-in" style="margin:0;">💊 <strong>한 번에 다섯 가지</strong> — 묶으면 전부 얕아집니다. 패턴 ⑧: 쪼개서 하나씩, 단계마다 확인하며.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        참여형 — 환자를 보여 주고 청중에게 진단을 먼저 받은 뒤 다음 키로 진단을 공개한다.
-        세 환자 모두 오늘 배운 프레임·패턴·피드백 공식으로 고칠 수 있다. 남의 문장을 고쳐 봤으니, 다음 실습에서는 내 업무의 지시를 직접 쓴다.
-      </aside>
-    </section>
-
-    <!-- ============= 21. 실습 ============= -->
-    <section id="lab" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip live">LAB · 15분</div>
-        <h2>내 업무 하나로 — <span class="accent2">지시 한 번, 다듬기 두 바퀴</span></h2>
-        <div class="lab-grid">
-          <div class="lab-col autoshow fade-up">
-            <b>🎯 배우는 것</b>
-            <p>세 칸 지시 + 계획 먼저 + 좌표·증상 피드백을 한 번에 써 보기.</p>
-            <b style="margin-top:.5rem;">📂 고를 업무 (하나)</b>
-            <p>회의록 → 담당자별 액션 아이템 표<br/>설비 알람 로그 → 주간 요약 5줄<br/>불량 목록 엑셀 → 설비별 차트 페이지</p>
-          </div>
-          <div class="lab-col autoshow fade-up">
-            <b>🪜 순서</b>
-            <ol>
-              <li>목표·맥락·제약으로 지시를 쓰고, 끝에 "계획을 먼저 보여주고, 불분명한 건 질문해줘"</li>
-              <li>계획에서 어긋난 줄만 고치고 시작</li>
-              <li>결과를 열어 보고 <strong>좌표 + 증상 + 원하는 상태</strong>로 두 바퀴</li>
-            </ol>
-          </div>
-          <div class="lab-col done autoshow fade-up">
-            <b>✅ 완료 기준</b>
-            <p>☐ 첫 지시에 목표 · 맥락 · 제약이 다 있다<br/>☐ 피드백 두 번에 좌표 · 증상 · 원하는 상태가 다 있다<br/>☐ 결과의 숫자나 이름 하나를 원본과 맞춰 봤다<br/>☐ 잘 된 지시문을 메모장에 저장했다</p>
-            <b style="margin-top:.5rem;">🆘 막히면</b>
-            <p><a href="#/rescue">증상별 복구 문장</a>을 쓰거나, 옆 사람과 지시문을 바꿔 읽습니다.<br/>자료가 없으면: "연습용 가짜 회의록을 하나 만들어줘"</p>
-          </div>
-        </div>
-        <p class="tiny muted autoshow fade-up" style="margin-top:.7rem;">🔒 실습 자료에 회사 기밀·실데이터가 있으면 사내 승인 도구에서만 — 애매하면 가짜 데이터로 바꿉니다.</p>
-      </div>
-      <aside class="notes">
-        진행: 5분 지시 쓰기 → 5분 계획 확인·생성 → 5분 다듬기 두 바퀴. 끝나면 두세 명에게 "첫 지시문과 두 번째 피드백"을 읽어 달라고 한다.
-        강사는 피드백 문장에 좌표·증상·원하는 상태가 다 있는지만 짚어 준다. 결과물 품질보다 문장 습관이 목표.
-        완료 기준을 하나씩 손을 들어 확인한다. 저장한 지시문은 다음 장에서 쓴다.
-      </aside>
-    </section>
-
-    <!-- ============= 22. 반복 지시 → 파일 (정본: agent-skills) ============= -->
-    <section id="promote" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">실습 뒤 · 저장하기</div>
-        <h2>세 번 반복한 지시는 <span class="grad">파일로 옮깁니다</span></h2>
-        <div class="step-flow" style="margin-top:.5rem;">
-          <div class="sf-step autoshow fade-up">
-            <span class="sf-no">1</span>
-            <b>💬 매번 말한다</b>
-            <p>"결론 먼저, 표로, 전문용어 빼고…" — 좋은 지시지만 매번 타이핑합니다.</p>
-          </div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step autoshow fade-up">
-            <span class="sf-no">2</span>
-            <b>📄 CLAUDE.md</b>
-            <p>폴더에 두는 규칙 파일. 그 폴더에서는 말하지 않아도 항상 적용됩니다.</p>
-          </div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step hot autoshow fade-up">
-            <span class="sf-no">3</span>
-            <b>🧬 Agent Skill</b>
-            <p>절차와 확인 방법까지 담은 업무 매뉴얼. "주간보고 만들어줘" 한 줄이면 됩니다.</p>
-          </div>
-        </div>
-        <a class="next-card autoshow fade-up" href="../agent-skills/" target="_blank" rel="noopener">
-          <span class="nc-ico">🧬</span>
-          <span><b>내 노하우를 AI에게 물려주는 법 — CLAUDE.md · Agent Skills</b><small>무엇을 적고 어떻게 나누는지, 반도체 실무 예제로 직접 만들어 봅니다.</small></span>
-          <span class="nc-go">agent-skills/ ↗</span>
-        </a>
-      </div>
-      <aside class="notes">
-        방금 실습에서 저장한 지시문이 출발점이다 — 버리지 말고 모아 두게 한다. 매주 다시 쓸 지시문이 있는지 물어본다. "세 번 반복하면 파일로"라는 어림규칙만 남기고,
-        작성법은 agent-skills 덱(정본)으로 넘긴다.
-      </aside>
-    </section>
-
-    <!-- ============= 23. 치트시트 ============= -->
-    <section id="cheat" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip live">📸 이 장만 찍어 가세요</div>
-        <h2>세 칸으로 시키고, <span class="accent2">콕 집어</span> 다듬습니다</h2>
-        <p class="small muted" style="margin:.1rem 0 .5rem;">프레임: <strong class="accent">🎯 목표</strong> + <strong class="accent2">🗺️ 맥락</strong> + <strong class="accent4">📏 제약</strong> — 그리고 패턴 8:</p>
-        <div class="cheat-grid">
-          <div class="cheat"><span class="ct">① 계획 먼저</span><span class="cp">바로 만들지 말고 계획부터 보여줘</span></div>
-          <div class="cheat"><span class="ct">② 형식 지정</span><span class="cp">결론 3줄 → 근거는 표로 → A4 한 장</span></div>
-          <div class="cheat"><span class="ct">③ 번호 목록</span><span class="cp">다음 4가지를 고쳐줘: 1… 2… 3… 4…</span></div>
-          <div class="cheat"><span class="ct">④ 예시 주기</span><span class="cp">이 견본과 같은 형식·톤으로 만들어줘</span></div>
-          <div class="cheat"><span class="ct">⑤ 역할·독자</span><span class="cp">비엔지니어가 이해할 수 있게 설명해줘</span></div>
-          <div class="cheat"><span class="ct">⑥ 스스로 검증</span><span class="cp">다 만들면 직접 열어 보고 확인 결과를 보여줘</span></div>
-          <div class="cheat"><span class="ct">⑦ 모르면 묻기</span><span class="cp">불명확한 게 있으면 시작 전에 질문해줘</span></div>
-          <div class="cheat"><span class="ct">⑧ 쪼개기</span><span class="cp">뼈대만 먼저 → 확인 → 다음 단계</span></div>
-        </div>
-        <div class="cheat-grid" style="margin-top:.5rem; grid-template-columns:1fr 1fr 1fr;">
-          <div class="cheat" style="border-color:rgba(43,234,208,.5);"><span class="ct" style="flex-basis:4.2em;">🗣️ 피드백</span><span class="cp">좌표 + 증상 + 원하는 상태</span></div>
-          <div class="cheat" style="border-color:rgba(255,122,149,.5);"><span class="ct" style="flex-basis:4.2em;">🛟 복구</span><span class="cp">직전 버전으로 되돌려줘</span></div>
-          <div class="cheat" style="border-color:rgba(255,212,107,.5);"><span class="ct" style="flex-basis:4.2em;">📄 반복</span><span class="cp">세 번 말했으면 파일로</span></div>
-        </div>
-      </div>
-      <aside class="notes">
-        사진 찍을 시간을 실제로 준다. 패턴은 섞어 쓰는 것(계획 먼저 + 모르면 묻기, 형식 지정 + 예시)이라는 점을 마지막으로 강조.
-      </aside>
-    </section>
-
-    <!-- ============= 24. 다음 단계 ============= -->
-    <section id="next" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">NEXT</div>
-        <h2>다음 단계 — <span class="grad">말로 하는 기술을 넓힙니다</span></h2>
-        <div class="path-map" style="margin-top:.5rem;">
-          <a class="pm-node" href="../setup/"><b>🧰 0교시 · 설치</b><span>핵심 경로 1</span></a>
-          <span class="pm-arrow">→</span>
-          <a class="pm-node" href="../intro/"><b>🚀 바이브 코딩이란?</b><span>핵심 경로 2</span></a>
-          <span class="pm-arrow">→</span>
-          <a class="pm-node" href="../workshop/"><b>🛠️ 실습 워크숍</b><span>핵심 경로 3</span></a>
-          <span class="pm-arrow" style="margin:0 .4rem;">·</span>
-          <span class="pm-node here"><b>🗣️ AI에게 일 시키는 법</b><span>01 기본기 · 지금 여기</span></span>
-        </div>
-        <div class="grid-3" style="margin-top:1rem;">
-          <a class="card nx autoshow fade-up" href="../ui-ux/"><h3>🎨 UI/UX 용어 사전</h3><p>"그거" 대신 사이드바·모달·토스트 — 화면의 좌표를 이름으로.</p></a>
-          <a class="card nx autoshow fade-up" href="../debugging/"><h3>🐞 디버깅</h3><p>같은 에러가 반복될 때 재현·가설·로그로 원인부터.</p></a>
-          <a class="card nx autoshow fade-up" href="../agent-skills/"><h3>🧬 CLAUDE.md · Agent Skills</h3><p>잘 쓴 지시문을 팀의 자산으로 만드는 법.</p></a>
-        </div>
-        <div class="sec-promise autoshow fade-up">
-          <b>🔒 보안 약속 세 가지</b>
-          <ol>
-            <li>회사 기밀·실데이터는 사내 승인 도구에서만 — 애매하면 넣지 않는다.</li>
-            <li>API 키·비밀번호는 코드·대화·커밋에 남기지 않는다 — 새어 나갔다면 삭제가 아니라 재발급.</li>
-            <li>회사 정책이 이 자료보다 우선한다. <a href="../security/">자세히 → security/</a></li>
-          </ol>
-        </div>
-      </div>
-      <aside class="notes">
-        숙제는 하나: 매주 하는 업무 하나를 오늘의 프레임으로 시키고, 잘 나온 지시문을 저장하기 — 세 번 쓰게 되면 agent-skills 덱으로.
-        보안 약속은 시리즈 공통 문구다. 견본·스크린샷을 붙이는 오늘 기술과 직접 닿으니 꼭 읽고 넘어간다.
-      </aside>
-    </section>
-
-    <!-- ============= 25. Q&A ============= -->
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill center">
-        <div class="chip" style="align-self:center;">Q&amp;A</div>
-        <h2 style="font-size:3.4rem;">질문 있으신가요?</h2>
-        <p class="small muted" style="max-width:800px; margin:0 auto;">
-          로컬 발표 모드에서는 화면 아래 입력창으로 실시간 질문을 보낼 수 있습니다.<br/>
-          "우리 팀 이 업무에는 어떤 패턴이 맞을까요?" 같은 <strong class="accent2">실전 질문</strong>을 환영합니다.
-        </p>
-        <div class="grid-2" style="margin-top:1.6rem; text-align:left; align-items:start;">
-          <div class="ref-col autoshow fade-left">
-            <h3>📚 더 읽을거리</h3>
-            <ul>
-              <li><a href="https://www.anthropic.com/engineering" target="_blank" rel="noopener">Anthropic Engineering Blog</a><span class="rd">프롬프트·에이전트 설계의 원전</span></li>
-              <li><a href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code Docs</a><span class="rd">플랜 모드 · 메모리(CLAUDE.md) · 도구 사용법</span></li>
-              <li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview" target="_blank" rel="noopener">Anthropic 프롬프트 엔지니어링 가이드</a><span class="rd">공식 문서의 원칙과 예시</span></li>
-            </ul>
-          </div>
-          <div class="ref-col autoshow fade-right">
-            <h3>🎓 이 시리즈</h3>
-            <ul>
-              <li><a href="../index.html">바이브 코딩 세미나 허브</a><span class="rd">전체 세미나 목록과 추천 경로</span></li>
-              <li><a href="../workshop/">실습 워크숍</a><span class="rd">오늘 배운 패턴을 실제 결과물로</span></li>
-              <li><a href="../context/">컨텍스트 — AI 에이전트의 작업 책상</a><span class="rd">새 대화가 왜 먹히는지, 원리부터</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        마무리. 로컬 발표 모드(npm run dev)에서만 실시간 질문이 동작한다.
-        다음 세미나 일정 공지가 있으면 여기서.
-      </aside>
-    </section>
-
+<section class="ask" id="forget">
+  <h2>한때 유행한 말 셋, 지금도 통하는 말 하나. <em>통하는 것은?</em></h2>
+  <div class="stage opts two">
+    <button class="opt">“너는 20년 차 전문가야”<span class="why">말투만 바뀝니다. 더 정확해지지는 않습니다 <sup>1</sup></span></button>
+    <button class="opt">“단계별로 생각해 줘”<span class="why">이제는 시키지 않아도 합니다. 시간만 더 걸립니다 <sup>2</sup></span></button>
+    <button class="opt" data-yes>“공정을 모르는 임원이 읽을 거야”<span class="why">무엇을 빼고 무엇을 풀어 쓸지 알게 됩니다</span></button>
+    <button class="opt">“잘하면 팁 줄게, 틀리면 혼나”<span class="why">나아지지 않고, 나빠지기도 합니다 <sup>3</sup></span></button>
   </div>
-</div>
+  <p class="tell" data-lead="셋은 저한테 이제 별로 안 통해요. 어느 게 도움이 될까요?">팁은 받아도 쓸 데가 없습니다. <b>누가 읽을지</b> 알려 주시면 그건 정말 도움이 됩니다.</p>
+  <p class="foot">1 <a href="https://arxiv.org/abs/2512.05858">와튼스쿨 보고서 4</a>(2025.12) · 2 <a href="https://arxiv.org/abs/2506.07142">와튼스쿨 보고서 2</a>(2025.6) · 3 <a href="https://docs.cloud.google.com/gemini/platform/models/prompts/prompt-design-strategies">Google Cloud 안내서</a>(2026.12)</p>
+  <aside class="notes">
+    <p>실험의 범위는 알아 두세요. 1번은 모델 여섯 가지 중 다섯에서 전문가 역할이 정답률을 올리지 못했다는 결과이고 Claude는 들어 있지 않습니다. 2번은 2025년 초 모델 세 가지로 본 것으로, 정답률은 3%포인트 안팎으로 오르내렸고 시간은 20~80% 더 걸렸습니다.</p>
+  </aside>
+</section>
 
-<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
+<section id="compare">
+  <h2>틀린 곳은 없는데, <em>쓸 수가 없습니다</em></h2>
+  <div class="stage c2 pair">
+    <div class="stack">
+      <div class="say weak">수율 데이터 좀 정리해 줘</div>
+      <div class="win"><header>report.html</header><div>
+        <table class="mini"><tr><th>로트</th><th>공정</th><th>담당</th><th class="r">수율</th></tr>
+        <tr><td>LOT-2611-01</td><td>식각</td><td>김하늘</td><td class="r">95.0%</td></tr>
+        <tr><td>LOT-2611-02</td><td>증착</td><td>이도윤</td><td class="r">94.0%</td></tr>
+        <tr><td>LOT-2611-03</td><td>세정</td><td>박서연</td><td class="r">92.5%</td></tr>
+        <tr><td colspan="4" class="dim">… 12줄 전부</td></tr></table>
+      </div></div>
+      <p class="sm">틀린 곳은 없습니다. 그런데 쓸 수가 없습니다.</p>
+    </div>
+    <div class="stack">
+      <div class="say">내일 회의에서 <mark>어느 로트부터 볼지</mark> 정하려고 해. 90% 아래만 낮은 순서로 보여 줘</div>
+      <div class="win"><header>report.html</header><div>
+        <table class="mini"><tr><th>먼저 볼 로트</th><th>공정</th><th>비고</th><th class="r">수율</th></tr>
+        <tr><td>LOT-2611-05</td><td>식각</td><td>재작업</td><td class="r low">87.0%</td></tr>
+        <tr><td>LOT-2611-07</td><td>계측</td><td>레시피 변경</td><td class="r low">87.0%</td></tr>
+        <tr><td>LOT-2611-11</td><td>증착</td><td>파티클 경고</td><td class="r low">88.0%</td></tr></table>
+      </div></div>
+      <p class="sm">쓸모를 말했더니 담당자 대신 비고가 들어왔습니다.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>첫 번째 부탁도 AI는 열심히 해냅니다. 다만 무엇에 쓸지 모르니 <b>가장 흔한 모양으로 짐작</b>합니다. 결과가 평범하게 느껴진다면 능력보다 정보가 모자랐던 경우가 많습니다.</p>
+    <p>두 번째 부탁에서 달라진 것은 요령이 아니라 쓸모입니다. 어디에 쓸지 말하면 무엇을 빼고 무엇을 앞에 둘지 AI가 스스로 정할 수 있습니다.</p>
+  </aside>
+</section>
+
+<section class="flood shout" id="blank">
+  <h2>말 안 한 것은<br>짐작으로<br>채워집니다</h2>
+  <p class="sub">결과가 평범했다면, 능력보다 정보가 모자랐던 경우가 많습니다.</p>
+  <aside class="notes">
+    <p>그렇다고 길게 말할 필요는 없습니다. 짐작하면 안 되는 것만 말하면 됩니다. 다음 장의 <b>네 가지</b>입니다.</p>
+  </aside>
+</section>
+
+<section id="four">
+  <h2>부탁에는 <em>네 가지</em>를 담습니다</h2>
+  <div class="stage">
+    <div class="parts" data-copy>
+      <div><div data-nocopy><b>목적</b>왜 하는가</div><p>내일 회의에서 어느 로트부터 볼지 정하려고 해.</p></div>
+      <div><div data-nocopy><b>자료</b>무엇을 보고 하는가</div><p>@lots.csv를 읽고, 모양은 @지난달_보고서.html을 따라 줘.</p></div>
+      <div><div data-nocopy><b>조건</b>지켜야 할 것은</div><p>인터넷이 막힌 PC에서도 열려야 하니 HTML 파일 하나로 만들어 줘.</p></div>
+      <div><div data-nocopy><b>완료 기준</b>어떻게 되면 끝인가</div><p>읽은 로트 수가 원본 줄 수와 같고, 90% 아래는 빨간색이어야 해. 둘 다 확인한 결과를 마지막에 적어 줘.</p></div>
+    </div>
+  </div>
+  <p class="foot">순서나 제목은 상관없습니다. 생각나는 대로 말해도 네 가지가 들어 있으면 됩니다.</p>
+  <aside class="notes">
+    <p>OpenAI의 <a href="https://learn.chatgpt.com/guides/best-practices">Codex 안내서</a>도 기본 틀로 같은 네 칸(Goal, Context, Constraints, Done when)을 권합니다. 도구가 달라도 통하는 틀이라는 뜻입니다.</p>
+    <p>한 번에 모아서 말하는 것도 중요합니다. 같은 내용을 여러 번에 나눠 말하면 결과가 평균 39% 나빠졌고, 한 번에 모아 주면 95%를 지켰다는 <a href="https://arxiv.org/abs/2505.06120">실험</a>이 있습니다(2025년 초 이전 모델 기준).</p>
+  </aside>
+</section>
+
+<section id="done">
+  <h2>“이렇게 되면 끝”이 있으면 <em>스스로 틀린 곳을</em> 찾습니다</h2>
+  <div class="stage c2 mid">
+    <div class="stack loose">
+      <div class="say" data-copy>끝내기 전에 원본 줄 수와 표의 줄 수를 세어 보고, 다르면 고쳐 줘</div>
+      <div class="stack" style="gap:12px">
+        <p class="tag">완료 기준이 될 수 있는 것</p>
+        <ul class="list">
+          <li>세어 볼 수 있는 숫자</li>
+          <li>찍어서 비교할 화면</li>
+          <li>직접 눌러 볼 순서</li>
+          <li>전과 같아야 하는 결과</li>
+        </ul>
+      </div>
+    </div>
+    <div class="term tui">
+      <p class="a">표를 만들었습니다</p>
+      <p class="d">원본 12줄, 표 9줄</p>
+      <p class="a no">세 줄이 모자랍니다. “1,120”처럼 쉼표가 든 숫자에서 칸이 밀렸습니다</p>
+      <p class="d">읽는 방법을 바꾸고 다시 세기</p>
+      <p class="d">원본 12줄, 표 12줄</p>
+      <p class="a">다 됐습니다. 원본과 표 모두 12줄입니다</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>기준이 없으면 “만들었습니다”가 곧 끝입니다. 틀린 곳은 내가 열어 보고서야 발견합니다. 기준을 주면 <b>AI가 만들고, 재 보고, 고치는 일을 혼자 반복</b>합니다.</p>
+    <p>“한 번 더 확인해 줘” 같은 막연한 말은 시간만 쓰기 쉽습니다. 무엇과 무엇을 비교할지 짚어 주고, “확인했습니다”라는 말 대신 <b>센 숫자나 찍은 화면</b>을 보여 달라고 하세요.</p>
+  </aside>
+</section>
+
+<section class="ask" id="why">
+  <h2>“글머리표 쓰지 마. <em>절대</em> 쓰지 마!!” AI는 어떻게 했을까요?</h2>
+  <div class="stage c2 mid">
+    <div class="opts">
+      <button class="opt">이어지는 문장으로 썼다</button>
+      <button class="opt" data-yes>1. 2. 3. 번호를 붙였다</button>
+      <button class="opt">표로 만들었다</button>
+    </div>
+    <div class="stack late">
+      <h3>이유를 말하면</h3>
+      <div class="say">문자로 보낼 글이라 <mark>목록이나 표는 깨져 보여</mark>. 이어지는 문장으로 써 줘</div>
+      <div class="res">90% 아래로 내려간 로트가 세 개 있습니다. 식각 05번과 계측 07번이 87.0%, 증착 11번이 88.0%입니다.</div>
+    </div>
+  </div>
+  <p class="tell" data-lead="시키신 대로 글머리표는 하나도 안 썼습니다. 자신 있어요.">글머리표는 안 썼습니다. <b>번호를 썼죠.</b> 왜 싫은지 말씀해 주셨으면 표도 굵은 글씨도 알아서 뺐을 거예요.</p>
+  <aside class="notes">
+    <p>금지어만 주면 AI는 그 말만 피합니다. 이유를 알면 <b>비슷한 경우까지 스스로 판단</b>합니다. Anthropic 안내서도 설명을 붙이면 모델이 그 설명을 다른 상황으로 넓혀 적용한다고 적고 있습니다.</p>
+    <p>느낌표를 늘리고 싶어질 때가 신호입니다. 그때 “왜냐하면”으로 시작하는 문장을 하나 붙여 보세요.</p>
+  </aside>
+</section>
+
+<section id="show">
+  <h2>설명이 길어지면 <em>보여 줍니다</em></h2>
+  <div class="stage c3">
+    <div class="stack">
+      <h3>모양은 파일로</h3>
+      <div class="say sm"><span class="chip">@지난달_보고서.html</span> 이 파일과 같은 모양으로 11월 것을 만들어 줘</div>
+      <p class="sm dim">글꼴, 색, 순서를 하나씩 설명하지 않아도 됩니다.</p>
+    </div>
+    <div class="stack">
+      <h3>고칠 곳은 화면으로</h3>
+      <div class="say sm"><span class="chip">[Image #1]</span> 동그라미 친 칸이 옆 칸을 덮고 있어. 겹치지 않게 해 줘</div>
+      <p class="sm dim">캡처에 표시까지 해서 붙이면 헷갈릴 일이 없습니다.</p>
+    </div>
+    <div class="stack">
+      <h3>형식은 예시 한 줄로</h3>
+      <div class="say sm">이렇게 적어 줘<br><span class="chip">05번 · 87.0% · 식각 · 재작업</span></div>
+      <p class="sm dim">“짧고 깔끔하게”보다 한 줄 예시가 정확합니다.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>예시는 형식과 말투를 맞추는 데 특히 잘 듣습니다. 하나만 주면 그대로 베끼려 하니, 여러 경우가 있을 때는 서로 다른 예시를 두세 개 주세요.</p>
+    <p>참고할 파일에 회사 자료나 고객 이름이 들어 있다면 <b>허용된 도구인지</b> 먼저 확인합니다. 모양만 필요하다면 값을 가짜로 바꾼 복사본이면 충분합니다.</p>
+  </aside>
+</section>
+
+<section id="size">
+  <h2>일의 크기에 따라 <em>첫마디</em>가 달라집니다</h2>
+  <div class="stage">
+    <table class="t">
+      <tr><th style="width:290px">내 상태</th><th style="width:330px">이렇게 시작합니다</th><th>예를 들면</th></tr>
+      <tr><td>한 문장이면 된다</td><td>바로 시킵니다</td><td>제목 글씨를 두 배로 키워 줘</td></tr>
+      <tr><td>크지만 뚜렷하다</td><td>통째로 맡기고 확인 방법을 붙입니다</td><td>보고서를 만들고, 화면을 찍어 지난달 것과 비교해 줘</td></tr>
+      <tr><td>되돌리기 어렵다</td><td>계획부터 봅니다 (Plan 모드)</td><td>폴더 정리 계획을 먼저 보여 줘. 아직 옮기지 마</td></tr>
+      <tr><td>나도 잘 모르겠다</td><td>나에게 물어보게 합니다</td><td>만들기 전에 꼭 정해야 할 것만 물어봐 줘</td></tr>
+    </table>
+  </div>
+  <p class="foot">작은 일에까지 계획과 질문을 붙이면 왕복만 늘어납니다.</p>
+  <aside class="notes">
+    <p>예전에는 큰 일을 잘게 쪼개라고 했습니다. 지금 모델은 전체를 한 번에 맡기고 <b>스스로 확인할 방법을 함께 주는 편</b>이 낫다는 것이 Anthropic의 최근 <a href="https://claude.dev/blog/getting-the-most-out-of-opus-5-6/">안내</a>(2026.12)입니다. 중간 결과를 내 눈으로 봐야 할 때만 나누세요.</p>
+    <p>방법을 1번부터 10번까지 정해 줄 필요도 없습니다. 원하는 결과에는 번호를 붙이고, 가는 길은 맡기면 됩니다.</p>
+  </aside>
+</section>
+
+<section id="interview">
+  <h2>나도 잘 모르겠다면 <em>거꾸로 물어보게</em> 합니다</h2>
+  <div class="stage c2 r mid">
+    <div class="stack loose">
+      <div class="say" data-copy>팀에서 쓸 <u>장비 점검 일지</u>를 만들고 싶어. 만들기 전에 결과가 크게 달라지는 것만 하나씩 물어봐 줘. 내가 고를 수 있게 보기도 줘</div>
+      <p class="sm">빈 종이를 채우는 것보다 보기에서 고르는 편이 쉽습니다. 내가 빠뜨린 조건도 이때 드러납니다.</p>
+    </div>
+    <div class="term tui">
+      <p class="a">누가, 어디서 적나요?</p>
+      <p class="pick on">1. 교대 근무자가 장비 옆 태블릿에서</p>
+      <p class="pick">2. 담당자가 자리에서 PC로</p>
+      <p class="u" style="margin-top:.5em">1번. 장갑을 끼고 있어</p>
+      <p class="a">그러면 글자 입력은 줄이고 큰 단추로 만들겠습니다. 지난 기록은 얼마나 찾아보나요?</p>
+      <p class="in"><span class="cur"></span></p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>“장갑을 끼고 있어” 같은 사실은 <b>물어보지 않으면 말할 생각도 못 하는 정보</b>입니다. 그런데 이 한마디가 화면 전체를 바꿉니다.</p>
+    <p>“결과가 크게 달라지는 것만”을 꼭 붙이세요. 붙이지 않으면 글꼴까지 물어보는 경우가 있습니다. 답이 모이면 “지금까지 정한 것을 plan.md로 적어 줘”라고 해 두면 나중에 다시 쓸 수 있습니다.</p>
+  </aside>
+</section>
+
+<section id="decide">
+  <h2>혼자 정해도 되는 <em>선을 미리</em> 그어 줍니다</h2>
+  <div class="stage">
+    <div class="c2" style="display:grid;gap:48px">
+      <div class="stack">
+        <h3 class="ai">알아서 정해도 되는 것</h3>
+        <ul class="list"><li>색, 글꼴, 파일 이름</li><li>표의 열 순서</li><li>쓸 도구와 방법</li></ul>
+      </div>
+      <div class="stack">
+        <h3 class="warn">먼저 물어봐야 하는 것</h3>
+        <ul class="list"><li>파일을 지우거나 덮어쓰기</li><li>메일이나 메신저로 보내기</li><li>계산 기준을 바꾸기</li></ul>
+      </div>
+    </div>
+    <div class="say" data-copy>사소한 것은 알아서 정하고, 무엇을 정했는지 마지막에 적어 줘. 지우거나, 밖으로 보내거나, 계산 기준을 바꾸는 일은 먼저 물어봐</div>
+  </div>
+  <aside class="notes">
+    <p>이 한 문장이 양쪽의 답답함을 줄입니다. 사소한 질문에 매번 답하지 않아도 되고, 중요한 결정이 조용히 지나가지도 않습니다.</p>
+    <p>말로 한 약속은 대체로 지켜지지만 <b>보장은 아닙니다</b>. 절대 일어나면 안 되는 일은 권한 설정으로 막아야 합니다. 방법은 <a href="../trust/#/deny">AI에게 어디까지 맡길까</a>에 있습니다.</p>
+  </aside>
+</section>
+
+<section id="fix">
+  <h2>“이상해” 말고 <em>어디가, 어떻게, 어떤 모습으로</em></h2>
+  <div class="stage">
+    <div class="c2 mid" style="display:grid;gap:48px">
+      <div class="stack">
+        <div class="say weak">표가 좀 이상해</div>
+        <table class="mini"><tr><th>로트</th><th>수율</th></tr><tr><td>LOT-2611-05</td><td>86.97435897%</td></tr><tr><td>LOT-2611-07</td><td>87.04%</td></tr><tr><td>LOT-2611-11</td><td>87.979%</td></tr></table>
+      </div>
+      <div class="stack">
+        <div class="say"><mark>수율 열</mark>의 <mark>소수점이 제각각</mark>이야. <mark>한 자리로 맞추고 오른쪽 정렬</mark>해 줘</div>
+        <table class="mini"><tr><th>로트</th><th class="r">수율</th></tr><tr><td>LOT-2611-05</td><td class="r">87.0%</td></tr><tr><td>LOT-2611-07</td><td class="r">87.0%</td></tr><tr><td>LOT-2611-11</td><td class="r">88.0%</td></tr></table>
+      </div>
+    </div>
+    <p class="sm">“이상해”, “예쁘게”, “다시”에는 고칠 곳도 목표도 없습니다. AI는 멀쩡한 곳까지 바꾸게 됩니다.</p>
+  </div>
+  <aside class="notes">
+    <p>Claude Code 공식 안내서의 문장도 거의 같습니다. 파일을 짚고, 증상을 묘사하고, <b>고쳐진 모습이 어떤 것인지</b> 말하라고 합니다.</p>
+    <p>부르는 이름을 모르겠다면 화면을 캡처해 붙이세요. 이름을 알면 말이 더 짧아집니다. 자주 쓰는 이름은 <a href="../ui-ux/">UI/UX 용어 사전</a>에 모아 두었습니다.</p>
+  </aside>
+</section>
+
+<section class="ask" id="loop" data-part="막혔을 때">
+  <h2>“고쳐 줘”는 <em>몇 번까지</em> 해 볼 만할까요?</h2>
+  <div class="stage c2 mid">
+    <div class="term tui">
+      <p class="u">표가 안 나와. 고쳐 줘</p>
+      <p class="a">고쳤습니다</p>
+      <p class="u">그대로인데?</p>
+      <p class="a">이번에는 확실히 고쳤습니다</p>
+      <p class="u">또 그대로야. 다시 해 봐</p>
+      <p class="a no">다른 방법으로 고쳤습니다</p>
+    </div>
+    <div class="opts">
+      <button class="opt" data-yes>두 번</button>
+      <button class="opt">다섯 번</button>
+      <button class="opt">될 때까지</button>
+    </div>
+  </div>
+  <p class="tell" data-lead="이번에는 진짜 확실히 고쳤습니다. (세 번째 하는 말입니다)">두 번 해도 그대로면 저는 <b>원인을 모르는 겁니다.</b> 세 번째부터는 찍고 있어요. 재촉 대신 새로운 사실을 주세요.</p>
+  <aside class="notes">
+    <p>같은 말을 되풀이하면 AI도 같은 추측을 되풀이합니다. 두 번 실패했다면 <b>지금 대화 안에는 원인을 찾을 정보가 없다</b>는 뜻입니다.</p>
+  </aside>
+</section>
+
+<section id="exit">
+  <h2>막히면 <em>세 걸음</em>으로 빠져나옵니다</h2>
+  <div class="stage">
+    <div class="words" style="--ww:290px;--wr:112px">
+      <div><b>되돌린다</b><p><code>/rewind</code>로 헛수정을 걷어 냅니다. 쌓아 두면 새 고장이 섞입니다.</p></div>
+      <div><b>캐묻는다</b><p>고치기를 막고, 원인 후보와 확인 방법부터 받습니다.</p></div>
+      <div><b>갈아탄다</b><p>그래도 안 되면 알아낸 것만 들고 새 대화로 갑니다.</p></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>가장 자주 빠뜨리는 것이 첫 걸음입니다. 헛수정을 남겨 둔 채 다시 고치면 처음 고장과 새 고장을 구별할 수 없게 됩니다.</p>
+    <p>다음 세 장이 캐묻는 법과 갈아타는 법을 하나씩 보여 줍니다.</p>
+  </aside>
+</section>
+
+<section id="report">
+  <h2>AI는 내 화면을 <em>보지 못했습니다</em></h2>
+  <div class="stage">
+    <div class="parts" data-copy>
+      <div><div data-nocopy><b>한 일</b>그대로 따라 하면 다시 나오게</div><p>lot_report.html을 열고 lots.csv를 골랐어.</p></div>
+      <div><div data-nocopy><b>나온 것</b>에러는 줄이지 말고 전부</div><p>표가 비어 있고 콘솔에 이렇게 나와.<br><u>에러 원문 붙여넣기</u></p></div>
+      <div><div data-nocopy><b>기대한 것</b>정상이면 보여야 할 것</div><p>로트 12줄이 보여야 해.</p></div>
+      <div><div data-nocopy><b>방금 바꾼 것</b>없으면 없다고</div><p>아침에 파일을 새 폴더로 옮겼어.</p></div>
+    </div>
+  </div>
+  <p class="foot">콘솔은 브라우저에서 <kbd>F12</kbd>를 누르면 나옵니다. Mac은 <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>I</kbd>.</p>
+  <aside class="notes">
+    <p>“안 돼요”만으로는 AI도 짐작할 수밖에 없습니다. 이 네 줄이면 <b>같은 고장을 다시 일으켜 볼 수 있어서</b> 추측이 줄어듭니다. 사내 IT 부서에 문의할 때도 그대로 쓰면 됩니다.</p>
+    <p>빨간 글자가 길면 맨 처음 줄이 중요합니다. 뒤의 에러는 첫 에러 때문에 줄줄이 생긴 경우가 많습니다. 붙이기 전에 비밀번호나 실제 데이터가 섞이지 않았는지 한 번 보세요.</p>
+  </aside>
+</section>
+
+<section id="cause">
+  <h2>고치기 전에 <em>용의자 셋</em>을 세웁니다</h2>
+  <div class="stage">
+    <div class="say" data-copy>아직 고치지 마. 이 폴더의 파일을 읽고 원인 후보 세 가지와, 각각 맞는지 틀린지 확인할 방법을 알려 줘</div>
+    <table class="t">
+      <tr><th style="width:420px">후보</th><th>확인 방법</th><th style="width:250px">결과</th></tr>
+      <tr class="on"><td>csv.js를 불러오지 못한다</td><td>콘솔에 csv.js 이름이 나오는지 본다</td><td>나온다. <b class="ai">이것부터</b></td></tr>
+      <tr><td>한글이 다른 방식으로 저장됐다</td><td>표에 깨진 글자가 있는지 본다</td><td>표가 안 나와 아직 모름</td></tr>
+      <tr><td>숫자에 쉼표가 들어 있다</td><td>원본을 메모장으로 열어 본다</td><td>세 줄 있음. 나중에</td></tr>
+    </table>
+  </div>
+  <p class="foot">하나만 고치고, 처음에 고장 났던 순서대로 다시 해 봅니다. 그대로면 되돌리고 다음 후보로 갑니다.</p>
+  <aside class="notes">
+    <p>“아직 고치지 마”가 핵심입니다. 이 말이 없으면 첫 번째 짐작으로 바로 고치기 시작합니다. 확인은 내가 해도 되고, “확인해 보고 결과를 알려 줘”라고 맡겨도 됩니다.</p>
+    <p>한꺼번에 여러 곳을 고치면 무엇이 들었는지 알 수 없습니다. <b>하나 고치고 하나 확인하는 것</b>이 느려 보여도 가장 빠릅니다.</p>
+  </aside>
+</section>
+
+<section id="fresh">
+  <h2>그래도 막히면 <em>알아낸 것만 들고</em> 새로 시작합니다</h2>
+  <div class="stage">
+    <ol class="steps" style="gap:24px">
+      <li><b>지금 대화에서 정리를 시킵니다</b><div class="say sm" data-copy style="margin-top:10px">지금까지를 debug-notes.md에 정리해 줘. 증상, 다시 일으키는 방법, 해 본 것과 결과, 남은 후보를 적고 코드는 건드리지 마</div></li>
+      <li><b><code>/clear</code>로 대화를 비웁니다</b></li>
+      <li><b>새 대화에 그 파일만 줍니다</b><div class="say sm" data-copy style="margin-top:10px">@debug-notes.md를 읽고, 이미 실패한 방법은 빼고 원인부터 다시 찾아 줘</div></li>
+    </ol>
+  </div>
+  <p class="foot">생각하는 깊이를 올리는 <code>/effort</code>도 이때 씁니다. 원인을 찾았으면 원래대로 돌려놓으세요.</p>
+  <aside class="notes">
+    <p>실패한 시도가 쌓인 대화는 AI에게도 부담입니다. 틀린 가정이 계속 눈앞에 남아 있기 때문입니다. 정리 파일을 거치면 <b>사실만 남고 틀린 가정은 버려집니다</b>.</p>
+    <p>“해 본 것과 결과”가 가장 값진 줄입니다. 이 줄이 없으면 새 대화에서 같은 실패를 처음부터 되풀이합니다.</p>
+  </aside>
+</section>
+
+<section id="lab" data-part="연습">
+  <h2><em>고장 난 보고서</em>를 살려 봅니다</h2>
+  <p class="when">연습 15분</p>
+  <div class="stage c2 l">
+    <div class="stack loose">
+      <ol class="steps">
+        <li><a href="lab.zip" download><b>lab.zip</b></a>을 받아 연습 폴더에 풉니다.</li>
+        <li><code>lot_report.html</code>을 열고 <code>lots.csv</code>를 고릅니다. 아무 일도 일어나지 않습니다.</li>
+        <li>그 폴더에서 Claude Code를 열고 이렇게 시작합니다.</li>
+      </ol>
+      <div class="say sm" data-copy>lot_report.html에서 lots.csv를 골라도 표가 안 나와. 콘솔에는 이렇게 나와. <u>에러 붙여넣기</u> 아직 고치지 말고 원인 후보 세 가지와 확인 방법부터 알려 줘</div>
+    </div>
+    <div class="stack">
+      <p class="tag">이렇게 보이면 끝</p>
+      <ul class="check">
+        <li>로트 12줄이 모두 나온다</li>
+        <li>공정과 담당의 한글이 멀쩡하다</li>
+        <li>90% 아래 세 줄이 빨갛다</li>
+        <li>콘솔에 빨간 글자가 없다</li>
+      </ul>
+      <p class="xs dim">파일 속 데이터는 모두 지어낸 것입니다.</p>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>고장은 세 군데이고 <b>하나를 고쳐야 다음 고장이 보입니다</b>. 고칠 때마다 새로고침하고 파일을 다시 골라 보세요. 증상이 달라졌다면 잘 가고 있는 것입니다.</p>
+    <p>정답 숫자를 AI에게 먼저 알려 주지 마세요. “92.8%가 나오게 해 줘”라고 하면 숫자만 맞춘 코드가 나올 수 있습니다. 정답은 다음 장에 있습니다.</p>
+  </aside>
+</section>
+
+<section id="answer">
+  <h2>고장은 <em>셋</em>이었습니다. 몇 개나 찾았나요?</h2>
+  <div class="stage">
+    <div>
+      <details class="quiz"><summary>골라도 아무 반응이 없다</summary><p>보고서는 <code>lib/csv.js</code>를 찾는데 파일은 같은 폴더에 있습니다. 주소를 <code>csv.js</code>로 고칩니다.</p></details>
+      <details class="quiz"><summary>표는 나오는데 한글이 깨진다</summary><p>엑셀에서 내보낸 CSV라 한글 저장 방식이 CP949인데 UTF-8로 읽었습니다. “엑셀에서 내보낸 파일이야” 한마디면 AI가 바로 찾습니다.</p></details>
+      <details class="quiz"><summary>03, 07, 10번 로트의 숫자만 이상하다</summary><p>1,000 넘는 수가 <code>"1,120"</code>처럼 저장돼 쉼표에서 칸이 밀렸습니다. 멀쩡한 줄과 나란히 보여 주세요.</p></details>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>첫 고장은 콘솔 첫 줄에 파일 이름이 그대로 나옵니다. 읽을 줄 몰라도 복사해 붙이면 됩니다. 고장이 셋이면 앞의 순서도 세 바퀴 돕니다.</p>
+    <p>끝났다면 “세 고장의 증상, 원인, 고친 방법을 debug-notes.md로 적어 줘”라고 시켜 두세요. 비슷한 파일을 다시 만났을 때 이 기록부터 읽히면 됩니다.</p>
+  </aside>
+</section>
+
+<section class="ask" id="almost">
+  <h2>표도 나오고 한글도 멀쩡합니다. 전체 수율 <em>93.6%.</em> 끝난 걸까요?</h2>
+  <div class="stage c2 mid">
+    <table class="mini big3"><tr><th>90% 아래인 줄</th><th>공정</th><th class="r">수율</th></tr>
+      <tr><td>LOT-2611-05</td><td>식각</td><td class="r low">87.0%</td></tr>
+      <tr><td>LOT-2611-11</td><td>증착</td><td class="r low">88.0%</td></tr></table>
+    <div class="opts">
+      <button class="opt">끝났다. 화면이 멀쩡하다</button>
+      <button class="opt" data-yes>아직이다. 한 줄이 모자라다</button>
+      <button class="opt">모르겠다. AI에게 “다 됐어?”라고 묻는다</button>
+    </div>
+  </div>
+  <p class="tell" data-lead="네, 완료했습니다! 정상적으로 동작합니다.">빨간 줄은 05, 07, 11번 <b>셋</b>이어야 합니다. “1,120”을 아직 1로 읽어서 07번이 빠졌어요. 다 고치면 <b>92.8%</b>입니다.</p>
+  <aside class="notes">
+    <p>이 연습에서 가장 위험한 숫자가 93.6%입니다. 표도 글자도 멀쩡하고 수율도 그럴듯해서 <b>다 고친 것처럼 보입니다.</b> 앞 장의 “세 줄이 빨갛다”처럼 눈으로 셀 수 있는 완료 기준이 있었기 때문에 걸러졌습니다.</p>
+  </aside>
+</section>
+
+<section id="card" data-part="정리">
+  <h2>복사해 두고 쓰는 <em>여섯 문장</em></h2>
+  <div class="stage">
+    <div class="cards6">
+      <div class="say" data-copy><u>○○</u>에 쓸 거야. <u>자료</u>를 보고 <u>결과물</u>을 만들어 줘. <u>기준</u>을 확인한 결과도 같이 보여 줘</div>
+      <div class="say" data-copy>@<u>참고 파일</u>과 같은 모양으로 만들어 줘. 내용만 바꾸면 돼</div>
+      <div class="say" data-copy>만들기 전에 결과가 크게 달라지는 것만 하나씩 물어봐 줘. 보기도 같이 줘</div>
+      <div class="say" data-copy>사소한 것은 알아서 정하고 마지막에 적어 줘. 지우거나 보내는 일은 먼저 물어봐</div>
+      <div class="say" data-copy><u>위치</u>가 <u>증상</u>이야. <u>원하는 모습</u>으로 바꾸고 다른 곳은 건드리지 마</div>
+      <div class="say" data-copy>아직 고치지 마. 원인 후보 세 가지와 확인 방법부터 알려 줘</div>
+    </div>
+  </div>
+  <p class="foot">같은 말을 자꾸 하게 된다면 파일로 남길 때입니다. <a href="../agent-skills/">내 노하우를 AI에게 물려주는 법</a> · 직접 만들어 보기 <a href="../workshop/">실습 워크숍</a></p>
+  <aside class="notes">
+    <p>점선 부분만 내 상황으로 바꾸면 됩니다. 여섯 개를 다 쓸 필요는 없습니다. 첫 번째 문장 하나만 습관이 되어도 되묻고 고치는 횟수가 눈에 띄게 줄어듭니다.</p>
+  </aside>
+</section>
+
+<section class="flood" id="end">
+  <h2>다음 부탁에는 한 줄만 더 붙여 보세요</h2>
+  <div class="stage c2 mid">
+    <div class="judge tall">
+      <div class="toy" data-toy="bot" data-arms="up"></div>
+      <div class="bubble"><b>“이렇게 되면 끝이야.”</b> 그 한 줄이면 제가 혼자 확인하고 가져옵니다.</div>
+    </div>
+    <nav class="go">
+      <a href="../workshop/">실습 워크숍<span>연습 데이터로 직접 시켜 보기</span></a>
+      <a href="../agent-skills/">내 노하우를 AI에게 물려주는 법<span>같은 말을 자꾸 하게 된다면</span></a>
+      <a href="../trust/">AI에게 어디까지 맡길까<span>받은 답을 믿어도 될지</span></a>
+      <a href="../context/">긴 작업을 맡기는 법<span>한 시간이 넘게 걸리는 일이라면</span></a>
+    </nav>
+  </div>
+  <aside class="notes">
+    <p>코딩 경력보다 업무를 아는 것이 더 중요했다는 자료도 있습니다. Anthropic이 세션 40만 건을 분석한 결과(2026.6), 그 업무가 처음인 사람의 성공률은 15%, 중급 이상은 28~33%였습니다. 자사 데이터이고 인과 관계까지 보여 주지는 않지만, <a href="https://www.anthropic.com/research/claude-code-expertise">살펴볼 만한 자료</a>입니다.</p>
+  </aside>
+</section>
+
+</div></div>
 <script src="../vendor/reveal/reveal.js"></script>
-<!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
-<script src="../assets/core.js"></script>
-<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
-<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
-<script>
-  Reveal.initialize({
-    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
-    hash: true,
-    hashOneBasedIndex: true,
-    controls: true,
-    controlsLayout: 'edges',
-    progress: true,
-    slideNumber: 'c/t',
-    transition: 'fade',
-    backgroundTransition: 'fade',
-    width: 1280,
-    height: 800,
-    margin: 0.04,
-    minScale: 0.2,
-    maxScale: 2.0,
-    center: false,
-  });
-
-  // ===== 프롬프트 카드 복사 버튼 =====
-  (function () {
-    document.querySelectorAll('.prompt-card').forEach((card) => {
-      const pre = card.querySelector('pre');
-      if (!pre) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'copy-btn';
-      btn.textContent = '복사';
-      btn.setAttribute('aria-label', '프롬프트 복사');
-      btn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(pre.innerText.trim());
-          btn.textContent = '복사됨 ✓';
-        } catch {
-          const range = document.createRange();
-          range.selectNodeContents(pre);
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-          btn.textContent = 'Ctrl+C로 복사';
-        }
-        setTimeout(() => { btn.textContent = '복사'; }, 1600);
-      });
-      card.appendChild(btn);
-    });
-  })();
-</script>
-
-
-<!-- 통합 발표 플랫폼: 질문·이모지·슬라이드 동기화는 모든 덱이 공유하는 assets/qa.js 하나가 담당한다. -->
-<link rel="stylesheet" href="../assets/qa.css">
 <script src="../assets/qa.js" defer></script>
-
 </body>
 </html>

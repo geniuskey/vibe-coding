@@ -1,0 +1,643 @@
+/*
+ * 덱 공용 디자인 — assets/slides.js 와 짝. 부품 견본과 쓰는 법은 docs/slides.html.
+ *
+ * 한 덱은 이렇게 흐른다. 조용한 설명이 세 장 넘게 이어지지 않게 큰 장면을 사이에 둔다.
+ *   .cover        표지. 덱 색으로 채우고 장난감 하나를 둔다 (assets/toys.js)
+ *   .ask          먼저 맞혀 보기. 고르면 까만 친구가 답을 털어놓는다. 발표 중에는 청중이 폰으로 고른다
+ *   .flood        덱 색으로 채운 장면. .shout 는 한 문장, .num 은 숫자 하나
+ *   나머지        제목 한 문장과 근거 하나
+ *
+ * 색에는 뜻이 하나씩 있다. 장식으로 쓰지 않는다.
+ *   --c  덱 색. 표지와 큰 장면을 채운다 (decks.js 의 color, npm run heads 가 각 덱에 써 넣는다)
+ *   보라 --me   내가 하는 말과 판단        민트 --ai   AI가 한 일과 결과
+ *   분홍 --bad  실패·하면 안 되는 것       노랑 --warn 눈으로 확인할 곳
+ *
+ * 화면은 두 가지다. <html data-view="slides"> 1280×720 슬라이드, <html data-view="read"> 폰에서 읽는 글.
+ * 크기는 아래 --t-* 변수로만 정한다. 슬라이드에서 18px 보다 작은 글자는 쓰지 않는다.
+ */
+:root {
+  --c: #C4A6FF;
+  --c2: #6B3FE4;
+  --k: #17130F;
+  --w: #FFFDF8;
+  --bg: color-mix(in oklab, var(--c) 5%, #0B0B0E);
+  --bg-2: color-mix(in oklab, var(--c) 8%, #16171C);
+  --bg-3: color-mix(in oklab, var(--c) 11%, #20222A);
+  --line: color-mix(in oklab, var(--c) 13%, #2A2C35);
+  --line-2: color-mix(in oklab, var(--c) 18%, #454853);
+  --ink: #F6F5F2;
+  --ink-2: #CBCAC9;
+  --ink-3: #9C9B9F;
+  --key: var(--c);
+  --me: #B3A2FF;
+  --me-bg: #1C1833;
+  --say: #B9A9FF;
+  --say-ink: #17130F;
+  --me-line: #43396F;
+  --ai: #4ADEC4;
+  --ai-bg: #0E2422;
+  --ai-line: #1F514A;
+  --bad: #FF93A3;
+  --bad-bg: #2B171C;
+  --warn: #FFD37C;
+  --warn-bg: #2B2312;
+  /* 터미널은 밝은 테마에서도 어둡다 — 실제로 보게 될 모습 그대로 */
+  --tm: color-mix(in oklab, var(--c) 5%, #181A21);
+  --tm-line: color-mix(in oklab, var(--c) 12%, #2F323D);
+  --tm-ink: #E9EBF0;
+  --tm-2: #9AA1B1;
+
+  --sans: 'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --mono: 'JetBrains Mono', 'Pretendard', ui-monospace, 'D2Coding', monospace;
+
+  --t-hero: 104px;
+  --t-big: 66px;
+  --t-title: 50px;
+  --t-lead: 28px;
+  --t-body: 26px;
+  --t-sub: 22px;
+  --t-note: 19px;
+  --t-code: 21px;
+  --t-min: 18px;
+  --gap: 28px;
+  --pad: 26px;
+  --face: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 61 79'%3E%3Cpath fill-rule='evenodd' d='M18 0h25a18 18 0 0 1 18 18v34a18 18 0 0 1-9 15.5v6a5.5 5.5 0 0 1-11 0V70H20v3.5a5.5 5.5 0 0 1-11 0v-6A18 18 0 0 1 0 52V18A18 18 0 0 1 18 0zM18.5 17a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm24 0a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19z'/%3E%3Ccircle cx='21' cy='28' r='4.5'/%3E%3Ccircle cx='45' cy='28' r='4.5'/%3E%3C/svg%3E");
+  --face-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 61 79'%3E%3Cpath fill-rule='evenodd' d='M18 0h25a18 18 0 0 1 18 18v34a18 18 0 0 1-9 15.5v6a5.5 5.5 0 0 1-11 0V70H20v3.5a5.5 5.5 0 0 1-11 0v-6A18 18 0 0 1 0 52V18A18 18 0 0 1 18 0zM23.3 18.4L27.1 22.2L22.3 27.0L27.1 31.8L23.3 35.6L18.5 30.8L13.7 35.6L9.9 31.8L14.7 27.0L9.9 22.2L13.7 18.4L18.5 23.2zM47.3 18.4L51.1 22.2L46.3 27.0L51.1 31.8L47.3 35.6L42.5 30.8L37.7 35.6L33.9 31.8L38.7 27.0L33.9 22.2L37.7 18.4L42.5 23.2z'/%3E%3C/svg%3E");
+  --r: 16px;
+}
+html[data-theme="light"] {
+  --bg: color-mix(in oklab, var(--c) 7%, #FFFFFF);
+  --bg-2: color-mix(in oklab, var(--c) 17%, #FBFBF9);
+  --bg-3: color-mix(in oklab, var(--c) 27%, #F2F1EE);
+  --line: color-mix(in oklab, var(--c) 24%, #E0DFDA);
+  --line-2: color-mix(in oklab, var(--c) 24%, #B3B2AC);
+  --ink: #17130F;
+  --ink-2: #43403D;
+  --ink-3: #67635F;
+  --key: var(--c2);
+  --me: #5638D0;
+  --me-bg: #F0ECFF;
+  --say: #5638D0;
+  --say-ink: #FFFFFF;
+  --me-line: #CDC1FA;
+  --ai: #08715F;
+  --ai-bg: #E3F5F1;
+  --ai-line: #AEDCD3;
+  --bad: #BB2C46;
+  --bad-bg: #FCEAED;
+  --warn: #855600;
+  --warn-bg: #FBF1DB;
+}
+
+/* ───────── 바탕 ───────── */
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg) !important; color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+.reveal { font-family: var(--sans); font-size: var(--t-body); line-height: 1.5; color: var(--ink-2); font-feature-settings: 'kern', 'liga'; }
+.reveal .slides { text-align: left; }
+.slides section, .slides section * { box-sizing: border-box; }
+.slides section { word-break: keep-all; overflow-wrap: break-word; }
+.slides h1, .slides h2, .slides h3, .slides b, .slides strong { color: var(--ink); }
+.slides h1 { font-size: var(--t-hero); font-weight: 930; line-height: 1.06; letter-spacing: -.055em; text-wrap: balance; }
+.slides h2 { font-size: var(--t-title); font-weight: 850; line-height: 1.22; letter-spacing: -.04em; text-wrap: balance; }
+.slides h2 em, .slides h3 em { font-style: normal; color: var(--key); }
+.slides h3 { font-size: var(--t-lead); font-weight: 700; line-height: 1.35; letter-spacing: -.015em; }
+.slides b, .slides strong { font-weight: 700; }
+.slides :is(p, li, dd, .say, .res, .turn) { text-wrap-style: pretty; }  /* 마지막 줄에 한두 글자만 남지 않게 */
+.slides a { color: var(--me); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.slides a:hover { text-decoration-thickness: 2px; }
+.slides :focus-visible { outline: 2px solid var(--me); outline-offset: 3px; border-radius: 4px; }
+.slides code { font-family: var(--mono); font-size: max(.9em, var(--t-min)); }
+.slides :is(code, pre), .dock-note code { font-variant-ligatures: none; }  /* 두 줄표(--)가 한 획으로 붙으면 따라 칠 수 없다 */
+.slides :not(pre) > code { padding: .1em .36em; border-radius: 6px; background: var(--bg-3); color: var(--ink); white-space: nowrap; }
+.slides h2 code { padding: 0; background: none; color: inherit; font-size: .92em; }
+.slides ul, .slides ol { list-style: none; }
+.slides sup { font-size: max(.7em, var(--t-min)); line-height: 0; vertical-align: super; color: var(--ink-3); }
+
+.me { color: var(--me) !important; }
+.ai { color: var(--ai) !important; }
+.bad { color: var(--bad) !important; }
+.warn { color: var(--warn) !important; }
+.dim { color: var(--ink-3) !important; }
+.sm { font-size: var(--t-sub); }
+.xs { font-size: var(--t-note); }
+.nb { white-space: nowrap; }
+
+/* ───────── 장의 뼈대 ─────────
+ * <section id="…">
+ *   <h2>한 문장으로 된 주장</h2>
+ *   <p class="sub">필요할 때만 한 줄</p>
+ *   <div class="stage c2"> 근거·예시·그림 하나 </div>
+ *   <p class="foot">출처나 다음 링크</p>
+ *   <aside class="notes"><p>해설 두세 문장</p></aside>
+ * </section>
+ */
+.slides section > .sub { margin-top: 14px; max-width: 1040px; font-size: var(--t-lead); line-height: 1.5; color: var(--ink-2); }
+.stage { display: grid; gap: var(--gap) 48px; align-content: center; }
+.stage.top { align-content: start; }
+/* 내용이 적은 장은 글자를 키워 채운다 */
+.stage.xl { --t-body: 30px; --t-sub: 25px; --t-lead: 32px; }
+.stage.xl .rows dd { font-size: 28px; }
+.stage.xl .rows > div { padding: 27px 0; }
+.stage.xl .rows > div { grid-template-columns: minmax(0, 290px) minmax(0, 1fr); }
+.cap { font-size: var(--t-sub); line-height: 1.5; }
+.cap b:first-child { display: block; font-size: var(--t-body); }
+.c2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.c2.l { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.c2.r { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+.c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mid { align-items: center; }
+.stack { display: grid; gap: 16px; align-content: start; }
+.stack.loose { gap: var(--gap); }
+/* 전후 비교: 양쪽의 말·결과·설명 높이를 서로 맞춘다 */
+.stage.pair { grid-template-rows: repeat(3, auto); row-gap: 16px; }
+.stage.pair > .stack { grid-row: span 3; grid-template-rows: subgrid; }
+.full { grid-column: 1 / -1; }
+.slides section > .foot { font-size: var(--t-note); line-height: 1.5; color: var(--ink-3); }
+.foot a { color: var(--ink-2); }
+/* 실습 시간처럼 제목 옆에 붙는 짧은 정보 */
+.slides section > .when { font-size: var(--t-sub); font-weight: 650; color: var(--me); }
+
+/* ───────── 대화: 내가 한 말 → AI가 한 일 ─────────
+ * <div class="say" data-copy>부탁하는 말</div>   data-copy 를 붙이면 복사 단추가 생긴다
+ * <div class="res">AI의 대답</div>               .res.fail 은 실패한 결과
+ * <u>○○</u> 는 읽는 사람이 바꿔 넣을 자리, <mark> 는 이 장에서 짚어 주는 부분
+ */
+.say, .res { position: relative; padding: .8em 1.05em .85em 2.3em; border-radius: var(--r); font-size: var(--t-body); line-height: 1.55; }
+.say { background: var(--say); color: var(--say-ink); font-weight: 550; }
+.say :is(b, strong) { color: inherit; }
+.res { padding-left: 2.75em; background: var(--bg-2); color: var(--ink-2); }
+.say::before, .res::before { content: ""; position: absolute; left: 1.05em; background: var(--me); }
+.say::before { background: currentColor; width: .48em; height: .82em; top: 1.17em; clip-path: polygon(0 0, 42% 0, 100% 50%, 42% 100%, 0 100%, 58% 50%); }
+/* AI 의 얼굴. 실패한 답은 눈이 × 가 된다 */
+.res::before { left: .82em; top: .82em; width: 1.22em; height: 1.58em; background: var(--ai); mask: var(--face) center / contain no-repeat; -webkit-mask: var(--face) center / contain no-repeat; }
+.say > * + *, .res > * + * { margin-top: .4em; }
+.say > .copy + * { margin-top: 0; }
+.say.weak { background: var(--bg-2); color: var(--ink-2); font-weight: 450; }
+.say.weak::before { background: var(--ink-3); }
+.say.lg, .res.lg { font-size: 32px; line-height: 1.45; }
+.say.sm, .res.sm { font-size: var(--t-sub); }
+.res.fail::before { background: var(--bad); mask-image: var(--face-x); -webkit-mask-image: var(--face-x); }
+.file u { text-decoration: none; color: var(--me); border-bottom: 2px dotted var(--me-line); }
+.say u { text-decoration: none; border-bottom: 2px dotted currentColor; font-weight: 750; }
+.say mark { padding: 0 .18em; margin: 0 -.06em; border-radius: .25em; background: color-mix(in srgb, currentColor 17%, transparent); color: inherit; font-weight: 750; }
+.res mark, .file mark, .say.weak mark { background: none; padding: 0; margin: 0; color: var(--me); font-weight: 700; }
+.say mark.ai, .res mark.ai { color: var(--ai) !important; }
+.copy { position: absolute; top: .72em; right: .8em; padding: .3em .7em; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg); color: var(--ink-2); font: 600 18px/1.3 var(--sans); cursor: pointer; }
+.copy:hover { color: var(--ink); border-color: var(--me); }
+.copy.done { color: var(--ai); border-color: var(--ai-line); }
+.say > .copy { position: static; float: right; margin: -.1em -.35em .35em .9em; border-color: transparent; background: color-mix(in srgb, currentColor 14%, transparent); color: inherit; }
+.say > .copy:hover { background: color-mix(in srgb, currentColor 26%, transparent); color: inherit; border-color: transparent; }
+
+/* 눌러 보는 문장 — 누르면 옆의 결과가 바뀐다. 적용된 것은 aria-current 또는 aria-pressed="true" */
+.turns { display: grid; gap: 12px; }
+.turn { display: block; position: relative; width: 100%; padding: 17px 22px 18px 58px; border: 0; border-radius: var(--r); background: var(--bg-2); color: var(--ink-2); font: 500 25px/1.45 var(--sans); text-align: left; cursor: pointer; }
+.turn::before { content: ""; position: absolute; left: 26px; top: 26px; width: 12px; height: 20px; background: var(--ink-3); clip-path: polygon(0 0, 42% 0, 100% 50%, 42% 100%, 0 100%, 58% 50%); }
+.turn:hover { color: var(--ink); }
+.turn:is([aria-current="true"], [aria-pressed="true"]) { background: var(--say); color: var(--say-ink); font-weight: 600; }
+.turn:is([aria-current="true"], [aria-pressed="true"])::before { background: currentColor; }
+
+/* 하나 고르기 — 고른 것에 따라 옆의 견본이 바뀐다 */
+[data-when][hidden] { display: none !important; }
+.seg { display: inline-flex; flex-wrap: wrap; justify-self: start; gap: 4px; padding: 4px; border-radius: 12px; background: var(--bg-2); }
+.seg button { padding: .4em .66em; border: 0; border-radius: 9px; background: none; color: var(--ink-2); font: 650 var(--t-sub)/1.45 var(--sans); cursor: pointer; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-pressed="true"] { background: var(--me-bg); color: var(--me); }
+
+/* 짧은 이름표 — 색으로만 뜻을 전하지 않게 글자를 함께 쓴다 */
+.tag { font-size: var(--t-sub); font-weight: 700; line-height: 1.4; color: var(--ink-3); }
+
+/* ───────── 목록 ───────── */
+.list { display: grid; gap: .6em; }
+.list > li { position: relative; padding-left: 1.05em; }
+.list > li::before { content: ""; position: absolute; left: .12em; top: .62em; width: .3em; height: .3em; border-radius: 50%; background: var(--line-2); }
+/* 이름 + 설명. 카드 세 장을 늘어놓는 대신 쓴다 */
+.rows > div { display: grid; grid-template-columns: minmax(0, 250px) minmax(0, 1fr); gap: 6px 32px; padding: 19px 0; border-top: 1px solid var(--line); }
+.rows > div:last-child { border-bottom: 1px solid var(--line); }
+.rows dt { font-size: var(--t-body); font-weight: 700; line-height: 1.42; color: var(--ink); }
+.rows dd { margin: 0; font-size: 24px; line-height: 1.5; }
+.rows.wide > div { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); }
+.rows.tight > div { padding: 13px 0; }
+:is(.c2, .c3) .rows > div { grid-template-columns: minmax(0, 170px) minmax(0, 1fr); gap: 6px 22px; }
+.rows.up > div { grid-template-columns: minmax(0, 1fr) !important; }
+/* 순서가 실제로 있을 때만 */
+.steps { counter-reset: s; display: grid; gap: 20px; }
+.steps > li { counter-increment: s; position: relative; padding-left: 58px; min-height: 40px; }
+.steps > li::before { content: counter(s); position: absolute; left: 0; top: .02em; width: 38px; height: 38px; display: grid; place-items: center; border: 1.5px solid var(--line-2); border-radius: 50%; font-size: 21px; font-weight: 700; line-height: 1; color: var(--ink); }
+.steps > li > b:first-child { display: block; font-size: var(--t-body); line-height: 1.42; }
+.steps.h { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 28px; }
+.steps.h > li { padding: 62px 0 0; }
+.steps.h > li:not(:last-child)::after { content: ""; position: absolute; left: 52px; right: -14px; top: 19px; border-top: 1.5px solid var(--line); }
+.steps .on, .steps > li.on { color: var(--ink); }
+.steps > li.on::before { background: var(--me); border-color: var(--me); color: var(--bg); }
+/* 눈으로 확인할 것 */
+.check { display: grid; gap: .55em; }
+.check > li { position: relative; padding-left: 1.5em; }
+.check > li::before { content: ""; position: absolute; left: 0; top: .3em; width: .88em; height: .88em; border: 2px solid var(--warn); border-radius: 5px; }
+
+/* ───────── 표 ───────── */
+.t { width: 100%; border-collapse: collapse; font-size: 24px; line-height: 1.45; }
+.t th { padding: 0 20px 12px 0; text-align: left; font-size: var(--t-note); font-weight: 650; color: var(--ink-3); vertical-align: bottom; }
+.t td { padding: 14px 20px 14px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.t td:first-child { color: var(--ink); font-weight: 650; }
+.t th:last-child, .t td:last-child { padding-right: 0; }
+.t .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t tr.on td { background: var(--me-bg); }
+.t tr.on td:first-child { box-shadow: -14px 0 0 var(--me-bg); border-radius: 8px 0 0 8px; }
+.t tr.on td:last-child { box-shadow: 14px 0 0 var(--me-bg); border-radius: 0 8px 8px 0; }
+.t.sm { font-size: var(--t-sub); }
+.t.sm td { padding-top: 10px; padding-bottom: 10px; }
+
+/* ───────── 파일 · 터미널 ───────── */
+.file, .term { margin: 0; border-radius: var(--r); overflow: hidden; font-size: var(--t-code); }
+.file { border: 1px solid var(--line-2); background: var(--bg); color: var(--ink-2); }
+.file > figcaption { padding: .55em 1.1em; border-bottom: 1px solid var(--line); background: var(--bg-2); font: 600 var(--t-note)/1.4 var(--mono); color: var(--ink-2); }
+.file pre, .term pre, .term > div { margin: 0; padding: .95em 1.1em 1.05em; font: 400 1em/1.62 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+.file h4 { color: var(--ink); font: 700 1em/1.62 var(--mono); }
+.term { background: var(--tm); color: var(--tm-ink); border: 1px solid var(--tm-line); }
+.term i { font-style: normal; color: var(--tm-2); }
+.term .me { color: #B3A2FF !important; }
+.term .ai { color: #4ADEC4 !important; }
+.term .bad { color: #FF93A3 !important; }
+.term .warn { color: #FFD37C !important; }
+.term b { color: #fff; }
+/* 터미널 장면 — 실제 화면처럼 한 줄씩 쌓는다
+ * <div class="term tui"><p class="u">내 말</p><p class="a">AI의 대답</p><p class="d">한 일</p><p class="in">입력창</p><p class="st">상태 줄</p></div> */
+.tui { display: grid; gap: .5em; align-content: start; padding: 1em 1.1em 1.05em; line-height: 1.55; font-family: var(--sans); }
+.tui > p { position: relative; padding-left: 1.35em; }
+.tui > .u::before, .tui > .in::before { content: ""; position: absolute; left: .1em; top: .4em; width: .42em; height: .74em; background: #B3A2FF; clip-path: polygon(0 0, 42% 0, 100% 50%, 42% 100%, 0 100%, 58% 50%); }
+.tui > .u { color: #fff; }
+.tui > .a::before { content: ""; position: absolute; left: .1em; top: .56em; width: .45em; height: .45em; border-radius: 50%; background: #4ADEC4; }
+.tui > .a.no::before { background: #FF93A3; }
+.tui > .d { color: var(--tm-2); }
+.tui > .d::before { content: ""; position: absolute; left: .3em; top: .1em; width: .5em; height: .75em; border: solid #444A58; border-width: 0 0 2px 2px; }
+.tui > .in { margin-top: .3em; padding-block: .5em; border-block: 1px solid #444A58; color: #fff; }
+.tui > .in::before { top: .9em; }
+.tui > .st { padding-left: .1em; font-size: .9em; color: var(--tm-2); }
+.tui > .hi { color: #fff; }
+.tui > .pick { padding-left: 1.35em; color: var(--tm-2); }
+.tui > .pick.on { color: #fff; font-weight: 650; }
+.tui > .pick.on::before { content: ""; position: absolute; left: .1em; top: .4em; width: .42em; height: .74em; background: #B3A2FF; clip-path: polygon(0 0, 42% 0, 100% 50%, 42% 100%, 0 100%, 58% 50%); }
+.tui code { background: none !important; padding: 0 !important; color: inherit !important; }
+.tui .cur { display: inline-block; width: .5em; height: 1.1em; margin-left: .1em; vertical-align: -.2em; background: var(--tm-2); }
+.tui > .u > .copy { position: static; float: right; margin: -.15em 0 .3em .8em; }
+.tui .chip { padding: .1em .5em; border-radius: 6px; background: #2A2E38; color: #fff; }
+.file[data-copy], .term[data-copy] { position: relative; }
+.term .copy { background: var(--tm); color: var(--tm-2); border-color: #444A58; }
+kbd { display: inline-block; min-width: 1.7em; padding: .12em .5em .16em; border: 1px solid var(--line-2); border-bottom-width: 3px; border-radius: 7px; background: var(--bg-2); color: var(--ink); font: 600 max(.84em, var(--t-min))/1.4 var(--sans); text-align: center; white-space: nowrap; }
+
+/* 결과물을 보여 주는 작은 브라우저 창 */
+.win { border: 1px solid var(--line-2); border-radius: var(--r); background: var(--bg); overflow: hidden; }
+.win > header { display: flex; align-items: center; gap: 8px; padding: 9px 14px; border-bottom: 1px solid var(--line); background: var(--bg-2); font: 500 18px/1.4 var(--mono); color: var(--ink-3); }
+.win > header::before { content: ""; width: 44px; height: 10px; background: radial-gradient(circle at 5px 5px, var(--line-2) 5px, transparent 5.5px) 0 0 / 17px 10px repeat-x; }
+.win > div { padding: 18px 20px; }
+.stage > .win, .stage > .term { align-self: start; }
+.stage.mid > .win, .stage.mid > .term { align-self: center; }
+
+/* ───────── 한 문장 · 그림 · 질문 ───────── */
+.big { font-size: var(--t-big); font-weight: 780; line-height: 1.26; letter-spacing: -.03em; color: var(--ink); text-wrap: balance; }
+.fig { margin: 0; min-width: 0; }
+.fig svg { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--sans); }
+.fig > figcaption { margin-top: 12px; font-size: var(--t-note); line-height: 1.5; color: var(--ink-3); }
+.fig text { fill: var(--ink-2); font-size: 20px; }
+.fig .tx { fill: var(--ink); font-weight: 700; }
+.fig .td { fill: var(--ink-3); }
+.f-me { fill: var(--me); } .f-ai { fill: var(--ai); } .f-bad { fill: var(--bad); } .f-warn { fill: var(--warn); }
+.f-n { fill: var(--ink-3); } .s-n { stroke: var(--ink-3); } .f-2 { fill: var(--bg-2); } .f-3 { fill: var(--bg-3); } .f-l { fill: var(--line-2); } .f-0 { fill: none; }
+.s-me { stroke: var(--me); } .s-ai { stroke: var(--ai); } .s-bad { stroke: var(--bad); } .s-warn { stroke: var(--warn); } .s-l { stroke: var(--line-2); } .s-1 { stroke: var(--line); }
+.box { padding: var(--pad); border-radius: var(--r); background: var(--bg-2); }
+.box.me-box { background: var(--me-bg); }
+.box.ai-box { background: var(--ai-bg); }
+.box.bad-box { background: var(--bad-bg); }
+.box.warn-box { background: var(--warn-bg); }
+.box > * + * { margin-top: .45em; }
+/* 먼저 생각해 보고 눌러서 답을 본다 */
+.quiz { border-top: 1px solid var(--line); }
+.quiz:last-of-type { border-bottom: 1px solid var(--line); }
+.quiz > summary { display: flex; align-items: baseline; gap: 14px; padding: 17px 0; color: var(--ink); font-weight: 650; cursor: pointer; list-style: none; }
+.quiz > summary::-webkit-details-marker { display: none; }
+.quiz > summary::after { content: "답 보기"; margin-left: auto; flex: none; font-size: var(--t-note); font-weight: 600; color: var(--me); }
+.quiz[open] > summary::after { content: "접기"; color: var(--ink-3); }
+.quiz > :not(summary) { padding-bottom: 19px; }
+.quiz > :is(.say, .res) { margin-bottom: 19px; padding-bottom: .85em; }
+.stage.mid > :has(> .quiz) { align-self: start; }  /* 답을 펼쳐도 나머지가 위아래로 흔들리지 않게 */
+/* 그림을 보고 먼저 찾아본 다음 단추로 답을 칠한다 — <figure class="fig hunt">svg 안의 .hid 는 누르기 전까지 숨는다<button>답 보기</button></figure> */
+.hunt { display: grid; justify-items: start; align-content: start; }
+.hunt > :is(svg, .win, .file) { justify-self: stretch; }
+.hunt .hid { visibility: hidden; }
+.hunt[data-open] .hid { visibility: visible; }
+.hunt[data-open] .bye { visibility: hidden; }
+.hunt > p { order: 2; visibility: hidden; margin-top: 14px; font-size: var(--t-sub); }
+.hunt[data-open] > p { visibility: visible; }
+.hunt > button { display: block; margin-top: 14px; padding: .4em 1em; border: 1px solid var(--line-2); border-radius: 9px; background: none; color: var(--me); font: 650 var(--t-note)/1.4 var(--sans); cursor: pointer; }
+.hunt > button:hover { border-color: var(--me); }
+/* 번호가 큰 목록. 약속처럼 몇 개 안 되는 것에 쓴다: <ol class="pledge"><li><span><b>…</b>…</span></li></ol> */
+.pledge { counter-reset: p; display: grid; }
+.pledge > li { counter-increment: p; display: grid; grid-template-columns: 74px minmax(0, 1fr); align-items: baseline; padding: 25px 0 26px; border-top: 1px solid var(--line); font-size: 25px; line-height: 1.5; }
+.pledge b { display: block; font-size: 31px; line-height: 1.4; letter-spacing: -.015em; }
+.pledge > li:last-child { border-bottom: 1px solid var(--line); }
+.pledge > li::before { content: counter(p); font-size: 68px; font-weight: 930; line-height: 1; letter-spacing: -.05em; color: var(--ink); }
+/* 큰 낱말과 설명: <div class="words"><div><b>정답</b><p>…</p></div></div> */
+.words { display: grid; gap: 30px; }
+.words > div { display: grid; grid-template-columns: var(--ww, 158px) minmax(0, 1fr); gap: 20px; align-items: center; }
+.words b:first-child { font-size: 68px; font-weight: 930; letter-spacing: -.06em; line-height: 1; color: var(--key); }
+.words p { font-size: 25px; line-height: 1.5; }
+.flood .words b:first-child { color: var(--k); }
+/* 다음에 갈 곳 */
+.go { display: grid; }
+.go > a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 24px; padding: 17px 0; border-top: 1px solid var(--line); color: var(--ink); font-weight: 700; text-decoration: none; }
+.go > a:last-child { border-bottom: 1px solid var(--line); }
+.go > a::after { content: "→"; color: var(--me); }
+.go > a > span { grid-row: 2; font-size: var(--t-sub); font-weight: 400; color: var(--ink-3); }
+.go > a:hover { color: var(--me); }
+
+/* ═════════ 큰 장면 ═════════
+ * 덱 색으로 채운 장. 테마가 어두워도 밝아도 같은 모습이라, 안에서 쓰는 색을 모두 다시 정한다
+ *   <section class="flood shout"><h2>한 문장</h2><p class="sub">덧붙이는 한 줄</p></section>
+ *   <section class="flood num"><p class="n"><span data-to="92">92</span><small>%</small></p><h2>무엇의 숫자인지</h2></section> */
+:is(.cover, .flood) {
+  --bg: var(--w); --bg-2: #FFFDF8C7; --bg-3: #FFFDF8; --line: #17130F2E; --line-2: #17130F70;
+  --ink: var(--k); --ink-2: #2C2620; --ink-3: #4A4038; --key: var(--w);
+  --me: #4B2FC4; --me-bg: var(--k); --me-line: #8F78F2; --ai: #0B6B5A; --ai-bg: #FFFDF8C7; --ai-line: #17130F40;
+  --bad: #C2211F; --bad-bg: #FFFDF8C7; --warn: #7A4B00; --warn-bg: #FFFDF8C7;
+  color: var(--ink-2);
+}
+:is(.cover, .flood) { --say: var(--k); --say-ink: var(--w); }
+:is(.cover, .flood) .say:not(.weak)::before { background: var(--c); }
+:is(.cover, .flood) .say.weak { background: #17130F1A; color: var(--ink); }
+:is(.cover, .flood) .say:not(.weak) :is(u, mark) { color: var(--c); }
+:is(.cover, .flood) .res { color: var(--k); }
+:is(.cover, .flood) a { color: var(--k); }
+:is(.cover, .flood) :focus-visible { outline-color: var(--k); }
+.shout h2 { font-size: 118px; font-weight: 930; line-height: 1.08; letter-spacing: -.06em; }
+.shout.m h2 { font-size: 92px; }
+.shout .sub { max-width: 900px; font-size: 32px !important; font-weight: 600; color: var(--ink-2); }
+.num .n { font-size: 330px; font-weight: 930; line-height: .86; letter-spacing: -.07em; color: var(--k); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.num .n small { font-size: .5em; letter-spacing: -.03em; }
+
+/* ═════════ 먼저 맞혀 보기 ═════════
+ * <section class="ask" id="…">              id 는 꼭 필요하다. 청중의 표를 이 이름으로 모은다
+ *   <h2>질문</h2>
+ *   <div class="stage opts two">             .two 두 칸, .three 세 칸, .four 네 칸, 없으면 한 줄에 하나
+ *     <button class="opt">보기</button>
+ *     <button class="opt" data-yes>정답</button>
+ *   </div>
+ *   <p class="tell">고른 뒤에 까만 친구가 털어놓는 말</p>
+ * </section>
+ * 보기는 단추면 되고 모양은 자유다(표의 한 줄도 된다). 나머지는 slides.js 가 붙인다 */
+.opts { display: grid; gap: 16px; align-content: center; counter-reset: o; }
+.opts.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.opts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.opts.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.opt { position: relative; display: block; width: 100%; padding: 21px 24px 23px 80px; border: 0; border-radius: 20px; background: var(--bg-2); color: var(--ink); font: 650 28px/1.42 var(--sans); letter-spacing: -.015em; text-align: left; overflow: hidden; cursor: pointer; transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), background .16s, opacity .3s; }
+.opt::before { counter-increment: o; content: counter(o); position: absolute; left: 22px; top: 21px; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: var(--k); font-size: 22px; font-weight: 850; line-height: 1; letter-spacing: 0; }
+.opt > span { display: block; font-size: var(--t-sub); font-weight: 450; color: var(--ink-2); letter-spacing: 0; }
+.opt > .why { display: none; }  /* 답이 열린 뒤에만 나오는 한 줄 */
+[data-told] .opt > .why { display: block; }
+[data-told] .opt:has(> .why):not([data-yes]) { opacity: .82; }
+[data-told] .opt:has(> .why):not([data-yes])::before { background: var(--line-2); }
+.ask:not([data-told]) .late { visibility: hidden; }  /* 답이 열린 뒤에 나오는 덩어리. 자리는 미리 잡아 둔다 */
+.opts:is(.three, .four) .opt { padding: 84px 22px 26px; min-height: 218px; font-size: 31px; }
+.opts:is(.three, .four) .opt::before { left: 20px; top: 22px; }
+.opts .opt.big { font-size: 76px; font-weight: 900; letter-spacing: -.05em; line-height: 1.1; }
+.c2 > .opts { gap: 12px; }
+.c2 .opt { padding: 15px 22px 16px 72px; border-radius: 17px; font-size: 26px; }
+.c2 .opt::before { left: 20px; top: 15px; width: 36px; height: 36px; font-size: 20px; }
+.c2 .opt .v { top: 15px; }
+.opt:hover { background: var(--bg-3); transform: translateY(-3px); }
+.opt[data-mine] { box-shadow: inset 0 0 0 4px var(--c); }
+.opt .v { position: absolute; right: 20px; top: 20px; font-size: 21px; font-weight: 750; line-height: 1.5; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.opt .bar { position: absolute; left: 0; bottom: 0; height: 7px; width: calc(var(--v, 0) * 100%); background: var(--c); transition: width .5s cubic-bezier(.2, .8, .3, 1); }
+[data-told] .opt { cursor: default; transform: none; }
+[data-told] .opt:not([data-yes]) { opacity: .4; }
+[data-told] .opt[data-yes] { background: var(--c); color: var(--k); }
+[data-told] .opt[data-yes] > :is(span, .v) { color: #17130FCC; }
+[data-told] .opt[data-yes]::before { content: "✓"; background: var(--k); color: var(--c); }
+[data-told] .opt[data-yes] .bar { background: var(--k); }
+[data-told] .opt[data-mine]:not([data-yes]) { opacity: .75; box-shadow: inset 0 0 0 4px var(--bad); }
+.flood .opt[data-mine] { box-shadow: inset 0 0 0 4px var(--k); }
+.flood[data-told] .opt[data-yes] { background: var(--k); color: var(--w); }
+.flood[data-told] .opt[data-yes] > :is(span, .v) { color: #FFFDF8CC; }
+.flood[data-told] .opt[data-yes]::before { background: var(--c); color: var(--k); }
+/* 답을 털어놓는 친구 */
+.judge { display: grid; grid-template-columns: 128px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 132px; }
+.judge .toy { width: 128px; height: 128px; --body: var(--c); }
+:is(.flood, html[data-theme="light"] section) .judge .toy { --body: var(--k); }
+.bubble { position: relative; justify-self: start; max-width: 100%; padding: 16px 24px 18px; border-radius: 22px; background: var(--w); color: var(--k); font-size: 25px; line-height: 1.5; font-weight: 550; }
+.bubble::before { content: ""; position: absolute; left: -13px; bottom: 26px; width: 16px; height: 22px; background: var(--w); clip-path: polygon(100% 0, 100% 100%, 0 78%); }
+html[data-theme="light"] section:not(.flood, .cover) .bubble { --w: color-mix(in oklab, var(--c) 46%, #FFFFFF); }
+.bubble b { color: var(--k) !important; font-weight: 850; }
+.bubble code { background: #17130F14 !important; color: var(--k) !important; }
+/* 혼자 서서 말하는 친구: <div class="judge tall"><div class="toy" data-toy="bot"></div><div class="bubble">…</div></div> */
+.judge.tall { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.judge.tall .toy { order: 2; width: 250px; height: 250px; }
+.judge.tall .bubble { order: 1; font-size: 28px; }
+.judge.tall .bubble::before { left: 74px; bottom: -17px; width: 26px; height: 18px; clip-path: polygon(0 0, 100% 0, 60% 100%); }
+.ask .tell { display: none; }
+
+/* ═════════ 슬라이드 화면 ═════════ */
+html[data-view="slides"], html[data-view="slides"] body { height: 100%; overflow: hidden; }
+html[data-view="slides"] body { display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100vh; height: 100dvh; min-height: 0; }
+html[data-view="slides"] .reveal { min-height: 0; }
+html[data-view="slides"] .slides section { height: 720px; padding: 52px 72px 40px; flex-direction: column; }
+html[data-view="slides"] .slides section > h2 { max-width: 1136px; }
+html[data-view="slides"] .stage { flex: 1 1 auto; min-height: 0; padding: 26px 0 30px; }
+html[data-view="slides"] .slides section > .when { position: absolute; right: 72px; top: 66px; }
+html[data-view="slides"] .slides section:has(> .when) > h2 { max-width: 940px; }
+/* 표지: 왼쪽에 제목, 오른쪽에 장난감
+ * <section class="cover" id="start"><h1>제목</h1><p class="sub">한 줄</p><p class="hint">장난감을 어떻게 만지는지</p><p class="meta">…</p><div class="toy" data-toy="덱 이름"></div></section> */
+html[data-view="slides"] .cover { padding: 64px 72px 44px !important; }
+.cover :is(h1, .sub, .hint, .meta) { position: relative; z-index: 1; }  /* 장난감 그림이 글을 덮지 않게 */
+html[data-view="slides"] .cover :is(h1, .sub, .hint, .meta) { max-width: 580px; }
+.cover .sub { margin-top: 26px; font-size: 30px; font-weight: 550; line-height: 1.5; color: var(--ink-2); }
+.cover .hint { align-self: flex-start; margin-top: 34px; padding: .5em 1em .56em; border-radius: 999px; background: var(--k); color: var(--w); font-size: 23px; font-weight: 700; }
+.cover .hint::after { content: "→"; margin-left: .5em; color: var(--c); }
+.cover .meta { margin-top: auto; font-size: var(--t-note); font-weight: 550; color: var(--ink-2); }
+html[data-view="slides"] .cover .toy { position: absolute; right: 0; top: 0; width: 680px; height: 720px; }
+html[data-view="slides"] .shout { justify-content: center; }
+html[data-view="slides"] .shout .sub { margin-top: 34px; }
+html[data-view="slides"] .num { justify-content: center; }
+html[data-view="slides"] .num h2 { margin-top: 44px; }
+html[data-view="slides"] .ask > .judge { flex: none; }
+.redo { margin-left: .3em; padding: .1em .6em .16em; border: 0; border-radius: 999px; background: #17130F17; color: #17130F; font: 700 .8em/1.5 var(--sans); cursor: pointer; }
+.redo:hover { background: #17130F2B; }
+
+/* 색이 번지며 바뀐다. 슬라이드 바깥의 빈 곳까지 덮는다 */
+.flood-bg { position: absolute; inset: 0; background: var(--c); clip-path: circle(0 at 78% 60%); transition: clip-path .5s cubic-bezier(.6, 0, .3, 1); }
+html[data-flood] .flood-bg { clip-path: circle(140% at 78% 60%); }
+html[data-grid] .flood-bg { display: none; }
+html[data-grid] .slides > :is(.cover, .flood), html.print-pdf .pdf-page > :is(.cover, .flood) { background: var(--c) !important; }
+/* 내용이 읽는 순서대로 들어온다 */
+html[data-view="slides"]:not([data-still], [data-grid]) .slides > .present [data-in] { animation: come .48s calc(var(--i) * 65ms + 40ms) cubic-bezier(.2, .9, .25, 1) backwards; }
+html[data-view="slides"]:not([data-still], [data-grid]) .slides > .present .say[data-in] { animation-name: pop-in; transform-origin: 0 100%; }
+html[data-view="slides"]:not([data-still], [data-grid]) .slides > .present :is(h1, h2) { animation: come .42s cubic-bezier(.2, .9, .25, 1) backwards; }
+html[data-view="slides"]:not([data-still], [data-grid]) .slides > .cover.present .toy { animation: toy .6s .08s cubic-bezier(.2, 1.2, .3, 1) backwards; transform-origin: 60% 70%; }
+html[data-view="slides"]:not([data-still], [data-grid]) .slides > .shout.present h2 { animation: none; }
+html[data-view="slides"]:not([data-still], [data-grid]) .slides > .shout.present .wd { display: inline-block; animation: word .5s calc(var(--i) * 90ms + 160ms) cubic-bezier(.2, 1.3, .3, 1) backwards; transform-origin: 0 100%; }
+.shout .sub[data-in] { --i: 9 !important; }
+@keyframes come { from { opacity: 0; transform: translateY(22px); } }
+@keyframes pop-in { from { opacity: 0; transform: scale(.9) translateY(14px); } }
+@keyframes word { from { opacity: 0; transform: translateY(.5em) rotate(4deg); } }
+@keyframes toy { from { opacity: 0; transform: scale(.86) translateY(40px); } }
+html[data-view="slides"] .part { justify-content: center; }
+.part .no { font-size: 30px; font-weight: 700; color: var(--me); margin-bottom: 18px; }
+.part h2 { font-size: var(--t-big) !important; line-height: 1.2; }
+.part .sub { margin-top: 24px !important; }
+
+/* ═════════ 읽기 화면 ═════════ */
+html[data-view="read"] {
+  --t-hero: 38px; --t-big: 30px; --t-title: 25px; --t-lead: 18px; --t-body: 17px; --t-sub: 15.5px; --t-note: 14px; --t-code: 14px; --t-min: 12.5px;
+  --gap: 20px; --pad: 18px; --r: 12px;
+  height: auto; overflow: visible; scroll-padding-top: 12px; -webkit-text-size-adjust: 100%;
+}
+html[data-view="read"] body { height: auto; overflow: visible; padding-bottom: 64px; }
+html[data-view="read"] .reveal, html[data-view="read"] .reveal .slides { position: static; width: auto; height: auto; overflow: visible; transform: none; zoom: 1; perspective: none; pointer-events: auto; touch-action: auto; }
+/* .reveal 을 붙여 reveal.css 의 section:not(.present) { pointer-events: none } 보다 세게 — 안 그러면 링크와 단추가 안 눌린다 */
+html[data-view="read"] .reveal .slides section {
+  position: static; display: block !important; visibility: visible; opacity: 1; transform: none; width: auto; height: auto; perspective: none; pointer-events: auto;
+  max-width: 760px; margin: 0 auto; padding: 44px 20px 46px; border-top: 1px solid var(--line); line-height: 1.68;
+}
+html[data-view="read"] .reveal .slides section:first-child { border-top: 0; padding-top: 40px; }
+html[data-view="read"] .fragment { opacity: 1 !important; visibility: visible !important; transform: none !important; }
+html[data-view="read"] .slides section > .sub { margin-top: 10px; line-height: 1.65; }
+html[data-view="read"] .stage { margin-top: 22px; }
+html[data-view="read"] :is(.c2, .c2.l, .c2.r, .c3, .c4) { grid-template-columns: minmax(0, 1fr); }
+html[data-view="read"] .stage.pair { grid-template-rows: none; row-gap: 34px; }
+html[data-view="read"] .stage.pair > .stack { grid-row: auto; grid-template-rows: none; }
+html[data-view="read"] .slides section > .foot { margin-top: 20px; }
+html[data-view="read"] .slides section > .when { margin-bottom: 8px; }
+/* 해설이 본문이 된다 */
+html[data-view="read"] .slides aside.notes { display: block; margin-top: 22px; color: var(--ink-2); }
+html[data-view="read"] aside.notes p + p { margin-top: .8em; }
+html[data-view="read"] .say, html[data-view="read"] .res { padding: .85em 1em .9em 2.2em; line-height: 1.6; }
+html[data-view="read"] .res { padding-left: 2.9em; }
+html[data-view="read"] :is(.say.lg, .res.lg, .cover .say, .cover .res) { font-size: 18px; }
+html[data-view="read"] .turn { padding: 13px 16px 14px 40px; font-size: 16.5px; }
+html[data-view="read"] .turn::before { left: 17px; top: 19px; width: 8px; height: 13px; }
+html[data-view="read"] .copy { font-size: 14px; }
+html[data-view="read"] .slides :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
+html[data-view="read"] .hunt:not([data-open]) > p { display: none; }
+html[data-view="read"] .term[data-copy] > pre { padding-right: 5.4em; }
+html[data-view="read"] .file[data-copy] > .copy, html[data-view="read"] .term[data-copy] > .copy { bottom: auto; top: .5em; }
+html[data-view="read"] .rows > div, html[data-view="read"] .rows.wide > div, html[data-view="read"] .stage.xl .rows > div { grid-template-columns: minmax(0, 1fr); padding: 13px 0; }
+html[data-view="read"] .stage.xl { --t-body: 17px; --t-sub: 15.5px; --t-lead: 18px; }
+html[data-view="read"] .rows dd, html[data-view="read"] .stage.xl .rows dd { font-size: 16px; }
+html[data-view="read"] .steps, html[data-view="read"] .steps.h { grid-auto-flow: row; grid-auto-columns: auto; gap: 16px; }
+html[data-view="read"] .steps > li, html[data-view="read"] .steps.h > li { padding: 0 0 0 42px; min-height: 30px; }
+html[data-view="read"] .steps > li::before { width: 28px; height: 28px; font-size: 15px; }
+html[data-view="read"] .steps.h > li::after { display: none; }
+html[data-view="read"] .t { display: block; overflow-x: auto; font-size: 15px; -webkit-overflow-scrolling: touch; }
+html[data-view="read"] .t > tbody { display: table; width: 100%; }  /* 좁은 표는 화면 폭을 채우고, 넓은 표만 옆으로 민다 */
+html[data-view="read"] .t:has(> thead) { display: table; }          /* 머리글을 thead 로 나눈 표는 그대로 둔다. 나누면 머리글과 칸이 어긋난다 */
+html[data-view="read"] .t:has(> thead) > tbody { display: table-row-group; }
+html[data-view="read"] .t :is(th, td) { width: auto !important; }
+html[data-view="read"] .t th { padding-right: 12px; font-size: 13.5px; }
+html[data-view="read"] .t td, html[data-view="read"] .t.sm td { padding: 10px 12px 10px 0; min-width: min(88px, 21vw); }  /* 한 줄에 한 낱말만 들어가는 칸을 막되, 네 열까지는 폰에 다 들어가게 */
+html[data-view="read"] .t .n { min-width: 0; }
+html[data-view="read"] .t :is(th, td):last-child { padding-right: 0; }
+html[data-view="read"] .fig.scroll { overflow-x: auto; margin-inline: -20px; padding-inline: 20px; }
+html[data-view="read"] .fig.scroll svg { min-width: 620px; }
+html[data-view="read"] .win > header { font-size: 13px; }
+/* 색으로 채운 장은 화면 좌우 끝까지 */
+html[data-view="read"] .slides > :is(.cover, .flood) { background: var(--c); box-shadow: 0 0 0 100vmax var(--c); clip-path: inset(0 -100vmax); border-top-color: transparent !important; }
+html[data-view="read"] .slides > :is(.cover, .flood) + section { border-top-color: transparent; }
+html[data-view="read"] .cover h1 { letter-spacing: -.05em; }
+html[data-view="read"] .cover .sub { margin-top: 14px; font-size: 18px; line-height: 1.6; }
+html[data-view="read"] .cover .toy { width: min(100%, 420px); aspect-ratio: 680 / 720; margin: 20px auto 18px; clip-path: inset(-100vmax -100vmax 0); }  /* 아래로 이어지는 해설 글을 덮지 않게 */
+html[data-view="read"] .cover .hint { display: inline-block; margin-top: 18px; font-size: 15px; }
+html[data-view="read"] .cover .hint::after { content: "↓"; }
+html[data-view="read"] .cover .meta { margin-top: 18px; font-size: 13.5px; }
+html[data-view="read"] .shout h2, html[data-view="read"] .shout.m h2 { font-size: 44px; line-height: 1.12; }
+html[data-view="read"] .shout .sub { font-size: 18px !important; }
+html[data-view="read"] .num .n { font-size: 138px; }
+html[data-view="read"] .num h2 { margin-top: 18px; }
+html[data-view="read"] .flood aside.notes { padding-top: 16px; border-top: 1px solid var(--line); }
+html[data-view="read"] .ask:not([data-told]) :is(aside.notes, .late) { display: none; }  /* 고르기 전에는 답을 말하지 않는다 */
+html[data-view="read"] :is(.opts, .opts.two, .opts.three, .opts.four) { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+html[data-view="read"] .opts .opt, html[data-view="read"] .opts:is(.three, .four) .opt { min-height: 0; padding: 15px 16px 16px 56px; border-radius: 14px; font-size: 17.5px; }
+html[data-view="read"] .opts .opt.big { font-size: 32px; }
+html[data-view="read"] .opts .opt::before, html[data-view="read"] .opts:is(.three, .four) .opt::before { left: 15px; top: 14px; width: 28px; height: 28px; font-size: 15.5px; }
+html[data-view="read"] .opt .v { right: 14px; top: 15px; font-size: 14px; }
+html[data-view="read"] .judge { grid-template-columns: 74px minmax(0, 1fr); gap: 12px; min-height: 0; margin-top: 18px; align-items: end; }
+html[data-view="read"] .judge .toy { width: 74px; height: 74px; }
+html[data-view="read"] .judge.tall { grid-template-columns: minmax(0, 1fr); }
+html[data-view="read"] .judge.tall .toy { width: 130px; height: 130px; margin: 0 auto 0 0; }
+html[data-view="read"] .judge.tall .bubble::before { left: 46px; bottom: -11px; width: 18px; height: 12px; }
+html[data-view="read"] .bubble { padding: 12px 16px 13px; border-radius: 16px; font-size: 16px; line-height: 1.6; }
+html[data-view="read"] .bubble::before { bottom: 18px; left: -10px; width: 12px; height: 16px; }
+html[data-view="read"] .pledge > li { grid-template-columns: 38px minmax(0, 1fr); padding: 16px 0; font-size: 16px; }
+html[data-view="read"] .pledge b { font-size: 17.5px; }
+html[data-view="read"] .pledge > li::before { font-size: 34px; }
+html[data-view="read"] .words { gap: 18px; }
+html[data-view="read"] .words > div { grid-template-columns: var(--wr, 78px) minmax(0, 1fr); gap: 12px; }
+html[data-view="read"] .words b:first-child { font-size: 34px; }
+html[data-view="read"] .words p { font-size: 16.5px; }
+html[data-view="read"] .part .no { font-size: 16px; margin-bottom: 6px; }
+html[data-view="read"] .only-slides { display: none !important; }
+html[data-view="slides"] .only-read { display: none !important; }
+@media (min-width: 761px) {
+  html[data-view="read"] { --t-hero: 50px; --t-big: 38px; --t-title: 31px; --t-lead: 20px; --t-body: 18px; --t-sub: 16.5px; --t-note: 15px; --t-code: 15px; --t-min: 13px; }
+  html[data-view="read"] .reveal .slides section { padding: 60px 20px 62px; }
+}
+
+/* ═════════ 아래 막대 — 해설과 조작 ═════════ */
+.dock { --me: var(--key); position: relative; z-index: 60; background: var(--bg); color: var(--ink-2); font: 500 15px/1.4 var(--sans); }
+html[data-view="slides"][data-flood]:not([data-grid]) .dock { --bg: var(--c); --bg-2: color-mix(in oklab, var(--c) 78%, #FFFDF8); --bg-3: #17130F1F; --line: #17130F26; --ink: #17130F; --ink-2: #2C2620; --ink-3: #3F362E; --me: #17130F; }
+.dock, .dock-note, .dock-bar { transition: background .3s, border-color .3s, color .3s; }
+html[data-still] :is(.dock, .dock-note, .dock-bar, .dock-bar::before, .flood-bg) { transition: none; }
+.dock-note { height: clamp(96px, 16vh, 138px); overflow-y: auto; border-top: 1px solid var(--line); background: var(--bg-2); overscroll-behavior: contain; }
+.dock-note > div { width: min(var(--dock-w, 1040px), 100% - 32px); margin: 0 auto; padding: 14px 0 16px; font-size: 17px; font-weight: 400; line-height: 1.62; color: var(--ink-2); word-break: keep-all; text-wrap: pretty; }
+.dock-note p { margin: 0; }
+.dock-note p + p { margin-top: .4em; }
+.dock-note b { color: var(--ink); font-weight: 650; }
+.dock-note code { font-family: var(--mono); font-size: .9em; color: var(--ink); }
+.dock-note a { color: var(--me); }
+.dock-bar { position: relative; display: flex; align-items: center; gap: 4px; height: 46px; padding: 0 10px; padding-bottom: env(safe-area-inset-bottom); border-top: 1px solid var(--line); box-sizing: content-box; }
+.dock-bar::before { content: ""; position: absolute; left: 0; top: -1px; width: 100%; height: 2px; background: var(--me); transform: scaleX(var(--p, 0)); transform-origin: 0 0; transition: transform .2s; }
+.dock-bar :is(button, a) { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 38px; height: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--ink-3); font: 600 14px/1 var(--sans); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.dock-bar :is(button, a):hover { background: var(--bg-3); color: var(--ink); }
+.dock-bar :is(button, a, select):focus-visible { outline: 2px solid var(--me); outline-offset: -2px; }
+.dock-bar button[aria-pressed="true"] { color: var(--me); }
+.dock-bar button:disabled { opacity: .3; cursor: default; background: none; }
+.dock-bar svg { width: 18px; height: 18px; flex: none; }
+.dock-bar .no { min-width: 58px; text-align: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+.dock-bar select { min-width: 0; max-width: 420px; height: 36px; padding: 0 8px; border: 0; border-radius: 9px; background: transparent; color: var(--ink-2); font: 500 14px/1 var(--sans); text-overflow: ellipsis; cursor: pointer; }
+.dock-bar select:hover { background: var(--bg-3); }
+.dock-bar select :is(option, optgroup) { background: var(--bg-2); color: var(--ink); }
+.dock-bar .sp { flex: 1; }
+html:not([data-notes="on"]) .dock-note { display: none; }
+/* 읽기 화면: 해설은 본문에 있으므로 막대만 */
+html[data-view="read"] .dock { position: fixed; left: 0; right: 0; bottom: 0; }
+html[data-view="read"] .dock-note { display: none; }
+html[data-view="read"] .dock-bar select { flex: 1; max-width: none; }
+html[data-view="read"] .dock-bar :is(.sp, .slides-only) { display: none; }
+/* 모든 장 보기: reveal.js 가 장마다 써 넣은 위치를 무시하고 바둑판으로 놓는다 */
+html[data-grid] .reveal { overflow-y: auto; }
+html[data-grid] .reveal > :not(.slides) { display: none !important; }
+html[data-grid] .reveal .slides { position: static; display: grid; grid-template-columns: repeat(var(--cols), auto); justify-content: center; gap: 18px; width: auto !important; height: auto !important; margin: 0; padding: 24px; transform: none !important; zoom: 1 !important; overflow: visible; counter-reset: n; pointer-events: auto; }
+html[data-grid] .reveal .slides section { position: relative; inset: auto !important; display: flex !important; visibility: visible; opacity: 1 !important; transform: none !important; zoom: var(--z); width: 1280px; height: 720px; overflow: hidden; border-radius: 40px; background: var(--bg); box-shadow: 0 0 0 4px var(--line); counter-increment: n; pointer-events: auto; cursor: pointer; transition: none; }
+html[data-grid] .reveal .slides section:hover { box-shadow: 0 0 0 6px var(--line-2); }
+html[data-grid] .reveal .slides section.present { box-shadow: 0 0 0 12px var(--me); }
+html[data-grid] .reveal .slides section::after { content: counter(n); position: absolute; right: 40px; bottom: 26px; font-size: 46px; font-weight: 700; line-height: 1; color: var(--ink-3); }
+html[data-grid] .slides section * { pointer-events: none; }
+html[data-grid] .slides .fragment { opacity: 1; visibility: visible; }
+html[data-grid] .dock-note { display: none; }
+/* 전체화면: 슬라이드만 남기고, 마우스를 움직이면 막대가 올라온다 */
+html[data-full] .dock { position: fixed; left: 0; right: 0; bottom: 0; transform: translateY(100%); transition: transform .2s; }
+html[data-full][data-awake] .dock, html[data-full] .dock:focus-within { transform: none; }
+html[data-full] .dock-note { display: none; }
+html[data-full]:not([data-awake]) { cursor: none; }
+@media (max-width: 900px) {
+  .dock-bar :is(button, a) > span { display: none; }
+  .dock-bar :is(button, a) { padding: 0; }
+}
+@media (max-width: 760px) { html[data-view="slides"] .dock-bar .no { min-width: 46px; } html[data-view="slides"] .dock-bar select { flex: 1; } html[data-view="slides"] .dock-bar .sp { display: none; } }
+@media (max-height: 520px) { html[data-view="slides"] .dock-note { display: none; } }
+
+@media print { .dock, .copy { display: none !important; } }
+html.print-pdf .dock, html.reveal-print .dock { display: none !important; }
+html.print-pdf[data-view], html.print-pdf[data-view] body { display: block; height: auto; overflow: visible; }
+/* reveal.js 의 인쇄 규칙이 안쪽 여백과 세로 배치를 !important 로 지운다. 화면에서 보던 모양으로 되돌린다 */
+html.print-pdf[data-view] .reveal .slides .pdf-page > section { display: flex !important; height: 720px !important; padding: 52px 72px 40px !important; }
+html.print-pdf[data-view] .reveal .slides .pdf-page > section.cover { padding: 64px 72px 44px !important; }
+html.print-pdf .quiz > summary::after, html.print-pdf .hunt > button { content: none; display: none; }
