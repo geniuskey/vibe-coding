@@ -50,6 +50,7 @@ reveal.js 슬라이드이고, 덱마다 폴더 하나에 `index.html` 하나다.
 | --- | --- |
 | 덱 이름, 한 줄, 설명, 시간 (`assets/decks.js`) | `npm run heads` → `npm run sitemap`, 이 문서의 표 |
 | 덱의 제목, 한 줄, 색(`decks.js`)이나 장난감(`toys.js`) | `npm run og -- <덱>`, `scripts/build-heads.js` 의 `OG_VERSION` 에서 그 덱의 번호를 올리고 `npm run heads` |
+| 웹 아이콘의 모양 (`scripts/build-icons.js`) | 그 파일의 `VERSION` 을 올리고 `npm run icons` → `npm run heads` |
 | 실습 파일 (`workshop/data`, `prompt/lab`, `agent-skills/skills`) | `npm run zips` |
 | 홈 첫 화면의 큰 글씨 (`data-display`) | `python3 scripts/build-fonts.py` (`pip install fonttools brotli`) |
 | `use-cases/` 의 발표자 노트 | `python3 scripts/build-narration.py use-cases` |
@@ -72,7 +73,7 @@ reveal.js 슬라이드이고, 덱마다 폴더 하나에 `index.html` 하나다.
 </section>
 ```
 
-- 덱마다 색 하나, 표지에 만져 볼 장난감 하나. 홈의 포스터와 공유 카드도 같은 그림을 쓴다.
+- 덱마다 색 하나, 표지에 만져 볼 장난감 하나. 홈의 포스터와 공유 카드도 같은 그림을 쓰고, 브라우저 탭의 아이콘도 그 색을 입는다.
 - 답을 말하기 전에 먼저 고르게 한다(`ask`). 한 덱에 두 개에서 다섯 개. 발표 중에는 청중이 폰으로 고르고, 발표자가 다음으로 넘기면 답과 고른 수가 함께 열린다.
 - 이야기가 바뀌는 곳은 색으로 가득 채운 한 문장(`flood shout`)으로 쉬어 간다. 마지막 장은 등장인물이 할 일 하나를 말한다.
 - 등장인물은 AI 를 맡는다. 시킨 일은 열심히 하지만 눈치는 없고, 틀린 것을 솔직하게 털어놓는다.

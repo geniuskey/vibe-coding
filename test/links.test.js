@@ -2,7 +2,10 @@
 const { test } = require('node:test');
 const assert = require('node:assert');
 const { execFileSync } = require('node:child_process');
+const fs = require('node:fs');
+const path = require('node:path');
 const { ROOT, LIST, DECKS, ARCHIVED, read, exists } = require('./site.js');
+const icons = require('../scripts/build-icons.js');
 
 const ORIGIN = 'https://vibe-coding.euiyun.com';
 const PAGES = ['index.html', '404.html', 'present/index.html', 'docs/slides.html', ...[...DECKS, ...ARCHIVED].map((d) => `${d}/index.html`)];
@@ -53,6 +56,16 @@ test('<head>, 실습 묶음, 사이트맵이 원본과 같다', () => {
   const locs = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   assert.deepStrictEqual(locs, [`${ORIGIN}/`, ...DECKS.map((d) => `${ORIGIN}/${d}/`)]);
   assert.match(read('robots.txt'), /^Sitemap: https:\/\/vibe-coding\.euiyun\.com\/sitemap\.xml$/m);
+});
+
+test('웹 아이콘이 원본과 같고, 손으로 쓴 페이지에도 걸려 있다', () => {
+  assert.strictEqual(read('favicon.svg').trim(), icons.small(), 'npm run icons');
+  const ico = fs.readFileSync(path.join(ROOT, 'favicon.ico')), touch = fs.readFileSync(path.join(ROOT, 'apple-touch-icon.png'));
+  assert.deepStrictEqual(Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + 16 * i]), [16, 32, 48]);
+  assert.deepStrictEqual([touch.readUInt32BE(16), touch.readUInt32BE(20)], [180, 180]);
+  // 홈과 덱의 <head> 는 바로 위의 테스트가 본다
+  for (const [f, up] of [['404.html', '/'], ['docs/slides.html', '../'], ['present/index.html', '../'], ['live/index.html', '../']])
+    for (const line of icons.links(up).split('\n')) assert.ok(read(f).includes(line.trim()), `${f} 에 ${line.trim()} 이 없다`);
 });
 
 test('방문 기록은 공개 주소에서 열었을 때만 보낸다', () => {

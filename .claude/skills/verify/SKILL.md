@@ -91,6 +91,12 @@ node film/make/look.mjs /tmp/a.jpg seven:12-30/2 undo --cols 6      # wide; add 
 - Keys `1`–`9` open the matching symptom row; `/` or `Ctrl/⌘ K` opens the search. Try
   "보안", "에러", "엑셀", "RAG" and check the first hit.
 
+### Web icons
+
+`scripts/build-icons.js` draws them: lime for the home, presenter, live and 404 pages, the deck's own color for a deck. A browser
+shows them at 16 px, so judge them at that size on a light and a dark tab, not enlarged. Chrome keeps what it picked in the
+`Favicons` database of its profile; that is the only way to see the real bitmap without a window.
+
 ### Presenting
 
 Quizzes are live: picks from phones (`POST /qa/pick`) are counted, a phone sees no counts before the
