@@ -7,7 +7,7 @@
  *
  * 저장소를 로컬 주소로 잠깐 띄우고, Chrome 을 DevTools 프로토콜로 몰아 1200×630 을 2배 밀도로 찍은 뒤
  * sips(macOS)로 줄인다. (--screenshot 플래그는 새 헤드리스에서 뷰포트가 창보다 작아 쓰지 않는다)
- * 카드가 달라졌으면 scripts/build-heads.js 의 OG_VERSION 을 올리고 npm run heads — 메신저가 옛 그림을 기억한다.
+ * 카드가 달라졌으면 scripts/build-heads.js 의 OG_VERSION 에서 그 덱의 번호를 올리고 npm run heads — 메신저가 옛 그림을 기억한다.
  */
 const fs = require('fs');
 const http = require('http');

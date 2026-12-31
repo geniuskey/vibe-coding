@@ -60,7 +60,26 @@ Check four screens after any change to a deck or to `slides.css` / `slides.js`:
 - `N` toggles the notes, `R` the view, `T` the theme, `F` full screen, `Esc` the overview.
 - `?print-pdf` prints one slide per page without the bottom bar.
 
+### The film (`film/`)
+
+A four-minute story drawn on a canvas. `film/README.md` explains the files. Every picture is a pure function of the beat, so
+look at stills before you watch it move:
+
+```bash
+node film/make/look.mjs /tmp/a.jpg seven:12-30/2 undo --cols 6      # wide; add --tall for a phone
+```
+
+- Press the bubble "필름 틀어 줘" (or Space). Picture and sound must agree: `PLAYER.beat * .5` is within .06 s of `sound.currentTime`.
+- `→`/`←` 5 s, with Shift one scene, `M`, `F`, the colored bar, and the pictures in "장면과 대본" below. Controls hide after 2 s.
+- At the end type a chore and press Enter: the light goes on and a card with a first prompt appears. The text must not leave the page.
+- Check 1366×650, 844×390 (phone on its side), 390×844 and 820×1180: the buttons, the bar and the mascot's face must not overlap.
+- Live: start it from `/present/`. An audience tab on `/live` shows the same picture without sound, ignores keys and taps, and gets
+  its own blank at the end. A tab that joins late catches up within 4 s. "따라가는 중" turns it into a normal player.
+- After a change to `film/script.js` run `node film/make/page.mjs` and `film/make/score.py`; `npm test` says so if you forget.
+
 ### Home (`index.html`)
+
+- The film poster is a dark room with sleeping eyes. Hover or focus turns the light on; on touch screens it goes on by itself.
 
 - The first screen is one flat color with the mascot. The four order buttons (`#orders button`) change the
   page itself: title size, color, crowd, dancing letters. Each toggles, so a second press must undo it

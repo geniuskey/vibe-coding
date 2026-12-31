@@ -373,9 +373,9 @@
     var things = ['<rect class="w" x="-40" y="-52" width="80" height="104" rx="8"/><path class="t-l" d="M-22 -24 h44 M-22 0 h44 M-22 24 h26"/>', '<rect class="k" x="-48" y="-40" width="96" height="84" rx="10"/><path class="t-lw" d="M-26 22 v-20 M0 22 v-40 M26 22 v-30"/>', '<circle class="w" r="50"/><path class="t-l" d="M0 -26 V0 L20 14"/>', '<rect class="k" x="-46" y="-24" width="92" height="72" rx="8"/><rect class="w" x="-54" y="-44" width="108" height="30" rx="8"/><path class="t-lw" d="M0 -14 v62"/>', '<rect class="w" x="-50" y="-38" width="100" height="76" rx="8"/><path class="t-l" d="M-50 -10 h100 M-16 -38 v76 M18 -38 v76"/>'];
     b.draw(things.map(function (t, i) { return '<g class="t-orbit" style="--i:' + i + '"><g>' + t + '</g></g>'; }).join('') + bot({ x: 344, y: 510, s: 2, arms: 'up' }));
   };
-  /* 필름 — 화면 속에서 연기한다 */
+  /* 필름 — 캄캄한 방에서 줄을 당겨 불을 켠다. 홈에서는 손을 올리면 불이 켜진다 (index.html 의 .film) */
   TOYS.film = function (b) {
-    b.draw('<rect class="k" x="24" y="120" width="640" height="440" rx="34"/><rect class="c2" x="48" y="144" width="592" height="392" rx="16"/><g class="t-act">' + bot({ x: 344, y: 352, s: 1.6, arms: 'up' }) + '</g><path class="t-lw" d="M84 502 h520"/><path class="t-l" d="M84 502 h210"/><circle class="w" cx="294" cy="502" r="17"/><path class="k" d="M230 560 h228 l40 80 h-308 z"/>');
+    b.draw('<g class="t-cord"><path d="M522 -900 V196"/><circle cx="522" cy="220" r="23"/></g>' + bot({ x: 318, y: 462, s: 2.35, extra: '<path class="b-arm" d="M54 6 q36 -26 33 -98 M-54 6 q-34 18 -38 46"/>' }));
   };
 
   /* 본문에서 표정으로 거드는 친구 하나 — <div class="toy" data-toy="bot" data-mood="joy" data-arms="up"> */

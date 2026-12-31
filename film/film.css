@@ -1,0 +1,153 @@
+/* 〈금요일 다섯 시〉 — 위는 무대, 아래는 장면 목록 */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: #17130F; -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ───────── 무대 ───────── */
+.stage { --ink: #17130F; --paper: #FFFDF8; --me: #B9A9FF; --bar: #2B251F; position: relative; height: 100vh; height: 100dvh; min-height: 320px; overflow: hidden; background: var(--ink); color: var(--paper); user-select: none; -webkit-user-select: none; touch-action: manipulation; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage :focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+.stage.idle { cursor: none; }
+
+/* 시작 — 그림 속 말풍선이 단추다. 글자는 캔버스가 그린다 */
+.start { position: absolute; left: var(--x, 50%); top: var(--y, 40%); width: var(--w, 0); height: var(--h, 0); border-radius: 999px; color: transparent; font-size: 1px; }
+.stage[data-state="poster"] .start:focus-visible { outline-width: 5px; outline-offset: 6px; }
+.stage:not([data-state="poster"]) .start { display: none; }
+.intro { position: absolute; left: clamp(20px, 3.4vw, 64px); right: clamp(20px, 3.4vw, 64px); bottom: calc(clamp(20px, 3.4vw, 52px) + env(safe-area-inset-bottom)); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 2rem; pointer-events: none; transition: opacity .3s, transform .5s cubic-bezier(.5, 0, .2, 1); word-break: keep-all; }
+.intro h1 { grid-column: 1; font-size: clamp(2rem, 3.9vw, 4rem); font-weight: 930; line-height: 1.1; letter-spacing: -.05em; }
+.intro p { grid-column: 1; margin-top: .5em; color: #CFC6BA; font-size: clamp(1rem, 1.25vw, 1.3rem); font-weight: 550; line-height: 1.5; letter-spacing: -.012em; text-wrap: balance; }
+.intro a { grid-column: 2; grid-row: 1 / span 2; pointer-events: auto; padding: .5em .2em; color: var(--paper); font-size: clamp(1rem, 1.25vw, 1.2rem); font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
+.stage:not([data-state="poster"]) .intro { opacity: 0; transform: translateY(24px); visibility: hidden; transition-property: opacity, transform, visibility; }
+
+/* 마지막 말풍선 */
+.ask { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); display: flex; align-items: center; padding: 0 calc(var(--h) * .17) 0 calc(var(--h) * .32); border-radius: calc(var(--h) * .33); }
+.ask input { flex: 1; min-width: 0; height: 100%; padding-right: .4em; border: 0; background: none; outline: none; color: var(--ink); caret-color: var(--ink); font-size: max(17px, var(--fs)); font-weight: 780; letter-spacing: -.035em; user-select: text; -webkit-user-select: text; }
+.ask input::placeholder { color: var(--ink); opacity: .45; }
+.stage .ask input:focus-visible { outline: none; } /* 깜박이는 막대가 적을 자리를 알려 준다 */
+.ask > button { flex: none; display: grid; place-items: center; width: calc(var(--h) * .64); height: calc(var(--h) * .64); border-radius: 50%; background: var(--ink); color: var(--me); transition: scale .2s; }
+.ask > button:hover { scale: 1.07; }
+.ask > button svg { width: 56%; fill: none; stroke: currentColor; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; }
+.ask.no { animation: no .36s; }
+@keyframes no { 20%, 60% { translate: -10px 0; } 40%, 80% { translate: 10px 0; } }
+.hints { position: absolute; left: -1rem; right: -1rem; top: var(--hy); display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; }
+.hints button { padding: .5em 1em; border: 2px solid #5A5046; border-radius: 999px; color: #E9E1D5; font-size: clamp(1rem, 1.2vw, 1.2rem); font-weight: 650; letter-spacing: -.02em; }
+.hints button:hover { border-color: var(--me); color: var(--me); }
+
+/* 불이 켜진 뒤의 답 */
+.reply { position: absolute; left: 41%; right: 5%; top: 50%; max-width: 780px; max-height: calc(100% - 3rem); overflow: auto; translate: 0 -50%; padding: clamp(1.4rem, 2.6vw, 2.8rem); border-radius: 30px; background: var(--paper); color: var(--ink); word-break: keep-all; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; animation: card .5s cubic-bezier(.2, 1.3, .4, 1); }
+@keyframes card { from { opacity: 0; scale: .86; } }
+.reply:focus { outline: none; }
+.reply .mine { width: fit-content; max-width: 100%; padding: .42em .9em .46em; border-radius: 1em; background: var(--me); font-size: clamp(1.05rem, 1.4vw, 1.35rem); font-weight: 780; line-height: 1.35; letter-spacing: -.03em; }
+.reply h2 { margin-top: .75em; font-size: clamp(1.5rem, 2.7vw, 2.5rem); font-weight: 900; line-height: 1.2; letter-spacing: -.05em; }
+.reply .prompt { margin-top: 1rem; padding: 1.05em 1.2em 1.1em; border-radius: 18px; background: #ECE6FF; font-size: clamp(1rem, 1.15vw, 1.12rem); font-weight: 560; line-height: 1.62; letter-spacing: -.012em; white-space: pre-line; text-wrap: pretty; }
+.reply .acts { position: sticky; bottom: calc(clamp(1.4rem, 2.6vw, 2.8rem) * -1); display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: .4rem; padding-block: .7rem .6rem; background: var(--paper); } /* 카드가 길어 밀리는 화면에서도 단추는 보인다 */
+.reply .acts > * { padding: .62em 1.15em .66em; border: 2.5px solid var(--ink); border-radius: 999px; color: var(--ink); font-size: 1.05rem; font-weight: 750; line-height: 1.3; letter-spacing: -.02em; text-decoration: none; }
+.reply .acts .copy { background: var(--ink); color: var(--paper); }
+.reply .acts > :hover { background: var(--me); color: var(--ink); }
+.reply .acts .plain { border-color: transparent; padding-inline: .5em; }
+.reply .acts :focus-visible { outline-color: #6B3FE4; }
+.reply .fine { margin-top: .4rem; color: #6B6156; font-size: .97rem; line-height: 1.6; }
+
+/* 조작 단추 */
+.top, .bar { position: absolute; z-index: 2; transition: opacity .25s, translate .35s; }
+.top { left: clamp(12px, 1.6vw, 26px); top: calc(clamp(12px, 1.6vw, 22px) + env(safe-area-inset-top)); }
+.top a { display: block; padding: .62em 1.05em .66em; border-radius: 999px; background: var(--bar); color: var(--paper); font-size: 1rem; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; text-decoration: none; }
+.top a:hover { background: var(--me); color: var(--ink); }
+.bar { left: 0; right: 0; bottom: calc(clamp(12px, 1.6vw, 24px) + env(safe-area-inset-bottom)); width: min(1080px, calc(100% - 24px)); margin-inline: auto; display: flex; align-items: center; gap: 2px; padding: 5px 9px; border-radius: 999px; background: var(--bar); }
+.stage:is([data-state="poster"], [data-state="lit"]) .bar { opacity: 0; visibility: hidden; translate: 0 20px; }
+.stage.idle :is(.bar, .top) { opacity: 0; pointer-events: none; }
+.stage.idle .bar { translate: 0 12px; }
+.stage:is([data-state="play"], [data-state="pause"]) .top { opacity: 0; visibility: hidden; } /* 보는 동안에는 그림 속 글자와 겹치지 않게 숨긴다 */
+.bar button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+.bar button:hover { background: #463D34; }
+.bar svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.play path { fill: currentColor; stroke-width: 1.6; }
+.stage[data-state="play"] .i-play, .stage:not([data-state="play"]) .i-pause, .mute[aria-pressed="true"] .i-on, .mute[aria-pressed="false"] .i-off { display: none; }
+.track { flex: 1; position: relative; height: 44px; margin-inline: 8px 12px; }
+.segs { position: absolute; inset: 0; display: flex; align-items: center; gap: 3px; }
+.segs i { position: relative; flex: var(--n) 1 0; height: 8px; border-radius: 3px; background: color-mix(in srgb, var(--c) 30%, var(--bar)); overflow: hidden; transition: height .15s; }
+.segs i::after { content: ""; position: absolute; inset: 0; background: var(--c); transform-origin: 0 50%; scale: var(--p, 0) 1; }
+.track:hover .segs i, .track.drag .segs i { height: 14px; }
+.track input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.track:has(input:focus-visible) .segs { outline: 3px solid var(--paper); outline-offset: -8px; border-radius: 8px; }
+.tip { position: absolute; left: var(--at, 0); bottom: calc(100% + 10px); translate: -50% 0; padding: .4em .85em .44em; border-radius: 999px; background: var(--bar); color: var(--paper); font-size: 1rem; font-weight: 700; line-height: 1.3; letter-spacing: -.02em; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.track:hover .tip, .track.drag .tip { opacity: 1; }
+.time { flex: none; min-width: 2.7em; font-size: 1.02rem; font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
+.flash { position: absolute; left: 50%; top: 50%; width: 124px; height: 124px; margin: -62px; border-radius: 50%; background: var(--bar); opacity: 0; pointer-events: none; }
+.flash::after { content: ""; position: absolute; inset: 36px; background: var(--paper); }
+.flash.play::after { clip-path: polygon(14% 0, 100% 50%, 14% 100%); }
+.flash.pause::after { clip-path: polygon(8% 0, 38% 0, 38% 100%, 8% 100%, 8% 0, 62% 0, 92% 0, 92% 100%, 62% 100%, 62% 0); }
+.flash.go { animation: flash .5s ease-out; }
+@keyframes flash { from { opacity: 1; scale: .8; } 40% { opacity: 1; } to { opacity: 0; scale: 1.25; } }
+.nojs { position: absolute; inset: auto 1.5rem 50%; font-size: 1.1rem; line-height: 1.6; text-align: center; }
+
+@media (max-aspect-ratio: 1/1) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  .intro a { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .5rem; padding-inline: 0; }
+  .intro h1 { font-size: clamp(2rem, 6vw, 4rem); } .intro p, .intro a { font-size: clamp(1rem, 2.4vw, 1.4rem); }
+  .reply { left: 14px; right: 14px; top: auto; bottom: calc(var(--low, 14px) + env(safe-area-inset-bottom)); translate: none; max-width: min(720px, 92vw); margin-inline: auto; max-height: calc(100% - 84px - env(safe-area-inset-top)); padding: clamp(1.15rem, 3.4vw, 2rem); border-radius: 24px; }
+  .reply .mine { font-size: clamp(1.05rem, 2.7vw, 1.5rem); } .reply h2 { font-size: clamp(1.5rem, 4.4vw, 2.5rem); }
+  .reply .acts { bottom: calc(clamp(1.15rem, 3.4vw, 2rem) * -1); gap: .5rem .45rem; margin-top: .3rem; padding-block: .6rem .5rem; } .reply .acts > * { padding: .5em .95em .54em; font-size: clamp(1.05rem, 2.3vw, 1.25rem); } .reply .acts .plain { padding: .3em .5em; } .reply .fine { margin-top: .2rem; line-height: 1.5; }
+  .reply .prompt { padding: .9em 1em; font-size: clamp(1rem, 2.3vw, 1.25rem); line-height: 1.55; }
+  .hints { gap: .5rem; }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { .reply .acts { gap: .35rem; } .reply .acts > * { padding: .4em .8em .44em; font-size: 1rem; } .reply .acts .plain { padding-inline: .3em; } }
+@media (max-width: 560px) { .bar .full { display: none; } .track { margin-inline: 4px 8px; } }
+
+/* 발표 중 — 질문 줄(assets/qa.css)은 무대 아래의 한 줄이 되고, 발표자의 단추는 오른쪽 위로 옮긴다. 트는 동안에는 함께 숨는다 */
+body:has(#qa-audience-dock:not(.qa-hidden)) { --dock: calc(55px + env(safe-area-inset-bottom)); padding-bottom: var(--dock); }
+body:has(#qa-audience-dock:not(.qa-hidden)) .stage { height: calc(100vh - var(--dock)); height: calc(100dvh - var(--dock)); }
+#qa-root #qa-audience-dock { left: 0; bottom: 0; transform: none; width: 100%; justify-content: center; padding-bottom: calc(8px + env(safe-area-inset-bottom)); border-width: 1px 0 0; border-radius: 0; }
+#qa-root #qa-audience-dock input { flex: 1 1 60px; max-width: 24rem; }
+#qa-root #qa-presenter-bar { left: auto; right: clamp(12px, 1.6vw, 26px); top: clamp(12px, 1.6vw, 22px); padding: 4px 8px 4px 14px; border-radius: 999px; background: var(--qa-bg); transition: opacity .25s; }
+body:has(.stage.idle) #qa-presenter-bar { opacity: 0; pointer-events: none; }
+.stage.led :is(.bar, .start), .stage.led .reply .acts :is(a, .rerun) { display: none; }
+.led + .below .cut > button { pointer-events: none; }
+html:fullscreen { overflow: hidden; }
+
+/* ───────── 장면과 대본 ───────── 홈의 아래쪽과 같은 색을 쓴다 */
+.below { --bg: #0C0D11; --bg-2: #15171D; --line: #2A2E38; --line-2: #444A58; --ink: #F4F5F7; --ink-2: #C6CAD4; --ink-3: #959CAB; --link: #B3A2FF; --ai-bg: #FFFDF8; --ai-ink: #17130F; background: var(--bg); color: var(--ink-2); font-size: 1.06rem; line-height: 1.7; letter-spacing: -.008em; word-break: keep-all; overflow-wrap: break-word; }
+html[data-theme="light"] .below { --bg: #FCFCFB; --bg-2: #F2F2F0; --line: #DFDFDB; --line-2: #B9B9B4; --ink: #16171B; --ink-2: #42454E; --ink-3: #696D78; --link: #5638D0; --ai-bg: #17130F; --ai-ink: #FFFDF8; }
+.wrap { width: min(1120px, 100% - 2.6rem); margin-inline: auto; }
+.below > .wrap { padding: 5rem 0 5.5rem; }
+.below h2 { color: var(--ink); font-size: clamp(1.7rem, 3.4vw, 2.3rem); font-weight: 850; line-height: 1.3; letter-spacing: -.038em; }
+.below .lead { margin-top: .5rem; font-size: 1.12rem; text-wrap: pretty; }
+.below a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; }
+.below :focus-visible { outline: 3px solid var(--link); outline-offset: 4px; border-radius: 6px; }
+.cuts { list-style: none; margin-top: 3rem; }
+.cut { display: grid; grid-template-columns: minmax(0, 28rem) minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(1.8rem, 4vw, 3.4rem); padding: 2.4rem 0; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.cut > button { grid-row: 1 / span 4; align-self: start; position: relative; display: block; width: 100%; border-radius: 18px; overflow: hidden; background: #17130F; aspect-ratio: 16 / 9; }
+.cut canvas { display: block; width: 100%; height: 100%; transition: scale .5s cubic-bezier(.2, .8, .2, 1); }
+.cut > button:hover canvas { scale: 1.045; }
+.cut > button span { position: absolute; right: 12px; bottom: 12px; padding: .22em .7em .26em; border-radius: 999px; background: #17130F; color: #FFFDF8; font-size: 1rem; font-weight: 750; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.cut > button span::before { content: ""; display: inline-block; width: .62em; height: .72em; margin-right: .45em; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.cut h3 { color: var(--ink); font-size: 1.5rem; font-weight: 850; line-height: 1.3; letter-spacing: -.035em; }
+.cut .see { margin-top: .4rem; text-wrap: pretty; }
+.cut dl { margin-top: 1rem; display: grid; gap: .42rem; }
+.cut dl > div { display: grid; grid-template-columns: 2.7rem minmax(0, 1fr); align-items: baseline; }
+.cut dt { color: var(--ink-3); font-size: .95rem; }
+.cut dd { width: fit-content; max-width: 100%; color: var(--ink); line-height: 1.5; text-wrap: balance; }
+.cut .me dd, .cut .ai dd { padding: .2em .8em .24em; border-radius: .95em; font-weight: 700; letter-spacing: -.02em; }
+.cut .me dd { background: #B9A9FF; color: #17130F; }
+.cut .ai dd { background: var(--ai-bg); color: var(--ai-ink); }
+.cut .cap dd { font-weight: 800; letter-spacing: -.025em; }
+.cut .more { margin-top: 1.1rem; }
+.cut .more a { font-weight: 700; }
+.cut .more span { margin-left: .5em; color: var(--ink-3); font-size: .98rem; }
+.note { max-width: 46rem; margin-top: 1rem; padding-top: 3rem; border-top: 1px solid var(--line); }
+.note h2 { font-size: 1.4rem; }
+.note h2 + p { margin-top: .5rem; } .note p + p { margin-top: .6rem; } .note p + h2 { margin-top: 2.2rem; }
+.note kbd, .note code { padding: .06em .45em; border: 1px solid var(--line-2); border-radius: 6px; background: var(--bg-2); color: var(--ink); font-family: inherit; font-size: .92em; }
+.below footer { padding: 2rem 0 3rem; border-top: 1px solid var(--line); color: var(--ink-3); font-size: .98rem; }
+.below footer a { color: var(--ink-2); }
+@media (max-width: 860px) {
+  .below > .wrap { padding: 3.4rem 0 4rem; }
+  .cut { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 1.8rem 0 2rem; }
+  .cut > button { grid-row: auto; margin-bottom: 1.1rem; }
+  .cut .more span { display: block; margin-left: 0; }
+}
+@media print { .stage { display: none; } }

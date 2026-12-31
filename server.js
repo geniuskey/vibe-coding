@@ -162,6 +162,7 @@ const STATIC_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.mp3': 'audio/mpeg',
+  '.m4a': 'audio/mp4',
   '.woff2': 'font/woff2',
   '.csv': 'text/csv; charset=utf-8',
   '.zip': 'application/zip',
@@ -183,7 +184,7 @@ function serveStatic(req, res, url) {
   if (!type) return false;
   fs.readFile(filePath, (err, content) => {
     if (err) { res.writeHead(404); return res.end('Not found'); }
-    // Safari 는 <audio> 를 Range 요청으로만 재생한다 — 내레이션 mp3(use-cases/audio) 용 부분 응답
+    // Safari 는 <audio> 를 Range 요청으로만 재생한다 — 내레이션 mp3(use-cases/audio)와 필름 소리(film) 용 부분 응답
     const range = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
     if (range && (range[1] || range[2])) {
       const size = content.length;

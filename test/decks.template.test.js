@@ -5,7 +5,7 @@ const assert = require('node:assert');
 const { DECKS, read, sectionsOf } = require('./site.js');
 
 const OLD = ['use-cases'];                         // 내레이션 덱은 예전 템플릿 그대로다
-const NEW = DECKS.filter((id) => id !== 'film' && !OLD.includes(id)); // film 은 WebGL 화면이라 템플릿을 쓰지 않는다
+const NEW = DECKS.filter((id) => id !== 'film' && !OLD.includes(id)); // film 은 캔버스에 그리는 필름이라 템플릿을 쓰지 않는다 (film.test.js)
 
 test('새 덱은 slides.css 와 slides.js 만 쓴다', () => {
   for (const id of NEW) {
