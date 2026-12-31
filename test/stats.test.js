@@ -28,3 +28,9 @@ test('최초 기록일: 날짜 오름차순 첫 행을 YYYY-MM-DD 로', () => {
   assert.strictEqual(parseFirstDay({ rows: [row(['20260714'], [12])] }), '2026-07-14');
   assert.strictEqual(parseFirstDay({}), null);
 });
+
+test('모든 보고서가 공개 주소에서 연 것만 센다', () => {
+  for (const r of [...requests('2026-01-01'), firstDayRequest()]) {
+    assert.deepStrictEqual(r.dimensionFilter.filter, { fieldName: 'hostName', inListFilter: { values: ['vibe-coding.euiyun.com', 'geniuskey.github.io'] } });
+  }
+});

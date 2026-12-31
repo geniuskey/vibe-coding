@@ -38,9 +38,9 @@ reveal.js 슬라이드이고, 덱마다 폴더 하나에 `index.html` 하나다.
 
 ### 목록에서 뺀 덱
 
-2026년 12월에 20개를 13개로 묶었다. 아래 일곱 개는 주소를 살려 두되 검색에서 빼고(`noindex`), 맨 위에 새 덱으로 가는 안내를 달았다. 더 고치지 않는다.
+2026년 12월에 20개를 13개로 묶었다. 아래 일곱 개의 주소는 합친 덱으로 바로 넘어간다. 옛 내용은 git 기록에 있다.
 
-`debugging/` → `prompt/` · `orchestration/` → `context/` · `knowledge/` → `agent-skills/` · `verification/`, `security/`, `automation/` → `trust/` · `ai-map/`(2026년 11월 기준)
+`debugging/` → `prompt/` · `orchestration/` → `context/` · `knowledge/` → `agent-skills/` · `verification/`, `security/`, `automation/` → `trust/` · `ai-map/` → 홈
 
 `ui-ux/cheatsheet.html` 은 [cheatsheets.euiyun.com/ui-ux](https://cheatsheets.euiyun.com/ui-ux/) 로 넘긴다.
 
@@ -82,7 +82,7 @@ reveal.js 슬라이드이고, 덱마다 폴더 하나에 `index.html` 하나다.
 - 밝은 테마는 `assets/theme.js` 가 덱 안의 `<style>` 색을 바꿔 만든다. 바꾸면 안 되는 색은 `/* @keep-colors */ … /* @end-keep */` 로 감싼다.
 - 주소 뒤에 `?view=read` · `?view=slides` · `?theme=light` · `?theme=dark` · `?print-pdf` 를 붙이면 그 화면으로 열린다.
 
-`use-cases/` 와 목록에서 뺀 일곱 덱은 예전 템플릿(`assets/deck.css`, `deck.js`, `core.js`)을 쓴다. `film/` 은 따로 만든 WebGL 화면이다.
+`use-cases/` 만 예전 템플릿(`assets/deck.css`, `deck.js`, `core.js`)을 쓴다. `film/` 은 따로 만든 WebGL 화면이다.
 
 ### 홈 첫 화면
 
@@ -132,7 +132,7 @@ tailscale serve --bg --https=8080 http://127.0.0.1:8080   # 끄기: tailscale se
 
 ## 방문 통계
 
-홈 아래의 숫자는 GitHub Actions 가 매일 GA4 에서 받아 `assets/stats.json` 에 커밋한다. 설정은 `.github/workflows/` 와 `scripts/ga4-auth.js` 에 적혀 있다.
+홈 아래의 숫자는 GitHub Actions 가 매일 GA4 에서 받아 `assets/stats.json` 에 커밋한다. 공개 주소 두 곳(`vibe-coding.euiyun.com`, 옛 주소 `geniuskey.github.io`)에서 연 것만 센다. 설정은 `.github/workflows/` 와 `scripts/ga4-auth.js` 에 적혀 있다.
 
 ## 라이선스
 

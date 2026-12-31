@@ -56,7 +56,7 @@ test('<head>, 실습 묶음, 사이트맵이 원본과 같다', () => {
 });
 
 test('방문 기록은 공개 주소에서 열었을 때만 보낸다', () => {
-  for (const f of ['index.html', ...[...DECKS, ...ARCHIVED].map((d) => `${d}/index.html`)]) {
+  for (const f of ['index.html', ...DECKS.map((d) => `${d}/index.html`)]) {
     const html = page(f);
     if (!html.includes('googletagmanager.com')) continue; // film/ 에는 태그가 없다
     assert.doesNotMatch(html, /<script[^>]+src="https:\/\/www\.googletagmanager/, `${f}: 어디서 열든 태그를 불러온다`);
@@ -79,13 +79,16 @@ test('홈은 목록을 따로 적지 않고, 고른 덱으로만 보낸다', () 
   for (const id of ['use-cases', 'setup', 'intro', 'workshop', 'prompt', 'trust']) assert.match(visible(html), new RegExp(`href="${id}/`), `홈에 ${id} 로 가는 길이 없다`);
 });
 
-test('목록에서 뺀 덱은 검색에서 빠지고 새 덱을 안내한다', () => {
+test('목록에서 뺀 덱의 주소는 합친 덱으로 넘어간다', () => {
   for (const id of ARCHIVED) {
     const html = page(`${id}/index.html`);
     assert.ok(!DECKS.includes(id));
-    assert.match(html, /<meta name="robots" content="noindex, follow"/, `${id}: 검색에서 빼야 한다`);
-    const [, to] = /<a class="moved" href="\.\.\/([^"#/]*)/.exec(html) || assert.fail(`${id}: 안내가 없다`);
-    assert.ok(to === '' || DECKS.includes(to), `${id}: 안내가 지금 덱(${to})을 가리켜야 한다`);
+    const [, to] = /<a href="\.\.\/([^"]*)"/.exec(html) || assert.fail(`${id}: 링크가 없다`);
+    assert.ok(html.includes(`content="0; url=../${to}"`), `${id}: 자바스크립트가 꺼져 있어도 넘어가야 한다`);
+    assert.ok(html.includes(`location.replace('../${to}')`), `${id}: 뒤로 가기에 걸리지 않게 넘어가야 한다`);
+    const deck = to.split('/')[0];
+    assert.ok(deck === '' || DECKS.includes(deck), `${id}: 지금 덱(${deck})으로 가야 한다`);
+    assert.ok(html.includes(`<link rel="canonical" href="${ORIGIN}/${deck && `${deck}/`}">`), `${id}: 대표 주소가 새 덱이어야 한다`);
   }
   // 살아 있는 덱이 옛 덱으로 되돌려 보내면 안 된다
   for (const id of DECKS) {
