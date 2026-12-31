@@ -10,6 +10,7 @@ reveal.js 슬라이드이고, 덱마다 폴더 하나에 `index.html` 하나다.
 
 | 구역 | 폴더 | 내용 |
 | --- | --- | --- |
+| 맛보기 | [`film/`](film/) | 금요일 다섯 시. 4분 만에 보는 바이브 코딩 이야기, 소리와 함께. 만드는 법은 [`film/README.md`](film/README.md) |
 | 맛보기 | [`use-cases/`](use-cases/) | 이것도 바이브 코딩으로 됩니다. 5분, 내레이션과 함께 |
 | 핵심 경로 1 | [`setup/`](setup/) | 설치와 기본 조작. 40분 만에 첫 파일까지 |
 | 핵심 경로 2 | [`intro/`](intro/) | 바이브 코딩이란 무엇인가. AI가 답을 만드는 원리와 사람이 맡을 몫 |
@@ -22,7 +23,6 @@ reveal.js 슬라이드이고, 덱마다 폴더 하나에 `index.html` 하나다.
 | 골라 보기 | [`agent-skills/`](agent-skills/) | 내 노하우를 AI에게 물려주는 법. CLAUDE.md, 스킬, 팀 지식 폴더 |
 | 골라 보기 | [`trust/`](trust/) | AI에게 어디까지 맡길까. 결과 확인, 데이터 보호, 자동 실행 |
 | 번외 | [`herdr/`](herdr/) | 여러 에이전트를 한 화면에서 돌보는 터미널 |
-| 번외 | [`film/`](film/) | 움직이는 그림으로 보는 10분. 소스는 `film/src/`, `node film/build.mjs` 로 빌드 |
 
 처음이면 `setup/` → `intro/` → `workshop/` 순서로 본다. 나머지는 막혔을 때 홈의 “막혔을 때는 증상으로 고르세요”에서 골라 본다.
 
@@ -49,10 +49,11 @@ reveal.js 슬라이드이고, 덱마다 폴더 하나에 `index.html` 하나다.
 | 고친 것 | 돌릴 것 |
 | --- | --- |
 | 덱 이름, 한 줄, 설명, 시간 (`assets/decks.js`) | `npm run heads` → `npm run sitemap`, 이 문서의 표 |
-| 덱의 제목, 한 줄, 색(`decks.js`)이나 장난감(`toys.js`) | `npm run og -- <덱>`, `scripts/build-heads.js` 의 `OG_VERSION` 을 올리고 `npm run heads` |
+| 덱의 제목, 한 줄, 색(`decks.js`)이나 장난감(`toys.js`) | `npm run og -- <덱>`, `scripts/build-heads.js` 의 `OG_VERSION` 에서 그 덱의 번호를 올리고 `npm run heads` |
 | 실습 파일 (`workshop/data`, `prompt/lab`, `agent-skills/skills`) | `npm run zips` |
 | 홈 첫 화면의 큰 글씨 (`data-display`) | `python3 scripts/build-fonts.py` (`pip install fonttools brotli`) |
 | `use-cases/` 의 발표자 노트 | `python3 scripts/build-narration.py use-cases` |
+| 필름의 대사와 박자 (`film/script.js`) | `node film/make/page.mjs`, `film/make/score.py`, `python3 scripts/build-fonts.py` |
 | 무엇이든 | `npm test` |
 
 `assets/decks.js` 가 목록의 원본이다. 홈의 찾기, 발표자 콘솔, 각 덱의 `<head>`, 공유 카드, 사이트맵이 모두 여기서 읽는다.
@@ -82,7 +83,7 @@ reveal.js 슬라이드이고, 덱마다 폴더 하나에 `index.html` 하나다.
 - 밝은 테마는 `assets/theme.js` 가 덱 안의 `<style>` 색을 바꿔 만든다. 바꾸면 안 되는 색은 `/* @keep-colors */ … /* @end-keep */` 로 감싼다.
 - 주소 뒤에 `?view=read` · `?view=slides` · `?theme=light` · `?theme=dark` · `?print-pdf` 를 붙이면 그 화면으로 열린다.
 
-`use-cases/` 만 예전 템플릿(`assets/deck.css`, `deck.js`, `core.js`)을 쓴다. `film/` 은 따로 만든 WebGL 화면이다.
+`use-cases/` 만 예전 템플릿(`assets/deck.css`, `deck.js`, `core.js`)을 쓴다. `film/` 은 템플릿 없이 캔버스에 그린다.
 
 ### 홈 첫 화면
 
@@ -116,6 +117,7 @@ npm start            # http://localhost:8080   (포트 변경: PORT=9000 npm sta
 
 - 발표자가 장을 넘기거나 덱을 바꾸면 청중 화면도 따라간다. 질문과 반응은 덱을 바꿔도 이어진다.
 - 발표자는 탭 하나만 쓴다. 콘솔과 발표 화면을 같은 탭에서 오간다. 탭이 둘이면 남은 탭에서 누른 방향키가 청중 전체를 옛 덱으로 끌고 간다.
+- 필름을 틀면 청중 화면에서도 같은 장면이 소리 없이 나온다. 끝나면 저마다 자기 일을 적고 AI에게 건넬 첫 문장을 받아 간다.
 - 시작 전에 링크를 미리 돌려도 된다. 기다리던 화면이 발표가 시작되면 저절로 넘어간다.
 - 질문 줄은 발표를 시작한 뒤에 나타난다. 그 전에 덱을 열면 공개 사이트와 같은 화면이다.
 - 비밀번호는 없다. 같은 망에 있는 사람이면 누구나 `?present` 로 열 수 있으니 사내망에서만 켠다.
@@ -164,3 +166,4 @@ tailscale serve --bg --https=8080 http://127.0.0.1:8080   # 끄기: tailscale se
 | `vendor/reveal/` | reveal.js 5.1.0 | MIT |
 | `vendor/fonts/` | Pretendard, JetBrains Mono | SIL Open Font License 1.1 |
 | `assets/home-fonts.css` | 위 두 글꼴의 서브셋 (홈 전용) | SIL Open Font License 1.1 |
+| `film/film.m4a`, `film/end.m4a` | 악기 녹음은 [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) | CC0 1.0 |

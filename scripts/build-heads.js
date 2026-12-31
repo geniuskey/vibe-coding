@@ -17,7 +17,9 @@ const HOME = {
   title: `${SITE} — 말로 시켜 내 업무 도구를 만드는 법`,
   desc: '코드를 몰라도 AI에게 말로 시켜 내 업무 도구를 만들 수 있습니다. 설치부터 실습까지 세 단계와, 막혔을 때 그대로 복사해 쓰는 문장을 모았습니다.',
 };
-const OG_VERSION = 6; // 카드 그림을 다시 만들면 올린다 — 메신저가 옛 그림을 기억하기 때문
+// 공유 카드의 판 번호 — 메신저가 옛 그림을 기억하므로, 카드를 다시 만들면 올린다. 하나만 다시 만들었으면 그 덱만 적는다
+const OG_VERSION = { all: 6, film: 7 };
+const card = (id) => OG_VERSION[id] || OG_VERSION.all;
 const REGION = /<!-- head:start[\s\S]*?<!-- head:end -->/;
 
 const ctx = { window: {} };
@@ -56,8 +58,9 @@ function meta({ title, desc, url, image, data, up, color = '#0C0D11' }) {
 
 function deckHead(d, html) {
   const stage = html.includes('assets/slides.css'); // 새 템플릿을 쓰는 덱만 덱 색과 표지 장난감을 받는다
+  const film = d.id === 'film'; // 필름은 reveal 을 쓰지 않는다
   const url = `${ORIGIN}/${d.id}/`;
-  const image = `${ORIGIN}/og/${d.id}.png?v=${OG_VERSION}`;
+  const image = `${ORIGIN}/og/${d.id}.png?v=${card(d.id)}`;
   const title = `${d.title} — ${d.line}`;
   const data = {
     '@context': 'https://schema.org',
@@ -75,15 +78,15 @@ function deckHead(d, html) {
     isBasedOn: d.basedOn, // 없으면 JSON 에서 빠진다
     isPartOf: { '@type': 'WebSite', name: SITE, url: `${ORIGIN}/` },
   };
-  return `${meta({ title, desc: d.desc, url, image, data, up: '../', color: stage ? d.color : undefined })}
+  return `${meta({ title, desc: d.desc, url, image, data, up: '../', color: film ? '#17130F' : stage ? d.color : undefined })}
   <script>
     window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
     if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
       const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
     }
   </script>
-  <link rel="stylesheet" href="../vendor/reveal/reveal.css">
-  <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
+${film ? '' : `  <link rel="stylesheet" href="../vendor/reveal/reveal.css">
+`}  <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
   <link rel="stylesheet" href="../assets/qa.css">${stage ? `
   <link rel="stylesheet" href="../assets/toys.css">
   <style data-theme-skip>html:root { --c: ${d.color}; --c2: ${d.deep}; }</style>
@@ -94,7 +97,7 @@ function deckHead(d, html) {
 // 홈은 방문 통계 스크립트를 따로 갖고 있다(index.html 맨 위)
 function homeHead() {
   const url = `${ORIGIN}/`;
-  const image = `${ORIGIN}/og-image.png?v=${OG_VERSION}`;
+  const image = `${ORIGIN}/og-image.png?v=${card('home')}`;
   const data = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -122,7 +125,7 @@ for (const [name, make] of pages) {
   const file = path.join(ROOT, name);
   if (!fs.existsSync(file)) { console.warn(`아직 없음: ${name}`); continue; }
   const html = fs.readFileSync(file, 'utf8');
-  if (!REGION.test(html)) continue; // film 처럼 따로 관리하는 페이지
+  if (!REGION.test(html)) continue;
   const next = html.replace(REGION, () => make(html));
   if (next === html) continue;
   stale++;

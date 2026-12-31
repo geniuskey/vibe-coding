@@ -17,6 +17,7 @@ import base64
 import html
 import io
 import re
+import subprocess
 import sys
 import urllib.request
 from html.parser import HTMLParser
@@ -64,9 +65,12 @@ def ks_x_1001():
 def used_chars():
     chars = set()
     decks = [p for p in ROOT.glob("*/index.html") if not (p.parent / ".git").exists()]  # 안에 받아 둔 다른 저장소는 뺀다
-    pages = [ROOT / "index.html", ROOT / "404.html", *decks, *(ROOT / "assets").glob("*.js"), *(ROOT / "assets").glob("*.html")]
+    pages = [ROOT / "index.html", ROOT / "404.html", *decks, *(ROOT / "assets").glob("*.js"), *(ROOT / "assets").glob("*.html"), *(ROOT / "film").glob("*.js")]
     for page in pages:
         chars |= set(html.unescape(page.read_text(encoding="utf-8")))
+    # 필름은 글쇠를 누르는 중간 글자(ㅍ, 핆 …)도 화면에 그린다
+    keys = "require(process.argv[1]); for (const s of FILM.scenes) for (const l of Object.values(s.lines)) console.log((l.keys || []).join(''))"
+    chars |= set(subprocess.run(["node", "-e", keys, str(ROOT / "film/script.js")], capture_output=True, text=True, check=True).stdout)
     return chars
 
 

@@ -39,7 +39,7 @@ test('저장소 안을 가리키는 링크와 그림이 모두 있다', () => {
 });
 
 test('문서의 링크가 살아 있고 README 의 덱 표가 지금 목록과 같다', () => {
-  const docs = ['README.md', 'workshop/README.md', 'github/README.md', 'agent-skills/skills/README.md'];
+  const docs = ['README.md', 'workshop/README.md', 'github/README.md', 'film/README.md', 'agent-skills/skills/README.md'];
   const bad = docs.flatMap((from) => [...read(from).matchAll(/\]\(([^)\s]+)\)/g)].map((m) => broken(from, m[1].replace(/\/$/, '/index.html'))));
   assert.deepStrictEqual(bad.filter(Boolean), []);
   const md = read('README.md');
@@ -58,7 +58,6 @@ test('<head>, 실습 묶음, 사이트맵이 원본과 같다', () => {
 test('방문 기록은 공개 주소에서 열었을 때만 보낸다', () => {
   for (const f of ['index.html', ...DECKS.map((d) => `${d}/index.html`)]) {
     const html = page(f);
-    if (!html.includes('googletagmanager.com')) continue; // film/ 에는 태그가 없다
     assert.doesNotMatch(html, /<script[^>]+src="https:\/\/www\.googletagmanager/, `${f}: 어디서 열든 태그를 불러온다`);
     assert.match(html, /location\.hostname [!=]== ["']vibe-coding\.euiyun\.com["']/, `${f}: 주소를 확인하지 않는다`);
   }
@@ -76,7 +75,7 @@ test('홈은 목록을 따로 적지 않고, 고른 덱으로만 보낸다', () 
   const html = page('index.html');
   assert.match(html, /<script src="assets\/decks\.js"><\/script>/);
   for (const id of ARCHIVED) assert.doesNotMatch(visible(html), new RegExp(`href="${id}/`), `홈이 목록에서 뺀 ${id} 로 보낸다`);
-  for (const id of ['use-cases', 'setup', 'intro', 'workshop', 'prompt', 'trust']) assert.match(visible(html), new RegExp(`href="${id}/`), `홈에 ${id} 로 가는 길이 없다`);
+  for (const id of ['film', 'use-cases', 'setup', 'intro', 'workshop', 'prompt', 'trust']) assert.match(visible(html), new RegExp(`href="${id}/`), `홈에 ${id} 로 가는 길이 없다`);
 });
 
 test('목록에서 뺀 덱의 주소는 합친 덱으로 넘어간다', () => {

@@ -148,7 +148,9 @@
 .t-orbit { transform: translate(344px, 350px) rotate(calc(var(--i) * 72deg - 90deg)) translateX(276px) rotate(calc(90deg - var(--i) * 72deg)); }
 .run .t-orbit { animation: orbit 9s linear infinite; animation-delay: calc(var(--i) * -1.8s); }
 @keyframes orbit { 0% { transform: translate(344px, 350px) rotate(-90deg) translateX(276px) rotate(90deg); } 100% { transform: translate(344px, 350px) rotate(270deg) translateX(276px) rotate(-270deg); } }
-.run .t-act { animation: groove 1.2s infinite ease-in-out; transform-box: fill-box; transform-origin: 50% 100%; }
+.t-cord { fill: none; stroke: currentColor; stroke-width: 9; }
+.run .t-cord { animation: cord 3.2s infinite ease-in-out; transform-origin: 522px -900px; }
+@keyframes cord { 50% { transform: translateY(9px); } }
 
 /* 움직임을 끈 사람에게는 결과만 보인다 (홈과 덱 아래의 단추, 저장 이름 vibe-motion) */
 .still *, .still { animation: none !important; transition: none !important; }
