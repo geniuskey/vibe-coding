@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
+const { links: icons } = require('./build-icons.js');
 
 const ROOT = path.join(__dirname, '..');
 const ORIGIN = 'https://vibe-coding.euiyun.com';
@@ -32,8 +33,8 @@ const LICENSE = 'https://creativecommons.org/licenses/by-nc/4.0/';
 const AUTHOR = { '@type': 'Person', name: 'geniuskey', url: 'https://github.com/geniuskey' };
 const PUBLISHER = { '@type': 'Organization', name: 'Euiyun Lab', url: 'https://euiyun.com' };
 
-/* 홈과 덱이 함께 쓰는 부분. up 은 저장소 맨 위까지의 상대 경로 */
-function meta({ title, desc, url, image, data, up, color = '#0C0D11' }) {
+/* 홈과 덱이 함께 쓰는 부분. up 은 저장소 맨 위까지의 상대 경로, tab 은 탭 아이콘에 입힐 색 */
+function meta({ title, desc, url, image, data, up, tab, color = '#0C0D11' }) {
   return `<!-- head:start — assets/decks.js 로 만든 부분. 고치려면 그 파일을 고치고 npm run heads -->
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -52,7 +53,7 @@ function meta({ title, desc, url, image, data, up, color = '#0C0D11' }) {
   <meta property="og:locale" content="ko_KR">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="${color}"${color === '#0C0D11' ? '' : ' data-fixed'}>
-  <link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
+  ${icons(up, tab)}
   <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
@@ -78,7 +79,7 @@ function deckHead(d, html) {
     isBasedOn: d.basedOn, // 없으면 JSON 에서 빠진다
     isPartOf: { '@type': 'WebSite', name: SITE, url: `${ORIGIN}/` },
   };
-  return `${meta({ title, desc: d.desc, url, image, data, up: '../', color: film ? '#17130F' : stage ? d.color : undefined })}
+  return `${meta({ title, desc: d.desc, url, image, data, up: '../', tab: d.color, color: film ? '#17130F' : stage ? d.color : undefined })}
   <script>
     window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
     if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다

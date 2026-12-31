@@ -10,6 +10,7 @@
     "heads": "node scripts/build-heads.js",
     "zips": "node scripts/build-zips.js",
     "og": "node scripts/build-og.js",
+    "icons": "node scripts/build-icons.js",
     "sitemap": "node scripts/build-sitemap.js",
     "stats": "node scripts/build-stats.js",
     "stats:auth": "node scripts/ga4-auth.js"
