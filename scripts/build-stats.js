@@ -18,6 +18,9 @@ const path = require('path');
 const crypto = require('crypto');
 
 const OUT = path.join(__dirname, '..', 'assets', 'stats.json');
+// 공개 주소에서 연 것만 센다. 로컬, 미리보기, 복제한 사이트에서 남은 기록은 뺀다. 두 번째는 도메인을 붙이기 전 주소다.
+const HOSTS = ['vibe-coding.euiyun.com', 'geniuskey.github.io'];
+const dimensionFilter = { filter: { fieldName: 'hostName', inListFilter: { values: HOSTS } } };
 const SCOPE = 'https://www.googleapis.com/auth/analytics.readonly';
 
 const b64url = (v) => Buffer.from(v).toString('base64url');
@@ -52,8 +55,8 @@ async function accessToken(cred) {
 function requests(start) {
   const dateRanges = [{ startDate: start, endDate: 'today' }];
   return [
-    { dateRanges, metrics: [{ name: 'totalUsers' }, { name: 'screenPageViews' }] },
-    { dateRanges, dimensions: [{ name: 'newVsReturning' }], metrics: [{ name: 'activeUsers' }] },
+    { dateRanges, dimensionFilter, metrics: [{ name: 'totalUsers' }, { name: 'screenPageViews' }] },
+    { dateRanges, dimensionFilter, dimensions: [{ name: 'newVsReturning' }], metrics: [{ name: 'activeUsers' }] },
   ];
 }
 
@@ -70,6 +73,7 @@ function firstDayRequest() {
   return {
     dateRanges: [{ startDate: EARLIEST, endDate: 'today' }],
     dimensions: [{ name: 'date' }],
+    dimensionFilter,
     metrics: [{ name: 'screenPageViews' }],
     orderBys: [{ dimension: { dimensionName: 'date' } }],
     limit: 1,

@@ -2,7 +2,7 @@
 // 덱마다 막대나 스타일을 따로 복사해 두면 모양과 위치가 다시 제각각이 된다.
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { DECKS, ARCHIVED, read, sectionsOf } = require('./site.js');
+const { DECKS, read, sectionsOf } = require('./site.js');
 
 const OLD = ['use-cases'];                         // 내레이션 덱은 예전 템플릿 그대로다
 const NEW = DECKS.filter((id) => id !== 'film' && !OLD.includes(id)); // film 은 WebGL 화면이라 템플릿을 쓰지 않는다
@@ -60,7 +60,7 @@ test('퀴즈에는 정답 하나와 답 털어놓는 말이 있다', () => {
 });
 
 test('예전 템플릿 덱은 deck.js 를 Reveal 시작 전에 부른다', () => {
-  for (const id of [...OLD, ...ARCHIVED]) {
+  for (const id of OLD) {
     const html = read(`${id}/index.html`);
     const at = (s) => html.indexOf(s);
     assert.ok(at('href="../assets/deck.css"') > 0, `${id}: deck.css 가 없다`);
@@ -75,7 +75,7 @@ test('예전 템플릿 덱은 deck.js 를 Reveal 시작 전에 부른다', () =>
 });
 
 test('덱 안에서 공용 막대를 다시 만들지 않는다', () => {
-  for (const id of [...NEW, ...OLD, ...ARCHIVED]) {
+  for (const id of [...NEW, ...OLD]) {
     const html = read(`${id}/index.html`);
     for (const own of [/id="(?:tocSelect|fullscreenBtn|homeBtn|themeBtn)"/, /class="(?:dl|book)-toolbar"/, /^\s*\.dl-(?:toolbar|btn)\b[^{]*\{/m]) {
       assert.doesNotMatch(html, own, `${id}: 공용 툴바를 덱 안에서 다시 정의했다 (${own})`);
@@ -85,7 +85,7 @@ test('덱 안에서 공용 막대를 다시 만들지 않는다', () => {
 });
 
 test('@keep-colors 주석의 짝이 맞는다', () => {
-  for (const file of ['index.html', '404.html', 'docs/slides.html', ...[...NEW, ...OLD, ...ARCHIVED].map((d) => `${d}/index.html`)]) {
+  for (const file of ['index.html', '404.html', 'docs/slides.html', ...[...NEW, ...OLD].map((d) => `${d}/index.html`)]) {
     const marks = read(file).match(/@keep-colors|@end-keep/g) || [];
     marks.forEach((m, i) => assert.strictEqual(m, i % 2 ? '@end-keep' : '@keep-colors', `${file}: 색 보호 주석의 짝이 안 맞는다`));
     assert.strictEqual(marks.length % 2, 0, `${file}: @end-keep 이 빠졌다`);

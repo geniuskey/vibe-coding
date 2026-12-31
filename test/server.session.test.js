@@ -79,6 +79,12 @@ test('GET /github/ serves the git & github deck', async () => {
   assert.match(text, /SEMINAR_CONFIG/); // company-configurable domain block present
 });
 
+test('merged decks redirect and cannot be presented', async () => {
+  const { DECKS, ARCHIVED } = require('./site.js');
+  assert.deepEqual(server.listDecks(), [...DECKS].sort());
+  for (const deck of ARCHIVED) assert.equal((await post('/qa/deck', { deck })).status, 400, deck);
+});
+
 test('every deck loads the one shared Q&A client instead of its own copy', async () => {
   for (const deck of server.listDecks()) {
     const text = await (await fetch(`http://localhost:${port}/${deck}/`)).text();
@@ -117,10 +123,10 @@ test('POST /qa/deck switches the live deck and rejects unknown decks', async () 
 });
 
 test('GET /live redirects to the deck currently being presented', async () => {
-  await post('/qa/deck', { deck: 'security' });
+  await post('/qa/deck', { deck: 'trust' });
   const res = await fetch(`http://localhost:${port}/live`, { redirect: 'manual' });
   assert.equal(res.status, 302);
-  assert.equal(res.headers.get('location'), '/security/');
+  assert.equal(res.headers.get('location'), '/trust/');
 });
 
 test('questions and reactions survive a deck switch — one session, not one per deck', async () => {
@@ -140,32 +146,32 @@ test('questions and reactions survive a deck switch — one session, not one per
 });
 
 test('a slide broadcast carries the deck so audiences on another deck can follow', async () => {
-  await post('/qa/deck', { deck: 'knowledge' }); // 덱 전환은 /qa/deck 으로만 한다
+  await post('/qa/deck', { deck: 'agent-skills' }); // 덱 전환은 /qa/deck 으로만 한다
   const res = await fetch(`http://localhost:${port}/qa/events`);
   const stream = sseReader(res);
   await stream.next(); // snapshot
 
-  await post('/qa/slide', { deck: 'knowledge', h: 4 });
+  await post('/qa/slide', { deck: 'agent-skills', h: 4 });
 
   const evt = await stream.nextOf('slide');
-  assert.deepEqual(evt.data, { deck: 'knowledge', h: 4 });
+  assert.deepEqual(evt.data, { deck: 'agent-skills', h: 4 });
   await stream.close();
 });
 
 // 발표자는 콘솔과 ?present 를 나란히 열어두기 때문에, 덱을 옮긴 뒤에도 옛 ?present 탭이
 // 남아 있기 쉽다. 그 탭에서 방향키만 눌러도 세션이 되돌아가면 청중 전체가 끌려간다.
 test('a slide POST from a deck that is no longer live is ignored', async () => {
-  await post('/qa/deck', { deck: 'security', h: 2 });
+  await post('/qa/deck', { deck: 'trust', h: 2 });
 
   const stale = await post('/qa/slide', { deck: 'context', h: 9 });
   assert.equal(stale.status, 409);
 
   const snap = await sessionState();
-  assert.equal(snap.deck, 'security');
+  assert.equal(snap.deck, 'trust');
   assert.equal(snap.slide, 2);
 
   // 발표 중인 덱에서 온 이동은 그대로 받는다
-  const ok = await post('/qa/slide', { deck: 'security', h: 3 });
+  const ok = await post('/qa/slide', { deck: 'trust', h: 3 });
   assert.equal(ok.status, 200);
   assert.equal((await sessionState()).slide, 3);
 });

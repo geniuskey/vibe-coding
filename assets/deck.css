@@ -143,15 +143,3 @@ html:not([data-deck-chrome="own"]) .reveal .controls .controls-arrow:hover { opa
 
 /* 배경이 투명한 캔버스(파티클 등) — 라이트에서는 색상은 두고 명암만 뒤집는다 */
 html[data-theme="light"] canvas.theme-invert { filter: invert(1) hue-rotate(180deg); }
-
-/* 새 덱에 합쳐져 더 고치지 않는 옛 덱의 안내. <body> 바로 다음에 <a class="moved" href="…"> 로 쓴다 */
-.moved {
-  position: fixed; z-index: 9998; top: max(16px, env(safe-area-inset-top)); left: max(16px, env(safe-area-inset-left));
-  max-width: calc(100vw - 720px); padding: 9px 16px; border-radius: 12px; background: #F4F5F7; color: #16171B !important;
-  font: 500 14px/1.45 'Pretendard', system-ui, sans-serif; text-decoration: none !important; word-break: keep-all; box-shadow: var(--tb-shadow);
-}
-.moved b { color: #5638D0; text-decoration: underline; text-underline-offset: 3px; }
-.moved:focus-visible { outline: 2px solid var(--tb-focus); outline-offset: 2px; }
-:fullscreen .moved { display: none; }
-@media (max-width: 1080px) { .moved { top: 68px; right: 16px; max-width: none; text-align: center; } }
-@media print { .moved { display: none; } }

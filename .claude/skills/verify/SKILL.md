@@ -13,9 +13,10 @@ Two templates exist:
 
 - **New** (`assets/slides.css` + `assets/slides.js`, cover toys in `assets/toys.js`): every listed deck except `use-cases/`
   and `film/`. Parts are shown in `docs/slides.html`.
-- **Old** (`assets/deck.css`, `deck.js`, `core.js`): `use-cases/` and the seven archived
-  decks (`debugging orchestration knowledge verification security automation ai-map`),
-  which are `noindex`, carry a `.moved` notice, and are no longer edited.
+- **Old** (`assets/deck.css`, `deck.js`, `core.js`): `use-cases/` only.
+
+Seven merged decks (`debugging orchestration knowledge verification security automation ai-map`)
+are redirect pages: opening one must land on the new deck, on the right slide.
 
 ## Launch
 

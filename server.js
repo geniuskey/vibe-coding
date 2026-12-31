@@ -21,6 +21,7 @@ function listDecks() {
     .filter((d) => !NON_DECK_DIRS.has(d.name))
     .filter((d) => !fs.existsSync(path.join(__dirname, d.name, '.git'))) // 안에 받아 둔 다른 저장소는 덱이 아니다
     .filter((d) => fs.existsSync(path.join(__dirname, d.name, 'index.html')))
+    .filter((d) => !fs.readFileSync(path.join(__dirname, d.name, 'index.html'), 'utf8').includes('http-equiv="refresh"')) // 합친 덱으로 넘기는 옛 주소
     .map((d) => d.name)
     .sort();
 }
