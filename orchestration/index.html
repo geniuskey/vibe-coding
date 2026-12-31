@@ -2,13 +2,11 @@
 <html lang="ko">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
 
   <meta charset="UTF-8" />
@@ -19,7 +17,7 @@
   <meta name="description" content="AI 에이전트 하나로 버거운 큰 작업, 서브에이전트 팀으로 나누는 법. 컨텍스트 격리의 원리부터 역할 분담·병렬 fan-out·파이프라인·심판 패널 4가지 오케스트레이션 패턴, headless·CI 자동화, 함정과 판단 기준까지." />
   <meta name="keywords" content="서브에이전트, subagent, 오케스트레이션, orchestration, 멀티 에이전트, multi-agent, AI 에이전트, 바이브 코딩, vibe coding, 병렬 에이전트, Claude Code, headless, GitHub Actions, git worktree" />
   <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://vibe-coding.euiyun.com/orchestration/" />
 
   <!-- Open Graph -->
@@ -696,6 +694,7 @@
 <script src="../assets/theme.js"></script>
 </head>
 <body>
+<a class="moved" href="../context/">새로 고쳐 쓴 덱이 있습니다. <b>긴 작업을 맡기는 법</b> 보기</a>
 
 <div class="reveal">
   <div class="slides">

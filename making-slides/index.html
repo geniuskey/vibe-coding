@@ -1,1622 +1,504 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <!-- head:start — assets/decks.js 로 만든 부분. 고치려면 그 파일을 고치고 npm run heads -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI로 슬라이드 만들기 — 제목부터 쓰고, 본보기를 주고, 찍어서 확인하기</title>
+  <meta name="description" content="제목만 먼저 이어 써서 이야기를 세우고, 본보기 파일로 모양을 정하고, AI가 모든 장을 찍어 보며 고치게 합니다. 숫자가 어디서 나왔는지 확인하는 법까지 담았습니다.">
+  <meta name="author" content="geniuskey">
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/making-slides/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="바이브 코딩 세미나">
+  <meta property="og:title" content="AI로 슬라이드 만들기 — 제목부터 쓰고, 본보기를 주고, 찍어서 확인하기">
+  <meta property="og:description" content="제목만 먼저 이어 써서 이야기를 세우고, 본보기 파일로 모양을 정하고, AI가 모든 장을 찍어 보며 고치게 합니다. 숫자가 어디서 나왔는지 확인하는 법까지 담았습니다.">
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/making-slides/">
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/making-slides.png?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FF9F52" data-fixed>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"PresentationDigitalDocument","name":"AI로 슬라이드 만들기","headline":"AI로 슬라이드 만들기 — 제목부터 쓰고, 본보기를 주고, 찍어서 확인하기","description":"제목만 먼저 이어 써서 이야기를 세우고, 본보기 파일로 모양을 정하고, AI가 모든 장을 찍어 보며 고치게 합니다. 숫자가 어디서 나왔는지 확인하는 법까지 담았습니다.","url":"https://vibe-coding.euiyun.com/making-slides/","image":"https://vibe-coding.euiyun.com/og/making-slides.png?v=6","inLanguage":"ko","timeRequired":"PT15M","author":{"@type":"Person","name":"geniuskey","url":"https://github.com/geniuskey"},"publisher":{"@type":"Organization","name":"Euiyun Lab","url":"https://euiyun.com"},"license":"https://creativecommons.org/licenses/by-nc/4.0/","isPartOf":{"@type":"WebSite","name":"바이브 코딩 세미나","url":"https://vibe-coding.euiyun.com/"}}</script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>바이브 코딩으로 슬라이드 자료 만들기 — 레퍼런스 · CLAUDE.md · Agent Skill | 바이브 코딩 세미나</title>
-
-  <!-- SEO -->
-  <meta name="description" content="바이브 코딩으로 발표 슬라이드(HTML/reveal.js)를 만드는 법. 레퍼런스 HTML로 품질을 앵커링하고, 스크린샷 피드백 루프로 다듬고, 굳은 규칙을 CLAUDE.md와 slide-deck 스킬로 남겨 매번 같은 수준이 나오게 만드는 실전 기법." />
-  <meta name="keywords" content="바이브 코딩, vibe coding, 슬라이드, 발표자료, reveal.js, HTML 슬라이드, CLAUDE.md, Agent Skills, 레퍼런스, 프롬프트, Claude Code, 프레젠테이션" />
-  <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://vibe-coding.euiyun.com/making-slides/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="바이브 코딩 세미나" />
-  <meta property="og:title" content="바이브 코딩으로 슬라이드 자료 만들기" />
-  <meta property="og:description" content="레퍼런스 HTML로 품질 앵커링 → 피드백 루프 → CLAUDE.md → Agent Skill. 발표자료가 '요청 한 줄'이 되기까지의 5레벨." />
-  <meta property="og:url" content="https://vibe-coding.euiyun.com/making-slides/" />
-  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/making-slides.png?v=3" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:locale" content="ko_KR" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="바이브 코딩으로 슬라이드 자료 만들기" />
-  <meta name="twitter:description" content="레퍼런스 앵커링 · 피드백 루프 · CLAUDE.md · Agent Skill — 발표자료 품질을 고정하는 5레벨." />
-  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/making-slides.png?v=3" />
-
-  <meta name="theme-color" content="#06080F" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "PresentationDigitalDocument",
-    "name": "바이브 코딩으로 슬라이드 자료 만들기 — 레퍼런스 · CLAUDE.md · Agent Skill",
-    "description": "바이브 코딩으로 발표 슬라이드(HTML/reveal.js)를 만드는 실전 기법 세미나. 레퍼런스 HTML 앵커링, 스크린샷 피드백 루프, CLAUDE.md 스타일 가이드, Agent Skill 자동 적용까지 5레벨 로드맵.",
-    "inLanguage": "ko",
-    "author": { "@type": "Person", "name": "geniuskey" },
-    "url": "https://vibe-coding.euiyun.com/making-slides/"
-  }
-  </script>
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-  <!-- reveal.js 5.1.0 reset.css + reveal.css — vendor 공유본 재사용 (MIT, Hakim El Hattab) -->
   <link rel="stylesheet" href="../vendor/reveal/reveal.css">
   <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
-
-  <!-- 공통 디자인 시스템은 agent-skills/index.html 의 것을 그대로 상속 -->
+  <link rel="stylesheet" href="../assets/qa.css">
+  <link rel="stylesheet" href="../assets/toys.css">
+  <style data-theme-skip>html:root { --c: #FF9F52; --c2: #C95506; }</style>
+  <script src="../assets/toys.js" defer></script>
+  <!-- head:end -->
+  <link rel="stylesheet" href="../assets/slides.css">
   <style>
-    :root {
-      --bg-0: #06080F;
-      --bg-1: #0E1220;
-      --bg-2: #161B30;
-      --fg: #FFFFFF;
-      --fg-dim: #E2E6F0;
-      --fg-soft: #B8BFD0;
-      --accent: #9B82FF;
-      --accent-2: #2BEAD0;
-      --accent-3: #FF7A95;
-      --accent-4: #FFD46B;
-      --danger: #FF4D5E;
-    }
+    /* @keep-colors  종이 위의 장표 견본. 테마와 상관없이 흰 종이로 보인다 */
+    .slip { box-shadow: 0 2px 5px #17130F1F, 0 14px 34px #17130F24; list-style: none; margin: 0; padding: 30px 38px; border-radius: 10px; background: #FFFDF8; color: #17130F; font-size: 31px; font-weight: 750; line-height: 1.4; transform: rotate(-1.4deg); } .slip li + li { margin-top: 20px; padding-top: 20px; border-top: 2px solid #17130F1F; } html[data-view="read"] .slip { padding: 18px 20px; font-size: 18px; } html[data-view="read"] .slip li + li { margin-top: 12px; padding-top: 12px; }
+    .mini { container-type: inline-size; position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 10px; background: #fff; color: #1b1d22; box-shadow: 0 0 0 1px var(--line-2); }
+    .mini > div { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 2.6cqw; height: 100%; padding: 4.4cqw 5cqw 3.4cqw; }
+    .mini .mt { font-size: 4.75cqw; font-weight: 750; line-height: 1.3; letter-spacing: -.03em; color: #1b1d22; }
+    .mini svg { display: block; width: 100%; height: 100%; font-family: var(--sans); overflow: visible; }
+    .mini .gr { fill: none; stroke: #e4e4e7; stroke-width: 1.5; } .mini .cut { fill: none; stroke: #9b9da6; stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .mini .ti { fill: #6c6f7a; font-size: 22px; } .mini .nm text { font-size: 23px; font-weight: 700; fill: #6c6f7a; } .mini .nm .nb2 { fill: #1b1d22; }
+    .mini .la, .mini .lb { fill: none; stroke: #a3a6b0; stroke-width: 3; stroke-linejoin: round; } .mini .da { fill: #a3a6b0; }
+    .mini .lb { stroke: #c4314b; stroke-width: 4; } .mini .db { fill: #c4314b; }
 
-    html { color-scheme: dark; }
-    html, body { background: var(--bg-0) !important; }
-    body::before {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
-    }
-    body::after {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-    }
-    .reveal { background: transparent; position: relative; z-index: 1; }
+    .bland > div { grid-template-rows: auto minmax(0, 1fr) auto; gap: 3cqw; padding: 0 0 3cqw; background: linear-gradient(160deg, #fff 40%, #f3efff); }
+    .bland .mt { padding: 3.4cqw 5cqw; background: linear-gradient(90deg, #6a4df5, #b45cf0); color: #fff; }
+    .bland ul { display: grid; grid-template-columns: repeat(3, 1fr); align-content: center; gap: 2.4cqw; padding: 0 4cqw; } .bland li { padding: 2.6cqw 2.4cqw; border-radius: 2cqw; background: #fff; box-shadow: 0 .8cqw 3cqw #6a4df526; color: #4b4e59; font-size: 3.15cqw; line-height: 1.45; }
+    .bland li span { display: block; font-size: 6.4cqw; line-height: 1.2; } .bland li em { display: block; margin: 1cqw 0 .8cqw; font-style: normal; font-weight: 750; font-size: 3.5cqw; color: #6a4df5; }
+    .bland .end { padding: 0 5cqw; font-size: 3.15cqw; color: #6c6f7a; text-align: center; }
 
-    .reveal { font-family: 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
-    .reveal .slides { text-align: left; }
-    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+    .fixme .mt { min-height: 6.2cqw; } .fixme .t1, .fixme .ax1, .fixme .nm { display: none; }
+    .fixme .lb { stroke-width: 3; } .fixme :is(.la, .lb) { stroke: #3d6fd8; } .fixme :is(.da, .db) { fill: #3d6fd8; }
+    .stagebox[data-a] .t0, .stagebox[data-b] .lg, .stagebox[data-c] .ax0 { display: none; } .stagebox[data-a] .t1 { display: inline; } .stagebox[data-b] .nm, .stagebox[data-c] .ax1 { display: inline; }
+    .stagebox[data-b] .la { stroke: #a3a6b0; } .stagebox[data-b] .da { fill: #a3a6b0; } .stagebox[data-b] .lb { stroke: #c4314b; stroke-width: 4; } .stagebox[data-b] .db { fill: #c4314b; }
+    .fixme .deco { display: none; } .stagebox[data-z] .fixme .deco { display: inline; } .stagebox[data-z] .fixme > div { background: linear-gradient(135deg, #ffe9f6, #e6e4ff 55%, #dff6ff); }
 
-    .reveal section,
-    .reveal section p,
-    .reveal section li,
-    .reveal section span,
-    .reveal section em,
-    .reveal section strong,
-    .reveal section h1,
-    .reveal section h2,
-    .reveal section h3,
-    .reveal section h4 {
-      color: #FFFFFF;
-    }
+    .deck4 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; } .deck4 .mini > div { gap: 3.4cqw; padding: 5.4cqw 6.4cqw 6cqw; } .deck4 .mt { font-size: 7.3cqw; line-height: 1.36; }
+    .deck4 .q, .deck4 .ba, .deck4 .ba2 { fill: #d3d5db; } .deck4 .q2, .deck4 .wf { fill: none; stroke: #d3d5db; stroke-width: 6; } .deck4 .wf { stroke: #a3a6b0; stroke-width: 2.5; } .deck4 .dash { stroke-dasharray: 5 5; }
+    .deck4 .lc { fill: none; stroke: #2a5bc4; stroke-width: 4; stroke-linejoin: round; } .deck4 .dim2 { stroke: #dcdde2; } .deck4 .bb { fill: #c4314b; } .deck4 .wq { fill: none; stroke: #c4314b; stroke-width: 4; stroke-linecap: round; } .deck4 .wd { fill: #c4314b; }
 
-    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
-      font-family: 'Pretendard', system-ui, sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: none;
-      margin: 0 0 0.4em 0;
-      line-height: 1.15;
-      color: #FFFFFF !important;
-      text-shadow:
-        0 1px 0 rgba(0,0,0,0.85),
-        0 2px 4px rgba(0,0,0,0.55);
-    }
-    .reveal section p,
-    .reveal section li {
-      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
-    }
-    .reveal .quote, .reveal .quote * {
-      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
-    }
-    .reveal .grad {
-      text-shadow: none !important; /* background-clip:text 위 그림자는 그라데이션을 탁하게 만든다 */
-    }
-    .reveal h1 { font-size: 4.2rem; }
-    .reveal h2 { font-size: 2.9rem; }
-    .reveal h3 { font-size: 2.0rem; }
-    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+    /* 말로 부탁한 세 번과 파일로 보여 준 세 번 */
+    .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; } .three svg { display: block; width: 100%; height: auto; border-radius: 8px; box-shadow: 0 0 0 1px var(--line-2); }
+    .three .p0 { fill: #fff; } .three .g { fill: #cfd2dc; } .three .k { fill: #1b1d22; } .three .n { fill: #17407c; } .three .d0 { fill: #0d1236; } .three .d1 { fill: #36e2c8; } .three .d2 { fill: #5a6cae; } .three .e0 { fill: #7a4df2; } .three .e1 { fill: #e05cc8; } .three .f0 { fill: #f3ebdc; } .three .f1 { fill: #3b2f25; } .three .f2 { fill: #b7a58e; }
 
-    .reveal a { color: #5BFFE0 !important; }
-    .reveal section p, .reveal section li { word-break: keep-all; overflow-wrap: break-word; }
-    .reveal p.tiny { font-size: 1rem; }
-
-
-    /* utility */
-    .reveal .accent  { color: #B5A1FF !important; }
-    .reveal .accent2 { color: #5BFFE0 !important; }
-    .reveal .accent3 { color: #FF94AC !important; }
-    .reveal .accent4 { color: #FFE08A !important; }
-    .reveal .muted   { color: #E6D9FF !important; }
-    .reveal .danger  { color: #FF8A96 !important; }
-    .reveal em       { color: #FFE08A !important; font-style: italic; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .center { text-align: center; }
-    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
-    .row { display: flex; gap: 2rem; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .small { font-size: 1.18rem; }
-    .tiny  { font-size: 1.0rem; }
-    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
-    .vfill > .chip { align-self: flex-start; }
-    .vfill.center > .chip { align-self: center; }
-
-    .reveal .grad, .reveal section .grad {
-      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
-      -webkit-background-clip: text !important;
-      background-clip: text !important;
-      color: transparent !important;
-      font-weight: 800;
-      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
-    }
-
-    .chip {
-      display:inline-block; padding: .35em 1em;
-      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
-      font-size: .95rem; color: #FFFFFF !important;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      background: #2A2150;
-      border: 1px solid rgba(155, 130, 255, 0.8);
-      margin-bottom: 1.5rem;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 0.35em 0.9em;
-      border-radius: 999px;
-      background: #2A2150;
-      border: 1px solid rgba(155,130,255,0.8);
-      color: #E1D9FF !important;
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
-    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
-    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
-
-    .card {
-      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(155,130,255,0.45);
-      border-radius: 18px;
-      padding: 1.6rem 1.8rem;
-      box-shadow:
-        0 30px 60px -20px rgba(0,0,0,0.6),
-        inset 0 1px 0 rgba(255,255,255,0.10);
-      transition: border-color .25s ease;
-    }
-    .card:hover { border-color: rgba(155,130,255,0.9); }
-    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
-    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
-    .card p + p { margin-top: 0.5rem; }
-    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
-    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
-
-    .quote {
-      font-size: 1.7rem;
-      line-height: 1.5;
-      padding: 1.4rem 1.8rem;
-      border-left: 4px solid #2BEAD0;
-      background: #131829;
-      border-radius: 0 12px 12px 0;
-      color: #FFFFFF !important;
-      font-style: italic;
-    }
-    .quote * { color: #FFFFFF !important; }
-    .quote .grad { color: transparent !important; }
-
-    .big {
-      font-size: 7.5rem;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1;
-    }
-
-    pre.code {
-      background: #131829;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 14px;
-      padding: 1.1rem 1.3rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.02rem;
-      line-height: 1.6;
-      overflow-x: auto;
-      color: #FFFFFF;
-      margin: 0;
-      white-space: pre-wrap;
-    }
-    .code .kw { color: var(--accent); font-weight: 600; }
-    .code .st { color: var(--accent-2); }
-    .code .cm { color: #E6D9FF; font-style: italic; }
-    .code .nm { color: var(--accent-4); }
-    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
-    pre.code.good { border-color: rgba(43,234,208,0.6); }
-
-    kbd.key {
-      display: inline-block;
-      padding: 0.2em 0.65em;
-      margin: 0 0.1em;
-      border-radius: 7px;
-      background: #201A3D;
-      border: 1px solid rgba(155,130,255,0.6);
-      border-bottom: 3px solid rgba(155,130,255,0.6);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.92em;
-      font-weight: 700;
-      color: #E1D9FF;
-    }
-
-    /* ========= 등장 순서 — 설명 순서를 돕는 짧은 페이드만 ========= */
-    .autoshow { opacity: 0; }
-    section.present .autoshow { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
-    @keyframes asFadeUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
-    .autoshow:nth-child(1) { animation-delay: .04s; }
-    .autoshow:nth-child(2) { animation-delay: .12s; }
-    .autoshow:nth-child(3) { animation-delay: .2s; }
-    .autoshow:nth-child(4) { animation-delay: .28s; }
-    .autoshow:nth-child(5) { animation-delay: .36s; }
-    .autoshow:nth-child(6) { animation-delay: .44s; }
-    .autoshow:nth-child(n+7) { animation-delay: .5s; }
-
-    /* ========= 프롬프트 카드 ========= */
-    .prompt-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(38,30,82,0.72), rgba(16,22,44,0.72));
-      border: 1.5px solid rgba(155,130,255,0.65);
-      border-radius: 16px;
-      padding: 1.0rem 1.25rem 1.1rem;
-      margin: .7rem 0;
-      box-shadow: 0 24px 48px -22px rgba(0,0,0,0.6);
-    }
-    .prompt-card .pc-label {
-      display: flex; align-items: center; gap: .5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .92rem; font-weight: 800; letter-spacing: .06em;
-      color: #CBBDFF !important;
-      margin-bottom: .5rem;
-    }
-    .prompt-card pre.code {
-      margin: 0;
-      border: 0;
-      background: rgba(6,8,15,0.55);
-      font-family: 'Pretendard', system-ui, sans-serif;
-      font-size: 1.32rem;
-      font-weight: 600;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: keep-all;
-    }
-    .prompt-card.mini pre.code { font-size: 1.1rem; padding: .8rem 1rem; }
-    .prompt-card.mini { padding: .75rem 1rem .85rem; margin: .45rem 0; }
-    .prompt-card.bad { border-color: rgba(255,122,149,0.6); }
-    .prompt-card.bad .pc-label { color: #FFB3C2 !important; }
-    .prompt-card.good { border-color: rgba(43,234,208,0.65); }
-    .prompt-card.good .pc-label { color: #A8FFEE !important; }
-    .copy-btn {
-      position: absolute; top: 10px; right: 12px;
-      border: 1px solid rgba(155,130,255,0.55);
-      background: rgba(20,22,44,0.85);
-      color: #E1D9FF; border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .78rem; font-weight: 700;
-      padding: 4px 12px; cursor: pointer;
-      opacity: .7; transition: opacity .25s ease, transform .25s ease;
-    }
-    .copy-btn:hover { opacity: 1; transform: translateY(-1px); }
-
-    .list-clean { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .55rem; }
-
-    /* ---- 규칙 표 ---- */
-    table.rules { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 1.18rem; }
-    table.rules th, table.rules td { padding: .62rem 1rem; text-align: left; }
-    table.rules thead th {
-      font-family: 'JetBrains Mono', monospace; font-size: .95rem; letter-spacing: .05em;
-      color: #CBBDFF !important; border-bottom: 2px solid rgba(155,130,255,0.6);
-      background: rgba(42,33,80,0.5);
-    }
-    table.rules thead th:first-child { border-top-left-radius: 12px; }
-    table.rules thead th:last-child { border-top-right-radius: 12px; }
-    table.rules tbody td { border-bottom: 1px solid rgba(190,200,224,0.18); background: rgba(230,236,249,0.03); }
-    table.rules tbody tr:hover td { background: rgba(124,92,255,0.12); }
-    table.rules .mono { font-size: 1.02rem; }
-
-    /* ---- 폴더 트리 ---- */
-    .ftree {
-      font-family: 'JetBrains Mono', monospace; font-size: 1.12rem; line-height: 1.85;
-      background: #0A0D18; border: 1px solid rgba(155,130,255,0.5); border-radius: 14px;
-      padding: 1.1rem 1.5rem; margin: 0;
-    }
-    .ftree .dir { color: #B5A1FF !important; font-weight: 800; }
-    .ftree .fl { color: #E8ECF5 !important; }
-    .ftree .hl { color: #7DFFDF !important; font-weight: 800; }
-    .ftree .note { color: #9BA6C0 !important; font-size: .92rem; }
-
-    /* ---- 워크플로 화살표 행 ---- */
-    .flow { display: flex; align-items: stretch; gap: .6rem; }
-    .flow .fstep {
-      flex: 1; border: 1.5px solid rgba(155,130,255,0.5); border-radius: 14px;
-      background: rgba(42,33,80,0.35); padding: .8rem .9rem; text-align: center;
-      display: flex; flex-direction: column; gap: .25rem; align-items: center; justify-content: center;
-    }
-    .flow .fstep .ic { font-size: 1.7rem; }
-    .flow .fstep b { font-size: 1.08rem; }
-    .flow .fstep small { font-size: .88rem; color: #B8BFD0 !important; }
-    .flow .farr { align-self: center; font-size: 1.5rem; color: #7DFFDF !important; flex: 0 0 auto; }
-
-    /* ---- 데모 터미널 (재생형 대화) ---- */
-    .demo-term {
-      position: relative;
-      background: #0A0D18;
-      border: 1px solid rgba(155,130,255,0.5);
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: 0 30px 60px -24px rgba(0,0,0,0.7);
-      display: flex; flex-direction: column;
-    }
-    .dt-bar {
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(30,26,60,0.9);
-      padding: 8px 14px;
-      border-bottom: 1px solid rgba(155,130,255,0.35);
-    }
-    .dt-bar .dot { width: 11px; height: 11px; border-radius: 50%; }
-    .dt-bar .dot.r { background: #FF5F57; } .dt-bar .dot.y { background: #FEBC2E; } .dt-bar .dot.g { background: #28C840; }
-    .dt-bar .dt-title { margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: #B8BFD0 !important; }
-    .dt-replay {
-      margin-left: auto; border: 1px solid rgba(155,130,255,0.55); background: rgba(20,22,44,0.9);
-      color: #E1D9FF; border-radius: 999px; font-family: 'JetBrains Mono', monospace;
-      font-size: .74rem; font-weight: 700; padding: 3px 12px; cursor: pointer;
-      transition: background .25s ease;
-    }
-    .dt-replay:hover { background: rgba(124,92,255,0.45); }
-    .dt-body {
-      padding: .9rem 1.15rem; display: flex; flex-direction: column; gap: .5rem;
-      font-family: 'JetBrains Mono', monospace; font-size: .98rem; line-height: 1.5;
-      min-height: 0; flex: 1; overflow-y: auto;
-    }
-    .dt-line { display: flex; gap: .6rem; align-items: flex-start; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
-    .dt-line.on { opacity: 1; transform: none; }
-    .dt-line .dt-who { flex: 0 0 auto; font-weight: 800; border-radius: 6px; padding: 1px 8px; font-size: .78rem; margin-top: 2px; white-space: nowrap; }
-    .dt-line.u .dt-who { background: rgba(155,130,255,.25); color: #D9CDFF !important; border: 1px solid rgba(155,130,255,.6); }
-    .dt-line.a .dt-who { background: rgba(43,234,208,.16); color: #A8FFEE !important; border: 1px solid rgba(43,234,208,.55); }
-    .dt-line.s .dt-who { background: rgba(255,212,107,.16); color: #FFE9AE !important; border: 1px solid rgba(255,212,107,.55); }
-    .dt-line.o .dt-who { background: rgba(230,236,249,.08); color: #B8BFD0 !important; border: 1px solid rgba(190,200,224,.35); }
-    .dt-line .dt-msg { color: #E8ECF5 !important; word-break: break-all; white-space: pre-wrap; }
-    .dt-line.u .dt-msg { color: #FFFFFF !important; font-weight: 600; word-break: keep-all; }
-    .dt-line.s .dt-msg { color: #FFE9AE !important; }
-    .dt-line.ok .dt-msg { color: #7DFFDF !important; font-weight: 700; }
-    .dt-caret { display: inline-block; width: .55em; height: 1.05em; background: #7DFFDF; vertical-align: -0.15em; animation: dtBlink .8s steps(1) infinite; }
-    @keyframes dtBlink { 50% { opacity: 0; } }
-
-    /* ==================================================================
-       이하 이 세미나 전용 컴포넌트
-       ================================================================== */
-
-    /* ---- 타이틀: 슬라이드가 지어지는 브라우저 목업 ---- */
-    .build-frame {
-      background: #0A0D18;
-      border: 1px solid rgba(155,130,255,0.55);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 34px 70px -26px rgba(0,0,0,0.75), 0 0 44px rgba(155,130,255,0.12);
-    }
-    .bf-bar {
-      display: flex; align-items: center; gap: 8px;
-      background: rgba(30,26,60,0.9); padding: 9px 14px;
-      border-bottom: 1px solid rgba(155,130,255,0.35);
-    }
-    .bf-bar .dot { width: 11px; height: 11px; border-radius: 50%; }
-    .bf-bar .dot.r { background: #FF5F57; } .bf-bar .dot.y { background: #FEBC2E; } .bf-bar .dot.g { background: #28C840; }
-    .bf-url {
-      flex: 1; margin-left: 6px;
-      font-family: 'JetBrains Mono', monospace; font-size: .8rem;
-      background: rgba(6,8,15,0.7); border: 1px solid rgba(190,200,224,0.25);
-      border-radius: 999px; padding: 3px 14px; color: #9BA6C0 !important;
-      white-space: nowrap; overflow: hidden;
-    }
-    .bf-stage {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      padding: 1.6rem 1.9rem;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(124,92,255,0.16), transparent 50%),
-        radial-gradient(circle at 85% 90%, rgba(0,224,199,0.12), transparent 50%),
-        #0B0F1E;
-      display: flex; flex-direction: column; gap: .8rem;
-    }
-    .bf-el { opacity: 0; transform: translateY(8px); transition: opacity .35s cubic-bezier(.2,.7,.3,1), transform .35s cubic-bezier(.2,.7,.3,1); }
-    .bf-el.on { opacity: 1; transform: none; }
-    .bf-chip {
-      align-self: flex-start;
-      font-family: 'JetBrains Mono', monospace; font-size: .68rem; font-weight: 700; letter-spacing: .06em;
-      background: #2A2150; border: 1px solid rgba(155,130,255,0.8); border-radius: 5px;
-      padding: .25em .8em; color: #E1D9FF !important;
-    }
-    .bf-title {
-      font-size: 1.75rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em;
-      color: #FFFFFF !important; min-height: 2.4em;
-    }
-    .bf-title .bt-grad {
-      background: linear-gradient(120deg, #B5A1FF, #5BFFE0);
-      -webkit-background-clip: text; background-clip: text; color: transparent !important;
-    }
-    .bf-title .bf-caret { display: inline-block; width: .5em; border-bottom: 3px solid #5BFFE0; margin-left: 2px; animation: dtBlink .9s steps(1) infinite; }
-    .bf-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .7rem; }
-    .bf-card {
-      border: 1px solid rgba(155,130,255,0.45); border-radius: 11px;
-      background: linear-gradient(160deg, rgba(40,30,80,0.55), rgba(20,50,60,0.4));
-      padding: .65rem .75rem; display: flex; flex-direction: column; gap: .25rem;
-    }
-    .bf-card .ic { font-size: 1.15rem; }
-    .bf-card b { font-size: .82rem; color: #FFFFFF !important; }
-    .bf-card small { font-size: .68rem; line-height: 1.4; color: #B8BFD0 !important; }
-    .bf-stamp {
-      position: absolute; right: 1.2rem; bottom: 1rem;
-      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800;
-      color: #7DFFDF !important; background: rgba(13,61,56,0.85);
-      border: 1px solid rgba(43,234,208,0.75); border-radius: 999px; padding: 5px 14px;
-      transform: rotate(-3deg) translateY(6px); opacity: 0;
-      transition: opacity .3s cubic-bezier(.2,.7,.3,1), transform .3s cubic-bezier(.2,.7,.3,1);
-    }
-    .bf-stamp.on { opacity: 1; transform: rotate(-3deg); }
-    .bf-cap {
-      text-align: center; margin-top: .7rem;
-      font-family: 'JetBrains Mono', monospace; font-size: .85rem; color: #9BA6C0 !important;
-    }
-
-    /* ---- 5레벨 사다리 ---- */
-    .lv-wrap { display: grid; grid-template-columns: 380px 1fr; gap: 2rem; align-items: stretch; }
-    .lv-steps { display: flex; flex-direction: column-reverse; gap: .55rem; }
-    .lv-step {
-      text-align: left; cursor: pointer;
-      display: flex; align-items: center; gap: .9rem;
-      border: 1.5px solid rgba(190,200,224,0.35); border-radius: 14px;
-      background: rgba(230,236,249,0.04); color: #FFF;
-      padding: .68rem 1.1rem; font-size: 1.12rem; font-weight: 700;
-      font-family: 'Pretendard', system-ui, sans-serif;
-      transition: border-color .3s ease, background .3s ease, transform .3s ease;
-    }
-    .lv-step .n {
-      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: .92rem;
-      color: #B5A1FF; flex: 0 0 3.2em;
-    }
-    .lv-step small { display: block; font-weight: 500; font-size: .92rem; color: #B8BFD0; margin-top: .1rem; }
-    .lv-step.active { border-color: var(--accent-2); background: rgba(15,60,55,0.4); transform: translateX(8px); }
-    .lv-step.active .n { color: #7DFFDF; }
-    .lv-stage {
-      border: 1.5px solid rgba(155,130,255,0.5); border-radius: 16px;
-      background: rgba(14,18,32,0.7); padding: 1.4rem 1.6rem;
-      display: flex; flex-direction: column; gap: .9rem; justify-content: center;
-    }
-    .lv-stage h3 { margin: 0; }
-    .lv-stage .lv-desc { font-size: 1.28rem !important; line-height: 1.6; color: #E8ECF5 !important; margin: 0; }
-    .lv-meter { display: flex; align-items: center; gap: 1rem; }
-    .lv-meter .lm-label { font-family: 'JetBrains Mono', monospace; font-size: .9rem; font-weight: 700; color: #CBBDFF !important; flex: 0 0 7.5em; }
-    .lv-meter .bar { flex: 1; height: 14px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; }
-    .lv-meter .fill { height: 100%; border-radius: 999px; width: 0; transition: width .4s cubic-bezier(.2,.7,.3,1); }
-    .lv-meter.q .fill { background: linear-gradient(90deg, var(--accent-2), #7DFFDF); }
-    .lv-meter.r .fill { background: linear-gradient(90deg, var(--accent), #CBBDFF); }
-    .lv-meter b { font-family: 'JetBrains Mono', monospace; font-size: .95rem; white-space: nowrap; flex: 0 0 5.5em; text-align: right; }
-
-    /* ---- 미니 슬라이드 목업 (before/after) ---- */
-    .mock {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      border-radius: 14px;
-      overflow: hidden;
-      padding: 1.2rem 1.4rem;
-      box-sizing: border-box;
-      display: flex; flex-direction: column;
-      box-shadow: 0 26px 55px -24px rgba(0,0,0,0.7);
-    }
-    .mock * { text-shadow: none !important; }
-    .mock .mk-page {
-      position: absolute; right: .9rem; bottom: .7rem;
-      font-family: 'JetBrains Mono', monospace; font-size: .75rem;
-    }
-    /* @keep-colors — 전/후 예시 화면은 테마가 바뀌어도 같은 색으로 비교한다 */
-    .mock.plain {
-      background: #FFFFFF;
-      border: 1px solid #C9CDD6;
-      font-family: system-ui, 'Malgun Gothic', sans-serif;
-    }
-    .mock.plain .mk-t {
-      font-size: 1.5rem; font-weight: 700; color: #1A1A1A !important;
-      border-bottom: 3px solid #4472C4; padding-bottom: .35rem; margin-bottom: .8rem;
-    }
-    .mock.plain ul { margin: 0; padding-left: 1.3em; }
-    .mock.plain li {
-      font-size: .95rem !important; line-height: 1.85; color: #333333 !important;
-      list-style: disc;
-    }
-    .mock.plain .mk-page { color: #8A8F99 !important; }
-    .mock.vibe {
-      background:
-        radial-gradient(circle at 18% 12%, rgba(124,92,255,0.20), transparent 50%),
-        radial-gradient(circle at 88% 92%, rgba(0,224,199,0.14), transparent 50%),
-        #0B0F1E;
-      border: 1px solid rgba(155,130,255,0.55);
-    }
-    .mock.vibe .mk-chip {
-      align-self: flex-start;
-      font-family: 'JetBrains Mono', monospace; font-size: .75rem; font-weight: 700; letter-spacing: .06em;
-      background: #2A2150; border: 1px solid rgba(155,130,255,0.8); border-radius: 5px;
-      padding: .25em .7em; color: #E1D9FF !important; margin-bottom: .8rem;
-    }
-    .mock.vibe .mk-t {
-      font-size: 1.9rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 1.1rem;
-      color: #FFFFFF !important;
-    }
-    .mock.vibe .mk-t .g {
-      background: linear-gradient(120deg, #B5A1FF, #5BFFE0);
-      -webkit-background-clip: text; background-clip: text; color: transparent !important;
-    }
-    .mock.vibe .mk-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .55rem; }
-    .mock.vibe .mk-card {
-      border: 1px solid rgba(155,130,255,0.45); border-radius: 10px;
-      background: linear-gradient(160deg, rgba(40,30,80,0.55), rgba(20,50,60,0.4));
-      padding: .8rem .7rem; display: flex; flex-direction: column; gap: .2rem;
-    }
-    .mock.vibe .mk-card .ic { font-size: 1.5rem; }
-    .mock.vibe .mk-card b { font-size: 1rem; color: #FFFFFF !important; }
-    .mock.vibe .mk-card small { font-size: .88rem; word-break: keep-all; line-height: 1.45; color: #B8BFD0 !important; }
-    .mock.vibe .mk-page { color: #9BA6C0 !important; background: rgba(20,22,44,0.7); border-radius: 999px; padding: 2px 8px; }
     /* @end-keep */
-    .mock-cap {
-      display: flex; align-items: center; justify-content: center; gap: .5rem;
-      margin-top: .7rem; font-size: 1.05rem; font-weight: 700;
-    }
+    .order { padding: 14px 24px 16px 56px; }
+    .order > p { display: grid; grid-template-columns: minmax(0, 1fr) 236px; align-items: center; gap: 32px; margin: 0 !important; padding: 16px 0; border-top: 1px solid var(--me-line); font-size: 25px; line-height: 1.45; }
+    .order > .copy + p { border-top: 0; }
+    .order b { font-size: 22px; font-weight: 750; }
+    .order > .copy { position: absolute; right: 24px; top: 100%; float: none; margin: 14px 0 0; }
 
-    /* ---- 레벨 배지 헤더 ---- */
-    .ex-head { display: flex; align-items: center; gap: 1rem; margin-bottom: .8rem; }
-    .ex-num {
-      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: 1.05rem;
-      background: var(--accent); color: #0A0620 !important; border-radius: 10px; padding: .3rem .8rem;
-      flex: 0 0 auto;
-    }
-    .ex-head h2 { margin: 0; font-size: 2.1rem; }
-    .ex-head .pill { margin-left: auto; flex: 0 0 auto; }
+    .bars { display: grid; gap: 14px; }
+    .bars > div { display: grid; grid-template-columns: minmax(0, 236px) minmax(0, 1fr); align-items: center; gap: 4px 20px; font-size: 22px; color: var(--ink-2); }
+    .bars p { display: flex; align-items: center; gap: 12px; color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .bars i { flex: none; width: calc((100% - 62px) * var(--v)); min-width: 3px; height: 22px; border-radius: 0 4px 4px 0; background: var(--line-2); }
+    .bars .on { color: var(--ink); font-weight: 700; } .bars .on i { background: var(--ai); }
 
-    @media (prefers-reduced-motion: reduce) {
-      body::before { animation: none; }
-      .reveal .grad { animation: none; }
-      .autoshow { opacity: 1 !important; animation: none !important; }
-      .dt-line { opacity: 1; transform: none; }
-      .bf-el { opacity: 1; transform: none; }
-      .bf-stamp { opacity: 1; transform: rotate(-3deg); }
-    }
+    .sheet .pg { fill: var(--bg-2); stroke: var(--line-2); stroke-width: 1; } .sheet .pgb { fill: var(--bad-bg); stroke: var(--bad); stroke-width: 2; } .sheet .pt { fill: none; stroke: var(--ink-2); stroke-width: 5; } .sheet .pl { fill: none; stroke: var(--line-2); stroke-width: 3.5; } .sheet .plb { fill: none; stroke: var(--bad); stroke-width: 3.5; }
+    .stagebox .turn { font-size: 22px; padding: 14px 18px 15px 48px; } .stagebox .turn::before { left: 20px; top: 21px; height: 18px; }
+    .say2 { min-height: 34px; margin-top: 16px; font-size: 22px; } .say2 > * { display: none; }
+    .stagebox:not([data-a]):not([data-b]):not([data-c]):not([data-z]) .s0, .stagebox[data-z]:not([data-a]):not([data-b]):not([data-c]) .sz, .stagebox[data-a][data-b][data-c] .s3 { display: inline; }
+    .stagebox:is([data-a], [data-b], [data-c]):not([data-a][data-b][data-c]) .s1 { display: inline; }
+    .units { display: grid; gap: 10px; }
+    #judge .t td { padding-block: 13px; }
+    .sums { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 20px; } .sums .say { font-size: 22px; } .sums .say::before { top: 1.1em; } .sums .tag { margin-bottom: 7px; font-size: 20px; }
+
+    html[data-view="read"] .order { padding: 6px 16px 8px 38px; margin-bottom: 44px; } html[data-view="read"] .order > p { grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 11px 0; font-size: 16.5px; } html[data-view="read"] .order b { font-size: 14px; } html[data-view="read"] .order > .copy { right: 0; margin-top: 10px; }
+    html[data-view="read"] .bars { gap: 12px; } html[data-view="read"] .bars > div { grid-template-columns: minmax(0, 1fr); font-size: 15.5px; } html[data-view="read"] .bars i { height: 16px; width: calc((100% - 52px) * var(--v)); }
+    html[data-view="read"] .deck4 { gap: 10px; } html[data-view="read"] .deck4 .mt { font-size: 7.8cqw; } html[data-view="read"] .three { gap: 10px; } html[data-view="read"] .three svg { border-radius: 5px; }
+    html[data-view="read"] .stagebox .turn { font-size: 16.5px; padding: 12px 16px 13px 40px; } html[data-view="read"] .stagebox .turn::before { left: 17px; top: 18px; height: 13px; } html[data-view="read"] .say2 { min-height: 26px; margin-top: 12px; font-size: 16px; }
+    html[data-view="read"] .mini .ti { font-size: 27px; } html[data-view="read"] .mini .nm text { font-size: 28px; } html[data-view="read"] .bland li { font-size: 3.4cqw; } html[data-view="read"] .bland .end { font-size: 3.4cqw; } html[data-view="read"] .sheet text { font-size: 24px; }
+    html[data-view="read"] .sums { grid-template-columns: minmax(0, 1fr); } html[data-view="read"] .sums .say { font-size: 16.5px; } html[data-view="read"] .sums .tag { font-size: 14.5px; }
   </style>
-
-  <link rel="stylesheet" href="../assets/core.css">
-<link rel="stylesheet" href="../assets/deck.css">
-<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
-<script src="../assets/theme.js"></script>
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/slides.js"></script>
 </head>
 <body>
+<div class="reveal"><div class="slides">
 
-<div class="reveal">
-  <div class="slides">
+<section class="cover" id="start" data-part="꾸미기 전에">
+  <h1>AI로 슬라이드<br>만들기</h1>
+  <p class="sub">꾸미기는 맡기고,<br>할 말은 내가 정합니다.</p>
+  <p class="hint">어지러운 것을 눌러 치우기</p>
+  <p class="meta">바이브 코딩 세미나 · 15분 · 2026년 12월 고쳐 씀</p>
+  <div class="toy" data-toy="making-slides"></div>
+  <aside class="notes">
+    <p>이제 장표를 만드는 데는 몇 분이면 됩니다. 그래서 차이는 다른 곳에서 납니다. <b>무엇을 말할지 정했는가</b>, 그리고 <b>다 된 화면을 확인했는가</b>입니다.</p>
+    <p>수율 보고 하나를 처음부터 끝까지 따라갑니다. PowerPoint로 만들든 웹페이지로 만들든 방법은 같습니다.</p>
+  </aside>
+</section>
 
-    <!-- ============= 타이틀 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="grid-2" style="align-items:center; gap:3rem;">
-          <div>
-            <div class="chip">SEMINAR · 바이브 코딩 × 발표자료</div>
-            <h1 style="font-size:3.3rem;">바이브 코딩으로<br/><span class="grad">슬라이드 자료</span> 만들기</h1>
-            <p class="small" style="color:#D5DAE8 !important; margin-top:.6rem;">
-              "장표 꾸미기"에 쓰던 시간을 내용에 돌려주는 법 —<br/>
-              레퍼런스 앵커링부터 <span class="mono accent2">CLAUDE.md</span>, <span class="mono accent">Agent Skill</span>까지.
-            </p>
-            <p class="tiny" style="color:#9BA6C0 !important; margin-top:1.2rem;">
-              바이브 코딩 세미나 시리즈 · geniuskey
-            </p>
-          </div>
-          <div>
-            <div class="build-frame" aria-label="슬라이드가 자동으로 지어지는 데모">
-              <div class="bf-bar">
-                <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-                <span class="bf-url" id="bf-url">localhost:8080/my-talk/</span>
-              </div>
-              <div class="bf-stage" id="bf-stage">
-                <span class="bf-el bf-chip" data-step="1">SEMINAR · MY TALK</span>
-                <div class="bf-el bf-title" data-step="2"><span id="bf-typed"></span><span class="bf-caret" id="bf-caret"></span></div>
-                <div class="bf-el bf-cards" data-step="3">
-                  <div class="bf-card"><span class="ic">🧭</span><b>문제 정의</b><small>왜 지금 이 얘기인가</small></div>
-                  <div class="bf-card"><span class="ic">🛠️</span><b>해결책</b><small>이렇게 접근했다</small></div>
-                  <div class="bf-card"><span class="ic">📈</span><b>결과</b><small>숫자로 증명</small></div>
-                </div>
-                <span class="bf-stamp" id="bf-stamp">✓ git push — 링크로 공유 완료</span>
-              </div>
-            </div>
-            <div class="bf-cap">프롬프트 몇 줄 → 이런 게 나오게 하는 것이 오늘의 목표</div>
-          </div>
-        </div>
+<section class="flood shout" id="what">
+  <h2>예쁜데,<br>무슨 말이죠?</h2>
+  <p class="sub">장표를 1분 만에 만드는 시대에 가장 자주 듣는 질문입니다.</p>
+  <aside class="notes">
+    <p>AI에게 “장표 만들어 줘”라고 하면 매끈한 것이 나옵니다. 그런데 회의실에서 넘겨 보면 하고 싶은 말이 없습니다. <b>꾸미기 전에 할 말을 정하는 일</b>은 AI가 대신해 주지 못합니다.</p>
+  </aside>
+</section>
+
+<section id="same">
+  <h2>같은 데이터인데, 하나는 <em>어느 회사에나</em> 맞습니다</h2>
+  <div class="stage c2 l mid">
+    <div class="stack" data-demo data-show="a">
+      <div class="seg"><button type="button" data-show="a">한 줄로 시켰을 때</button><button type="button" data-show="b">이 덱대로 시켰을 때</button></div>
+      <div class="mini bland" data-when="a"><div>
+        <p class="mt">B제품 수율 분석 및 개선 방안</p>
+        <ul><li><span>📉</span><em>수율 하락 추세</em>지속적인 하락세를 보임</li><li><span>🔍</span><em>다각적 원인 분석</em>종합적인 검토가 필요함</li><li><span>🚀</span><em>체계적 개선 추진</em>선제적 대응 체계를 구축</li></ul>
+        <p class="end">지속적인 모니터링으로 품질 경쟁력을 강화하겠습니다</p>
+      </div></div>
+      <div class="mini" data-when="b"><div>
+        <p class="mt">B제품 수율이 6월 22일 주부터 떨어졌습니다</p>
+        <svg viewBox="0 0 570 250" role="img" aria-label="주별 평균 수율. A제품은 92에서 93퍼센트로 그대로이고 B제품은 6월 22일 주부터 92.3에서 89.2퍼센트로 떨어졌다"><path class="cut" d="M332 18V214"/><path class="gr" d="M44 214.0H448"/><text class="ti" x="0" y="221.0">86</text><path class="gr" d="M44 166.5H448"/><text class="ti" x="0" y="173.5">88</text><path class="gr" d="M44 119.0H448"/><text class="ti" x="0" y="126.0">90</text><path class="gr" d="M44 71.5H448"/><text class="ti" x="0" y="78.5">92</text><path class="gr" d="M44 24.0H448"/><text class="ti" x="0" y="31.0">94</text><path class="la" d="M52 71.5L108 65.8L164 63.0L220 72.5L276 63.0L332 51.5L388 66.7L444 48.7"/><path class="lb" d="M52 63.0L108 71.5L164 75.3L220 68.6L276 43.0L332 139.0L388 136.1L444 138.0"/><circle class="da" cx="444" cy="48.7" r="5"/><circle class="db" cx="444" cy="138.0" r="5"/><g class="nm"><text class="na" x="458" y="56.7">A제품 93</text><text class="nb2" x="458" y="146.0">B제품 89</text></g><text class="ti" x="52" y="246" text-anchor="middle">5/18</text><text class="ti" x="332" y="246" text-anchor="middle">6/22</text><text class="ti" x="444" y="246" text-anchor="middle">7/6</text></svg>
+      </div></div>
+    </div>
+    <div>
+      <div class="stack" data-when="a">
+        <div class="say sm">yield.csv로 수율 보고 장표 만들어 줘</div>
+        <p>틀린 말은 없습니다. 그런데 제품 이름만 바꾸면 어느 보고서에나 어울립니다.</p>
+        <p><b>언제, 무엇이, 얼마나</b>가 없습니다.</p>
       </div>
-      <aside class="notes">
-        인사 + 오늘 주제 소개. 오른쪽 목업은 자동 재생 — "발표자료를 만드는 일 자체를 바이브 코딩의
-        대상으로 삼자"가 핵심 메시지. 이 슬라이드 덱 자체도 오늘 소개할 방법으로 만들어졌음을 예고.
-      </aside>
-    </section>
-
-    <!-- ============= 훅: 시간이 어디로 새나 ============= -->
-    <!-- ============= 3분 요약 (핵심 모드 전용 — assets/core.js) ============= -->
-    <section class="tldr" data-depth="summary">
-      <div class="chip">3분 요약 · TL;DR</div>
-      <h2>결론부터 — 이 세 줄이면 됩니다</h2>
-      <p class="tldr-lede">회사 서식이 정해진 보고는 PPT로, 형식을 내가 정하는 발표는 HTML 슬라이드로 만듭니다. 꾸미기는 AI에게 맡기고 시간은 내용에 쓰세요.</p>
-      <ol class="tldr-points">
-        <li><span class="n">1</span><div><strong>형용사 대신 레퍼런스 파일 하나 — "이 덱처럼 만들어줘"</strong><span class="sub">색·글자 크기·부품을 AI가 견본에서 그대로 뽑아 갑니다.</span></div></li>
-        <li><span class="n">2</span><div><strong>피드백은 장 번호 + 증상으로, 확인은 AI가 스크린샷으로</strong><span class="sub">"3번 장 제목이 두 줄로 넘침" — 2~4바퀴면 충분합니다.</span></div></li>
-        <li><span class="n">3</span><div><strong>두 번 한 지적은 파일로 — slide-deck 스킬을 복사하면 요청이 한 줄</strong><span class="sub">CLAUDE.md·스킬 쓰는 법은 <a href="../agent-skills/">agent-skills 덱</a>에서 자세히 다룹니다.</span></div></li>
-      </ol>
-      <div class="tldr-bottom">
-        <div class="tldr-prompt">
-          <div class="tldr-label">지금 바로 써 보는 프롬프트</div>
-          <pre>첨부한 reference.html의 색·글꼴·카드 스타일을 그대로 따라서
-"○○" 주제로 10장짜리 reveal.js 발표자료를 만들어줘.
-다 만든 뒤 각 장을 스크린샷으로 확인해서 넘치거나 겹치는 곳을 고쳐줘.</pre>
-        </div>
-        <div class="tldr-when">
-          <div class="tldr-label">이럴 때 이 덱을 다시 펼치세요</div>
-          <ul>
-            <li>다음 주 발표자료를 빨리 만들어야 할 때</li>
-            <li>AI가 만든 슬라이드가 밋밋하고 제각각일 때</li>
-            <li>팀 발표 양식을 계속 재사용하고 싶을 때</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">왜</div>
-        <h2>발표 준비 시간은 <span class="accent3">꾸미기와 막판 수정</span>에서 샙니다</h2>
-        <div class="grid-3" style="margin-top:.8rem;">
-          <div class="card autoshow fade-up">
-            <h3>💡 내용 정리</h3>
-            <p>말할 거리를 고르고 순서를 잡는 일. <b class="accent2">진짜 내 일</b>이고, 제일 재미있는 부분.</p>
-          </div>
-          <div class="card bad autoshow fade-up">
-            <h3>🎨 장표 꾸미기</h3>
-            <p>정렬 맞추고, 색 고르고, 아이콘 찾고, 폰트 바꾸기. 밤늦게까지 <b class="accent3">손으로 맞추는 일</b>.</p>
-          </div>
-          <div class="card bad autoshow fade-up">
-            <h3>🔁 마감 전 수정</h3>
-            <p>"5장이랑 12장 순서 바꿔줘" 한 마디에 목차·번호·디자인을 <b class="accent3">다시 손봐야</b> 합니다.</p>
-          </div>
-        </div>
-        <p class="autoshow fade-up" style="margin-top:1.4rem; font-size:1.6rem;">
-          꾸미기와 수정은 <em>AI에게 맡기기 좋은 일</em>입니다 — 사람은 내용에 시간을 씁니다.
-        </p>
-      </div>
-      <aside class="notes">
-        "장표 꾸미기에 시간을 얼마나 쓰시나요?" 물어 공감을 끌어냅니다.
-        오늘의 약속: 꾸미기·수정 시간을 AI에게 넘기는 5단계.
-      </aside>
-    </section>
-
-    <!-- ============= 왜 HTML 슬라이드인가 ============= -->
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">왜 HTML인가</div>
-        <h2>AI와 일하기엔 <span class="grad">HTML 슬라이드</span>가 편합니다</h2>
-        <div class="grid-2" style="gap:1.2rem; margin-top:.6rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>📝 텍스트라서 AI가 고치기 쉽다</h3>
-            <p>PPT 파일은 AI가 직접 읽고 고치기 까다롭지만, HTML은 <b class="accent2">통째로 읽고 통째로 고칩니다</b>. "전부 다크 테마로" 한 마디면 됩니다.</p>
-          </div>
-          <div class="card autoshow fade-up">
-            <h3>🌿 git으로 버전 관리</h3>
-            <p>무엇이 바뀌었는지 남고, 언제든 되돌립니다. <span class="mono tiny">발표자료_최종_진짜최종_v3.pptx</span>와 작별합니다.</p>
-          </div>
-          <div class="card autoshow fade-up">
-            <h3>🔗 링크 하나로 공유</h3>
-            <p><a href="../github/">GitHub Pages</a>에 올리면 주소 하나로 공유됩니다. 발표장 PC에 <b class="accent2">브라우저만 있으면</b> 됩니다.</p>
-          </div>
-          <div class="card autoshow fade-up">
-            <h3>✨ 살아있는 슬라이드</h3>
-            <p>코드 하이라이트, 그려지는 차트, 눌러 보는 데모를 슬라이드 안에 넣을 수 있습니다. 이 덱의 로드맵 장처럼.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        첫 카드를 강조합니다 — AI가 직접 만들고 직접 고칠 수 있는 형식이라는 점입니다. 나머지 셋은 덤입니다.
-        "그럼 PPT는 버리나요?"라는 질문이 나오면 다음 장으로 넘깁니다.
-      </aside>
-    </section>
-
-    <!-- ============= 정직한 비교: PPT가 답일 때 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">먼저 고르기 · PPT와 HTML</div>
-        <h2>결재·보고는 <span class="accent4">PPT</span>, 세미나 발표는 <span class="accent2">HTML</span>로 만듭니다</h2>
-        <table class="rules" style="margin-top:.6rem;">
-          <thead>
-            <tr><th>상황</th><th>추천</th><th>이유</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>회사 표준 서식 · 결재/보고용</td>
-              <td><span class="pill amber">PPT 유지</span></td>
-              <td>서식이 곧 규칙 — 갱신은 <a href="../agent-skills/">weekly-ppt 스킬</a>에 맡깁니다</td>
-            </tr>
-            <tr>
-              <td>받는 사람이 직접 편집해야 함</td>
-              <td><span class="pill amber">PPT 유지</span></td>
-              <td>상대가 쓰는 도구로 고칠 수 있어야 합니다</td>
-            </tr>
-            <tr>
-              <td>기술 세미나 · 스터디 · 데모 발표</td>
-              <td><span class="pill green">HTML 슬라이드 ✓</span></td>
-              <td>형식을 내가 정합니다 — 오늘 다루는 경우</td>
-            </tr>
-          </tbody>
-        </table>
-        <p class="small autoshow fade-up" style="margin-top:1.2rem; color:#B8BFD0 !important;">
-          <b class="accent2">HTML 슬라이드</b>는 브라우저로 여는 발표자료입니다. 글자로 된 파일이라 AI가 통째로 읽고 고칩니다.<br/>
-          오늘은 <span class="mono">reveal.js</span>라는 도구로 만듭니다.
-        </p>
-      </div>
-      <aside class="notes">
-        "다음 발표는 이 표의 어느 줄인가요?" 하고 손을 들게 합니다. PPT를 쓰지 말자는 이야기로 들리지 않게 합니다.
-        첫째·둘째 줄이면 agent-skills 덱의 weekly-ppt 예제를 안내하고, 셋째 줄에 해당하는 사람은 이어지는 다섯 단계를 따라옵니다.
-      </aside>
-    </section>
-
-    <!-- ============= reveal.js ============= -->
-    <section data-depth="extra" style="--fit: 1.2">
-      <div class="vfill">
-        <div class="chip">도구</div>
-        <h2><span class="mono accent2">reveal.js</span> — 파일 하나로 발표자료를 시작합니다</h2>
-        <div class="grid-2" style="gap:2rem; margin-top:.4rem; align-items:start;">
-          <div>
-            <p class="small" style="margin-bottom:.8rem;">
-              HTML 슬라이드의 사실상 표준 라이브러리.
-              <b class="accent2">&lt;section&gt; 하나 = 슬라이드 한 장</b>, 그게 문법의 전부입니다.
-            </p>
-            <pre class="code"><span class="cm">&lt;!-- index.html --&gt;</span>
-<span class="kw">&lt;div</span> <span class="nm">class</span>=<span class="st">"reveal"</span><span class="kw">&gt;&lt;div</span> <span class="nm">class</span>=<span class="st">"slides"</span><span class="kw">&gt;</span>
-  <span class="kw">&lt;section&gt;</span>첫 번째 슬라이드<span class="kw">&lt;/section&gt;</span>
-  <span class="kw">&lt;section&gt;</span>두 번째 슬라이드<span class="kw">&lt;/section&gt;</span>
-<span class="kw">&lt;/div&gt;&lt;/div&gt;</span>
-<span class="kw">&lt;script&gt;</span>Reveal.initialize()<span class="kw">&lt;/script&gt;</span></pre>
-          </div>
-          <div>
-            <pre class="ftree"><span class="dir">my-talk/</span>
-├─ <span class="hl">index.html</span>    <span class="note">← 내용·스타일은 모두 이 안에</span>
-└─ <span class="fl">vendor/</span>       <span class="note">← 발표 확정본: reveal.js를 내려받아</span>
-                  <span class="note">오프라인에서도 열리게</span>
-
-<span class="note">빌드 없음 · 더블클릭으로 열림</span></pre>
-            <p class="small" style="margin-top:.9rem; color:#B8BFD0 !important;">
-              문법은 <em>외우지 않아도 됩니다</em> — "reveal.js로 만들어줘"만 기억하세요.
-              이 시리즈는 덱이 여러 벌이라 툴바·테마만 공용 파일로 나눠 씁니다. 한 벌이라면 파일 하나로 충분합니다.
-            </p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        도구 이름 하나만 기억시킵니다. 문법 설명에 시간을 쓰지 않습니다.
-        reveal.js 본체는 index.html이 불러오는 별도 파일입니다. 처음엔 인터넷 주소(CDN)로 불러오고, 발표 확정본은 내려받아 vendor/에 둡니다 — 발표장 인터넷이 끊겨도 열립니다.
-        추천하는 방식(파일 하나)과 이 시리즈의 방식(공용 파일)이 다르다는 점을 짚습니다. 이유는 뒤의 "사례" 장에 있습니다.
-      </aside>
-    </section>
-
-    <!-- ============= 로드맵: 5레벨 사다리 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">지도 · 5단계</div>
-        <h2>다섯 단계 — 오를수록 <span class="grad">결과가 덜 들쭉날쭉합니다</span></h2>
-        <div class="lv-wrap" style="margin-top:.5rem;">
-          <div class="lv-steps">
-            <button class="lv-step" data-lv="0"><span class="n">LV.0</span><span>그냥 시켜보기<small>"슬라이드 만들어줘" 한 줄</small></span></button>
-            <button class="lv-step" data-lv="1"><span class="n">LV.1</span><span>레퍼런스 앵커링<small>실물 HTML로 기준 제시</small></span></button>
-            <button class="lv-step" data-lv="2"><span class="n">LV.2</span><span>다듬기 루프<small>장 번호 + 증상 · 스스로 검사</small></span></button>
-            <button class="lv-step" data-lv="3"><span class="n">LV.3</span><span>CLAUDE.md<small>규칙을 폴더에 적어 두기</small></span></button>
-            <button class="lv-step" data-lv="4"><span class="n">LV.4</span><span>Agent Skill<small>어느 폴더에서든 자동 적용</small></span></button>
-          </div>
-          <div class="lv-stage">
-            <h3 id="lv-title">LV.0 — 그냥 시켜보기</h3>
-            <p class="lv-desc" id="lv-desc">…</p>
-            <div class="lv-meter q"><span class="lm-label">최저 품질</span><div class="bar"><div class="fill" id="lv-q"></div></div><b id="lv-qv">–</b></div>
-            <div class="lv-meter r"><span class="lm-label">재사용 범위</span><div class="bar"><div class="fill" id="lv-r"></div></div><b id="lv-rv">–</b></div>
-          </div>
-        </div>
-        <p class="tiny center" style="margin-top:.8rem; color:#9BA6C0 !important;">레벨을 눌러 보세요 · 막대는 상대 비교용 그림입니다</p>
-      </div>
-      <aside class="notes">
-        오늘의 지도. 단계가 오를수록 올라가는 건 최고 품질이 아니라 최저 품질입니다 — 가장 안 나온 날의 결과가 나아집니다.
-        버튼을 차례로 눌러 보이고 "지금 나는 몇 단계인가요?" 하고 묻습니다.
-        LV.0~2가 이 덱의 본론이고, LV.3~4는 요약 후 agent-skills 덱으로 넘깁니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV0: 그냥 시켜보기 ============= -->
-    <section style="--fit: 1.24">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num">LV.0</span>
-          <h2>일단 한 줄로 시켜 봅니다</h2>
-          <span class="pill">준비물 없음</span>
-        </div>
-        <div class="grid-2" style="gap:2rem; align-items:start;">
-          <div>
-            <div class="prompt-card">
-              <div class="pc-label">PROMPT</div>
-              <pre class="code">다음 주 팀 세미나에서 쓸 "바이브 코딩 입문"
-슬라이드를 reveal.js로 만들어줘. 10장 정도.</pre>
-            </div>
-            <p class="small" style="color:#B8BFD0 !important; margin-top:.7rem;">
-              이게 전부입니다. 몇 분이면 브라우저로 열리는 HTML 파일이 나옵니다.
-              <b class="accent2">시작은 이렇게</b> — 프롬프트를 고민하느라 미루지 않아도 됩니다.
-            </p>
-          </div>
-          <div class="demo-term" data-demo="naive" style="height:340px;">
-            <div class="dt-bar">
-              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-              <span class="dt-title">claude — my-talk</span>
-              <button class="dt-replay" type="button">▶ 다시 재생</button>
-            </div>
-            <div class="dt-body"></div>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        데모 터미널은 자동으로 재생됩니다(가상 예시). LV.0도 쓸모가 있습니다 — 빈 화면에서 벗어나게 해 줍니다.
-        "이렇게 만들면 어떤 모양이 나올까요?" 하고 물은 뒤 다음 장의 결과를 보여 줍니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV0 결과의 한계 ============= -->
-    <section style="--fit: 1.28">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num">LV.0</span>
-          <h2>결과는 무난하지만 <span class="accent3">기억에 남지 않습니다</span></h2>
-        </div>
-        <div class="grid-2" style="gap:2.2rem; align-items:start;">
-          <div>
-            <div class="mock plain" aria-label="LV0 결과물 목업 — 기본 템플릿 느낌의 흰 슬라이드">
-              <div class="mk-t">바이브 코딩 입문</div>
-              <ul>
-                <li>바이브 코딩이란 무엇인가?</li>
-                <li>장점: 생산성 향상</li>
-                <li>단점: 검증 필요</li>
-                <li>결론 및 제언</li>
-              </ul>
-              <span class="mk-page">3 / 10</span>
-            </div>
-            <div class="mock-cap"><span class="pill pink">LV.0 결과</span> 어디서 본 듯한 화면 (설명용 예시)</div>
-          </div>
-          <div class="stack" style="gap:.8rem;">
-            <div class="card bad autoshow fade-right">
-              <h3>😐 평균적인 모양</h3>
-              <p>기준이 없으면 <b>흔히 보는 슬라이드</b>가 나옵니다. 무난하지만 인상이 남지 않습니다.</p>
-            </div>
-            <div class="card bad autoshow fade-right">
-              <h3>🎲 매번 다른 모양</h3>
-              <p>오늘은 파란 테마, 내일은 흰 배경. 마음에 들어도 <b>똑같이 다시 만들기 어렵습니다</b>.</p>
-            </div>
-            <div class="card good autoshow fade-right">
-              <h3>🙂 그래도 좋은 점</h3>
-              <p>초안까지 <b class="accent2">몇 분</b>이면 됩니다. 구조와 문구의 출발점으로 쓸 만합니다.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        "다들 이런 화면 본 적 있으시죠?" 문제는 못 만드는 게 아니라 기준이 없다는 것.
-        그 기준을 주는 게 LV.1입니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV1: 아이디어 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
-          <h2>디자인은 말 대신 <span class="accent2">실물 하나</span>로 보여 줍니다</h2>
-          <span class="pill green">핵심 기법 · 레퍼런스 앵커링</span>
-        </div>
-        <p class="quote autoshow fade-up" style="font-size:2rem; margin:.6rem 0 1.2rem;">
-          디자인을 열 마디 말로 설명하지 말고,<br/><b class="accent2">만족했던 실물 하나</b>를 보여주세요.
-        </p>
-        <div class="grid-2" style="gap:1.5rem; align-items:start;">
-          <div class="prompt-card mini bad autoshow fade-up">
-            <div class="pc-label">✗ 말로 설명</div>
-            <pre class="code">세련되고 모던하고 미니멀한 다크 테마로,
-전문적이면서 트렌디한 느낌으로 만들어줘</pre>
-          </div>
-          <div class="prompt-card mini good autoshow fade-up">
-            <div class="pc-label">✓ 실물로 설명</div>
-            <pre class="code">reference.html 이랑 같은 수준·같은
-스타일로 만들어줘</pre>
-          </div>
-        </div>
-        <p class="small autoshow fade-up" style="margin-top:.9rem; color:#B8BFD0 !important;">
-          내가 말한 "모던함"과 AI가 떠올린 "모던함"은 <em>다른 그림</em>입니다.
-          형용사는 해석할 여지를 남기지만, <b class="accent2">파일은 남기지 않습니다</b>.
-        </p>
-      </div>
-      <aside class="notes">
-        오늘 하나만 가져간다면 이 장입니다. 예시 하나가 긴 지시문보다 강합니다 — 프롬프트 덱의 "예시로 보여 주기"와 같은 원리입니다.
-        "여러분이 생각하는 모던한 화면은 무슨 색인가요?" 하고 물으면 답이 갈립니다. 그다음 장에서 전후를 비교합니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV1: Before / After ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
-          <h2>기준 파일 하나로 <span class="accent2">모양이 이렇게 달라집니다</span></h2>
-        </div>
-        <div class="grid-2" style="gap:2.2rem; margin-top:.4rem; align-items:start;">
-          <div class="autoshow fade-left">
-            <div class="mock plain" aria-label="레퍼런스 없이 만든 슬라이드 목업">
-              <div class="mk-t">바이브 코딩 입문</div>
-              <ul>
-                <li>바이브 코딩이란 무엇인가?</li>
-                <li>장점: 생산성 향상</li>
-                <li>단점: 검증 필요</li>
-                <li>결론 및 제언</li>
-              </ul>
-              <span class="mk-page">3 / 10</span>
-            </div>
-            <div class="mock-cap"><span class="pill pink">전</span> 레퍼런스 없음</div>
-          </div>
-          <div class="autoshow fade-right">
-            <div class="mock vibe" aria-label="레퍼런스를 주고 만든 슬라이드 목업">
-              <span class="mk-chip">INTRO · VIBE CODING</span>
-              <div class="mk-t">바이브 코딩, <span class="g">왜 지금인가</span></div>
-              <div class="mk-cards">
-                <div class="mk-card"><span class="ic">⚡</span><b>속도</b><small>초안 2분, 수정은 말 한마디</small></div>
-                <div class="mk-card"><span class="ic">🧭</span><b>방향은 내가</b><small>코드는 AI, 판단은 사람</small></div>
-                <div class="mk-card"><span class="ic">🛡️</span><b>안전망</b><small>git + 검증 루프</small></div>
-              </div>
-              <span class="mk-page">3 / 15</span>
-            </div>
-            <div class="mock-cap"><span class="pill green">후</span> reference.html 첨부</div>
-          </div>
-        </div>
-        <p class="small center autoshow fade-up" style="margin-top:.9rem; color:#B8BFD0 !important;">
-          같은 주제에 <b class="accent2">"reference.html처럼"</b>을 더했습니다 · 이해를 돕는 예시 화면이며 실제 생성 결과는 아닙니다.
-        </p>
-      </div>
-      <aside class="notes">
-        설명용 예시 화면입니다. 실제 발표에서는 같은 주제로 직접 만든 전후 화면으로 바꾸면 더 좋습니다.
-        "두 화면에서 달라진 것 세 가지를 찾아보세요" 하고 묻습니다 — 색, 글자, 카드가 나옵니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV1: AI가 뽑아가는 것 ============= -->
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
-          <h2>레퍼런스 하나에서 AI는 <span class="grad">다섯 가지</span>를 가져갑니다</h2>
-        </div>
-        <div class="grid-3" style="margin-top:.4rem; gap:1.1rem;">
-          <div class="card autoshow zoom-in">
-            <h3>🎨 색</h3>
-            <p class="small">배경색·강조색처럼 이름을 붙여 둔 색 목록을 그대로 씁니다.</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>🔤 글자</h3>
-            <p class="small">제목과 본문의 크기 비율, 자간, 굵기를 따릅니다.</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>🧩 부품</h3>
-            <p class="small">카드, 칩, 코드 상자, 인용구 같은 부품을 다시 씁니다.</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>🎬 움직임</h3>
-            <p class="small">등장 효과와 장 넘김, 강조하는 순서를 따릅니다.</p>
-          </div>
-          <div class="card autoshow zoom-in">
-            <h3>📐 장 구성</h3>
-            <p class="small">칩 → 제목 → 본문 순서와 한 장에 담는 <b>글의 양</b>을 따릅니다.</p>
-          </div>
-          <div class="card good autoshow zoom-in">
-            <h3>= 디자인 시스템</h3>
-            <p class="small">이 다섯 가지를 묶어 부르는 말입니다. 함께 따라가면 <b class="accent2">같은 시리즈</b>로 보입니다.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        "레퍼런스를 주면 무엇이 달라지나요?"에 답하는 장입니다. 지금 보는 덱도 시리즈의 앞선 덱에서 이 다섯 가지를 물려받았습니다.
-        "그럼 어떤 파일을 줘야 할까요?"로 다음 장에 넘깁니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV1: 레퍼런스 구하기 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
-          <h2>레퍼런스는 <span class="accent2">마음에 든 덱 하나를 통째로</span></h2>
-        </div>
-        <div class="stack" style="gap:.8rem; margin-top:.4rem;">
-          <div class="card autoshow fade-up">
-            <h3>1️⃣ 마음에 든 덱 "한 개"면 충분합니다</h3>
-            <p>여러 개를 주면 스타일이 섞여 어느 쪽도 아닌 결과가 나옵니다. 제일 만족했던 <b class="accent2">하나만</b> 고르세요.</p>
-          </div>
-          <div class="card autoshow fade-up">
-            <h3>2️⃣ 통째로 주세요 — 스타일은 대개 <span class="mono">&lt;head&gt;</span>에 있습니다</h3>
-            <p>예쁜 부분만 잘라 주면 색과 부품의 정의가 빠집니다. <b class="accent2">파일 전체</b>를 주세요. 스타일이 다른 파일에 나뉘어 있으면 그 파일도 함께 줍니다.</p>
-          </div>
-          <div class="card good autoshow fade-up">
-            <h3>3️⃣ 없으면 시작용 템플릿을 쓰세요</h3>
-            <p><a href="https://github.com/geniuskey/vibe-coding/blob/main/agent-skills/skills/slide-deck/template.html">slide-deck/template.html</a> —
-            내용과 스타일이 파일 하나에 들어 있습니다. <span class="mono tiny">reference.html</span>로 이름을 바꿔 쓰고,
-            "회사 CI 색으로 팔레트만 바꿔줘"라고 덧붙입니다.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        "마음에 들었던 발표자료 파일이 지금 있나요?" 하고 묻습니다. 없으면 셋째 카드의 템플릿을 받게 합니다.
-        이 시리즈의 덱은 공용 파일(assets/)과 방문 통계 코드를 함께 쓰므로 index.html만 복사해 쓰지 않도록 안내합니다. 파일이 준비되면 다음 장의 프롬프트를 씁니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV1: 실전 프롬프트 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:var(--accent-2);">LV.1</span>
-          <h2>이 프롬프트에 <span class="accent2">주제만 바꿔</span> 넣습니다</h2>
-        </div>
-        <div class="prompt-card">
-          <div class="pc-label">PROMPT — 레퍼런스 앵커링</div>
-          <pre class="code">reference.html은 내가 가장 만족했던 발표자료야.
-새 주제 "◯◯◯"로 발표 슬라이드를 만들어줘. 15장 내외.
-
-- reference.html의 디자인 시스템을 그대로 따를 것
-  (배경·색상 팔레트·폰트·카드/코드블록 컴포넌트·등장 애니메이션)
-- 슬라이드 구성 문법도 참고할 것 (타이틀 → 훅 → 본론 → 정리 → Q&amp;A)
-- 내용만 새로 쓰고, 완성도는 레퍼런스 이상을 목표로</pre>
-        </div>
-        <div class="grid-2" style="gap:1.5rem; margin-top:.7rem;">
-          <p class="small" style="color:#B8BFD0 !important; margin:0;">
-            <b class="accent2">주는 방법</b> — 대화에 파일 첨부, 또는 작업 폴더에
-            <span class="mono tiny">reference.html</span>을 두고 경로만 알려주기. 에이전트라면 후자가 편합니다.
-          </p>
-          <p class="small" style="color:#B8BFD0 !important; margin:0;">
-            <b class="accent2">왜 "이상"인가</b> — 목표를 레퍼런스 "동일"로 잡으면 축소 복사가 나오기 쉽습니다.
-            목표를 높게 잡아 세부를 덜 빠뜨리게 합니다.
-          </p>
-        </div>
-      </div>
-      <aside class="notes">
-        복사 버튼을 시연합니다. 짚을 곳은 셋 — ① 디자인을 그대로 ② 장 구성도 ③ 레퍼런스 이상.
-        "디자인 시스템"은 색·폰트·카드 같은 부품을 한꺼번에 가리키는 말입니다. 첫 결과가 나오면 다음 장의 방법으로 다듬습니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV2: 피드백 잘하기 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:var(--accent-3);">LV.2</span>
-          <h2>피드백은 <span class="accent2">장 번호 + 증상</span>으로 줍니다</h2>
-        </div>
-        <p class="small" style="margin:0 0 .6rem; color:#B8BFD0 !important;">
-          한 번에 완성되지 않으니 2~4바퀴 다듬습니다. 다듬기 루프의 일반 원칙은 <a href="../prompt/">AI에게 일 시키는 법</a>에서 — 여기선 슬라이드 요령만.
-        </p>
-        <div class="grid-2" style="gap:1.5rem; align-items:start;">
-          <div class="prompt-card mini bad autoshow fade-up">
-            <div class="pc-label">✗ 형용사 피드백</div>
-            <pre class="code">전체적으로 좀 더 예쁘게, 있어 보이게 해줘</pre>
-          </div>
-          <div class="prompt-card mini good autoshow fade-up">
-            <div class="pc-label">✓ 장 번호 + 증상</div>
-            <pre class="code">3번 장 제목이 두 줄로 넘쳐. 한 줄로 줄이고,
-7번 장 카드 3개는 높이를 맞춰줘</pre>
-          </div>
-        </div>
-        <div class="card autoshow fade-up" style="margin-top:1rem;">
-          <h3>📸 말로 안 되면 스크린샷을 붙여넣습니다</h3>
-          <p>깨진 장을 캡처해 <b class="accent2">"여기 카드가 겹쳐"</b>라고 붙이면, 백 마디 설명보다 정확합니다. 디자인 피드백은 이미지가 가장 빠릅니다.</p>
-        </div>
-      </div>
-      <aside class="notes">
-        "예쁘게"는 지시가 아닙니다. 장 번호로 위치를 찍고, 눈에 보이는 증상을 말합니다 — 모니터를 손가락으로 가리키듯.
-        스크린샷 피드백은 실제로 시연하면 반응이 좋습니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV2: 스스로 보게 하라 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:var(--accent-3);">LV.2</span>
-          <h2>AI가 <span class="grad">스크린샷을 찍어 스스로</span> 고치게 합니다</h2>
-        </div>
-        <div class="grid-2" style="gap:2rem; align-items:start;">
-          <div>
-            <p class="small" style="margin-bottom:.8rem;">
-              매번 내가 확인하는 것도 일입니다. 에이전트에게
-              <b class="accent2">브라우저로 자기 결과물을 열어 보고 검사</b>하게 시킵니다.
-            </p>
-            <div class="prompt-card mini">
-              <div class="pc-label">PROMPT</div>
-              <pre class="code">덱을 브라우저로 열어서 장마다 스크린샷을
-찍어 봐. 글자 넘침·겹침·대비 문제를 찾아
-고친 다음, 다시 찍어서 확인해줘</pre>
-            </div>
-            <p class="small" style="color:#B8BFD0 !important; margin-top:.7rem;">
-              이 시리즈의 덱도 같은 방식으로 검사합니다 — 에이전트가 Playwright로 덱을 띄워 전 장을 찍어 봅니다.
-            </p>
-          </div>
-          <div class="demo-term" data-demo="selfcheck" style="height:420px;">
-            <div class="dt-bar">
-              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-              <span class="dt-title">claude — self-check loop</span>
-              <button class="dt-replay" type="button">▶ 다시 재생</button>
-            </div>
-            <div class="dt-body"></div>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        1차 검사는 에이전트에게 맡기고, 사람은 마지막에 전체를 한 번 봅니다. 화면을 여는 도구(Playwright 등)가 없으면 앞 장처럼 스크린샷을 직접 붙여넣습니다. "이 검사를 매번 말해야 할까요?"로 다음 장에 잇습니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV3–4: 파일로 굳히기 (요약) ============= -->
-    <section style="--fit: 1.28">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:linear-gradient(120deg, var(--accent-4), var(--accent-2)); color:#241C05 !important;">LV.3–4</span>
-          <h2>두 번 한 지적은 <span class="grad">파일로</span> 굳힙니다</h2>
-        </div>
-        <p class="small" style="margin:0 0 .8rem; color:#D5DAE8 !important;">
-          대화가 끝나면 AI는 합의한 규칙을 잊습니다. 다음 발표에서 같은 지적을 반복하지 않으려면 파일에 적어 둡니다.
-        </p>
-        <div class="grid-2" style="gap:1.4rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <span class="pill amber">LV.3 · CLAUDE.md</span>
-            <h3 style="margin-top:.6rem;">이 폴더에서 늘 지킬 규칙</h3>
-            <pre class="code" style="font-size:.92rem; margin-top:.4rem;"><span class="kw">## 슬라이드 규칙</span>
-- 모든 덱은 reference.html의 디자인을 따른다
-- 본문 6줄 이하, 제목은 한 줄
-- 완료 보고 전 전 장 스크린샷 검사</pre>
-            <p class="small" style="margin-top:.6rem;">세션을 열 때마다 자동으로 읽힙니다.</p>
-          </div>
-          <div class="card good autoshow fade-up">
-            <span class="pill green">LV.4 · Agent Skill</span>
-            <h3 style="margin-top:.6rem;">어느 폴더에서든 "발표자료 만들어줘"에 발동</h3>
-            <pre class="ftree" style="font-size:.95rem; line-height:1.6; margin-top:.4rem;"><span class="dir">.claude/skills/slide-deck/</span>
-├─ <span class="hl">SKILL.md</span>       <span class="note">← 절차 · 규칙 · 자가 검사</span>
-└─ <span class="hl">template.html</span>  <span class="note">← 레퍼런스 실물 동봉</span></pre>
-            <p class="small" style="margin-top:.6rem;">템플릿을 넣어 두면 LV.1 앵커링까지 자동입니다.</p>
-          </div>
-        </div>
-        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
-          CLAUDE.md 쓰는 법, 스킬 구조, 둘 중 어디에 적을지는 → <a href="../agent-skills/">내 노하우를 AI에게 물려주는 법</a>
-        </p>
-      </div>
-      <aside class="notes">
-        LV.3과 LV.4를 한 장으로 요약합니다. 자세한 설명은 agent-skills 덱이 정본입니다.
-        기준: 이 폴더에서만 늘 지킬 규칙은 CLAUDE.md, 어디서든 쓰는 "슬라이드 만드는 법"은 스킬.
-        스킬 폴더에 template.html을 함께 넣는 것이 핵심 — 규칙(글)과 레퍼런스(실물)가 한 묶음이 됩니다.
-      </aside>
-    </section>
-
-    <!-- ============= LV4: slide-deck 실물 + 데모 ============= -->
-    <section style="--fit: 1.12">
-      <div class="vfill">
-        <div class="ex-head">
-          <span class="ex-num" style="background:linear-gradient(120deg, var(--accent), var(--accent-2));">LV.4</span>
-          <h2>slide-deck 스킬을 복사하면 <span class="grad">요청이 한 줄</span></h2>
-        </div>
-        <div class="grid-2" style="gap:1.4rem; align-items:start;">
-          <pre class="code" style="font-size:.95rem; line-height:1.6;"><span class="cm"># slide-deck/SKILL.md (발췌)</span>
-<span class="kw">name:</span> slide-deck
-<span class="kw">description:</span> 발표 슬라이드(HTML/reveal.js)를 만든다.
-  "슬라이드", "발표자료", "세미나 자료" 요청 시 사용.
-<span class="kw">## 절차</span>
-1. template.html을 새 폴더로 복사해 시작
-2. 주제·청중·분량 확인 → 목차부터 합의
-3. 내용 채우기 — 본문 6줄 이하, 제목 한 줄
-4. 브라우저로 전 장 검사, 문제는 스스로 고침
-<span class="kw">## 하지 말 것</span>
-- 팔레트 밖의 새 색 · 외부 폰트 CDN
-- 발표 확정본에 reveal.js CDN 링크 남기기</pre>
-          <div class="demo-term" data-demo="skill" style="height:465px;">
-            <div class="dt-bar">
-              <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
-              <span class="dt-title">claude — any project</span>
-              <button class="dt-replay" type="button">▶ 다시 재생</button>
-            </div>
-            <div class="dt-body"></div>
-          </div>
-        </div>
-        <p class="small" style="margin-top:.8rem; color:#B8BFD0 !important;">
-          설치: <a href="https://github.com/geniuskey/vibe-coding/tree/main/agent-skills/skills/slide-deck">agent-skills/skills/slide-deck</a> 폴더를
-          <span class="mono tiny">.claude/skills/</span> 아래로 복사 · 확인: 새 대화에서 "발표자료 만들어줘" → slide-deck이 불리면 성공
-        </p>
-      </div>
-      <aside class="notes">
-        오늘의 배포물입니다. 끝나고 바로 가져다 쓸 수 있는 실물 스킬이 저장소에 있습니다.
-        오른쪽 데모: LV.0과 똑같은 한 줄 요청이지만, 뒤에서 템플릿 복사 → 규칙 적용 → 자가 검사까지 돕니다. 같은 한 줄에서 출발점이 달라집니다.
-      </aside>
-    </section>
-
-    <!-- ============= 메타: 이 덱이 증거 ============= -->
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">사례 · 이 시리즈</div>
-        <h2>이 시리즈도 <span class="grad">반복될 때마다 파일로</span> 옮겼습니다</h2>
-        <div class="flow" style="margin-top:1rem;">
-          <div class="fstep autoshow fade-up"><span class="ic">🧱</span><b>intro 덱</b><small>다듬어 완성 → 레퍼런스로</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow fade-up"><span class="ic">📚</span><b>다른 덱들</b><small>레퍼런스의 디자인을 따름</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow fade-up"><span class="ic">🧬</span><b>slide-deck 스킬</b><small>템플릿과 규칙을 한 폴더로</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow fade-up"><span class="ic">🧰</span><b>공용 파일</b><small>툴바·테마를 assets/ 한 곳에</small></div>
-        </div>
-        <p class="quote autoshow fade-up" style="margin-top:1.5rem;">
-          사람은 <b class="accent2">주제와 피드백</b>을 주고, 색과 애니메이션 코드는 AI가 레퍼런스를 보고 썼습니다.
-        </p>
-        <p class="small autoshow fade-up" style="margin-top:1rem; color:#B8BFD0 !important;">
-          덱마다 복사해 두면 메뉴 이름과 위치가 조금씩 달라집니다. 그래서 여러 벌이 된 뒤에 공용 파일로 모았습니다.
-          <b class="accent2">한 벌만 만든다면 파일 하나로 시작하세요.</b>
-        </p>
-      </div>
-      <aside class="notes">
-        오른쪽 위 툴바를 눌러 보입니다 — 모든 덱이 같은 공용 파일(assets/deck.js·deck.css·theme.js)을 씁니다. 저장소 커밋 이력에서 과정을 볼 수 있습니다.
-        처음부터 공용 파일을 만들 필요는 없다는 점을 강조하고, 다음 장에서 직접 시작합니다.
-      </aside>
-    </section>
-
-    <!-- ============= 스타터 킷 ============= -->
-    <section style="--fit: 1.28">
-      <div class="vfill">
-        <div class="chip">해 보기</div>
-        <h2>다음 발표는 <span class="accent2">이 프롬프트 하나</span>로 시작합니다</h2>
-        <div class="prompt-card">
-          <div class="pc-label">레퍼런스(LV.1) + 스스로 검사(LV.2) + 슬라이드 규칙(LV.3)</div>
-          <pre class="code">reference.html은 내가 만족한 발표자료 실물이야. 새 주제 "◯◯◯"로
-reveal.js 슬라이드를 만들어줘. 15장 내외, 목차부터 먼저 보여줘.
-- reference.html의 디자인 시스템(색·폰트·컴포넌트·애니메이션)을 그대로 따를 것
-- 한 슬라이드 본문 6줄 이하, 제목은 한 줄
-- 완성 전에 브라우저로 열어 전 슬라이드를 스스로 검사하고 고칠 것</pre>
-        </div>
-        <div class="grid-2" style="gap:1.5rem; margin-top:.8rem;">
-          <pre class="ftree" style="font-size:.98rem;"><span class="note"># 레퍼런스가 없다면</span>
-<span class="fl">agent-skills/skills/slide-deck/template.html</span>
-<span class="fl">→ reference.html로 이름을 바꿔 사용</span></pre>
-          <pre class="ftree" style="font-size:.98rem;"><span class="note"># 스킬로 굳히려면</span>
-<span class="fl">agent-skills/skills/slide-deck/ 를</span>
-<span class="fl">내 프로젝트 .claude/skills/ 로 복사</span></pre>
-        </div>
-      </div>
-      <aside class="notes">
-        앞의 앵커링 프롬프트에 목차 확인·글의 양·자가 검사를 더한 완성본입니다. 복사 버튼을 안내합니다.
-        해 볼 것: 다음 주 발표 주제 하나로 이 프롬프트를 돌리고, 장 번호 + 증상 피드백을 두 바퀴 돌려 봅니다.
-      </aside>
-    </section>
-
-    <!-- ============= 정리 + Q&A ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill center">
-        <div class="chip">마무리</div>
-        <h2 style="font-size:3rem;">세 가지만 기억하세요 — <span class="grad">실물 · 루프 · 파일</span></h2>
-        <div class="flow" style="width:100%; max-width:1000px; margin:1.2rem auto 0; text-align:left;">
-          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">⚓</span><b>실물 하나를 줍니다</b><small>형용사 대신 만족했던 파일 하나</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">🔁</span><b>2~4바퀴 다듬습니다</b><small>장 번호 + 증상으로, 확인은 AI가 스크린샷으로</small></div>
-          <span class="farr">▶</span>
-          <div class="fstep autoshow zoom-in" style="padding:1.2rem 1rem;"><span class="ic">🧬</span><b>반복되면 파일로 옮깁니다</b><small>규칙은 CLAUDE.md, 절차는 slide-deck 스킬</small></div>
-        </div>
-        <p class="small autoshow fade-up" style="margin-top:1.4rem; color:#B8BFD0 !important;">
-          꾸미기에 쓰던 시간은 <em>내용</em>에 쓰세요.
-        </p>
-        <h3 class="autoshow fade-up" style="margin-top:1.2rem;">감사합니다 — Q&amp;A 🙋</h3>
-        <p class="tiny autoshow fade-up" style="color:#9BA6C0 !important; margin-top:1rem;">
-          함께 보기:
-          <a href="../prompt/">AI에게 일 시키는 법</a> ·
-          <a href="../agent-skills/">CLAUDE.md · Agent Skills</a> ·
-          <a href="../ui-ux/">UI/UX 용어 사전</a> ·
-          <a href="../github/">Git &amp; GitHub (Pages 배포)</a>
-        </p>
-      </div>
-      <aside class="notes">
-        보고서나 문서처럼 반복되는 다른 업무에도 같은 순서(실물 → 다듬기 → 파일)를 쓸 수 있다고 넓혀 줍니다.
-        당부: 다음 발표 준비를 LV.0으로라도 시작해 봅니다. 실시간 질문은 발표 서버(npm run dev)에서만 동작합니다.
-      </aside>
-    </section>
-
+      <dl class="rows up" data-when="b">
+        <div><dt>누가 보고 무엇을 정할지 말했다</dt></div>
+        <div><dt>제목부터 문장으로 받았다</dt></div>
+        <div><dt>마음에 든 자료를 보여 줬다</dt></div>
+        <div><dt>화면을 찍어 보고 고쳤다</dt></div>
+      </dl>
+    </div>
   </div>
-</div>
-<!-- reveal.js 5.1.0 — vendor 공유본 재사용 (MIT, Hakim El Hattab) -->
+  <p class="foot">이해를 돕는 견본입니다. 지침이 없으면 “거의 항상” 흰 배경에 보라색 그라데이션이 나온다고 <a href="https://claude.com/ko/blog/improving-frontend-design-through-skills">Anthropic도 적었습니다.</a></p>
+  <aside class="notes">
+    <p>AI가 못 만들어서가 아닙니다. 아무 말도 없으면 <b>가장 흔하고 안전한 모양</b>을 고르기 때문입니다. 글도 마찬가지라서 누구도 반대하지 않을 말로 칸을 채웁니다.</p>
+    <p>이 시리즈의 첫 버전도 그랬습니다. 아이콘이 달린 상자 세 개, 빛나는 제목, “핵심은 세 가지” 같은 장이 이어졌습니다. 이번에 모두 다시 썼고, 그때 쓴 방법이 뒤에 나옵니다.</p>
+  </aside>
+</section>
+
+<section id="brief">
+  <h2><em>재료와 보는 사람</em>을 먼저 말합니다</h2>
+  <div class="stage top">
+    <div class="say order" data-copy>
+      <p><span><u>yield.csv</u>로 보고 장표를 <u>네 장</u> 만들어 줘</span><b data-nocopy>재료와 분량</b></p>
+      <p><span><u>월요일 수율 회의에서 팀장</u>이 볼 거야. 말할 시간은 <u>3분</u>이야</span><b data-nocopy>보는 사람과 시간</b></p>
+      <p><span>보고 나서 <u>무엇부터 조사할지</u> 정하면 좋겠어</span><b data-nocopy>보고 나서 할 일</b></p>
+      <p><span>숫자는 파일에서 계산한 것만 쓰고, 원인을 모르면 모른다고 적어 줘</span><b data-nocopy>지어내지 않을 것</b></p>
+      <p><span>꾸미기 전에, 장마다 제목만 한 문장으로 써서 먼저 보여 줘</span><b data-nocopy>먼저 볼 것</b></p>
+    </div>
+  </div>
+  <p class="foot">점선 부분만 내 일로 바꾸면 됩니다. 다섯 줄로 나누는 이유는 <a href="../prompt/#/four">AI에게 일 시키는 법</a>에 있습니다.</p>
+  <aside class="notes">
+    <p>셋째 줄이 가장 자주 빠집니다. 보고 나서 무엇이 정해져야 하는지 모르면 AI는 아는 것을 모두 늘어놓습니다. 정할 것이 하나면 <b>거기에 필요한 장만</b> 남습니다.</p>
+    <p>재료가 없으면 AI는 빈칸을 그럴듯한 말로 채웁니다. 파일이 없더라도 메모 세 줄, 지난 회의록, 사진 한 장이라도 주세요. 회사 자료라면 <a href="../trust/#/data">넣어도 되는 도구인지</a>부터 확인합니다.</p>
+  </aside>
+</section>
+
+<section id="titles">
+  <h2><em>제목만 이어 읽어도</em> 보고가 되어야 합니다</h2>
+  <div class="stage c2 l mid">
+    <div class="stack" data-demo data-show="a">
+      <div class="seg"><button type="button" data-show="a">주제어로 쓴 제목</button><button type="button" data-show="b">문장으로 쓴 제목</button></div>
+      <div class="deck4" data-when="a">
+        <div class="mini"><div><p class="mt">1. 개요</p><svg viewBox="0 0 244 86" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><circle class="q" cx="6" cy="12" r="3.5"/><path class="q2" d="M20 12h190"/><circle class="q" cx="6" cy="34" r="3.5"/><path class="q2" d="M20 34h150"/><circle class="q" cx="6" cy="56" r="3.5"/><path class="q2" d="M20 56h172"/><circle class="q" cx="6" cy="78" r="3.5"/><path class="q2" d="M20 78h120"/></svg></div></div>
+        <div class="mini"><div><p class="mt">2. 제품별 수율 현황</p><svg viewBox="0 0 244 86" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><circle class="q" cx="6" cy="12" r="3.5"/><path class="q2" d="M20 12h190"/><circle class="q" cx="6" cy="34" r="3.5"/><path class="q2" d="M20 34h150"/><circle class="q" cx="6" cy="56" r="3.5"/><path class="q2" d="M20 56h172"/><circle class="q" cx="6" cy="78" r="3.5"/><path class="q2" d="M20 78h120"/></svg></div></div>
+        <div class="mini"><div><p class="mt">3. 불량 유형 분석</p><svg viewBox="0 0 244 86" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><circle class="q" cx="6" cy="12" r="3.5"/><path class="q2" d="M20 12h190"/><circle class="q" cx="6" cy="34" r="3.5"/><path class="q2" d="M20 34h150"/><circle class="q" cx="6" cy="56" r="3.5"/><path class="q2" d="M20 56h172"/><circle class="q" cx="6" cy="78" r="3.5"/><path class="q2" d="M20 78h120"/></svg></div></div>
+        <div class="mini"><div><p class="mt">4. 향후 계획</p><svg viewBox="0 0 244 86" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><circle class="q" cx="6" cy="12" r="3.5"/><path class="q2" d="M20 12h190"/><circle class="q" cx="6" cy="34" r="3.5"/><path class="q2" d="M20 34h150"/><circle class="q" cx="6" cy="56" r="3.5"/><path class="q2" d="M20 56h172"/><circle class="q" cx="6" cy="78" r="3.5"/><path class="q2" d="M20 78h120"/></svg></div></div>
+      </div>
+      <div class="deck4" data-when="b">
+        <div class="mini"><div><p class="mt">B제품 수율이 6월 22일 주부터 3.1%p 떨어졌습니다</p><svg viewBox="0 0 244 86" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="la" d="M4 31.3L38 28.5L72 27.1L106 31.8L140 27.1L174 21.5L208 29.0L242 20.1"/><path class="lb" d="M4 27.1L38 31.3L72 33.2L106 29.9L140 17.3L174 64.5L208 63.1L242 64.0"/></svg></div></div>
+        <div class="mini"><div><p class="mt">A제품은 떨어지지 않아 라인 전체의 일은 아닙니다</p><svg viewBox="0 0 244 86" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><path class="lb dim2" d="M4 27.1L38 31.3L72 33.2L106 29.9L140 17.3L174 64.5L208 63.1L242 64.0"/><path class="lc" d="M4 31.3L38 28.5L72 27.1L106 31.8L140 27.1L174 21.5L208 29.0L242 20.1"/></svg></div></div>
+        <div class="mini"><div><p class="mt">늘어난 불량은 4번 빈 하나뿐입니다</p><svg viewBox="0 0 244 86" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><rect class="ba" x="4" y="49.0" width="11" height="31.0"/><rect class="ba2" x="17" y="48.3" width="11" height="31.7"/><rect class="ba" x="38" y="55.5" width="11" height="24.5"/><rect class="ba2" x="51" y="56.5" width="11" height="23.5"/><rect class="ba" x="72" y="66.6" width="11" height="13.4"/><rect class="bb" x="85" y="6.6" width="11" height="73.4"/><rect class="ba" x="106" y="56.4" width="11" height="23.6"/><rect class="ba2" x="119" y="58.2" width="11" height="21.8"/><rect class="ba" x="140" y="61.0" width="11" height="19.0"/><rect class="ba2" x="153" y="61.8" width="11" height="18.2"/><rect class="ba" x="174" y="68.3" width="11" height="11.7"/><rect class="ba2" x="187" y="68.2" width="11" height="11.8"/><rect class="ba" x="208" y="64.6" width="11" height="15.4"/><rect class="ba2" x="221" y="66.3" width="11" height="13.7"/></svg></div></div>
+        <div class="mini"><div><p class="mt">4번 빈이 웨이퍼 어디에 몰렸는지부터 보겠습니다</p><svg viewBox="0 0 244 86" preserveAspectRatio="xMinYMid meet" aria-hidden="true"><circle class="wf" cx="60" cy="43" r="38"/><path class="wf" d="M22 43H98M60 5V81"/><path class="wf dash" d="M130 43h34"/><path class="wf" d="M156 35l9 8l-9 8"/><circle class="wf" cx="204" cy="43" r="30"/><path class="wq" d="M194 36a10 10 0 1 1 12 11q-3 1-3 6"/><circle class="wd" cx="203" cy="60" r="2.6"/></svg></div></div>
+      </div>
+    </div>
+    <div class="stack loose">
+      <p data-when="a">네 장을 다 넘겨도 무슨 일이 있었는지 모릅니다. 말로 들어야만 아는 장표입니다.</p>
+      <p data-when="b"><b>제목 네 줄이 곧 보고입니다.</b> 순서를 바꾸고 빠진 것을 채우는 일은 여기서 끝냅니다. 그림은 그다음입니다.</p>
+      <div class="say sm" data-copy>제목만 이어서 읽었을 때 이야기가 되는지 봐 줘. 끊기는 곳과 없어도 되는 장을 알려 줘</div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>제목 단계에서 고치면 글자 몇 개만 바뀝니다. 다 만든 뒤에 순서를 바꾸면 그림과 말까지 다시 맞춰야 합니다. AI가 만드는 속도가 빨라질수록 <b>여기서 멈추고 읽는 1분</b>이 값집니다.</p>
+    <p>숫자는 워크숍 연습 파일의 것입니다. B제품 평균은 92.3%에서 89.2%가 됐고, 4번 빈은 로트마다 3.7개에서 20.4개로 늘었습니다. 나머지 불량은 거의 그대로입니다.</p>
+  </aside>
+</section>
+
+<section class="ask" id="proof">
+  <h2>같은 8분 설명을 들었습니다. 열흘 뒤에 <em>더 많이 기억한 쪽</em>은?</h2>
+  <div class="stage c2 mid">
+    <div class="opts">
+      <button class="opt">짧은 주제어와 글머리표</button>
+      <button class="opt" data-yes>문장으로 쓴 제목과 그림</button>
+      <button class="opt">별 차이 없었다</button>
+    </div>
+    <div class="stack loose late">
+      <div class="stack"><p class="tag">듣고 나서 설명 쓰기, 15점 만점</p>
+        <div class="bars"><div><span>주제어와 글머리표</span><p><i style="--v:.449"></i>6.7</p></div><div class="on"><span>문장 제목과 그림</span><p><i style="--v:.626"></i>9.4</p></div></div></div>
+      <div class="stack"><p class="tag">열흘 뒤 예고 없이 다시 묻기, 10점 만점</p>
+        <div class="bars"><div><span>주제어와 글머리표</span><p><i style="--v:.552"></i>5.5</p></div><div class="on"><span>문장 제목과 그림</span><p><i style="--v:.777"></i>7.8</p></div></div></div>
+    </div>
+  </div>
+  <p class="tell" data-lead="공대생 110명이 들었습니다. 말은 똑같고 화면만 달랐어요.">장마다 글은 <b>절반</b>이었는데 더 오래 남았습니다. “글머리표로 정리해 줘”는 이제 그만요.</p>
+  <p class="foot">Garner·Alley, <a href="https://www.ijee.ie/articles/Vol29-6/23_ijee2791ns.pdf">국제공학교육저널 2013</a>. 제목, 그림, 글의 양을 함께 바꾼 실험이라 제목만의 효과는 아닙니다.</p>
+  <aside class="notes">
+    <p>내용은 MRI가 암을 찾는 원리였습니다. 한쪽은 짧은 주제어 아래 글머리표를 놓았고, 다른 쪽은 하고 싶은 말을 <b>두 줄 이하의 문장</b>으로 쓰고 그 말을 보여 주는 그림을 붙였습니다. 한 장의 평균 단어 수는 41.5개와 21.2개였습니다.</p>
+    <p>다 좋아지지는 않았습니다. 듣자마자 단순한 수치를 맞히는 문제에서는 두 쪽이 비슷했습니다. 이해시키는 것이 목적이면 문장 제목을, 숫자를 찾아보게 하는 자료라면 표를 쓰세요.</p>
+  </aside>
+</section>
+
+<section id="format" data-part="만들고 고치기">
+  <h2><em>누가 고칠 파일인지</em>로 형식을 정합니다</h2>
+  <div class="stage">
+    <table class="t">
+      <tr><th style="width:330px">이런 자료라면</th><th style="width:400px">이렇게 만듭니다</th><th>알아 둘 것</th></tr>
+      <tr><td>회사 서식에 맞춘 보고</td><td>PowerPoint 안에서 Claude에게</td><td>서식의 배치, 글꼴, 색을 읽고 씁니다. 유료 요금제에 있습니다</td></tr>
+      <tr><td>동료와 함께 고칠 발표</td><td>claude.ai에서 슬라이드로</td><td>PowerPoint, PDF, Google 슬라이드로 내보냅니다</td></tr>
+      <tr><td>매주 숫자만 바뀌는 보고</td><td>Claude Code와 <a href="../agent-skills/">weekly-ppt 스킬</a></td><td>계산부터 PPT 파일까지 이어서 합니다</td></tr>
+      <tr><td>눌러 보는 시연, 주소로 공유</td><td>HTML 파일로</td><td>이 덱처럼 브라우저만 있으면 열립니다</td></tr>
+    </table>
+  </div>
+  <p class="foot">회사가 허용한 도구인지 먼저 확인합니다. 안내: <a href="https://claude.com/docs/office-agents/powerpoint">PowerPoint 안의 Claude</a>, <a href="https://support.claude.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">claude.ai의 슬라이드</a></p>
+  <aside class="notes">
+    <p>한동안 “AI는 PPT를 잘 못 만든다”는 말이 맞았습니다. 지금은 아닙니다. 회사 서식을 읽어 채우고, 고른 장 하나만 고치기도 합니다. 그래서 기준은 AI가 아니라 <b>받는 사람</b>입니다. 받는 사람이 고쳐야 하면 PPT, 내가 보여 주기만 하면 무엇이든 좋습니다.</p>
+    <p>내보낸 파일은 모양이 조금 달라질 수 있으니 PowerPoint에서 한 번 넘겨 봅니다. Anthropic도 사람의 확인 없이 고객에게 바로 내보내는 데에는 권하지 않는다고 적었습니다.</p>
+  </aside>
+</section>
+
+<section id="ref">
+  <h2>디자인은 형용사 대신 <em>파일로</em> 보여 줍니다</h2>
+  <div class="stage c2 l mid">
+    <div class="stack" data-demo data-show="a">
+      <div class="seg"><button type="button" data-show="a">말로 부탁하기</button><button type="button" data-show="b">파일로 보여 주기</button></div>
+      <div class="say sm" data-when="a">세련되고 모던한 느낌으로, 전문적이면서도 트렌디하게 만들어 줘</div>
+      <div class="say sm" data-when="b">지난달 보고.pptx와 같은 모양으로 만들어 줘. 내용만 새로 써 줘</div>
+      <p class="tag" style="margin-top:8px">세 번 시키면</p>
+      <div class="three" data-when="a"><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="d0" x="0" y="0" width="160" height="100"/><rect class="d1" x="16" y="18" width="72" height="9"/><rect class="d2" x="16" y="44" width="104" height="5"/><rect class="d2" x="16" y="56" width="90" height="5"/><rect class="d2" x="16" y="68" width="98" height="5"/></svg><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="p0" x="0" y="0" width="160" height="100"/><rect class="e0" x="0" y="0" width="96" height="26"/><rect class="e1" x="96" y="0" width="64" height="26"/><rect class="g" x="14" y="40" width="38" height="44"/><rect class="g" x="61" y="40" width="38" height="44"/><rect class="g" x="108" y="40" width="38" height="44"/></svg><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="f0" x="0" y="0" width="160" height="100"/><rect class="f1" x="36" y="34" width="88" height="11"/><rect class="f2" x="50" y="56" width="60" height="4"/><rect class="f2" x="56" y="66" width="48" height="4"/></svg></div>
+      <div class="three" data-when="b"><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="p0" x="0" y="0" width="160" height="100"/><rect class="n" x="0" y="0" width="6" height="100"/><rect class="k" x="18" y="14" width="92" height="8"/><rect class="n" x="18" y="62" width="20" height="24"/><rect class="g" x="50" y="46" width="20" height="40"/><rect class="g" x="82" y="54" width="20" height="32"/><rect class="g" x="114" y="38" width="20" height="48"/></svg><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="p0" x="0" y="0" width="160" height="100"/><rect class="n" x="0" y="0" width="6" height="100"/><rect class="k" x="18" y="14" width="66" height="8"/><rect class="n" x="18" y="36" width="126" height="2.5"/><rect class="g" x="18" y="50" width="126" height="2"/><rect class="g" x="18" y="62" width="126" height="2"/><rect class="g" x="18" y="74" width="126" height="2"/><rect class="g" x="18" y="86" width="126" height="2"/></svg><svg viewBox="0 0 160 100" aria-hidden="true"><rect class="p0" x="0" y="0" width="160" height="100"/><rect class="n" x="0" y="0" width="6" height="100"/><rect class="k" x="18" y="14" width="84" height="8"/><rect class="g" x="18" y="42" width="58" height="5"/><rect class="g" x="18" y="54" width="48" height="5"/><rect class="g" x="18" y="66" width="54" height="5"/><rect class="n" x="94" y="40" width="50" height="46"/></svg></div>
+    </div>
+    <div>
+      <div class="stack" data-when="a"><p>세 결과가 모두 “세련되고 모던한” 것이 맞습니다. 다음 달에 똑같이 다시 만들 방법이 없을 뿐입니다.</p></div>
+      <div class="stack" data-when="b">
+        <p class="tag">파일 하나에서 가져가는 것</p>
+        <ul class="list"><li>색과 글꼴, 글자 크기</li><li>여백과 제목이 놓이는 자리</li><li>표와 그래프를 그리는 방식</li><li>한 장에 담는 글의 양</li></ul>
+      </div>
+    </div>
+  </div>
+  <p class="foot">마음에 든 것 하나를 통째로 줍니다. 여러 개를 주면 섞이고, 예쁜 장만 잘라 주면 나머지를 지어냅니다.</p>
+  <aside class="notes">
+    <p>내가 떠올린 “모던”과 AI가 떠올린 “모던”은 다른 그림입니다. 파일에는 그런 차이가 끼어들 틈이 없습니다. <b>회사 서식이 있으면 그것이 가장 좋은 본보기</b>입니다.</p>
+    <p>줄 파일이 없다면 이 덱처럼 해 달라고 주소를 줘도 됩니다. 꼭 말로 해야 한다면 느낌보다 이름을 씁니다. “본문은 24pt 이상, 색은 남색 하나와 회색만”처럼요. 부르는 이름은 <a href="../ui-ux/">UI/UX 용어 사전</a>에 모아 두었습니다.</p>
+  </aside>
+</section>
+
+<section id="fix">
+  <h2>고칠 곳은 <em>장 번호와 증상</em>으로 말합니다</h2>
+  <div class="stage c2 l mid stagebox" data-demo>
+    <div>
+      <div class="mini fixme"><div>
+        <p class="mt"><span class="deco">✨📊 </span><span class="t0">B제품의 수율이 6월 22일이 포함된 주를 기점으로 큰 폭으로 하락하는 추세를 보이고 있습니다</span><span class="t1">B제품 수율이 6월 22일 주부터 떨어졌습니다</span></p>
+        <svg viewBox="0 0 570 250" role="img" aria-label="같은 수율 그래프. 고칠 때마다 모양이 바뀐다"><g class="lg"><path class="la" d="M250 8h34"/><text class="ti" x="292" y="15">A제품</text><path class="lb" d="M372 8h34"/><text class="ti" x="414" y="15">B제품</text></g><g class="ax0"><path class="gr" d="M44 214.0H448"/><text class="ti" x="0" y="221.0">0</text><path class="gr" d="M44 119.0H448"/><text class="ti" x="0" y="126.0">50</text><path class="gr" d="M44 24.0H448"/><text class="ti" x="0" y="31.0">100</text><path class="la" d="M52 39.2L108 38.7L164 38.5L220 39.3L276 38.5L332 37.6L388 38.8L444 37.4"/><path class="lb" d="M52 38.5L108 39.2L164 39.5L220 39.0L276 36.9L332 44.6L388 44.4L444 44.5"/><circle class="da" cx="444" cy="37.4" r="5"/><circle class="db" cx="444" cy="44.5" r="5"/><g class="nm"><text class="na" x="458" y="35.9">A제품</text><text class="nb2" x="458" y="61.9">B제품</text></g></g><g class="ax1"><path class="gr" d="M44 214.0H448"/><text class="ti" x="0" y="221.0">86</text><path class="gr" d="M44 166.5H448"/><text class="ti" x="0" y="173.5">88</text><path class="gr" d="M44 119.0H448"/><text class="ti" x="0" y="126.0">90</text><path class="gr" d="M44 71.5H448"/><text class="ti" x="0" y="78.5">92</text><path class="gr" d="M44 24.0H448"/><text class="ti" x="0" y="31.0">94</text><path class="la" d="M52 71.5L108 65.8L164 63.0L220 72.5L276 63.0L332 51.5L388 66.7L444 48.7"/><path class="lb" d="M52 63.0L108 71.5L164 75.3L220 68.6L276 43.0L332 139.0L388 136.1L444 138.0"/><circle class="da" cx="444" cy="48.7" r="5"/><circle class="db" cx="444" cy="138.0" r="5"/><g class="nm"><text class="na" x="458" y="56.7">A제품</text><text class="nb2" x="458" y="146.0">B제품</text></g></g><text class="ti" x="52" y="246" text-anchor="middle">5/18</text><text class="ti" x="332" y="246" text-anchor="middle">6/22</text><text class="ti" x="444" y="246" text-anchor="middle">7/6</text></svg>
+      </div></div>
+      <p class="say2"><span class="s0">읽기 어려운 곳이 세 군데 있습니다. 문장을 눌러 보세요.</span><span class="sz">배경과 아이콘만 바뀌고, 읽기 어려운 것은 그대로입니다.</span><span class="s1">좋습니다. 나머지도 눌러 보세요.</span><span class="s3"><b>이제 누가 봐도 어디서 떨어졌는지 보입니다.</b></span></p>
+    </div>
+    <div class="turns">
+      <button type="button" class="turn" data-set="z">좀 더 예쁘게 해 줘</button>
+      <button type="button" class="turn" data-set="a">2번 장 제목이 두 줄이야. 한 줄로 줄여 줘</button>
+      <button type="button" class="turn" data-set="b">2번 장 두 선이 구별되지 않아. B제품만 진하게 하고 선 끝에 이름을 붙여 줘</button>
+      <button type="button" class="turn" data-set="c">2번 장 세로축이 0부터라 떨어진 게 안 보여. 86부터 94까지로 바꿔 줘</button>
+    </div>
+  </div>
+  <p class="foot">무엇이 이상한지 말로 못 하겠으면 화면을 찍어 붙이고 “여기가 안 읽혀”라고 하면 됩니다.</p>
+  <aside class="notes">
+    <p>“예쁘게”는 AI에게 무엇이든 바꿔도 된다는 허락입니다. 그래서 멀쩡하던 곳까지 달라집니다. 증상을 말하면 <b>그곳만</b> 바뀝니다. 보통 두세 바퀴면 끝납니다.</p>
+    <p>축의 범위를 바꿨으면 그 사실이 보여야 합니다. 86부터 시작하는 그래프는 변화가 커 보입니다. 눈금을 남겨 두고, 말할 때 3.1%p라고 숫자를 함께 말하세요. 막대그래프라면 0부터 그립니다.</p>
+  </aside>
+</section>
+
+<section id="look">
+  <h2>AI도 <em>자기가 만든 화면</em>을 봐야 압니다</h2>
+  <div class="stage c2 l mid">
+    <div class="stack" data-demo data-show="a">
+      <div class="seg"><button type="button" data-show="a">처음 찍었을 때</button><button type="button" data-show="b">고치고 다시 찍었을 때</button></div>
+      <figure class="fig sheet" data-when="a"><svg viewBox="0 0 626 256" role="img" aria-label="슬라이드 18장 가운데 5, 8, 13, 17번 장의 내용이 아래로 넘쳤다"><rect class="pg" x="1" y="1" width="94" height="56" rx="5"/><path class="pt" d="M10 13h53"/><path class="pl" d="M10 25.0h63M10 33.5h52"/><rect class="pg" x="107" y="1" width="94" height="56" rx="5"/><path class="pt" d="M116 13h66"/><path class="pl" d="M116 25.0h52M116 33.5h71M116 42.0h60"/><rect class="pg" x="213" y="1" width="94" height="56" rx="5"/><path class="pt" d="M222 13h51"/><path class="pl" d="M222 25.0h71"/><rect class="pg" x="319" y="1" width="94" height="56" rx="5"/><path class="pt" d="M328 13h64"/><path class="pl" d="M328 25.0h60M328 33.5h49"/><rect class="pgb" x="425" y="1" width="94" height="56" rx="5"/><path class="pt" d="M434 13h49"/><path class="plb" d="M434 25.0h49M434 40.0h68M434 55.0h57M434 70.0h34"/><text class="tx" x="516" y="76" text-anchor="end">5번</text><rect class="pg" x="531" y="1" width="94" height="56" rx="5"/><path class="pt" d="M540 13h62"/><path class="pl" d="M540 25.0h68"/><rect class="pg" x="1" y="89" width="94" height="56" rx="5"/><path class="pt" d="M10 101h47"/><path class="pl" d="M10 113.0h57M10 121.5h46"/><rect class="pgb" x="107" y="89" width="94" height="56" rx="5"/><path class="pt" d="M116 101h60"/><path class="plb" d="M116 113.0h46M116 128.0h65M116 143.0h54M116 158.0h34"/><text class="tx" x="198" y="164" text-anchor="end">8번</text><rect class="pg" x="213" y="89" width="94" height="56" rx="5"/><path class="pt" d="M222 101h45"/><path class="pl" d="M222 113.0h65"/><rect class="pg" x="319" y="89" width="94" height="56" rx="5"/><path class="pt" d="M328 101h58"/><path class="pl" d="M328 113.0h54M328 121.5h73"/><rect class="pg" x="425" y="89" width="94" height="56" rx="5"/><path class="pt" d="M434 101h43"/><path class="pl" d="M434 113.0h73M434 121.5h62M434 130.0h51"/><rect class="pg" x="531" y="89" width="94" height="56" rx="5"/><path class="pt" d="M540 101h56"/><path class="pl" d="M540 113.0h62"/><rect class="pgb" x="1" y="177" width="94" height="56" rx="5"/><path class="pt" d="M10 189h41"/><path class="plb" d="M10 201.0h51M10 216.0h70M10 231.0h59M10 246.0h34"/><text class="tx" x="92" y="252" text-anchor="end">13번</text><rect class="pg" x="107" y="177" width="94" height="56" rx="5"/><path class="pt" d="M116 189h54"/><path class="pl" d="M116 201.0h70M116 209.5h59M116 218.0h48"/><rect class="pg" x="213" y="177" width="94" height="56" rx="5"/><path class="pt" d="M222 189h67"/><path class="pl" d="M222 201.0h59"/><rect class="pg" x="319" y="177" width="94" height="56" rx="5"/><path class="pt" d="M328 189h52"/><path class="pl" d="M328 201.0h48M328 209.5h67"/><rect class="pgb" x="425" y="177" width="94" height="56" rx="5"/><path class="pt" d="M434 189h65"/><path class="plb" d="M434 201.0h67M434 216.0h56M434 231.0h45M434 246.0h34"/><text class="tx" x="516" y="252" text-anchor="end">17번</text><rect class="pg" x="531" y="177" width="94" height="56" rx="5"/><path class="pt" d="M540 189h50"/><path class="pl" d="M540 201.0h56"/></svg></figure>
+      <figure class="fig sheet" data-when="b"><svg viewBox="0 0 626 256" role="img" aria-label="다시 찍은 18장. 넘친 장이 없다"><rect class="pg" x="1" y="1" width="94" height="56" rx="5"/><path class="pt" d="M10 13h53"/><path class="pl" d="M10 25.0h63M10 33.5h52"/><rect class="pg" x="107" y="1" width="94" height="56" rx="5"/><path class="pt" d="M116 13h66"/><path class="pl" d="M116 25.0h52M116 33.5h71M116 42.0h60"/><rect class="pg" x="213" y="1" width="94" height="56" rx="5"/><path class="pt" d="M222 13h51"/><path class="pl" d="M222 25.0h71"/><rect class="pg" x="319" y="1" width="94" height="56" rx="5"/><path class="pt" d="M328 13h64"/><path class="pl" d="M328 25.0h60M328 33.5h49"/><rect class="pg" x="425" y="1" width="94" height="56" rx="5"/><path class="pt" d="M434 13h49"/><path class="pl" d="M434 25.0h49M434 33.5h68M434 42.0h57M434 50.5h46"/><rect class="pg" x="531" y="1" width="94" height="56" rx="5"/><path class="pt" d="M540 13h62"/><path class="pl" d="M540 25.0h68"/><rect class="pg" x="1" y="89" width="94" height="56" rx="5"/><path class="pt" d="M10 101h47"/><path class="pl" d="M10 113.0h57M10 121.5h46"/><rect class="pg" x="107" y="89" width="94" height="56" rx="5"/><path class="pt" d="M116 101h60"/><path class="pl" d="M116 113.0h46M116 121.5h65M116 130.0h54M116 138.5h73"/><rect class="pg" x="213" y="89" width="94" height="56" rx="5"/><path class="pt" d="M222 101h45"/><path class="pl" d="M222 113.0h65"/><rect class="pg" x="319" y="89" width="94" height="56" rx="5"/><path class="pt" d="M328 101h58"/><path class="pl" d="M328 113.0h54M328 121.5h73"/><rect class="pg" x="425" y="89" width="94" height="56" rx="5"/><path class="pt" d="M434 101h43"/><path class="pl" d="M434 113.0h73M434 121.5h62M434 130.0h51"/><rect class="pg" x="531" y="89" width="94" height="56" rx="5"/><path class="pt" d="M540 101h56"/><path class="pl" d="M540 113.0h62"/><rect class="pg" x="1" y="177" width="94" height="56" rx="5"/><path class="pt" d="M10 189h41"/><path class="pl" d="M10 201.0h51M10 209.5h70M10 218.0h59M10 226.5h48"/><rect class="pg" x="107" y="177" width="94" height="56" rx="5"/><path class="pt" d="M116 189h54"/><path class="pl" d="M116 201.0h70M116 209.5h59M116 218.0h48"/><rect class="pg" x="213" y="177" width="94" height="56" rx="5"/><path class="pt" d="M222 189h67"/><path class="pl" d="M222 201.0h59"/><rect class="pg" x="319" y="177" width="94" height="56" rx="5"/><path class="pt" d="M328 189h52"/><path class="pl" d="M328 201.0h48M328 209.5h67"/><rect class="pg" x="425" y="177" width="94" height="56" rx="5"/><path class="pt" d="M434 189h65"/><path class="pl" d="M434 201.0h67M434 209.5h56M434 218.0h45M434 226.5h64"/><rect class="pg" x="531" y="177" width="94" height="56" rx="5"/><path class="pt" d="M540 189h50"/><path class="pl" d="M540 201.0h56"/></svg></figure>
+    </div>
+    <div class="stack loose">
+      <p data-when="a">이 시리즈의 <a href="../context/">긴 작업을 맡기는 법</a>을 처음 찍은 날입니다. <b>18장 가운데 4장</b>이 화면 밖으로 넘쳤습니다.</p>
+      <p data-when="b">AI가 찍은 화면을 보고 스스로 고쳤습니다. 사람은 마지막에 한 번 넘겨 봅니다.</p>
+      <div class="say" data-copy>다 만들었으면 모든 장을 화면으로 찍어서 봐. 넘치거나 겹치거나 너무 작은 글자를 고치고, 고친 장은 다시 찍어서 확인해 줘</div>
+    </div>
+  </div>
+  <p class="foot">Anthropic이 PPT용으로 만든 스킬도 이 단계를 꼭 거칩니다. “처음 찍으면 대개 몇 군데는 겹치거나 넘친다”고 적혀 있습니다. <a href="https://github.com/anthropics/skills/blob/main/skills/pptx/SKILL.md">원문</a></p>
+  <aside class="notes">
+    <p>AI는 코드를 쓰고 “완성했습니다”라고 말합니다. 화면을 본 것이 아니라 그렇게 나올 것이라고 생각한 것입니다. <b>눈으로 확인하라고 말해 주는 것</b>만으로 결과가 달라집니다.</p>
+    <p>PPT라면 PDF로 바꾼 다음 장마다 그림으로 뽑아서 봅니다. 방법은 AI가 압니다. 화면을 볼 도구가 없다고 하면 내가 찍어서 붙여 넣어도 됩니다.</p>
+  </aside>
+</section>
+
+<section class="ask" id="fake">
+  <h2>AI가 만든 장표입니다. <em>파일에 없는 말</em>은 몇 줄일까요?</h2>
+  <div class="stage c2 mid">
+    <ul class="slip">
+      <li>수율이 3.1%p 떨어졌다</li>
+      <li>4번 빈이 5.5배가 됐다</li>
+      <li>손실은 약 2억 원이다</li>
+      <li>장비가 낡은 탓이다</li>
+    </ul>
+    <div class="opts">
+      <button class="opt">없다. 모두 파일에서 나왔다</button>
+      <button class="opt">한 줄</button>
+      <button class="opt" data-yes>두 줄</button>
+    </div>
+  </div>
+  <p class="tell" data-lead="네 줄 모두 자신 있게 적었습니다. 글씨도 똑같이 또렷하고요.">2억 원은 <b>흔한 단가로 어림</b>했고, 낡은 장비는 <b>짐작</b>이었습니다. 빈칸이 허전해 보여서요.</p>
+  <aside class="notes">
+    <p>맞는 숫자와 지어낸 숫자가 같은 글꼴로 나란히 있으면 눈으로는 가려낼 수 없습니다. 그래서 읽는 대신 <b>따로 불러내서</b> 봅니다. 방법은 다음 장입니다.</p>
+  </aside>
+</section>
+
+<section id="judge">
+  <h2>그럴듯한 숫자는 <em>따로 불러내서</em> 봅니다</h2>
+  <div class="stage" style="gap:26px">
+    <div class="say" data-copy>장표에 적힌 숫자와 원인을 모두 뽑아서, 어느 파일에서 어떻게 나왔는지 표로 보여 줘. 파일에 없는 것은 빼거나 “확인 필요”라고 적어 줘</div>
+    <table class="t">
+      <tr><th style="width:330px">장표에 적힌 말</th><th>어디서 나왔나</th><th style="width:250px">그래서</th></tr>
+      <tr><td>수율이 3.1%p 떨어졌다</td><td>yield.csv. B제품 로트 평균 92.3에서 89.2</td><td class="ai">맞음</td></tr>
+      <tr><td>4번 빈이 5.5배가 됐다</td><td>yield.csv. 로트마다 3.7개에서 20.4개</td><td class="ai">맞음</td></tr>
+      <tr><td>손실은 약 2억 원이다</td><td>파일에 없음. 흔한 단가로 어림</td><td class="bad">뺌</td></tr>
+      <tr><td>장비가 낡은 탓이다</td><td>파일에 없음. 짐작</td><td class="bad">조사할 것으로 옮김</td></tr>
+    </table>
+  </div>
+  <p class="foot">아래 두 줄은 설명을 위해 지어낸 예입니다. 위의 두 줄은 연습 파일로 직접 확인할 수 있습니다.</p>
+  <aside class="notes">
+    <p>보고 자리에서 가장 아픈 질문은 “이 숫자는 어디서 나왔어요?”입니다. 장표가 매끈할수록 지어낸 숫자가 섞여 있어도 눈에 띄지 않습니다. 이 표를 한 번 받아 두면 <b>그 자리에서 답할 수 있습니다.</b></p>
+    <p>표에 적힌 계산을 하나만 골라 엑셀로 직접 해 보세요. 그 하나가 맞지 않으면 전부 다시 봅니다. 확인하는 방법은 <a href="../trust/">AI에게 어디까지 맡길까</a>에서 더 다룹니다.</p>
+  </aside>
+</section>
+
+<section id="cut">
+  <h2>늘리기는 쉽습니다. <em>줄여야 남습니다</em></h2>
+  <div class="stage c2 l mid">
+    <div class="stack loose">
+      <div class="units"><p class="tag">이 시리즈의 첫 버전, 530장</p><figure class="fig"><svg viewBox="0 0 527 77" role="img" aria-label="슬라이드 530장"><path class="f-l" d="M0 0h7v5h-7zM10 0h7v5h-7zM20 0h7v5h-7zM30 0h7v5h-7zM40 0h7v5h-7zM50 0h7v5h-7zM60 0h7v5h-7zM70 0h7v5h-7zM80 0h7v5h-7zM90 0h7v5h-7zM100 0h7v5h-7zM110 0h7v5h-7zM120 0h7v5h-7zM130 0h7v5h-7zM140 0h7v5h-7zM150 0h7v5h-7zM160 0h7v5h-7zM170 0h7v5h-7zM180 0h7v5h-7zM190 0h7v5h-7zM200 0h7v5h-7zM210 0h7v5h-7zM220 0h7v5h-7zM230 0h7v5h-7zM240 0h7v5h-7zM250 0h7v5h-7zM260 0h7v5h-7zM270 0h7v5h-7zM280 0h7v5h-7zM290 0h7v5h-7zM300 0h7v5h-7zM310 0h7v5h-7zM320 0h7v5h-7zM330 0h7v5h-7zM340 0h7v5h-7zM350 0h7v5h-7zM360 0h7v5h-7zM370 0h7v5h-7zM380 0h7v5h-7zM390 0h7v5h-7zM400 0h7v5h-7zM410 0h7v5h-7zM420 0h7v5h-7zM430 0h7v5h-7zM440 0h7v5h-7zM450 0h7v5h-7zM460 0h7v5h-7zM470 0h7v5h-7zM480 0h7v5h-7zM490 0h7v5h-7zM500 0h7v5h-7zM510 0h7v5h-7zM520 0h7v5h-7zM0 8h7v5h-7zM10 8h7v5h-7zM20 8h7v5h-7zM30 8h7v5h-7zM40 8h7v5h-7zM50 8h7v5h-7zM60 8h7v5h-7zM70 8h7v5h-7zM80 8h7v5h-7zM90 8h7v5h-7zM100 8h7v5h-7zM110 8h7v5h-7zM120 8h7v5h-7zM130 8h7v5h-7zM140 8h7v5h-7zM150 8h7v5h-7zM160 8h7v5h-7zM170 8h7v5h-7zM180 8h7v5h-7zM190 8h7v5h-7zM200 8h7v5h-7zM210 8h7v5h-7zM220 8h7v5h-7zM230 8h7v5h-7zM240 8h7v5h-7zM250 8h7v5h-7zM260 8h7v5h-7zM270 8h7v5h-7zM280 8h7v5h-7zM290 8h7v5h-7zM300 8h7v5h-7zM310 8h7v5h-7zM320 8h7v5h-7zM330 8h7v5h-7zM340 8h7v5h-7zM350 8h7v5h-7zM360 8h7v5h-7zM370 8h7v5h-7zM380 8h7v5h-7zM390 8h7v5h-7zM400 8h7v5h-7zM410 8h7v5h-7zM420 8h7v5h-7zM430 8h7v5h-7zM440 8h7v5h-7zM450 8h7v5h-7zM460 8h7v5h-7zM470 8h7v5h-7zM480 8h7v5h-7zM490 8h7v5h-7zM500 8h7v5h-7zM510 8h7v5h-7zM520 8h7v5h-7zM0 16h7v5h-7zM10 16h7v5h-7zM20 16h7v5h-7zM30 16h7v5h-7zM40 16h7v5h-7zM50 16h7v5h-7zM60 16h7v5h-7zM70 16h7v5h-7zM80 16h7v5h-7zM90 16h7v5h-7zM100 16h7v5h-7zM110 16h7v5h-7zM120 16h7v5h-7zM130 16h7v5h-7zM140 16h7v5h-7zM150 16h7v5h-7zM160 16h7v5h-7zM170 16h7v5h-7zM180 16h7v5h-7zM190 16h7v5h-7zM200 16h7v5h-7zM210 16h7v5h-7zM220 16h7v5h-7zM230 16h7v5h-7zM240 16h7v5h-7zM250 16h7v5h-7zM260 16h7v5h-7zM270 16h7v5h-7zM280 16h7v5h-7zM290 16h7v5h-7zM300 16h7v5h-7zM310 16h7v5h-7zM320 16h7v5h-7zM330 16h7v5h-7zM340 16h7v5h-7zM350 16h7v5h-7zM360 16h7v5h-7zM370 16h7v5h-7zM380 16h7v5h-7zM390 16h7v5h-7zM400 16h7v5h-7zM410 16h7v5h-7zM420 16h7v5h-7zM430 16h7v5h-7zM440 16h7v5h-7zM450 16h7v5h-7zM460 16h7v5h-7zM470 16h7v5h-7zM480 16h7v5h-7zM490 16h7v5h-7zM500 16h7v5h-7zM510 16h7v5h-7zM520 16h7v5h-7zM0 24h7v5h-7zM10 24h7v5h-7zM20 24h7v5h-7zM30 24h7v5h-7zM40 24h7v5h-7zM50 24h7v5h-7zM60 24h7v5h-7zM70 24h7v5h-7zM80 24h7v5h-7zM90 24h7v5h-7zM100 24h7v5h-7zM110 24h7v5h-7zM120 24h7v5h-7zM130 24h7v5h-7zM140 24h7v5h-7zM150 24h7v5h-7zM160 24h7v5h-7zM170 24h7v5h-7zM180 24h7v5h-7zM190 24h7v5h-7zM200 24h7v5h-7zM210 24h7v5h-7zM220 24h7v5h-7zM230 24h7v5h-7zM240 24h7v5h-7zM250 24h7v5h-7zM260 24h7v5h-7zM270 24h7v5h-7zM280 24h7v5h-7zM290 24h7v5h-7zM300 24h7v5h-7zM310 24h7v5h-7zM320 24h7v5h-7zM330 24h7v5h-7zM340 24h7v5h-7zM350 24h7v5h-7zM360 24h7v5h-7zM370 24h7v5h-7zM380 24h7v5h-7zM390 24h7v5h-7zM400 24h7v5h-7zM410 24h7v5h-7zM420 24h7v5h-7zM430 24h7v5h-7zM440 24h7v5h-7zM450 24h7v5h-7zM460 24h7v5h-7zM470 24h7v5h-7zM480 24h7v5h-7zM490 24h7v5h-7zM500 24h7v5h-7zM510 24h7v5h-7zM520 24h7v5h-7zM0 32h7v5h-7zM10 32h7v5h-7zM20 32h7v5h-7zM30 32h7v5h-7zM40 32h7v5h-7zM50 32h7v5h-7zM60 32h7v5h-7zM70 32h7v5h-7zM80 32h7v5h-7zM90 32h7v5h-7zM100 32h7v5h-7zM110 32h7v5h-7zM120 32h7v5h-7zM130 32h7v5h-7zM140 32h7v5h-7zM150 32h7v5h-7zM160 32h7v5h-7zM170 32h7v5h-7zM180 32h7v5h-7zM190 32h7v5h-7zM200 32h7v5h-7zM210 32h7v5h-7zM220 32h7v5h-7zM230 32h7v5h-7zM240 32h7v5h-7zM250 32h7v5h-7zM260 32h7v5h-7zM270 32h7v5h-7zM280 32h7v5h-7zM290 32h7v5h-7zM300 32h7v5h-7zM310 32h7v5h-7zM320 32h7v5h-7zM330 32h7v5h-7zM340 32h7v5h-7zM350 32h7v5h-7zM360 32h7v5h-7zM370 32h7v5h-7zM380 32h7v5h-7zM390 32h7v5h-7zM400 32h7v5h-7zM410 32h7v5h-7zM420 32h7v5h-7zM430 32h7v5h-7zM440 32h7v5h-7zM450 32h7v5h-7zM460 32h7v5h-7zM470 32h7v5h-7zM480 32h7v5h-7zM490 32h7v5h-7zM500 32h7v5h-7zM510 32h7v5h-7zM520 32h7v5h-7zM0 40h7v5h-7zM10 40h7v5h-7zM20 40h7v5h-7zM30 40h7v5h-7zM40 40h7v5h-7zM50 40h7v5h-7zM60 40h7v5h-7zM70 40h7v5h-7zM80 40h7v5h-7zM90 40h7v5h-7zM100 40h7v5h-7zM110 40h7v5h-7zM120 40h7v5h-7zM130 40h7v5h-7zM140 40h7v5h-7zM150 40h7v5h-7zM160 40h7v5h-7zM170 40h7v5h-7zM180 40h7v5h-7zM190 40h7v5h-7zM200 40h7v5h-7zM210 40h7v5h-7zM220 40h7v5h-7zM230 40h7v5h-7zM240 40h7v5h-7zM250 40h7v5h-7zM260 40h7v5h-7zM270 40h7v5h-7zM280 40h7v5h-7zM290 40h7v5h-7zM300 40h7v5h-7zM310 40h7v5h-7zM320 40h7v5h-7zM330 40h7v5h-7zM340 40h7v5h-7zM350 40h7v5h-7zM360 40h7v5h-7zM370 40h7v5h-7zM380 40h7v5h-7zM390 40h7v5h-7zM400 40h7v5h-7zM410 40h7v5h-7zM420 40h7v5h-7zM430 40h7v5h-7zM440 40h7v5h-7zM450 40h7v5h-7zM460 40h7v5h-7zM470 40h7v5h-7zM480 40h7v5h-7zM490 40h7v5h-7zM500 40h7v5h-7zM510 40h7v5h-7zM520 40h7v5h-7zM0 48h7v5h-7zM10 48h7v5h-7zM20 48h7v5h-7zM30 48h7v5h-7zM40 48h7v5h-7zM50 48h7v5h-7zM60 48h7v5h-7zM70 48h7v5h-7zM80 48h7v5h-7zM90 48h7v5h-7zM100 48h7v5h-7zM110 48h7v5h-7zM120 48h7v5h-7zM130 48h7v5h-7zM140 48h7v5h-7zM150 48h7v5h-7zM160 48h7v5h-7zM170 48h7v5h-7zM180 48h7v5h-7zM190 48h7v5h-7zM200 48h7v5h-7zM210 48h7v5h-7zM220 48h7v5h-7zM230 48h7v5h-7zM240 48h7v5h-7zM250 48h7v5h-7zM260 48h7v5h-7zM270 48h7v5h-7zM280 48h7v5h-7zM290 48h7v5h-7zM300 48h7v5h-7zM310 48h7v5h-7zM320 48h7v5h-7zM330 48h7v5h-7zM340 48h7v5h-7zM350 48h7v5h-7zM360 48h7v5h-7zM370 48h7v5h-7zM380 48h7v5h-7zM390 48h7v5h-7zM400 48h7v5h-7zM410 48h7v5h-7zM420 48h7v5h-7zM430 48h7v5h-7zM440 48h7v5h-7zM450 48h7v5h-7zM460 48h7v5h-7zM470 48h7v5h-7zM480 48h7v5h-7zM490 48h7v5h-7zM500 48h7v5h-7zM510 48h7v5h-7zM520 48h7v5h-7zM0 56h7v5h-7zM10 56h7v5h-7zM20 56h7v5h-7zM30 56h7v5h-7zM40 56h7v5h-7zM50 56h7v5h-7zM60 56h7v5h-7zM70 56h7v5h-7zM80 56h7v5h-7zM90 56h7v5h-7zM100 56h7v5h-7zM110 56h7v5h-7zM120 56h7v5h-7zM130 56h7v5h-7zM140 56h7v5h-7zM150 56h7v5h-7zM160 56h7v5h-7zM170 56h7v5h-7zM180 56h7v5h-7zM190 56h7v5h-7zM200 56h7v5h-7zM210 56h7v5h-7zM220 56h7v5h-7zM230 56h7v5h-7zM240 56h7v5h-7zM250 56h7v5h-7zM260 56h7v5h-7zM270 56h7v5h-7zM280 56h7v5h-7zM290 56h7v5h-7zM300 56h7v5h-7zM310 56h7v5h-7zM320 56h7v5h-7zM330 56h7v5h-7zM340 56h7v5h-7zM350 56h7v5h-7zM360 56h7v5h-7zM370 56h7v5h-7zM380 56h7v5h-7zM390 56h7v5h-7zM400 56h7v5h-7zM410 56h7v5h-7zM420 56h7v5h-7zM430 56h7v5h-7zM440 56h7v5h-7zM450 56h7v5h-7zM460 56h7v5h-7zM470 56h7v5h-7zM480 56h7v5h-7zM490 56h7v5h-7zM500 56h7v5h-7zM510 56h7v5h-7zM520 56h7v5h-7zM0 64h7v5h-7zM10 64h7v5h-7zM20 64h7v5h-7zM30 64h7v5h-7zM40 64h7v5h-7zM50 64h7v5h-7zM60 64h7v5h-7zM70 64h7v5h-7zM80 64h7v5h-7zM90 64h7v5h-7zM100 64h7v5h-7zM110 64h7v5h-7zM120 64h7v5h-7zM130 64h7v5h-7zM140 64h7v5h-7zM150 64h7v5h-7zM160 64h7v5h-7zM170 64h7v5h-7zM180 64h7v5h-7zM190 64h7v5h-7zM200 64h7v5h-7zM210 64h7v5h-7zM220 64h7v5h-7zM230 64h7v5h-7zM240 64h7v5h-7zM250 64h7v5h-7zM260 64h7v5h-7zM270 64h7v5h-7zM280 64h7v5h-7zM290 64h7v5h-7zM300 64h7v5h-7zM310 64h7v5h-7zM320 64h7v5h-7zM330 64h7v5h-7zM340 64h7v5h-7zM350 64h7v5h-7zM360 64h7v5h-7zM370 64h7v5h-7zM380 64h7v5h-7zM390 64h7v5h-7zM400 64h7v5h-7zM410 64h7v5h-7zM420 64h7v5h-7zM430 64h7v5h-7zM440 64h7v5h-7zM450 64h7v5h-7zM460 64h7v5h-7zM470 64h7v5h-7zM480 64h7v5h-7zM490 64h7v5h-7zM500 64h7v5h-7zM510 64h7v5h-7zM520 64h7v5h-7zM0 72h7v5h-7zM10 72h7v5h-7zM20 72h7v5h-7zM30 72h7v5h-7zM40 72h7v5h-7zM50 72h7v5h-7zM60 72h7v5h-7zM70 72h7v5h-7zM80 72h7v5h-7zM90 72h7v5h-7zM100 72h7v5h-7zM110 72h7v5h-7zM120 72h7v5h-7zM130 72h7v5h-7zM140 72h7v5h-7zM150 72h7v5h-7zM160 72h7v5h-7zM170 72h7v5h-7zM180 72h7v5h-7zM190 72h7v5h-7zM200 72h7v5h-7zM210 72h7v5h-7zM220 72h7v5h-7zM230 72h7v5h-7zM240 72h7v5h-7zM250 72h7v5h-7zM260 72h7v5h-7zM270 72h7v5h-7zM280 72h7v5h-7zM290 72h7v5h-7zM300 72h7v5h-7zM310 72h7v5h-7zM320 72h7v5h-7zM330 72h7v5h-7zM340 72h7v5h-7zM350 72h7v5h-7zM360 72h7v5h-7zM370 72h7v5h-7zM380 72h7v5h-7zM390 72h7v5h-7zM400 72h7v5h-7zM410 72h7v5h-7zM420 72h7v5h-7zM430 72h7v5h-7zM440 72h7v5h-7zM450 72h7v5h-7zM460 72h7v5h-7zM470 72h7v5h-7zM480 72h7v5h-7zM490 72h7v5h-7zM500 72h7v5h-7zM510 72h7v5h-7zM520 72h7v5h-7z"/></svg></figure></div>
+      <div class="units"><p class="tag" style="color:var(--ink)">다시 쓴 지금, 250장</p><figure class="fig"><svg viewBox="0 0 527 37" role="img" aria-label="슬라이드 250장"><path class="f-me" d="M0 0h7v5h-7zM10 0h7v5h-7zM20 0h7v5h-7zM30 0h7v5h-7zM40 0h7v5h-7zM50 0h7v5h-7zM60 0h7v5h-7zM70 0h7v5h-7zM80 0h7v5h-7zM90 0h7v5h-7zM100 0h7v5h-7zM110 0h7v5h-7zM120 0h7v5h-7zM130 0h7v5h-7zM140 0h7v5h-7zM150 0h7v5h-7zM160 0h7v5h-7zM170 0h7v5h-7zM180 0h7v5h-7zM190 0h7v5h-7zM200 0h7v5h-7zM210 0h7v5h-7zM220 0h7v5h-7zM230 0h7v5h-7zM240 0h7v5h-7zM250 0h7v5h-7zM260 0h7v5h-7zM270 0h7v5h-7zM280 0h7v5h-7zM290 0h7v5h-7zM300 0h7v5h-7zM310 0h7v5h-7zM320 0h7v5h-7zM330 0h7v5h-7zM340 0h7v5h-7zM350 0h7v5h-7zM360 0h7v5h-7zM370 0h7v5h-7zM380 0h7v5h-7zM390 0h7v5h-7zM400 0h7v5h-7zM410 0h7v5h-7zM420 0h7v5h-7zM430 0h7v5h-7zM440 0h7v5h-7zM450 0h7v5h-7zM460 0h7v5h-7zM470 0h7v5h-7zM480 0h7v5h-7zM490 0h7v5h-7zM500 0h7v5h-7zM510 0h7v5h-7zM520 0h7v5h-7zM0 8h7v5h-7zM10 8h7v5h-7zM20 8h7v5h-7zM30 8h7v5h-7zM40 8h7v5h-7zM50 8h7v5h-7zM60 8h7v5h-7zM70 8h7v5h-7zM80 8h7v5h-7zM90 8h7v5h-7zM100 8h7v5h-7zM110 8h7v5h-7zM120 8h7v5h-7zM130 8h7v5h-7zM140 8h7v5h-7zM150 8h7v5h-7zM160 8h7v5h-7zM170 8h7v5h-7zM180 8h7v5h-7zM190 8h7v5h-7zM200 8h7v5h-7zM210 8h7v5h-7zM220 8h7v5h-7zM230 8h7v5h-7zM240 8h7v5h-7zM250 8h7v5h-7zM260 8h7v5h-7zM270 8h7v5h-7zM280 8h7v5h-7zM290 8h7v5h-7zM300 8h7v5h-7zM310 8h7v5h-7zM320 8h7v5h-7zM330 8h7v5h-7zM340 8h7v5h-7zM350 8h7v5h-7zM360 8h7v5h-7zM370 8h7v5h-7zM380 8h7v5h-7zM390 8h7v5h-7zM400 8h7v5h-7zM410 8h7v5h-7zM420 8h7v5h-7zM430 8h7v5h-7zM440 8h7v5h-7zM450 8h7v5h-7zM460 8h7v5h-7zM470 8h7v5h-7zM480 8h7v5h-7zM490 8h7v5h-7zM500 8h7v5h-7zM510 8h7v5h-7zM520 8h7v5h-7zM0 16h7v5h-7zM10 16h7v5h-7zM20 16h7v5h-7zM30 16h7v5h-7zM40 16h7v5h-7zM50 16h7v5h-7zM60 16h7v5h-7zM70 16h7v5h-7zM80 16h7v5h-7zM90 16h7v5h-7zM100 16h7v5h-7zM110 16h7v5h-7zM120 16h7v5h-7zM130 16h7v5h-7zM140 16h7v5h-7zM150 16h7v5h-7zM160 16h7v5h-7zM170 16h7v5h-7zM180 16h7v5h-7zM190 16h7v5h-7zM200 16h7v5h-7zM210 16h7v5h-7zM220 16h7v5h-7zM230 16h7v5h-7zM240 16h7v5h-7zM250 16h7v5h-7zM260 16h7v5h-7zM270 16h7v5h-7zM280 16h7v5h-7zM290 16h7v5h-7zM300 16h7v5h-7zM310 16h7v5h-7zM320 16h7v5h-7zM330 16h7v5h-7zM340 16h7v5h-7zM350 16h7v5h-7zM360 16h7v5h-7zM370 16h7v5h-7zM380 16h7v5h-7zM390 16h7v5h-7zM400 16h7v5h-7zM410 16h7v5h-7zM420 16h7v5h-7zM430 16h7v5h-7zM440 16h7v5h-7zM450 16h7v5h-7zM460 16h7v5h-7zM470 16h7v5h-7zM480 16h7v5h-7zM490 16h7v5h-7zM500 16h7v5h-7zM510 16h7v5h-7zM520 16h7v5h-7zM0 24h7v5h-7zM10 24h7v5h-7zM20 24h7v5h-7zM30 24h7v5h-7zM40 24h7v5h-7zM50 24h7v5h-7zM60 24h7v5h-7zM70 24h7v5h-7zM80 24h7v5h-7zM90 24h7v5h-7zM100 24h7v5h-7zM110 24h7v5h-7zM120 24h7v5h-7zM130 24h7v5h-7zM140 24h7v5h-7zM150 24h7v5h-7zM160 24h7v5h-7zM170 24h7v5h-7zM180 24h7v5h-7zM190 24h7v5h-7zM200 24h7v5h-7zM210 24h7v5h-7zM220 24h7v5h-7zM230 24h7v5h-7zM240 24h7v5h-7zM250 24h7v5h-7zM260 24h7v5h-7zM270 24h7v5h-7zM280 24h7v5h-7zM290 24h7v5h-7zM300 24h7v5h-7zM310 24h7v5h-7zM320 24h7v5h-7zM330 24h7v5h-7zM340 24h7v5h-7zM350 24h7v5h-7zM360 24h7v5h-7zM370 24h7v5h-7zM380 24h7v5h-7zM390 24h7v5h-7zM400 24h7v5h-7zM410 24h7v5h-7zM420 24h7v5h-7zM430 24h7v5h-7zM440 24h7v5h-7zM450 24h7v5h-7zM460 24h7v5h-7zM470 24h7v5h-7zM480 24h7v5h-7zM490 24h7v5h-7zM500 24h7v5h-7zM510 24h7v5h-7zM520 24h7v5h-7zM0 32h7v5h-7zM10 32h7v5h-7zM20 32h7v5h-7zM30 32h7v5h-7zM40 32h7v5h-7zM50 32h7v5h-7zM60 32h7v5h-7zM70 32h7v5h-7zM80 32h7v5h-7zM90 32h7v5h-7zM100 32h7v5h-7zM110 32h7v5h-7zM120 32h7v5h-7zM130 32h7v5h-7zM140 32h7v5h-7zM150 32h7v5h-7zM160 32h7v5h-7zM170 32h7v5h-7zM180 32h7v5h-7zM190 32h7v5h-7zM200 32h7v5h-7zM210 32h7v5h-7zM220 32h7v5h-7zM230 32h7v5h-7zM240 32h7v5h-7zM250 32h7v5h-7zM260 32h7v5h-7zM270 32h7v5h-7zM280 32h7v5h-7zM290 32h7v5h-7zM300 32h7v5h-7zM310 32h7v5h-7zM320 32h7v5h-7zM330 32h7v5h-7zM340 32h7v5h-7zM350 32h7v5h-7zM360 32h7v5h-7zM370 32h7v5h-7z"/></svg></figure></div>
+    </div>
+    <div class="stack loose">
+      <div>
+        <p class="tag" style="margin-bottom:12px">이런 장을 뺐습니다</p>
+        <ul class="list"><li>앞 장과 같은 말을 하는 장</li><li>없어도 다음 장이 이해되는 장</li><li>말로 하면 충분한 장</li></ul>
+      </div>
+      <div class="say" data-copy>지워도 이야기가 이어지는 장을 골라 이유와 함께 보여 줘. 지울지는 내가 정할게</div>
+    </div>
+  </div>
+  <p class="foot">네모 하나가 슬라이드 한 장입니다.</p>
+  <aside class="notes">
+    <p>예전에는 만드는 수고가 장수를 막아 주었습니다. 지금은 “열 장 더”가 1분이면 됩니다. 그 대신 <b>읽는 사람의 시간</b>이 들어갑니다. 열 명이 듣는 회의에서 1분짜리 장 하나는 10분입니다.</p>
+    <p>AI에게 줄이라고만 하면 고르게 조금씩 깎습니다. 통째로 뺄 장을 고르게 하고, 결정은 내가 합니다. 아까운 장은 지우지 말고 맨 뒤 “참고”로 옮겨 두면 질문이 나왔을 때 꺼낼 수 있습니다.</p>
+  </aside>
+</section>
+
+<section id="lab" data-part="직접 해 보기">
+  <h2><em>수율 보고 네 장</em>을 만들어 봅니다</h2>
+  <p class="when">해 보기 15분</p>
+  <div class="stage c2 l mid">
+    <ol class="steps">
+      <li><b><a href="../workshop/data.zip" download>연습 데이터</a>를 받아 압축을 풉니다</b>그 폴더에서 Claude Code를 엽니다.</li>
+      <li><b><a href="#/brief">다섯 줄</a>을 붙여 넣습니다</b>파일은 data/yield.csv입니다. 제목 네 줄이 나오면 멈추고 읽습니다.</li>
+      <li><b>“좋아, HTML 파일 하나로 만들어 줘”</b>회사 서식이 있으면 그 파일을 함께 줍니다.</li>
+      <li><b>증상을 두 가지 말해 고칩니다</b>그다음 <a href="#/look">화면 찍기</a>와 <a href="#/judge">숫자 확인</a>을 시킵니다.</li>
+    </ol>
+    <div class="stack">
+      <p class="tag">이렇게 되면 성공</p>
+      <ul class="check">
+        <li>제목만 읽어도 B제품과 6월 22일이 나온다</li>
+        <li>그래프에서 B제품이 먼저 보인다</li>
+        <li>모르는 원인을 아는 척하지 않는다</li>
+      </ul>
+      <details class="quiz" style="margin-top:14px"><summary>맞춰 볼 숫자</summary><p class="sm">B제품 평균 92.3% → 89.2%, A제품 92.2% → 92.7%. 4번 빈은 로트마다 3.7개 → 20.4개. 경계는 6월 22일 주. <a href="../agent-skills/skills/slide-deck/template.html" target="_blank" rel="noopener">다 만든 모습 열어 보기</a></p></details>
+    </div>
+  </div>
+  <p class="foot">연습 데이터는 모두 지어낸 값입니다. 다음 주에 진짜 보고가 있다면 그것으로 해도 좋습니다.</p>
+  <aside class="notes">
+    <p>제목 네 줄에서 멈추는 것이 이 연습의 핵심입니다. 바로 만들게 하면 빠르지만, 나중에 순서를 바꾸느라 더 오래 걸립니다. 제목이 마음에 들지 않으면 <b>어느 줄이 왜 이상한지</b> 말하고 다시 받으세요.</p>
+    <p>시간이 남으면 같은 데이터로 “팀장이 아니라 라인 작업자가 볼 자료로 바꿔 줘”라고 해 보세요. 숫자는 그대로인데 제목이 달라지는 것을 볼 수 있습니다.</p>
+  </aside>
+</section>
+
+<section id="room">
+  <h2><em>발표장 PC에서 열려야</em> 끝난 것입니다</h2>
+  <div class="stage c2 mid">
+    <div class="stack loose">
+      <div class="say" data-copy>발표장 PC는 인터넷이 안 되고 이 글꼴도 없을 수 있어. 파일 하나만 옮기면 똑같이 보이게 하고, 만약을 위해 PDF도 만들어 줘</div>
+      <div class="say" data-copy>장마다 말할 것을 노트에 두 문장씩 적어 줘. 장표에 이미 있는 말은 빼고</div>
+    </div>
+    <ul class="check" style="gap:20px">
+      <li>Wi-Fi를 끄고 열어도 그대로다</li>
+      <li>맨 뒷줄에서 가장 작은 글자가 읽힌다</li>
+      <li>PDF로 넘겨도 빠진 장이 없다</li>
+      <li>소리 내어 읽어 보니 시간 안에 끝난다</li>
+    </ul>
+  </div>
+  <p class="foot">받는 사람이 여는 자료라면 <a href="../github/#/pages">주소 하나로 보내는 방법</a>도 있습니다.</p>
+  <aside class="notes">
+    <p>내 노트북에서 잘 보이던 것이 발표장에서 깨지는 이유는 대개 둘입니다. 글꼴이 없거나, 그래프를 그리는 부품을 <b>인터넷에서 불러오기</b> 때문입니다. 하루 전에 그 자리에서 열어 보는 것이 가장 확실합니다.</p>
+    <p>AI가 적은 노트는 그대로 읽지 마세요. 내 입에 맞게 바꿔 말해 보면 이해하지 못한 곳이 드러납니다. 그 자리가 질문을 받을 자리입니다.</p>
+  </aside>
+</section>
+
+<section id="skill">
+  <h2>두 번째부터는 <em>한 줄</em>이면 됩니다</h2>
+  <div class="stage c2 mid">
+    <div class="stack loose">
+      <figure class="file"><figcaption>slide-deck 폴더</figcaption><pre>SKILL.md        순서와 지킬 것
+template.html   따라 할 본보기</pre></figure>
+      <ol class="steps">
+        <li><b><a href="../agent-skills/skills.zip" download>스킬 묶음</a>을 받아 압축을 풉니다</b></li>
+        <li><b>그 폴더에서 “slide-deck을 설치해 줘”</b></li>
+        <li><b>본보기를 우리 팀 것으로 바꿉니다</b>한 번 바꾸면 다음부터 모두 그 모양입니다.</li>
+      </ol>
+    </div>
+    <div class="term tui">
+      <p class="u">이 데이터로 발표 자료 만들어 줘</p>
+      <p class="d">slide-deck 스킬을 읽음</p>
+      <p class="a">누가 보고, 무엇을 정하는 자리인가요? 시간은 얼마나 되나요?</p>
+      <p class="u">팀장. 무엇부터 조사할지. 3분</p>
+      <p class="a">제목 네 줄입니다. 이대로 만들까요?</p>
+      <p class="u">응</p>
+      <p class="d">본보기를 복사해 네 장을 만듦</p>
+      <p class="d">네 장을 찍어 보고 한 장의 넘침을 고침</p>
+      <p class="a">완성했습니다. 숫자의 출처는 표로 정리해 두었습니다</p>
+    </div>
+  </div>
+  <p class="foot">화면은 이해를 돕기 위해 간추렸습니다. 스킬을 만들고 고치는 법은 <a href="../agent-skills/">내 노하우를 AI에게 물려주는 법</a>에 있습니다.</p>
+  <aside class="notes">
+    <p>이 덱에서 말한 순서를 파일로 옮긴 것이 스킬입니다. 내가 다섯 줄을 외우는 대신 <b>AI가 빠진 것을 물어봅니다.</b></p>
+    <p>같은 지적을 두 번 했다면 그 말을 SKILL.md에 한 줄로 더해 달라고 하세요. “그래프의 선에는 끝에 이름을 붙인다” 같은 것입니다. 몇 번 쓰고 나면 우리 팀의 규칙집이 됩니다.</p>
+  </aside>
+</section>
+
+<section id="card" data-part="정리">
+  <h2>처음부터 발표 전날까지 <em>여덟 문장</em></h2>
+  <div class="stage">
+    <div class="sums">
+      <div><p class="tag">시작할 때</p><div class="say" data-copy><u>이 파일</u>로 <u>네 장</u> 만들어 줘. <u>팀장</u>이 볼 거야</div></div>
+      <div><p class="tag">꾸미기 전에</p><div class="say" data-copy>장마다 제목만 한 문장으로 써서 먼저 보여 줘</div></div>
+      <div><p class="tag">모양을 정할 때</p><div class="say" data-copy><u>지난달 보고.pptx</u>와 같은 모양으로, 내용만 새로</div></div>
+      <div><p class="tag">고칠 때</p><div class="say" data-copy><u>3</u>번 장 <u>제목이 두 줄</u>이야. <u>한 줄로 줄여 줘</u></div></div>
+      <div><p class="tag">다 됐다고 할 때</p><div class="say" data-copy>모든 장을 찍어 보고 넘치거나 겹친 곳을 고쳐 줘</div></div>
+      <div><p class="tag">숫자가 있을 때</p><div class="say" data-copy>숫자마다 어디서 나왔는지 표로 보여 줘</div></div>
+      <div><p class="tag">길어졌을 때</p><div class="say" data-copy>지워도 이야기가 이어지는 장을 골라 줘</div></div>
+      <div><p class="tag">발표 전날</p><div class="say" data-copy>인터넷 없이 열리는 파일과 PDF를 줘</div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>하나만 기억한다면 둘째 문장입니다. 제목만 먼저 보는 습관이 생기면 장수가 줄고, 고칠 일이 줄고, 말할 것이 또렷해집니다.</p>
+  </aside>
+</section>
+
+<section class="flood" id="end">
+  <h2>다음 보고는 제목 네 줄부터 쓰세요</h2>
+  <div class="stage c2 mid">
+    <div class="judge tall">
+      <div class="toy" data-toy="bot" data-arms="up"></div>
+      <div class="bubble">네 줄을 동료에게 읽어 주세요. <b>고개를 끄덕이면</b> 그때 저를 부르시면 됩니다.</div>
+    </div>
+    <nav class="go">
+      <a href="../ui-ux/">원하는 모양을 말로 옮기기 어렵다면<span>UI/UX 용어 사전</span></a>
+      <a href="../agent-skills/">매주 같은 보고서를 만든다면<span>내 노하우를 AI에게 물려주는 법</span></a>
+      <a href="../trust/">AI가 낸 숫자를 믿어도 될지 모르겠다면<span>AI에게 어디까지 맡길까</span></a>
+    </nav>
+  </div>
+  <aside class="notes">
+    <p>이 방법은 슬라이드에만 쓰는 것이 아닙니다. 보고서, 메일, 제안서도 <b>할 말을 먼저 정하고, 본보기를 주고, 다 된 것을 눈으로 확인하는</b> 순서는 같습니다.</p>
+  </aside>
+</section>
+
+</div></div>
 <script src="../vendor/reveal/reveal.js"></script>
-<!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
-<script src="../assets/core.js"></script>
-<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
-<script src="../assets/deck.js"></script>
 <script src="../vendor/reveal/notes.js"></script>
-<script>
-  Reveal.initialize({
-    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
-    hash: true,
-    hashOneBasedIndex: true,
-    controls: true,
-    controlsLayout: 'edges',
-    progress: true,
-    slideNumber: 'c/t',
-    transition: 'fade',
-    backgroundTransition: 'fade',
-    width: 1280,
-    height: 800,
-    margin: 0.04,
-    minScale: 0.2,
-    maxScale: 2.0,
-    center: false,
-  });
-
-  const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // ===== 프롬프트 카드 복사 버튼 =====
-  (function () {
-    document.querySelectorAll('.prompt-card').forEach((card) => {
-      const pre = card.querySelector('pre');
-      if (!pre) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'copy-btn';
-      btn.textContent = '복사';
-      btn.setAttribute('aria-label', '프롬프트 복사');
-      btn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(pre.innerText.trim());
-          btn.textContent = '복사됨 ✓';
-        } catch {
-          const range = document.createRange();
-          range.selectNodeContents(pre);
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-          btn.textContent = 'Ctrl+C로 복사';
-        }
-        setTimeout(() => { btn.textContent = '복사'; }, 1600);
-      });
-      card.appendChild(btn);
-    });
-  })();
-
-  // ===== 타이틀: 슬라이드가 지어지는 목업 =====
-  // 프롬프트 → 요소가 하나씩 생기고 → 배포 스탬프까지, 한 번 재생하고 멈춘다.
-  (function () {
-    const stage = document.getElementById('bf-stage');
-    if (!stage) return;
-    const els = Array.from(stage.querySelectorAll('.bf-el'));
-    const typed = document.getElementById('bf-typed');
-    const caret = document.getElementById('bf-caret');
-    const stamp = document.getElementById('bf-stamp');
-    const TITLE = [
-      { t: '바이브 코딩, ', grad: false },
-      { t: '왜 지금인가', grad: true },
-    ];
-    let timers = [];
-    function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
-    function clearAll() { timers.forEach(clearTimeout); timers = []; }
-    function reset() {
-      clearAll();
-      els.forEach((el) => el.classList.remove('on'));
-      stamp.classList.remove('on');
-      typed.innerHTML = '';
-      caret.style.display = 'inline-block';
-    }
-    function typeTitle(done) {
-      const flat = [];
-      TITLE.forEach((seg) => { for (const ch of seg.t) flat.push({ ch, grad: seg.grad }); });
-      let i = 0;
-      let gradSpan = null;
-      (function step() {
-        if (i >= flat.length) { caret.style.display = 'none'; done(); return; }
-        const { ch, grad } = flat[i++];
-        if (grad) {
-          if (!gradSpan) { gradSpan = document.createElement('span'); gradSpan.className = 'bt-grad'; typed.appendChild(gradSpan); }
-          gradSpan.textContent += ch;
-        } else {
-          typed.appendChild(document.createTextNode(ch));
-        }
-        later(step, 45);
-      })();
-    }
-    function play() {
-      reset();
-      if (REDUCED_MOTION) {
-        els.forEach((el) => el.classList.add('on'));
-        typed.innerHTML = '바이브 코딩, <span class="bt-grad">왜 지금인가</span>';
-        caret.style.display = 'none';
-        stamp.classList.add('on');
-        return;
-      }
-      later(() => els[0].classList.add('on'), 400);
-      later(() => {
-        els[1].classList.add('on');
-        typeTitle(() => {
-          later(() => els[2].classList.add('on'), 350);
-          later(() => stamp.classList.add('on'), 1100);
-        });
-      }, 900);
-    }
-    function onTitle() {
-      const idx = Reveal.getIndices();
-      return idx.h === 0 && !document.hidden;
-    }
-    let played = false;
-    function playOnce() { if (played) return; played = true; play(); }
-    Reveal.on('slidechanged', () => { if (onTitle()) playOnce(); });
-    Reveal.on('ready', () => { if (onTitle()) later(playOnce, 400); else { els.forEach((el) => el.classList.add('on')); typed.innerHTML = '바이브 코딩, <span class="bt-grad">왜 지금인가</span>'; caret.style.display = 'none'; stamp.classList.add('on'); played = true; } });
-  })();
-
-  // ===== 5레벨 사다리 =====
-  (function () {
-    const steps = document.querySelectorAll('.lv-step');
-    if (!steps.length) return;
-    const title = document.getElementById('lv-title');
-    const desc = document.getElementById('lv-desc');
-    const qf = document.getElementById('lv-q'), qv = document.getElementById('lv-qv');
-    const rf = document.getElementById('lv-r'), rv = document.getElementById('lv-rv');
-    const DATA = [
-      { t: 'LV.0 — 그냥 시켜보기', d: '"슬라이드 만들어줘" 한 줄. 초안은 몇 분이면 나오지만 모양은 그때그때 다릅니다 — 백지에서 벗어나는 출발점.', q: 25, r: 10, ql: '낮음', rl: '없음' },
-      { t: 'LV.1 — 레퍼런스 앵커링', d: '만족했던 실물 HTML을 통째로 주고 "이 수준·이 스타일로". 형용사 대신 파일이 기준이 됩니다.', q: 60, r: 30, ql: '보통', rl: '낮음' },
-      { t: 'LV.2 — 다듬기 루프', d: '장 번호 + 증상으로 피드백하고, 에이전트가 스크린샷으로 스스로 검사·수정하게 합니다.', q: 80, r: 40, ql: '높음', rl: '낮음' },
-      { t: 'LV.3 — CLAUDE.md', d: '합의한 규칙을 폴더에 적어 둡니다. 새 세션도 같은 수준에서 출발합니다.', q: 85, r: 70, ql: '높음', rl: '이 폴더' },
-      { t: 'LV.4 — Agent Skill', d: '규칙 + 템플릿 실물을 스킬로 묶습니다. 어느 폴더에서든 "발표자료 만들어줘" 한 줄이면 적용됩니다.', q: 92, r: 95, ql: '매우 높음', rl: '어디서나' },
-    ];
-    function setLv(n) {
-      steps.forEach((s) => s.classList.toggle('active', Number(s.dataset.lv) === n));
-      const d = DATA[n];
-      title.textContent = d.t;
-      desc.textContent = d.d;
-      qf.style.width = '0'; rf.style.width = '0';
-      requestAnimationFrame(() => setTimeout(() => {
-        qf.style.width = d.q + '%'; rf.style.width = d.r + '%';
-      }, 60));
-      qv.textContent = d.ql; rv.textContent = d.rl;
-    }
-    steps.forEach((s) => s.addEventListener('click', () => setLv(Number(s.dataset.lv))));
-    const sec = steps[0].closest('section');
-    Reveal.on('slidechanged', (e) => { if (e.currentSlide === sec) setLv(0); });
-    setLv(0);
-  })();
-
-  // ===== 데모 터미널 (타이핑 재생) =====
-  (function () {
-    // 대사 스크립트: [역할, 텍스트, (선택) 클래스]
-    // 역할: u=사용자, a=AI, s=스킬 로드, o=출력
-    const SCRIPTS = {
-      naive: [
-        ['u', '다음 주 팀 세미나에서 쓸 "바이브 코딩 입문" 슬라이드를 reveal.js로 만들어줘. 10장 정도.'],
-        ['a', '네! reveal.js 기반 HTML 슬라이드를 만들게요. 구성은 제목 → 개념 → 장단점 → 결론으로 잡겠습니다.'],
-        ['o', '  write: my-talk/index.html  (10 slides)'],
-        ['o', '  transition: slide | theme: 기본 화이트'],
-        ['a', '완성했습니다. 브라우저로 열어보세요!'],
-        ['o', '  saved: my-talk/index.html  (18 KB)', 'ok'],
-        ['a', '…열어보니 어떠세요? (→ 다음 슬라이드에서 확인)'],
-      ],
-      selfcheck: [
-        ['u', '덱을 브라우저로 열어서 슬라이드마다 스크린샷 찍고, 문제를 스스로 찾아서 고쳐줘.'],
-        ['a', 'Playwright로 덱을 열고 15장을 순회하며 캡처하겠습니다.'],
-        ['o', '  screenshot: slide-01.png … slide-15.png ✓'],
-        ['a', '검사 결과 3건 발견 — 수정합니다.'],
-        ['o', '  ⚠ slide 7: 제목 2줄로 넘침 → 문구 축약'],
-        ['o', '  ⚠ slide 9: 카드 3개 높이 다름 → 높이 맞춤'],
-        ['o', '  ⚠ slide 12: 회색 글자가 흐림 → 더 밝은 색으로'],
-        ['a', '수정 후 재캡처해서 확인했습니다.'],
-        ['o', '  re-check: 15/15 slides PASS ✓', 'ok'],
-        ['a', '이제 사람 눈은 마지막 확인만 하면 됩니다.'],
-      ],
-      skill: [
-        ['u', '다음 주 "코드리뷰 문화" 발표자료 만들어줘.'],
-        ['s', '📖 스킬 발동 · slide-deck — "발표자료" 매칭'],
-        ['a', 'slide-deck 스킬의 template.html을 복사해서 시작합니다 — 디자인 시스템이 이미 들어 있어요.'],
-        ['o', '  copy: skills/slide-deck/template.html → code-review-talk/index.html'],
-        ['a', '스킬 규칙 적용: 본문 6줄 이하 · 제목 한 줄 · 팔레트 고정. 목차 초안입니다: 훅 → 현재 문제 → 제안 → 롤아웃 → Q&A (15장)'],
-        ['u', '좋아, 그대로 진행해.'],
-        ['o', '  write: 15 slides | 컴포넌트: card·flow·quote 재사용'],
-        ['a', '스킬의 검증 절차에 따라 스스로 검사합니다.'],
-        ['o', '  self-check: 15/15 PASS · 넘침 0건 ✓', 'ok'],
-        ['a', '완성했습니다. 열어서 내용을 확인해 주세요.'],
-      ],
-    };
-
-    const players = new Map();
-    document.querySelectorAll('.demo-term').forEach((el) => {
-      const key = el.dataset.demo;
-      const body = el.querySelector('.dt-body');
-      const script = SCRIPTS[key] || [];
-      const who = { u: '나', a: 'AI', s: 'SKILL', o: '>' };
-      let timer = null, li = 0;
-
-      function stop() { if (timer) { clearTimeout(timer); timer = null; } }
-      function reset() {
-        stop(); li = 0; body.innerHTML = '';
-        script.forEach(([role, text, xtra]) => {
-          const line = document.createElement('div');
-          line.className = 'dt-line ' + role + (xtra ? ' ' + xtra : '');
-          const w = document.createElement('span'); w.className = 'dt-who'; w.textContent = who[role];
-          const m = document.createElement('span'); m.className = 'dt-msg'; m.textContent = '';
-          line.append(w, m); body.appendChild(line);
-        });
-      }
-      function playLine() {
-        const lines = body.children;
-        if (li >= lines.length) return;
-        const line = lines[li]; const msg = line.querySelector('.dt-msg');
-        const full = script[li][1]; const role = script[li][0];
-        line.classList.add('on');
-        line.scrollIntoView({ block: 'nearest', behavior: REDUCED_MOTION ? 'auto' : 'smooth' });
-        if (REDUCED_MOTION) { msg.textContent = full; li++; timer = setTimeout(playLine, 10); return; }
-        if (role === 'o' || role === 's') { // 출력·스킬 라인은 통으로
-          msg.textContent = full; li++;
-          timer = setTimeout(playLine, role === 's' ? 700 : 380);
-          return;
-        }
-        let ci = 0;
-        const caret = document.createElement('span'); caret.className = 'dt-caret'; msg.after(caret);
-        (function type() {
-          const step = 2 + Math.floor(Math.random() * 3);
-          ci = Math.min(full.length, ci + step);
-          msg.textContent = full.slice(0, ci);
-          if (ci < full.length) timer = setTimeout(type, 24);
-          else { caret.remove(); li++; timer = setTimeout(playLine, 480); }
-        })();
-      }
-      function play() { reset(); timer = setTimeout(playLine, 350); }
-      el.querySelector('.dt-replay')?.addEventListener('click', play);
-      players.set(el.closest('section'), { play, stop, reset });
-      reset();
-    });
-
-    function onSlide(section) {
-      players.forEach((p, sec) => {
-        if (sec === section) setTimeout(() => p.play(), 500);
-        else p.stop();
-      });
-    }
-    Reveal.on('slidechanged', (e) => onSlide(e.currentSlide));
-    Reveal.on('ready', (e) => onSlide(e.currentSlide));
-  })();
-</script>
-
-<!-- 통합 발표 플랫폼: 질문·이모지·슬라이드 동기화는 모든 덱이 공유하는 assets/qa.js 하나가 담당한다. -->
-<link rel="stylesheet" href="../assets/qa.css">
 <script src="../assets/qa.js" defer></script>
-
 </body>
 </html>

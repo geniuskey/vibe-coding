@@ -4,6 +4,9 @@ const path = require('path');
 const os = require('os');
 
 const PORT = process.env.PORT || 8080;
+// 비우면 같은 네트워크의 청중도 들어온다. 127.0.0.1 이면 이 컴퓨터에서만 열려서 tailscale serve 같은 프록시 뒤에 두기 좋다.
+const HOST = process.env.HOST || undefined;
+const LOOPBACK = /^(127\.|localhost$|::1$)/.test(HOST || '');
 const INDEX_PATH = path.join(__dirname, 'index.html');
 
 // 발표자 콘솔(/present)과 청중 대기 화면(/live)은 세미나 덱이 아니라 운영 화면이므로
@@ -16,6 +19,7 @@ function listDecks() {
   return fs.readdirSync(__dirname, { withFileTypes: true })
     .filter((d) => d.isDirectory() && !d.name.startsWith('.'))
     .filter((d) => !NON_DECK_DIRS.has(d.name))
+    .filter((d) => !fs.existsSync(path.join(__dirname, d.name, '.git'))) // 안에 받아 둔 다른 저장소는 덱이 아니다
     .filter((d) => fs.existsSync(path.join(__dirname, d.name, 'index.html')))
     .map((d) => d.name)
     .sort();
@@ -45,9 +49,29 @@ const session = {
   slide: 0,
   questions: [],
   reactions: { up: 0, confused: 0 },
+  polls: new Map(),      // '덱/장' → { votes: Map(고른 사람 → 보기 번호), told: 답을 열었나 }
   nextQuestionId: 1,
   clients: new Set(),
 };
+
+// 퀴즈 하나의 표를 화면이 쓰는 모양으로. 누가 무엇을 골랐는지는 내보내지 않는다
+function pollView(poll) {
+  const votes = [];
+  for (const i of poll.votes.values()) votes[i] = (votes[i] || 0) + 1;
+  return { votes: Array.from(votes, (n) => n || 0), told: poll.told };
+}
+
+// 요청이 가리키는 퀴즈. 없으면 만든다 — 장 이름은 덱 파일에 있는 것이라 서버는 모양만 본다
+function pollOf(body) {
+  const id = String(body.id || '');
+  if (!isDeck(body.deck) || !/^[A-Za-z][\w-]{0,39}$/.test(id)) return null;
+  const key = `${body.deck}/${id}`;
+  if (!session.polls.has(key)) {
+    if (session.polls.size >= 300) return null;
+    session.polls.set(key, { votes: new Map(), told: false });
+  }
+  return session.polls.get(key);
+}
 
 // 발표자 화면과 콘솔도 같은 SSE를 쓰므로, "청중 수"는 role=audience 인 연결만 센다.
 function viewerCount() {
@@ -62,6 +86,7 @@ function snapshot() {
     slide: session.slide,
     questions: session.questions,
     reactions: session.reactions,
+    polls: Object.fromEntries([...session.polls].map(([key, poll]) => [key, pollView(poll)])),
     viewers: viewerCount(),
   };
 }
@@ -72,6 +97,7 @@ function resetSession() {
   session.slide = 0;
   session.questions = [];
   session.reactions = { up: 0, confused: 0 };
+  session.polls.clear();
   session.nextQuestionId = 1;
 }
 
@@ -135,6 +161,9 @@ const STATIC_TYPES = {
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.mp3': 'audio/mpeg',
+  '.woff2': 'font/woff2',
+  '.csv': 'text/csv; charset=utf-8',
+  '.zip': 'application/zip',
 };
 
 // 정적 사이트(GitHub Pages)는 저장소 전체를 그대로 서빙하므로, 로컬 개발 서버도
@@ -142,7 +171,9 @@ const STATIC_TYPES = {
 // 숨김 파일/폴더(.git, .claude 등)와 경로 탈출은 차단한다.
 function serveStatic(req, res, url) {
   if (req.method !== 'GET') return false;
-  const decoded = decodeURIComponent(url);
+  let decoded;
+  try { decoded = decodeURIComponent(url); } catch { return false; } // 깨진 주소 하나에 서버가 꺼지지 않게
+  if (decoded.includes('\0')) return false;
   if (decoded.split('/').some((seg) => seg.startsWith('.'))) return false;
   const filePath = path.join(__dirname, decoded);
   if (!filePath.startsWith(__dirname + path.sep)) return false;
@@ -169,6 +200,7 @@ function serveStatic(req, res, url) {
 }
 
 function lanAddress() {
+  if (LOOPBACK) return null; // 밖에서 이 주소로는 못 들어온다. 콘솔은 지금 열려 있는 주소로 청중 링크를 만든다
   const nets = os.networkInterfaces();
   for (const name of Object.keys(nets)) {
     for (const net of nets[name] || []) {
@@ -256,6 +288,29 @@ const server = http.createServer(async (req, res) => {
     return sendJson(res, 200, { id: q.id });
   }
 
+  // 퀴즈(.ask)에서 하나 고르기. 한 사람이 한 표이고, 답이 열리기 전까지는 바꿀 수 있다
+  if (url === '/qa/pick' && req.method === 'POST') {
+    const body = await readBody(req);
+    const choice = body.choice, voter = String(body.voter || '').slice(0, 40);
+    const poll = voter && Number.isInteger(choice) && choice >= 0 && choice <= 11 && pollOf(body); // 다 맞을 때만 퀴즈를 만든다
+    if (!poll) return sendJson(res, 400, { error: 'bad pick' });
+    if (poll.told) return sendJson(res, 409, { error: 'closed' });
+    if (poll.votes.size >= 5000 && !poll.votes.has(voter)) return sendJson(res, 409, { error: 'full' });
+    poll.votes.set(voter, choice);
+    broadcast('poll', { deck: body.deck, id: body.id, ...pollView(poll) });
+    return sendJson(res, 200, pollView(poll));
+  }
+
+  // 발표자가 답을 열거나(on) 다시 닫는다. 모든 화면이 함께 바뀐다
+  if (url === '/qa/tell' && req.method === 'POST') {
+    const body = await readBody(req);
+    const poll = pollOf(body);
+    if (!poll) return sendJson(res, 400, { error: 'bad poll' });
+    poll.told = body.on === true;
+    broadcast('poll', { deck: body.deck, id: body.id, ...pollView(poll) });
+    return sendJson(res, 200, pollView(poll));
+  }
+
   if (url === '/qa/react' && req.method === 'POST') {
     const body = await readBody(req);
     const kind = body.kind === 'confused' ? 'confused' : 'up';
@@ -287,6 +342,7 @@ const server = http.createServer(async (req, res) => {
 
   if (url === '/qa/clear' && req.method === 'POST') {
     session.questions = [];
+    session.polls.clear(); // 다음 청중을 맞는 단추라서 퀴즈 표도 함께 비운다
     broadcast('clear', {});
     return sendJson(res, 200, { ok: true });
   }
@@ -325,7 +381,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 if (require.main === module) {
-  server.listen(PORT, () => {
+  server.listen(PORT, HOST, () => {
     const lan = lanAddress();
     const base = lan ? `http://${lan}:${PORT}` : `http://localhost:${PORT}`;
     console.log('통합 발표 플랫폼이 켜졌습니다:');

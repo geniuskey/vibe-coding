@@ -1,1261 +1,298 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <!-- head:start — assets/decks.js 로 만든 부분. 고치려면 그 파일을 고치고 npm run heads -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>herdr — 여러 에이전트를 한 화면에서 돌보기</title>
+  <meta name="description" content="터미널에서 여러 AI 에이전트를 함께 돌릴 때, 내 답을 기다리는 쪽을 먼저 보여 주는 도구 herdr를 소개합니다.">
+  <meta name="author" content="geniuskey">
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/herdr/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="바이브 코딩 세미나">
+  <meta property="og:title" content="herdr — 여러 에이전트를 한 화면에서 돌보기">
+  <meta property="og:description" content="터미널에서 여러 AI 에이전트를 함께 돌릴 때, 내 답을 기다리는 쪽을 먼저 보여 주는 도구 herdr를 소개합니다.">
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/herdr/">
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/herdr.png?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#EAE4D6" data-fixed>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"PresentationDigitalDocument","name":"herdr","headline":"herdr — 여러 에이전트를 한 화면에서 돌보기","description":"터미널에서 여러 AI 에이전트를 함께 돌릴 때, 내 답을 기다리는 쪽을 먼저 보여 주는 도구 herdr를 소개합니다.","url":"https://vibe-coding.euiyun.com/herdr/","image":"https://vibe-coding.euiyun.com/og/herdr.png?v=6","inLanguage":"ko","timeRequired":"PT5M","author":{"@type":"Person","name":"geniuskey","url":"https://github.com/geniuskey"},"publisher":{"@type":"Organization","name":"Euiyun Lab","url":"https://euiyun.com"},"license":"https://creativecommons.org/licenses/by-nc/4.0/","isPartOf":{"@type":"WebSite","name":"바이브 코딩 세미나","url":"https://vibe-coding.euiyun.com/"}}</script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>herdr — 에이전트를 무리로 부리는 터미널 | 바이브 코딩 세미나</title>
-
-  <!-- SEO -->
-  <meta name="description" content="여러 AI 코딩 에이전트를 한 화면에서 부리는 터미널 작업 공간 관리자 herdr 소개. space → tab → pane 두 단계 정리, 작업 중·답변 대기·완료 상태 표시, 창을 닫아도 계속 도는 서버 구조까지." />
-  <meta name="keywords" content="herdr, 터미널 멀티플렉서, AI 코딩 에이전트, Claude Code, Codex, 병렬 에이전트, tmux, 바이브 코딩" />
-  <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://vibe-coding.euiyun.com/herdr/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="바이브 코딩 세미나" />
-  <meta property="og:title" content="herdr — 에이전트를 무리로" />
-  <meta property="og:description" content="여러 AI 코딩 에이전트를 한 화면에서 부리는 터미널 작업 공간 관리자 herdr 소개. space → tab → pane 두 단계 정리, 작업 중·답변 대기·완료 상태 표시, 창을 닫아도 계속 도는 서버 구조까지." />
-  <meta property="og:url" content="https://vibe-coding.euiyun.com/herdr/" />
-  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/herdr.png?v=2" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:locale" content="ko_KR" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="herdr — 에이전트를 무리로" />
-  <meta name="twitter:description" content="에이전트는 빨라졌는데 병목은 나 — 누가 날 기다리는지 보여 주는 터미널, herdr." />
-  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/herdr.png?v=2" />
-
-  <meta name="theme-color" content="#06080F" />
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "PresentationDigitalDocument",
-    "name": "herdr — 에이전트를 무리로",
-    "headline": "herdr — 에이전트를 무리로 부리는 터미널 | 바이브 코딩 세미나",
-    "description": "여러 AI 코딩 에이전트를 한 화면에서 부리는 터미널 작업 공간 관리자 herdr 소개. space → tab → pane 두 단계 정리, 작업 중·답변 대기·완료 상태 표시, 창을 닫아도 계속 도는 서버 구조까지.",
-    "url": "https://vibe-coding.euiyun.com/herdr/",
-    "image": "https://vibe-coding.euiyun.com/og/herdr.png?v=2",
-    "inLanguage": "ko",
-    "datePublished": "2026-11",
-    "dateModified": "2026-11",
-    "author": { "@type": "Person", "name": "geniuskey", "url": "https://github.com/geniuskey" },
-    "isPartOf": "https://vibe-coding.euiyun.com/",
-    "keywords": "herdr, 터미널 멀티플렉서, AI 코딩 에이전트, Claude Code, Codex, 병렬 에이전트, tmux, 바이브 코딩"
-  }
-  </script>
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
   <link rel="stylesheet" href="../vendor/reveal/reveal.css">
   <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
-
-  <!-- 공통 CSS(디자인 토큰·배경·컴포넌트)는 context 덱에서 그대로 계승 -->
+  <link rel="stylesheet" href="../assets/qa.css">
+  <link rel="stylesheet" href="../assets/toys.css">
+  <style data-theme-skip>html:root { --c: #EAE4D6; --c2: #4C7A20; }</style>
+  <script src="../assets/toys.js" defer></script>
+  <!-- head:end -->
+  <link rel="stylesheet" href="../assets/slides.css">
   <style>
-    :root {
-      --bg-0: #06080F;
-      --bg-1: #0E1220;
-      --bg-2: #161B30;
-      --fg: #FFFFFF;
-      --fg-dim: #E2E6F0;
-      --fg-soft: #B8BFD0;
-      --accent: #9B82FF;
-      --accent-2: #2BEAD0;
-      --accent-3: #FF7A95;
-      --accent-4: #FFD46B;
-      --danger: #FF4D5E;
-    }
+    html:not([data-theme="light"]) { --key: #9CCF63; }  /* 덱 색이 크림색이라 강조 글씨에는 언덕 색을 쓴다 */
+    .lanes .run { fill: var(--line-2); } .lanes .wait { fill: var(--bad-bg); stroke: var(--bad); stroke-width: 2; } .lanes .on { fill: var(--bad); font-weight: 700; } .lanes .me2 { fill: var(--ink); font-weight: 600; }
 
-    html { color-scheme: dark; }
-    html, body { background: var(--bg-0) !important; }
-    /* gradient mesh background — 원본 데크와 동일한 분위기 */
-    body::before {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
-    }
-    body::after {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-    }
-    .reveal { background: transparent; position: relative; z-index: 1; }
+    /* @keep-colors  터미널은 밝은 테마에서도 어둡다 */
+    .hd { display: grid; grid-template-columns: 316px minmax(0, 1fr); height: 372px; border: 1px solid var(--tm-line); border-radius: var(--r); background: var(--tm); color: var(--tm-ink); overflow: hidden; }
+    .hd nav { display: grid; align-content: start; gap: 4px; padding: 18px 12px; border-right: 1px solid var(--tm-line); }
+    .hd nav > p { padding: 2px 12px 4px; font-size: 18px; color: var(--tm-2); } .hd nav > p:not(:first-child) { margin-top: 14px; }
+    .hd :is(.sp, .ag) { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; align-items: center; gap: 12px; width: 100%; padding: 9px 12px; border: 0; border-radius: 8px; background: none; color: var(--tm-ink); font: 500 20px/1.35 var(--sans); text-align: left; }
+    .hd .ag { cursor: pointer; } .hd .ag:hover, .hd .ag[aria-pressed="true"] { background: #22262F; }
+    .hd i { width: 11px; height: 11px; border-radius: 50%; background: #5A6172; } .hd em { font: 500 18px/1.3 var(--mono); color: var(--tm-2); }
+    .hd [data-s="blocked"] > i { background: #FF7F93; } .hd [data-s="blocked"] > em { color: #FF93A3; font-weight: 700; } .hd [data-s="working"] > i { background: #FFD37C; } .hd [data-s="done"] > i { background: #4ADEC4; } .hd [data-s="done"] > em { color: #4ADEC4; font-weight: 700; }
+    .hd .tui { align-content: start; padding: 22px 26px; font-size: 21px; }
+    .hd .ask { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; } .hd .ask button { padding: .45em 1em; border: 1px solid #5A6172; border-radius: 9px; background: none; color: #fff; font: 600 20px/1.4 var(--sans); cursor: pointer; } .hd .ask button:hover { border-color: #B3A2FF; }
+    /* @end-keep */
+    .under { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 40px; margin-top: 18px; } .again { flex: none; padding: .45em 1em; border: 1px solid var(--line-2); border-radius: 9px; background: none; color: var(--me); font: 600 19px/1.4 var(--sans); cursor: pointer; }
 
-    .reveal { font-family: 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
-    .reveal .slides { text-align: left; }
-    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; }
+    #states .t td { padding-block: 16px; } #states .t code { background: none; padding: 0; font-weight: 700; font-size: 23px; }
+    #try .rows > div { grid-template-columns: 214px minmax(0, 1fr); padding: 12px 0; }
 
-    /* HARD RULE: every text descendant defaults to pure white. */
-    .reveal section,
-    .reveal section p,
-    .reveal section li,
-    .reveal section span,
-    .reveal section em,
-    .reveal section strong,
-    .reveal section h1,
-    .reveal section h2,
-    .reveal section h3,
-    .reveal section h4 {
-      color: #FFFFFF;
-    }
-
-    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
-      font-family: 'Pretendard', system-ui, sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: none;
-      margin: 0 0 0.4em 0;
-      line-height: 1.15;
-      color: #FFFFFF !important;
-      text-shadow:
-        0 1px 0 rgba(0,0,0,0.85),
-        0 2px 4px rgba(0,0,0,0.55);
-    }
-    .reveal section p,
-    .reveal section li {
-      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
-    }
-    .reveal .quote, .reveal .quote * {
-      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
-    }
-    .reveal .grad {
-      text-shadow: none !important; /* background-clip:text 위 그림자는 그라데이션을 탁하게 만든다 */
-    }
-    .reveal h1 { font-size: 4.2rem; }
-    .reveal h2 { font-size: 2.9rem; }
-    .reveal h3 { font-size: 2.0rem; }
-    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
-
-    .reveal a { color: #5BFFE0 !important; }
-
-
-    /* utility */
-    .reveal .accent  { color: #B5A1FF !important; }
-    .reveal .accent2 { color: #5BFFE0 !important; }
-    .reveal .accent3 { color: #FF94AC !important; }
-    .reveal .accent4 { color: #FFE08A !important; }
-    .reveal .muted   { color: #E6D9FF !important; }
-    .reveal .danger  { color: #FF8A96 !important; }
-    .reveal em       { color: #FFE08A !important; font-style: italic; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .center { text-align: center; }
-    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
-    .row { display: flex; gap: 2rem; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .small { font-size: 1.18rem; }
-    .tiny  { font-size: 1.0rem; }
-    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
-    /* flex 컨테이너에서 chip이 가로로 늘어나지 않도록 */
-    .vfill > .chip { align-self: flex-start; }
-    .vfill.center > .chip { align-self: center; }
-
-    /* animated gradient text */
-    .reveal .grad, .reveal section .grad {
-      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
-      background-size: 100% 100% !important;
-      -webkit-background-clip: text !important;
-      background-clip: text !important;
-      color: transparent !important;
-      font-weight: 800;
-      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
-    }
-
-    .chip {
-      display:inline-block; padding: .35em 1em;
-      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
-      font-size: .95rem; color: #FFFFFF !important;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      background: #2A2150;
-      border: 1px solid rgba(155, 130, 255, 0.8);
-      margin-bottom: 1.5rem;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 0.35em 0.9em;
-      border-radius: 999px;
-      background: #2A2150;
-      border: 1px solid rgba(155,130,255,0.8);
-      color: #E1D9FF !important;
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
-    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
-    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
-
-    /* card — glassmorphism */
-    .card {
-      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(155,130,255,0.45);
-      border-radius: 18px;
-      padding: 1.6rem 1.8rem;
-      box-shadow:
-        0 30px 60px -20px rgba(0,0,0,0.6),
-        inset 0 1px 0 rgba(255,255,255,0.10);
-      transition: border-color .2s ease-out;
-    }
-    .card:hover { border-color: rgba(155,130,255,0.9); }
-    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
-    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
-    .card p + p { margin-top: 0.5rem; }
-    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
-    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
-
-    .quote {
-      font-size: 1.7rem;
-      line-height: 1.5;
-      padding: 1.4rem 1.8rem;
-      border-left: 4px solid #2BEAD0;
-      background: #131829;
-      border-radius: 0 12px 12px 0;
-      color: #FFFFFF !important;
-      font-style: italic;
-    }
-    .quote * { color: #FFFFFF !important; }
-    .quote .grad { color: transparent !important; }
-
-    .big {
-      font-size: 7.5rem;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1;
-    }
-
-    /* code / chat block */
-    pre.code {
-      background: #131829;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 14px;
-      padding: 1.1rem 1.3rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.02rem;
-      line-height: 1.6;
-      overflow-x: auto;
-      color: #FFFFFF;
-      margin: 0;
-      white-space: pre-wrap;
-    }
-    .code .kw { color: var(--accent); font-weight: 600; }
-    .code .st { color: var(--accent-2); }
-    .code .cm { color: #E6D9FF; font-style: italic; }
-    .code .nm { color: var(--accent-4); }
-    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
-    pre.code.good { border-color: rgba(43,234,208,0.6); }
-
-    kbd.key {
-      display: inline-block;
-      padding: 0.2em 0.65em;
-      margin: 0 0.1em;
-      border-radius: 7px;
-      background: #201A3D;
-      border: 1px solid rgba(155,130,255,0.6);
-      border-bottom: 3px solid rgba(155,130,255,0.6);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.92em;
-      font-weight: 700;
-      color: #E1D9FF;
-    }
-
-    /* ========= Auto-sequential reveal — 원본과 동일한 규약 ========= */
-    .autoshow { opacity: 0; }
-    section.present .autoshow { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
-    section.present .autoshow.fade-in    { animation-name: asFadeIn; }
-    section.present .autoshow.fade-left  { animation-name: asFadeLeft; }
-    section.present .autoshow.fade-right { animation-name: asFadeRight; }
-    @keyframes asFadeUp    { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform:none; } }
-    @keyframes asFadeIn    { from { opacity:0; } to { opacity:1; } }
-    @keyframes asFadeLeft  { from { opacity:0; transform: translateX(-12px); } to { opacity:1; transform:none; } }
-    @keyframes asFadeRight { from { opacity:0; transform: translateX(12px); } to { opacity:1; transform:none; } }
-    /* 설명 순서만 돕는 짧은 시차 — 최대 0.4초 */
-    section.present .autoshow:nth-child(2) { animation-delay: .06s; }
-    section.present .autoshow:nth-child(3) { animation-delay: .12s; }
-    section.present .autoshow:nth-child(4) { animation-delay: .18s; }
-    section.present .autoshow:nth-child(5) { animation-delay: .24s; }
-    section.present .autoshow:nth-child(6) { animation-delay: .3s; }
-    section.present .autoshow:nth-child(n+7) { animation-delay: .36s; }
-
-    /* ==================================================================
-       ctx-box — 컨텍스트 세미나에서 계승한 컨텍스트 창 시각화.
-       이 덱에서는 "격리" 대목의 연속성을 위해 미니/슬림 변형만 쓴다.
-       ================================================================== */
-    .ctx-box {
-      position: relative; margin: 0; flex: 0 0 auto;
-      width: 250px; height: 500px;
-      display: flex; flex-direction: column-reverse;
-      border: 2px solid rgba(155,130,255,0.55);
-      border-radius: 14px;
-      background:
-        repeating-linear-gradient(0deg, transparent 0 49px, rgba(255,255,255,0.05) 49px 50px),
-        rgba(14,18,32,0.65);
-      box-shadow: 0 0 34px rgba(155,130,255,0.14), inset 0 0 24px rgba(0,0,0,0.5);
-      overflow: hidden;
-    }
-    .ctx-seg {
-      flex: 0 0 auto; height: var(--h, 0%);
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 700;
-      white-space: nowrap;
-      border-top: 2px solid rgba(6,8,15,0.7);
-      transition: height .8s cubic-bezier(.25,.8,.3,1);
-    }
-    .ctx-lab { padding: 0 8px; text-shadow: none !important; }
-    .seg-sys   { background: linear-gradient(90deg, rgba(155,130,255,.92), rgba(155,130,255,.68)); color: #0A0620 !important; }
-    .seg-mem   { background: rgba(255,212,107,.88); color: #241A00 !important; }
-    .seg-conv  { background: rgba(43,234,208,.82); color: #00261F !important; }
-    .seg-tool  { background: rgba(255,122,149,.85); color: #2B000B !important; }
-    .seg-plan  { background: repeating-linear-gradient(45deg, rgba(155,130,255,.55) 0 8px, rgba(155,130,255,.22) 8px 16px); color: #E6D9FF !important; }
-    .seg-danger { background: linear-gradient(90deg, rgba(255,77,94,.92), rgba(255,77,94,.6)); color: #FFF !important; }
-    .ctx-freelabel {
-      position: absolute; top: 12px; left: 0; right: 0; text-align: center;
-      font-family: 'JetBrains Mono', monospace; font-size: 1.05rem;
-      color: #E6D9FF; opacity: .9; pointer-events: none;
-    }
-    .ctx-freelabel .sub { display: block; font-size: .78rem; color: #9BA6C0; margin-top: 3px; }
-    .ctx-caption {
-      text-align: center; font-size: 1.02rem; font-weight: 800;
-      color: #E6D9FF !important; white-space: nowrap; margin: .6rem 0 0;
-      font-family: 'JetBrains Mono', monospace;
-    }
-    .ctx-box.slim { width: 205px; height: 440px; }
-    .ctx-box.mini { width: 120px; height: 240px; border-radius: 10px; }
-    .ctx-box.mini .ctx-freelabel { font-size: .8rem; top: 7px; }
-    .ctx-box.mini .ctx-seg { font-size: .6rem; }
-    .ctx-box.danger-box { border-color: var(--danger); box-shadow: 0 0 34px rgba(255,77,94,0.35), inset 0 0 24px rgba(0,0,0,0.5); }
-    /* entry animation: 슬라이드 진입 시 세그먼트가 자라남 */
-    @keyframes segFill { from { height: 0; } to { height: var(--h, 0%); } }
-    section.present .ctx-anim .ctx-seg {
-      animation: segFill .4s cubic-bezier(.2,.7,.3,1) forwards;
-      height: 0; transition: none;
-    }
-    section.present .ctx-anim .ctx-seg:nth-child(2) { animation-delay: .06s; }
-    section.present .ctx-anim .ctx-seg:nth-child(3) { animation-delay: .12s; }
-    section.present .ctx-anim .ctx-seg:nth-child(4) { animation-delay: .18s; }
-    section.present .ctx-anim .ctx-seg:nth-child(5) { animation-delay: .24s; }
-    section.present .ctx-anim .ctx-seg:nth-child(6) { animation-delay: .3s; }
-
-    /* ========= 시뮬레이션 타임라인 리스트 ========= */
-    .sim-list { list-style: none; display: flex; flex-direction: column; gap: .55rem; margin: 0; padding: 0; }
-    .sim-list > li { margin: 0; }
-    .sim-line {
-      display: flex; align-items: center; gap: .8rem;
-      padding: .55rem 1.1rem; border-radius: 12px;
-      border: 1px solid rgba(190,200,224,0.3);
-      background: rgba(230,236,249,0.05);
-      font-size: 1.14rem !important;
-    }
-    .sim-line .tok { margin-left: auto; font-weight: 800; font-size: 1.05rem; white-space: nowrap; padding-left: .8rem; }
-
-    /* ========= 리스트 유틸 ========= */
-    .list-clean { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .55rem; }
-    .list-clean li { font-size: 1.22rem !important; line-height: 1.5; }
-
-    /* ========= 문제 리스트 ========= */
-    .prob-list { display: flex; flex-direction: column; gap: .55rem; }
-    .prob-item {
-      display: flex; align-items: baseline; gap: 1.1rem;
-      padding: .65rem 1.2rem; border-radius: 12px;
-      border: 1px solid rgba(255,122,149,0.35);
-      background: rgba(80,25,45,0.25);
-    }
-    .prob-item .pname { font-weight: 800; font-size: 1.28rem; white-space: nowrap; min-width: 9.5em; }
-    .prob-item .pdesc { font-size: 1.12rem; color: #E8ECF5 !important; }
-
-    /* ========= 모델 오브 (심판 노드 등) ========= */
-    .model-orb {
-      display: flex; flex-direction: column; align-items: center; gap: .4rem;
-      padding: 1.1rem 1.4rem; border-radius: 18px; text-align: center;
-      border: 2px solid rgba(155,130,255,.8); background: rgba(124,92,255,.18);
-      font-size: 2rem;
-    }
-    .model-orb span { font-size: .95rem; font-weight: 800; line-height: 1.35; }
-
-    /* ========= 슬라이드 하단 레퍼런스 링크 ========= */
-    .slide-refs {
-      position: absolute; left: 56px; bottom: 12px; z-index: 3;
-      display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap;
-      max-width: calc(50% - 120px);
-      font-family: 'JetBrains Mono', monospace; font-size: .78rem;
-      opacity: .8;
-    }
-    .slide-refs .rl { color: #9BA6C0 !important; font-weight: 800; letter-spacing: .12em; }
-    .slide-refs a {
-      color: #8FF5E2 !important; text-decoration: none !important;
-      border-bottom: 1px dotted rgba(91,255,224,.45); white-space: nowrap;
-    }
-    .slide-refs a:hover { color: #5BFFE0 !important; border-bottom-color: #5BFFE0; }
-
-    /* ========= 참고자료 슬라이드 ========= */
-    .ref-col h3 { font-size: 1.3rem; }
-    .ref-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
-    .ref-col li { font-size: 1.02rem !important; line-height: 1.45; }
-    .ref-col li a { font-weight: 700; }
-    .ref-col li .rd { display: block; font-size: .88rem; color: #9BA6C0 !important; }
-
-    /* ========= 서브에이전트 격리 구도 (context 덱 계승) ========= */
-    .iso-wrap { display: flex; align-items: center; justify-content: center; gap: 1.4rem; }
-    .iso-side { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
-    .iso-note { font-size: .92rem; color: #9BA6C0 !important; font-family: 'JetBrains Mono', monospace; }
-    .iso-arrow { display: flex; flex-direction: column; align-items: center; gap: .2rem; }
-    .iso-arrow .a { font-size: 2rem; font-weight: 800; color: #5BFFE0 !important; }
-    .iso-arrow .t { font-size: .85rem; font-family: 'JetBrains Mono', monospace; color: #A9FFF0 !important; white-space: nowrap; }
-
-    /* ==================================================================
-       ▼▼ 이 덱의 시그니처 컴포넌트 4+1종 ▼▼
-       org(조직도) · lanes(fan-out 레인) · sched(파이프라인 시간표)
-       · jp(심판 패널) · fq(판단 플로차트)
-       고정 px 크기 — reveal이 1280x800 캔버스를 통째로 scale하므로 안전.
-       ================================================================== */
-
-    /* ========= org — 부모-자식 에이전트 조직도 ========= */
-    .org { display: flex; flex-direction: column; align-items: center; }
-    .org-node {
-      display: flex; flex-direction: column; align-items: center; gap: .18rem;
-      padding: .7rem 1.15rem; border-radius: 14px; text-align: center;
-      border: 1px solid rgba(190,200,224,0.45); background: rgba(10,13,26,0.92);
-      font-size: 1.05rem; font-weight: 800;
-      box-shadow: 0 12px 28px -14px rgba(0,0,0,0.7);
-    }
-    .org-node .org-ico { font-size: 1.9rem; line-height: 1; }
-    .org-node .org-sub {
-      font-size: .74rem; font-weight: 700; color: #9BA6C0 !important;
-      font-family: 'JetBrains Mono', monospace; letter-spacing: .04em;
-    }
-    .org-node.boss {
-      border-color: rgba(155,130,255,.85); background: rgba(124,92,255,.18);
-      box-shadow: 0 0 30px rgba(124,92,255,.3);
-    }
-    .org-stem { width: 2px; height: 20px; background: rgba(155,130,255,.55); flex: 0 0 auto; }
-    .org-bar  { height: 2px; background: rgba(155,130,255,.55); flex: 0 0 auto; }
-    .org-kids { display: flex; gap: 20px; align-items: stretch; }
-    .org-kid  { display: flex; flex-direction: column; align-items: center; flex: 0 0 auto; }
-    .org-kid > .org-node { width: 100%; box-sizing: border-box; }
-    /* 부모↔자식 사이 오가는 것 라벨 */
-    .org-flow {
-      display: flex; gap: 1.8rem; align-items: center; padding: .2rem 0;
-      font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800;
-      white-space: nowrap;
-    }
-    /* 자식 노드 속 미니 컨텍스트 게이지 — "깨끗한 새 상자" */
-    .org-ctx {
-      margin-top: .34rem; width: 92px; height: 9px; border-radius: 5px;
-      border: 1px solid rgba(43,234,208,.6); background: rgba(14,18,32,.9);
-      position: relative; overflow: hidden;
-    }
-    .org-ctx::after {
-      content: ""; position: absolute; left: 0; top: 0; bottom: 0;
-      width: var(--fill, 10%); background: rgba(43,234,208,.75);
-    }
-    .org-ctx.full { border-color: rgba(255,122,149,.6); }
-    .org-ctx.full::after { background: rgba(255,122,149,.8); }
-    .org-ctx-lab {
-      font-size: .66rem; font-family: 'JetBrains Mono', monospace;
-      color: #A9FFF0 !important; letter-spacing: .04em;
-    }
-
-    /* ========= lanes — 병렬 fan-out 레인 ========= */
-    .lanes {
-      display: flex; flex-direction: column; gap: .45rem;
-      padding: .9rem 1.2rem; border-radius: 16px;
-      border: 1px solid rgba(155,130,255,0.3); background: rgba(10,13,26,0.6);
-    }
-    .lanes-title {
-      font-family: 'JetBrains Mono', monospace; font-size: .92rem; font-weight: 800;
-      margin: 0 0 .15rem; display: flex; align-items: center; gap: .8rem;
-    }
-    .lanes-title .lc { margin-left: auto; white-space: nowrap; }
-    .lane { display: flex; align-items: center; gap: .8rem; }
-    .lane-name {
-      font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 800;
-      color: #B5A1FF !important; width: 7em; flex: 0 0 auto; white-space: nowrap;
-    }
-    .lane-track {
-      position: relative; flex: 1; height: 30px; border-radius: 8px;
-      background: rgba(230,236,249,.05); border: 1px solid rgba(190,200,224,.16);
-      overflow: hidden;
-    }
-    .lane-blk {
-      position: absolute; top: 3px; bottom: 3px; left: var(--x, 0%); width: var(--w, 19%);
-      border-radius: 6px; background: rgba(43,234,208,.68);
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'JetBrains Mono', monospace; font-size: .72rem; font-weight: 800;
-      color: #00261F !important; text-shadow: none !important; white-space: nowrap;
-    }
-    .lane-blk.p { background: rgba(155,130,255,.72); color: #0A0620 !important; }
-    .lane-blk.y { background: rgba(255,212,107,.82); color: #241A00 !important; }
-    section.present .lanes-anim .lane-blk {
-      animation: laneGrow .4s cubic-bezier(.2,.7,.3,1) both;
-      animation-delay: var(--d, 0s);
-    }
-    @keyframes laneGrow { from { width: 0; } to { width: var(--w, 19%); } }
-
-    /* ========= sched — 파이프라인 컨베이어 시간표 ========= */
-    .sched-wrap {
-      padding: .85rem 1.1rem; border-radius: 16px;
-      border: 1px solid rgba(155,130,255,0.3); background: rgba(10,13,26,0.6);
-    }
-    .sched-title {
-      font-family: 'JetBrains Mono', monospace; font-size: .92rem; font-weight: 800;
-      margin: 0 0 .5rem; display: flex; align-items: center; gap: .8rem;
-    }
-    .sched-title .lc { margin-left: auto; white-space: nowrap; }
-    .sched { display: grid; grid-template-columns: 4.6em repeat(9, 1fr); gap: 4px; align-items: center; }
-    .sched .sc-name {
-      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800;
-      color: #9BA6C0 !important; white-space: nowrap;
-    }
-    .sched .sc { height: 24px; border-radius: 6px; background: rgba(230,236,249,.05); border: 1px dashed rgba(190,200,224,.14); box-sizing: border-box; }
-    .sched .sc.f1 { background: rgba(155,130,255,.75); border: none; }
-    .sched .sc.f2 { background: rgba(43,234,208,.7); border: none; }
-    .sched .sc.f3 { background: rgba(255,212,107,.82); border: none; }
-    .sched-legend {
-      display: flex; gap: 1.2rem; margin-top: .55rem; align-items: center;
-      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 700;
-      color: #C9D0E2 !important;
-    }
-    .sched-legend .sw { width: 13px; height: 13px; border-radius: 4px; display: inline-block; flex: 0 0 auto; }
-    .sched-legend .sw.f1 { background: rgba(155,130,255,.75); }
-    .sched-legend .sw.f2 { background: rgba(43,234,208,.7); }
-    .sched-legend .sw.f3 { background: rgba(255,212,107,.82); }
-
-    /* ========= jp — 심판 패널 ========= */
-    .jp { display: flex; align-items: center; justify-content: center; gap: .9rem; }
-    .jp-col { display: flex; flex-direction: column; gap: .55rem; }
-    .jp-try {
-      display: flex; align-items: center; gap: .7rem;
-      padding: .58rem 1rem; border-radius: 12px;
-      border: 1px solid rgba(190,200,224,.4); background: rgba(230,236,249,.06);
-      font-size: 1.02rem; font-weight: 800; white-space: nowrap;
-    }
-    .jp-try .jp-score {
-      margin-left: auto; font-family: 'JetBrains Mono', monospace; font-weight: 800;
-      font-size: .92rem; padding: .1em .55em; border-radius: 8px; text-shadow: none !important;
-    }
-    .jp-score.hi  { background: rgba(43,234,208,.2); color: #A9FFF0 !important; border: 1px solid rgba(43,234,208,.7); }
-    .jp-score.mid { background: rgba(255,212,107,.16); color: #FFE08A !important; border: 1px solid rgba(255,212,107,.6); }
-    .jp-score.lo  { background: rgba(255,122,149,.15); color: #FF94AC !important; border: 1px solid rgba(255,122,149,.55); }
-    .jp-arrow { font-size: 1.7rem; font-weight: 800; color: #8A93B2 !important; flex: 0 0 auto; }
-    .jp-side {
-      display: flex; flex-direction: column; gap: .2rem; align-items: center; text-align: center;
-      padding: .8rem 1.1rem; border-radius: 14px; font-weight: 800; font-size: 1.02rem;
-      border: 1px solid rgba(190,200,224,.4); background: rgba(10,13,26,.9);
-      white-space: nowrap;
-    }
-    .jp-side .jp-ico { font-size: 1.8rem; line-height: 1; }
-    .jp-side.final { border-color: rgba(43,234,208,.7); background: rgba(13,61,56,.5); box-shadow: 0 0 26px rgba(43,234,208,.18); }
-
-    /* ========= fq — 판단 플로차트 ========= */
-    .fq { display: flex; flex-direction: column; align-items: center; gap: .18rem; }
-    .fq-row { display: flex; align-items: center; gap: .8rem; }
-    .fq-q {
-      padding: .5rem 1.15rem; border-radius: 12px; white-space: nowrap;
-      border: 1px solid rgba(255,212,107,.6); background: rgba(70,56,23,.3);
-      font-size: 1.12rem; font-weight: 800;
-    }
-    .fq-yes {
-      font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800;
-      color: #A9FFF0 !important; white-space: nowrap;
-    }
-    .fq-res {
-      padding: .48rem 1rem; border-radius: 12px; white-space: nowrap;
-      font-size: 1.04rem; font-weight: 800;
-      border: 1px solid rgba(43,234,208,.6); background: rgba(13,61,56,.5);
-    }
-    .fq-res.solo { border-color: rgba(155,130,255,.7); background: rgba(124,92,255,.2); }
-    .fq-down {
-      font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800;
-      color: #8A93B2 !important; padding: .05rem 0;
-    }
-
-    /* ========= 표 (한 장 정리) ========= */
-    table.tbl { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 1.06rem; }
-    .tbl th {
-      text-align: left; font-family: 'JetBrains Mono', monospace; font-size: .85rem;
-      letter-spacing: .08em; color: #B5A1FF !important;
-      padding: .4rem .9rem; border-bottom: 2px solid rgba(155,130,255,.5);
-      white-space: nowrap;
-    }
-    .tbl td { padding: .58rem .9rem; border-bottom: 1px solid rgba(190,200,224,.18); vertical-align: top; line-height: 1.5; }
-    .tbl td:first-child { font-weight: 800; white-space: nowrap; }
-    .tbl tr.hl td { background: rgba(124,92,255,.12); }
-    .tbl td.say { font-size: .98rem; color: #E8ECF5 !important; }
-
-    /* ========= fallbacks: overview / print / reduced-motion =========
-       가시성이 애니메이션에 묶인 요소 전부 — 세 모드에서 완성 상태 강제 */
-    .reveal.overview .autoshow {
-      opacity: 1 !important;
-      animation: none !important;
-      transform: none !important;
-    }
-    .reveal.overview .ctx-seg,
-    .reveal.overview .lane-blk {
-      animation: none !important;
-      transition: none !important;
-    }
-    .reveal.overview .ctx-seg { height: var(--h, 0%) !important; }
-    .reveal.overview .lane-blk { width: var(--w, 19%) !important; }
-    .reveal.overview .slides section {
-      display: block !important;
-      cursor: pointer;
-      outline: 1px solid rgba(181, 161, 255, 0.28);
-      outline-offset: -1px;
-      border-radius: 6px;
-    }
-    .reveal.overview .slides section:hover { outline: 2px solid #B5A1FF; }
-    .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
-    @media print {
-      .reveal .autoshow {
-        opacity: 1 !important;
-        animation: none !important;
-        transform: none !important;
-      }
-      .reveal .ctx-seg {
-        animation: none !important;
-        transition: none !important;
-        height: var(--h, 0%) !important;
-      }
-      .reveal .lane-blk { animation: none !important; width: var(--w, 19%) !important; }
-      .reveal .fragment.custom {
-        opacity: 1 !important;
-        visibility: visible !important;
-        transform: none !important;
-        max-height: none !important;
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal .autoshow {
-        opacity: 1 !important;
-        animation: none !important;
-        transform: none !important;
-      }
-      .reveal .ctx-seg {
-        animation: none !important;
-        transition: none !important;
-        height: var(--h, 0%) !important;
-      }
-      .reveal .lane-blk { animation: none !important; width: var(--w, 19%) !important; }
-      .reveal .fragment { transition: none !important; }
-    }
+    html[data-view="read"] .lanes text { font-size: 24px; } html[data-view="read"] .hd { grid-template-columns: minmax(0, 1fr); height: auto; } html[data-view="read"] .hd nav { padding: 12px 8px; border-right: 0; border-bottom: 1px solid var(--tm-line); } html[data-view="read"] .hd nav > p { font-size: 13px; } html[data-view="read"] .hd nav > p:not(:first-child) { margin-top: 6px; }
+    html[data-view="read"] .hd :is(.sp, .ag) { font-size: 15px; padding: 8px 10px; } html[data-view="read"] .hd em { font-size: 13.5px; } html[data-view="read"] .hd .tui { min-height: 196px; padding: 16px 18px; font-size: 15px; } html[data-view="read"] .hd .ask button { font-size: 15px; }
+    html[data-view="read"] .under { margin-top: 12px; font-size: 16px; min-height: 52px; } html[data-view="read"] .again { font-size: 14px; }
+    html[data-view="read"] #states .t code { font-size: 14px; } html[data-view="read"] #try .rows > div { grid-template-columns: 132px minmax(0, 1fr); gap: 12px; padding: 10px 0; }
   </style>
-  <style>
-    /* ===== herdr 덱 전용 — 가짜 herdr 창 · 상태 배지 · 중첩 상자 ===== */
-    .hd-win { width: 100%; border-radius: 12px; border: 1px solid rgba(155,130,255,.55); background: #0A0E1A; overflow: hidden;
-      font-family: 'JetBrains Mono', monospace; font-size: .82rem; box-shadow: 0 18px 50px rgba(0,0,0,.45); text-align: left; }
-    .hd-top { display: flex; align-items: center; gap: .4rem; padding: .45rem .7rem; background: #141A2C; border-bottom: 1px solid rgba(190,200,224,.14); }
-    .hd-top i { width: 10px; height: 10px; border-radius: 50%; background: #3A425C; display: inline-block; }
-    .hd-top b { margin-left: .5rem; color: #C9D2E8 !important; font-weight: 700; }
-    .hd-body { display: grid; grid-template-columns: 176px 1fr; min-height: 300px; }
-    .hd-side { border-right: 1px solid rgba(190,200,224,.14); padding: .6rem .55rem; background: #0D1222; }
-    .hd-h { color: #8C97B4 !important; font-size: .7rem; letter-spacing: .14em; font-weight: 800; margin: .1rem 0 .35rem; }
-    .hd-h + .hd-h, .hd-item + .hd-h { margin-top: .8rem; }
-    .hd-item { display: flex; align-items: center; gap: .45rem; padding: .22rem .4rem; border-radius: 6px; color: #DCE3F3 !important; white-space: nowrap; }
-    .hd-item.on { background: rgba(124,92,255,.22); }
-    .hd-main { display: flex; flex-direction: column; }
-    .hd-tabs { display: flex; gap: .2rem; padding: .4rem .5rem 0; border-bottom: 1px solid rgba(190,200,224,.14); }
-    .hd-tab { padding: .25rem .7rem; border-radius: 6px 6px 0 0; color: #8C97B4 !important; }
-    .hd-tab.on { background: #1A2138; color: #FFFFFF !important; font-weight: 700; }
-    .hd-panes { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(190,200,224,.14); }
-    .hd-pane { background: #0A0E1A; padding: .5rem .6rem; color: #C9D2E8 !important; line-height: 1.55; }
-    .hd-pane .pt { color: #8C97B4 !important; font-size: .7rem; display: block; margin-bottom: .25rem; }
-    .hd-pane .q { color: #FFE08A !important; }
-    .hd-pane .ok { color: #5BFFE0 !important; }
-
-    .sd { display: inline-block; width: 9px; height: 9px; border-radius: 50%; flex: none; }
-    .sd.working { background: #FFD46B; box-shadow: 0 0 8px #FFD46B; animation: hdPulse 1.2s ease-in-out infinite; }
-    .sd.blocked { background: #FF7A95; box-shadow: 0 0 10px #FF7A95; }
-    .sd.done    { background: #2BEAD0; box-shadow: 0 0 8px #2BEAD0; }
-    .sd.idle    { background: #6B7593; }
-    .sd.unknown { background: transparent; border: 1.5px dashed #8C97B4; }
-    @keyframes hdPulse { 50% { opacity: .35; } }
-    @media (prefers-reduced-motion: reduce) { .sd.working { animation: none; } }
-
-    /* space → tab → pane 중첩 상자 */
-    .nest { border-radius: 14px; padding: .8rem 1rem 1rem; border: 1.5px solid; }
-    .nest > .nl { font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1rem; display: block; margin-bottom: .55rem; }
-    .nest > .nl small { font-family: 'Pretendard', sans-serif; font-weight: 500; color: #C9D2E8 !important; margin-left: .5rem; font-size: .95rem; }
-    .nest.space { border-color: rgba(155,130,255,.85); background: rgba(42,33,80,.35); }
-    .nest.space > .nl { color: #CDBFFF !important; }
-    .nest.tab { border-color: rgba(91,255,224,.7); background: rgba(13,61,56,.35); }
-    .nest.tab > .nl { color: #9FFFF0 !important; }
-    .nest-row { display: flex; gap: .7rem; }
-    .nest-pane { flex: 1; border-radius: 10px; border: 1.5px solid rgba(255,212,107,.75); background: rgba(70,56,23,.35); padding: .5rem .7rem; font-size: 1rem; color: #FFEFC2 !important; }
-    .nest-pane b { color: #FFD46B !important; font-family: 'JetBrains Mono', monospace; display: block; font-size: .85rem; }
-    .nest-dim { flex: 1; border-radius: 10px; border: 1.5px dashed rgba(190,200,224,.35); padding: .5rem .7rem; font-size: .95rem; color: #9BA6C0 !important; display: flex; align-items: center; }
-
-    /* 상태 표 */
-    .tbl td .sd { margin-right: .5rem; vertical-align: middle; }
-    .kbd { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .9em; padding: .05em .45em; border-radius: 5px;
-      border: 1px solid rgba(190,200,224,.45); background: #1A2138; color: #FFFFFF !important; white-space: nowrap; }
-
-    /* server ↔ client 그림 */
-    .sv { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
-    .sv-box { border-radius: 14px; padding: .9rem 1rem; text-align: center; border: 1.5px solid rgba(155,130,255,.7); background: rgba(42,33,80,.35); }
-    .sv-box.srv { border-color: rgba(43,234,208,.7); background: rgba(13,61,56,.4); }
-    .sv-box h3 { margin: 0 0 .3rem; font-size: 1.3rem; }
-    .sv-box p { margin: 0; font-size: 1.02rem; color: #E8ECF5 !important; }
-    .sv-arrow { font-family: 'JetBrains Mono', monospace; color: #9BA6C0 !important; text-align: center; font-size: .95rem; line-height: 1.5; }
-  </style>
-  <link rel="stylesheet" href="../assets/core.css">
-<link rel="stylesheet" href="../assets/deck.css">
-<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
-<script src="../assets/theme.js"></script>
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/slides.js"></script>
 </head>
 <body>
+<div class="reveal"><div class="slides">
 
-<div class="reveal">
-  <div class="slides">
+<section class="cover" id="start" data-part="왜 필요한가">
+  <h1>herdr</h1>
+  <p class="sub">AI를 여럿 띄웠다면,<br>누가 나를 기다리는지부터.</p>
+  <p class="hint">‘?’가 뜬 양을 찾아 누르기</p>
+  <p class="meta">바이브 코딩 세미나 번외 · 5분 · 2026년 12월 고쳐 씀</p>
+  <div class="toy" data-toy="herdr"></div>
+  <aside class="notes">
+    <p>Claude Code를 두 개 이상 동시에 띄우기 시작한 분을 위한 짧은 소개입니다. 아직 하나로 충분하다면 이 덱은 나중에 봐도 됩니다.</p>
+    <p>herd는 가축 떼를 뜻합니다. AI 여럿을 한 무리로 몰고 다닌다고 생각하면 이름이 외워집니다. Claude Code뿐 아니라 Codex, Copilot CLI, Cursor처럼 터미널에서 도는 도구를 함께 다룹니다.</p>
+  </aside>
+</section>
 
-    <!-- ============= 1. 타이틀 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="grid-2" style="align-items:center; grid-template-columns: 1fr 1.15fr; gap:2rem;">
-          <div>
-            <div class="chip">SEMINAR · 2026.11 · 03 직접 해보기 · HERDR</div>
-            <h1 style="font-size:3.9rem;">
-              <span class="grad">herdr</span> 🐑<br/>에이전트를 무리로
-            </h1>
-            <p style="font-size:1.5rem; margin-top:1.2rem; max-width:560px;">
-              여럿을 띄워 두고, <em>손이 필요한 녀석만</em> 돌봅니다.<br/>
-              <span class="muted small">AI 코딩 에이전트를 위한 터미널 작업 공간 관리자</span>
-            </p>
-            <p class="tiny muted" style="margin-top:2rem;">
-              <a href="../orchestration/">← 먼저 보면 좋은 세미나: 서브에이전트와 오케스트레이션</a>
-            </p>
-          </div>
-          <div class="hd-win" aria-label="herdr 화면 예시 — 왼쪽 사이드바에 space와 에이전트 상태, 오른쪽에 agents 탭의 pane 두 개">
-            <div class="hd-top"><i></i><i></i><i></i><b>herdr</b></div>
-            <div class="hd-body">
-              <div class="hd-side">
-                <div class="hd-h">SPACES</div>
-                <div class="hd-item on"><span class="sd blocked"></span>vibe-coding</div>
-                <div class="hd-item"><span class="sd working"></span>fab-dashboard</div>
-                <div class="hd-item"><span class="sd idle"></span>notes</div>
-                <div class="hd-h">AGENTS</div>
-                <div class="hd-item"><span class="sd done"></span>claude · login</div>
-                <div class="hd-item"><span class="sd blocked"></span>claude · search</div>
-                <div class="hd-item"><span class="sd working"></span>codex · etl</div>
-              </div>
-              <div class="hd-main">
-                <div class="hd-tabs"><span class="hd-tab on">agents</span><span class="hd-tab">logs</span><span class="hd-tab">server</span></div>
-                <div class="hd-panes">
-                  <div class="hd-pane"><span class="pt">claude · login</span>● 로그인 폼 완성<br/><span class="ok">✓ 테스트 12개 통과</span><br/>&gt; _</div>
-                  <div class="hd-pane"><span class="pt">claude · search</span>검색 API를 바꿀까요?<br/><span class="q">❯ 1. 예</span><br/>&nbsp;&nbsp;2. 아니오</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        03 직접 해보기 덱. 에이전트를 둘 이상 동시에 돌리기 시작한 분들을 위한 도구 소개입니다.
-        herd는 영어로 '가축 무리' — 에이전트 여럿을 한 무리로 몰고 다니는 도구라고 기억하면 쉽습니다.
-        오른쪽 그림이 오늘의 요약: 왼쪽에 프로젝트(space)와 에이전트 상태 점, 오른쪽에 탭과 실제 터미널.
-      </aside>
-    </section>
-
-    <!-- ============= 3분 요약 (핵심 모드 전용 — assets/core.js) ============= -->
-    <section class="tldr" data-depth="summary">
-      <div class="chip">3분 요약 · TL;DR</div>
-      <h2>결론부터 — 이 세 줄이면 됩니다</h2>
-      <p class="tldr-lede">에이전트는 빨라졌는데 병목은 "누가 날 기다리나"를 찾는 나입니다. herdr가 그걸 대신 봐 줍니다.</p>
-      <ol class="tldr-points">
-        <li><span class="n">1</span><div><strong>space → tab, 두 단계로 정리합니다</strong><span class="sub">프로젝트는 space, 용도별 화면은 tab, 그 안의 진짜 터미널이 pane. 창 10개를 뒤질 일이 없습니다.</span></div></li>
-        <li><span class="n">2</span><div><strong>에이전트 상태가 사이드바에 뜹니다 — working · blocked · done 등</strong><span class="sub">화면을 읽어 상태를 알아채고 space까지 올려 보여 줍니다. blocked(내 답을 기다림)부터 찾아가면 됩니다.</span></div></li>
-        <li><span class="n">3</span><div><strong>창을 닫아도 에이전트는 계속 돕니다</strong><span class="sub">백그라운드 서버가 터미널을 쥐고 있고, 화면은 붙었다 떼었다 하는 손님일 뿐입니다.</span></div></li>
-      </ol>
-      <div class="tldr-bottom">
-        <div class="tldr-prompt">
-          <div class="tldr-label">지금 바로 시작</div>
-          <pre>brew install herdr        # 또는 curl -fsSL https://herdr.dev/install.sh | sh
-herdr integration install claude
-herdr</pre>
-        </div>
-        <div class="tldr-when">
-          <div class="tldr-label">이럴 때 이 덱을 다시 펼치세요</div>
-          <ul>
-            <li>에이전트를 둘 이상 동시에 돌리기 시작했을 때</li>
-            <li>"진행할까요?" 질문을 30분 뒤에 발견했을 때</li>
-            <li>터미널 창이 어느 프로젝트 건지 헷갈릴 때</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 2. 문제 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">PROBLEM · 에이전트가 둘을 넘으면</div>
-        <h2>에이전트는 빨라졌는데, <span class="grad">병목은 나</span>입니다</h2>
-        <div class="grid-3" style="margin-top:.6rem; align-items:stretch;">
-          <div class="card bad autoshow zoom-in">
-            <h3>🪟 창 찾기</h3>
-            <p>터미널 창·탭이 열 개. <strong>어느 게 어느 프로젝트</strong>인지 하나씩 눌러 봐야 압니다.</p>
-          </div>
-          <div class="card bad autoshow zoom-in">
-            <h3>😴 노는 에이전트</h3>
-            <p>"이 파일 고쳐도 될까요?" — 그 질문을 <strong>30분 뒤에</strong> 발견합니다. 그동안 에이전트는 멈춰 있었죠.</p>
-          </div>
-          <div class="card bad autoshow zoom-in">
-            <h3>🔁 확인 왕복</h3>
-            <p>끝났나? 창을 열어 보고, 아직이면 닫고, 또 열고. <strong>확인하느라 내 시간이</strong> 다 갑니다.</p>
-          </div>
-        </div>
-        <div class="quote autoshow fade-up" style="margin-top:1.1rem; font-size:1.26rem;">
-          필요한 건 더 빠른 에이전트가 아니라 — <strong class="accent2">"지금 누가 날 기다리나"</strong>를 보여 주는 화면입니다.
-        </div>
-        <aside class="notes">
-          청중에게 질문: 에이전트 두 개 이상 동시에 돌려 본 분? 그때 제일 귀찮았던 게 뭐였나요?
-          대부분 "어디 있는지 찾기"와 "끝났는지 확인하기"입니다. 에이전트의 속도가 아니라 사람의 주의력이 병목이 됩니다.
-        </aside>
-      </div>
-    </section>
-
-    <!-- ============= 3. herdr란 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">WHAT · herdr란</div>
-        <h2>진짜 터미널은 그대로 두고, <span class="grad">구조를 얹는</span> 도구</h2>
-        <div class="quote autoshow fade-up" style="margin-top:.3rem; font-size:1.2rem;">
-          "herdr는 터미널 작업 공간 관리자입니다. 실제 터미널 프로세스를 계속 돌리면서 그 둘레에 구조를 더합니다."
-          <span class="tiny muted" style="display:block; margin-top:.4rem;">"Herdr is a terminal workspace manager. It keeps real terminal processes running and adds structure around them." — herdr 공식 문서 · Concepts (위는 번역)</span>
-        </div>
-        <div class="grid-3" style="margin-top:1rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>🦀 가볍게</h3>
-            <p>Rust로 만든 <strong>실행 파일 하나.</strong> Electron 없음. 오픈소스(Apache-2.0).</p>
-          </div>
-          <div class="card autoshow fade-up">
-            <h3>⌨️🖱 둘 다</h3>
-            <p>tmux식 <span class="kbd">ctrl+b</span> 단축키도, <strong>마우스 클릭</strong>도 됩니다. 패널 경계를 끌어 크기 조절까지.</p>
-          </div>
-          <div class="card good autoshow fade-up">
-            <h3>🤖 에이전트를 알아봅니다</h3>
-            <p>Claude Code · Codex · Copilot CLI · Cursor · OpenCode 등 — <strong>상태를 읽어 냅니다.</strong></p>
-          </div>
-        </div>
-        <table class="tbl autoshow fade-up" style="margin-top:1rem;">
-          <thead><tr><th>무엇을 쓰나</th><th>누가 나누고 챙기나</th><th>어울리는 일</th></tr></thead>
-          <tbody>
-            <tr><td><a href="../orchestration/">서브에이전트</a></td><td>부모 에이전트가 나누고 결과를 모읍니다</td><td>큰 일 하나를 여러 조각으로 나눌 때</td></tr>
-            <tr class="hl"><td>herdr</td><td><strong>내가</strong> 여러 에이전트에게 따로 시키고 챙깁니다</td><td>서로 다른 일 여러 개를 동시에 돌릴 때</td></tr>
-          </tbody>
-        </table>
-        <aside class="notes">
-          tmux 같은 터미널 멀티플렉서인데, 처음부터 코딩 에이전트를 염두에 두고 만든 것이 차이입니다.
-          아래 표로 앞 세미나와 구분해 줍니다. 서브에이전트는 에이전트가 팀장이고, herdr에서는 내가 팀장입니다. 둘을 함께 써도 됩니다. 설치는 마지막 '시작' 장에서 합니다.
-          같은 이름의 데스크톱 앱(herdr-core 기반, macOS·Windows·Linux)과 모바일 앱도 나왔지만, 이 덱은 터미널판(Herdr TUI) 기준입니다. 데스크톱 앱과 TUI는 에이전트를 공유하지 않습니다.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://herdr.dev/" target="_blank" rel="noopener">herdr.dev</a>
-          <a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">GitHub · herdrdev/herdr</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 4. 구조 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">STRUCTURE · 두 단계 분류</div>
-        <h2><span class="grad">space → tab</span> 두 단계로, 길을 잃지 않습니다</h2>
-        <div class="nest space autoshow fade-up" style="margin-top:.5rem;">
-          <span class="nl">📁 space<small>프로젝트 하나 — 저장소·작업·조사 하나에 하나씩</small></span>
-          <div class="nest-row" style="gap:.9rem;">
-            <div class="nest tab" style="flex:2;">
-              <span class="nl">🗂 tab: agents<small>용도별 화면</small></span>
-              <div class="nest-row">
-                <div class="nest-pane"><b>pane</b>claude · login</div>
-                <div class="nest-pane"><b>pane</b>claude · search</div>
-                <div class="nest-pane"><b>pane</b>codex · etl</div>
-              </div>
-            </div>
-            <div class="nest-dim">🗂 logs</div>
-            <div class="nest-dim">🗂 server</div>
-            <div class="nest-dim">🗂 review</div>
-          </div>
-        </div>
-        <div class="grid-3" style="margin-top:1rem;">
-          <p class="small autoshow fade-up" style="margin:0;"><strong class="accent">space</strong> — 프로젝트를 나누는 서랍. 사이드바에 줄지어 섭니다.</p>
-          <p class="small autoshow fade-up" style="margin:0;"><strong class="accent2">tab</strong> — 한 프로젝트 안의 화면 배치. 에이전트용 · 로그용 · 서버용.</p>
-          <p class="small autoshow fade-up" style="margin:0;"><strong class="accent4">pane</strong> — 진짜 터미널 하나. 에이전트가 사는 곳.</p>
-        </div>
-        <aside class="notes">
-          서랍(space) 안에 칸막이(tab), 칸막이 안에 실제 물건(pane). 에이전트가 열 개여도 "어느 프로젝트의 어느 화면"으로 두 번만 고르면 됩니다.
-          용어 주의: 터미널판 공식 문서는 맨 위 단계를 workspace라고 부르고, 데스크톱 앱은 space라고 부릅니다. 같은 개념입니다.
-          탭 이름(agents · logs · server · review)은 공식 문서가 예로 드는 구성 그대로입니다.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://herdr.dev/tui/docs/concepts/" target="_blank" rel="noopener">herdr · Concepts</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 5. 상태 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">STATUS · 핵심 기능</div>
-        <h2>상태 다섯 가지 중 <span class="grad">blocked부터</span> 찾아갑니다</h2>
-        <table class="tbl autoshow fade-up" style="margin-top:.4rem;">
-          <thead><tr><th>상태</th><th>뜻</th><th>내가 할 일</th></tr></thead>
-          <tbody>
-            <tr><td><span class="sd working"></span>working</td><td>일하는 중</td><td>그냥 둔다</td></tr>
-            <tr class="hl"><td><span class="sd blocked"></span>blocked</td><td>내 입력 · 승인 · 결정을 기다림</td><td><strong>지금 바로 간다</strong> — 멈춰 있는 시간이 손해</td></tr>
-            <tr><td><span class="sd done"></span>done</td><td>끝났는데 아직 내가 안 봄</td><td>결과 확인 → 다음 일 주기</td></tr>
-            <tr><td><span class="sd idle"></span>idle</td><td>끝났고 확인도 함 — 대기 중</td><td>새 일을 줄 수 있는 빈자리</td></tr>
-            <tr><td><span class="sd unknown"></span>unknown</td><td>상태를 판단할 수 없음</td><td>직접 들여다본다</td></tr>
-          </tbody>
-        </table>
-        <div class="grid-2" style="margin-top:1rem; gap:1.2rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>⬆️ 위로 올라갑니다</h3>
-            <p>pane → tab → space로 상태가 모입니다. 한 명이라도 <strong class="danger">blocked</strong>면 그 space가 통째로 빨갛게.</p>
-          </div>
-          <div class="card autoshow fade-up">
-            <h3>🎯 상태로 찾아가기</h3>
-            <p><span class="kbd">ctrl+b</span> <span class="kbd">g</span> Goto 창에서 blocked · done만 골라 <strong>바로 점프.</strong></p>
-          </div>
-        </div>
-        <aside class="notes">
-          이게 herdr의 핵심. 표를 다 읽지 말고 blocked 줄(내 답을 기다림)과 done 줄(내가 아직 안 봄)만 짚습니다. done은 에이전트가 보고하는 게 아니라 herdr가 "끝났는데 아직 안 봤다"를 기억해서 만든 상태입니다 — 그래서 놓치지 않습니다.
-          blocked는 엄격하게 판정합니다: 정말 사람 입력이 필요할 때만 뜹니다.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://herdr.dev/tui/docs/agents/" target="_blank" rel="noopener">herdr · Agents</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 6. 어떻게 알아채나 ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="chip">STATUS · 어떻게 알아채나</div>
-        <h2>화면을 <span class="grad">읽거나</span>, 에이전트가 <span class="grad">알려 주거나</span></h2>
-        <div class="grid-2" style="margin-top:.5rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>👀 화면 읽기 — 기본</h3>
-            <p>pane에서 지금 돌고 있는 프로그램이 무엇인지 보고, <strong>화면 맨 아래</strong>를 에이전트별 패턴과 맞춰 봅니다.</p>
-            <p>"❯ 1. 예 / 2. 아니오"가 보이면 → <strong class="danger">blocked</strong>.</p>
-          </div>
-          <div class="card good autoshow fade-up">
-            <h3>🪝 연동 설치 — 더 정확하게</h3>
-            <pre class="code" style="font-size:.95rem; padding:.6rem .9rem; margin:.2rem 0 .5rem;">$ herdr integration install claude</pre>
-            <p>에이전트의 훅이 상태를 <strong>직접 보고</strong>합니다. codex · cursor 등도 같은 방식.</p>
-          </div>
-        </div>
-        <div class="grid-2" style="margin-top:1rem; gap:1.2rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>🔍 왜 그렇게 봤지?</h3>
-            <p><span class="mono">herdr agent explain &lt;pane&gt;</span> — 상태 판단의 근거를 보여 줍니다.</p>
-          </div>
-          <div class="card bad autoshow fade-up">
-            <h3>⚠️ pane 안에 tmux 금지</h3>
-            <p>pane 속에서 tmux를 또 띄우면 에이전트가 <strong>가려져서</strong> 상태를 못 읽습니다.</p>
-          </div>
-        </div>
-        <aside class="notes">
-          지원 목록은 계속 늘어납니다: Claude Code, Codex, GitHub Copilot CLI, Cursor Agent CLI, OpenCode, Pi, Droid, Devin CLI 등은 화면 감지,
-          Gemini CLI · Amp · Cline 등은 상태만. 목록에 없는 프로그램은 그냥 평범한 터미널로 동작합니다.
-          화면 감지로 못 맞히는 경우 idle로 떨어집니다 — 그럴 땐 integration을 설치하세요.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://herdr.dev/tui/docs/agents/" target="_blank" rel="noopener">herdr · Agents</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 7. 꺼도 돈다 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">PERSIST · 붙었다 떼었다</div>
-        <h2>창을 닫아도 <span class="grad">에이전트는 계속 일합니다</span></h2>
-        <div class="sv autoshow fade-up" style="margin-top:.6rem;">
-          <div class="sv-box srv">
-            <h3>🖥 herdr 서버</h3>
-            <p>백그라운드에서 <strong>터미널을 쥐고</strong> 있음</p>
-          </div>
-          <div class="sv-arrow">⇄<br/>붙기 · 떼기</div>
-          <div class="sv-box">
-            <h3>🪟 화면 (TUI)</h3>
-            <p>보여 주기만 하는 <strong>손님</strong></p>
-          </div>
-        </div>
-        <table class="tbl autoshow fade-up" style="margin-top:1.1rem;">
-          <tbody>
-            <tr><td><span class="kbd">ctrl+b</span> <span class="kbd">q</span></td><td>화면만 떼기 (detach) — 에이전트는 계속</td></tr>
-            <tr><td><span class="mono">herdr</span></td><td>다시 붙기 — 떠난 자리 그대로</td></tr>
-            <tr><td><span class="mono">herdr session list · attach · stop</span></td><td>이름 붙인 세션을 여러 개 운영</td></tr>
-            <tr><td><span class="mono">herdr server stop</span></td><td>전부 끄기 — 모든 pane이 종료됨</td></tr>
-          </tbody>
-        </table>
-        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.15rem;">
-          단, <strong>재부팅</strong>하면 배치와 폴더만 돌아오고 프로그램은 새로 뜹니다 — 지원 에이전트는 저장된 세션으로 이어 가기 가능.
-        </div>
-        <aside class="notes">
-          tmux를 써 본 분에게는 익숙한 구조. 퇴근할 때 터미널 창을 닫아도 서버가 살아 있으면 에이전트는 계속 돕니다.
-          노트북을 재부팅하면 프로세스는 살아남지 못합니다 — 화면 배치와 작업 폴더만 복원. 긴 작업은 재부팅 전에 마무리.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://herdr.dev/tui/docs/concepts/" target="_blank" rel="noopener">herdr · Concepts</a>
-          <a href="https://herdr.dev/tui/docs/cli-reference/" target="_blank" rel="noopener">CLI reference</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 8. 단축키 (extra) ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="chip">CHEATSHEET · 이것만 외우면</div>
-        <h2><span class="kbd" style="font-size:.8em;">ctrl+b</span> 누르고, <span class="grad">한 글자</span></h2>
-        <div class="grid-3" style="margin-top:.5rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>📁 space · tab</h3>
-            <table class="tbl"><tbody>
-              <tr><td><span class="kbd">shift+n</span></td><td>새 space</td></tr>
-              <tr><td><span class="kbd">w</span></td><td>space 이동</td></tr>
-              <tr><td><span class="kbd">c</span></td><td>새 tab</td></tr>
-              <tr><td><span class="kbd">n</span> <span class="kbd">p</span></td><td>다음 · 이전 tab</td></tr>
-              <tr><td><span class="kbd">1</span>…<span class="kbd">9</span></td><td>tab 번호로</td></tr>
-            </tbody></table>
-          </div>
-          <div class="card autoshow fade-up">
-            <h3>🪟 pane</h3>
-            <table class="tbl"><tbody>
-              <tr><td><span class="kbd">v</span></td><td>오른쪽으로 나누기</td></tr>
-              <tr><td><span class="kbd">-</span></td><td>아래로 나누기</td></tr>
-              <tr><td><span class="kbd">h</span><span class="kbd">j</span><span class="kbd">k</span><span class="kbd">l</span></td><td>pane 사이 이동</td></tr>
-              <tr><td><span class="kbd">z</span></td><td>크게 보기</td></tr>
-              <tr><td><span class="kbd">x</span></td><td>닫기</td></tr>
-            </tbody></table>
-          </div>
-          <div class="card good autoshow fade-up">
-            <h3>🎯 자주 쓰는 것</h3>
-            <table class="tbl"><tbody>
-              <tr><td><span class="kbd">g</span></td><td>상태로 찾아가기</td></tr>
-              <tr><td><span class="kbd">b</span></td><td>사이드바 켜고 끄기</td></tr>
-              <tr><td><span class="kbd">[</span></td><td>복사 모드</td></tr>
-              <tr><td><span class="kbd">q</span></td><td>화면 떼기</td></tr>
-              <tr><td><span class="kbd">?</span></td><td>단축키 전체 보기</td></tr>
-            </tbody></table>
-          </div>
-        </div>
-        <p class="small muted autoshow fade-up" style="margin-top:1rem;">외우기 싫으면 — 그냥 <strong>마우스로 클릭</strong>하세요. space · tab · pane · 에이전트 모두 눌러집니다.</p>
-        <aside class="notes">
-          기본 prefix는 ctrl+b — tmux와 같습니다. 모르는 게 있으면 ctrl+b ? 하나만 기억하면 됩니다.
-          단축키는 설정 파일에서 바꿀 수 있습니다. 마우스가 싫으면 [ui] mouse_capture = false.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://herdr.dev/tui/docs/keyboard/" target="_blank" rel="noopener">herdr · Keyboard</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 10. 내가 herdr를 사용하는 이유 ============= -->
-    <section style="--fit: 1.12">
-      <div class="vfill">
-        <div class="chip">MY PICK · 발표자의 한마디</div>
-        <h2>내가 <span class="grad">herdr</span>를 사용하는 이유</h2>
-        <div class="grid-2" style="margin-top:.5rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>🗂 spaces → tabs, 두 단계로 정리</h3>
-            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;">📁 vibe-coding        <span class="cm"># space = 프로젝트</span>
-   ├ agents  logs  server   <span class="cm"># tab = 용도별 화면</span>
-📁 side-project
-   ├ agents  review</pre>
-            <p style="margin-top:.6rem;">프로젝트는 space로, 그 안의 일은 tab으로 — 에이전트가 여럿이어도 <strong class="accent2">어디서 뭘 하는지 한눈에.</strong></p>
-          </div>
-          <div class="card good autoshow fade-up">
-            <h3>🚦 agents 탭 — 누가 끝났고, 누가 날 기다리나</h3>
-            <pre class="code" style="font-size:.95rem; padding:.8rem 1rem;"><span class="sd done"></span> feat-login     <span class="cm">done — 결과 확인</span>
-<span class="sd blocked"></span> feat-search    <span class="cm">blocked — 내 차례</span>
-<span class="sd working"></span> refactor-db    <span class="cm">working — 그냥 둔다</span></pre>
-            <p style="margin-top:.6rem;">완료·답변 대기가 바로 보이니 <strong>멈춘 에이전트에 곧장 다음 일을 줍니다.</strong></p>
-          </div>
-        </div>
-        <div class="quote autoshow fade-up" style="margin-top:1rem; font-size:1.26rem;">
-          에이전트가 <strong class="accent2">쉬지 않고 일하는 환경</strong> — 내 할 일은 <strong class="danger">blocked</strong>를 따라가는 것뿐입니다.
-        </div>
-        <aside class="notes">
-          개인 경험담 슬라이드. 앞에서 본 구조와 상태를 다시 설명하지 말고, 실제로 쓰는 화면을 띄워 blocked 하나에 답하는 모습을 보여 준다. 그다음 장에서 바로 따라 해 보게 한다.
-          spaces(프로젝트) → tabs(용도별 화면) 두 단계 분류라 에이전트 여러 개를 띄워도 길을 잃지 않는다.
-          특히 agents 탭에서 작업 완료 여부, 사용자 답변을 기다리는 상태가 바로 보인다 — 노는 에이전트가 없도록 계속 일을 줄 수 있어서 좋다.
-        </aside>
-      </div>
-    </section>
-
-    <!-- ============= 11. 시작하기 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip">START · 오늘 해 볼 것</div>
-        <h2>세 단계로 <span class="grad">첫 무리</span>를 꾸려 보세요</h2>
-        <div class="card autoshow fade-up" style="margin-top:.4rem; padding:1.1rem 1.4rem;">
-          <h3 style="margin-bottom:.5rem;">① 설치 · 연동 · 실행</h3>
-          <pre class="code" style="font-size:.95rem; padding:.7rem 1rem; margin:0;">$ brew install herdr                                 <span class="cm"># macOS · mise · Nix도 됨</span>
-$ curl -fsSL https://herdr.dev/install.sh | sh       <span class="cm"># 또는 이렇게 — Linux · macOS</span>
-$ herdr integration install claude                   <span class="cm"># Claude Code 상태를 더 정확하게</span>
-$ herdr                                              <span class="cm"># 실행 — 업데이트는 herdr update</span></pre>
-          <p class="small muted" style="margin-top:.6rem;">회사 PC라면 설치해도 되는 도구인지 먼저 확인하세요 → <a href="../security/">보안과 거버넌스</a></p>
-        </div>
-        <div class="grid-2" style="margin-top:1rem; gap:1.2rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>② 프로젝트마다 space</h3>
-            <p><span class="kbd">ctrl+b</span> <span class="kbd">shift+n</span> 로 space를 만들고, <strong>agents</strong> 탭에 에이전트 2개부터 띄웁니다.</p>
-          </div>
-          <div class="card good autoshow fade-up">
-            <h3>③ blocked부터 따라가기</h3>
-            <p>사이드바의 <strong class="danger">빨간 점</strong>이 뜨면 가서 답하고, <strong class="accent2">초록 점</strong>이면 결과를 보고 다음 일을 줍니다.</p>
-          </div>
-        </div>
-        <div class="quote autoshow fade-up" style="margin-top:1.1rem; font-size:1.2rem;">
-          여러 에이전트가 <strong>같은 파일</strong>을 고치면 충돌합니다 — 에이전트마다 작업 폴더를 나누는 법은
-          <a href="../orchestration/?full#/worktree">오케스트레이션 세미나의 git worktree 장</a>에서.
-        </div>
-        <aside class="notes">
-          Windows는 PowerShell 설치 스크립트(irm https://herdr.dev/install.ps1 | iex)가 따로 있습니다.
-          처음엔 에이전트 두 개로 시작하세요. 셋 이상이면 에이전트보다 내가 결과를 검토하는 속도가 먼저 막힙니다.
-          herdr는 화면을 정리해 줄 뿐, 같은 저장소에서 동시에 고치는 충돌은 막아 주지 않습니다 — worktree와 함께 쓰세요.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://herdr.dev/tui/docs/install/" target="_blank" rel="noopener">Install</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 9. CLI · 스크립트 (extra) ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="chip">심화 · 스크립트로 부리기</div>
-        <h2>에이전트도 herdr를 <span class="grad">조종할 수 있습니다</span></h2>
-        <pre class="code autoshow fade-up" style="margin-top:.4rem; font-size:1rem;">$ herdr workspace create --cwd ~/project --label api   <span class="cm"># space 만들기</span>
-$ herdr pane run w1:p2 <span class="st">"npm test"</span>                      <span class="cm"># 특정 pane에서 명령 실행</span>
-$ herdr agent wait w1:p1 --until done                  <span class="cm"># 그 에이전트가 끝날 때까지 기다리기</span></pre>
-        <div class="grid-2" style="margin-top:1rem; align-items:stretch;">
-          <div class="card autoshow fade-up">
-            <h3>🔗 "끝나면 다음"을 잇기</h3>
-            <p><span class="mono">agent wait --until done</span> 뒤에 다음 명령을 붙이면 — <strong>사람 없이 바통 터치.</strong></p>
-          </div>
-          <div class="card autoshow fade-up">
-            <h3>🔌 소켓 API</h3>
-            <p>CLI는 로컬 소켓 위의 JSON API를 감싼 것. 상태 변화 이벤트를 <strong>구독</strong>해 알림·대시보드도 만듭니다.</p>
-          </div>
-        </div>
-        <aside class="notes">
-          herdr의 CLI는 모두 로컬 Unix 소켓(~/.config/herdr/herdr.sock)의 줄 단위 JSON API를 부릅니다. herdr api schema로 전체 스키마 확인.
-          Claude Code에게 "herdr CLI로 pane 두 개 만들고 테스트를 돌려줘"라고 시키는 것도 가능 — 에이전트가 자기 작업 공간을 꾸리는 셈.
-        </aside>
-        <div class="slide-refs">
-          <span class="rl">REF</span>
-          <a href="https://herdr.dev/tui/docs/cli-reference/" target="_blank" rel="noopener">CLI reference</a>
-          <a href="https://herdr.dev/tui/docs/socket-api/" target="_blank" rel="noopener">Socket API</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 12. 참고 자료 ============= -->
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">REFERENCES</div>
-        <h2>더 깊이 보기</h2>
-        <div class="grid-3" style="align-items:stretch; margin-top:.4rem;">
-          <div class="card ref-col autoshow fade-up">
-            <h3>📚 공식 문서</h3>
-            <ul>
-              <li><a href="https://herdr.dev/" target="_blank" rel="noopener">herdr.dev</a><span class="rd">홈 — 터미널판 · 데스크톱 · 모바일</span></li>
-              <li><a href="https://herdr.dev/tui/docs/concepts/" target="_blank" rel="noopener">Concepts</a><span class="rd">workspace · tab · pane · agent · session</span></li>
-              <li><a href="https://herdr.dev/tui/docs/agents/" target="_blank" rel="noopener">Agents</a><span class="rd">상태 다섯 가지 · 지원 에이전트 · 연동</span></li>
-              <li><a href="https://herdr.dev/tui/docs/keyboard/" target="_blank" rel="noopener">Keyboard</a><span class="rd">기본 단축키 전체</span></li>
-            </ul>
-          </div>
-          <div class="card ref-col autoshow fade-up">
-            <h3>🛠 더 해 보기</h3>
-            <ul>
-              <li><a href="https://herdr.dev/tui/docs/cli-reference/" target="_blank" rel="noopener">CLI reference</a><span class="rd">스크립트로 space · pane · 에이전트 다루기</span></li>
-              <li><a href="https://herdr.dev/tui/docs/socket-api/" target="_blank" rel="noopener">Socket API</a><span class="rd">상태 이벤트 구독 · 자동화</span></li>
-              <li><a href="https://github.com/herdrdev/herdr" target="_blank" rel="noopener">GitHub · herdrdev/herdr</a><span class="rd">소스 · 이슈 · 릴리스</span></li>
-            </ul>
-          </div>
-          <div class="card ref-col autoshow fade-up">
-            <h3>🎓 이 시리즈의 세미나</h3>
-            <ul>
-              <li><a href="../orchestration/">서브에이전트와 오케스트레이션</a><span class="rd">여러 에이전트에게 일을 나누는 법 · worktree</span></li>
-              <li><a href="../context/">컨텍스트 — AI 에이전트의 작업 책상</a><span class="rd">에이전트를 나눠 돌리는 이유의 원리</span></li>
-              <li><a href="../setup/">0교시 — 설치와 기본 조작</a><span class="rd">Claude Code 첫 설치부터</span></li>
-            </ul>
-          </div>
-        </div>
-        <aside class="notes">
-          herdr는 빠르게 바뀌는 도구입니다. 단축키·명령은 발표 전에 공식 문서로 한 번 확인하세요.
-        </aside>
-      </div>
-    </section>
-
+<section class="ask" id="idle">
+  <h2>AI 셋에게 일을 시키고 한 시간이 지났습니다. <em>누군가 놀고 있던 시간</em>은?</h2>
+  <div class="stage opts three">
+    <button class="opt big">0분</button>
+    <button class="opt big">10분</button>
+    <button class="opt big" data-yes>53분</button>
   </div>
-</div>
+  <p class="tell" data-lead="세 창 모두 아주 조용했습니다. 열심히 하는 중이겠죠?">하나는 <b>“이렇게 바꿔도 될까요?”</b> 묻고 30분, 하나는 다 끝내고 23분을 기다렸습니다.</p>
+  <p class="foot">이해를 돕기 위해 만든 예입니다.</p>
+  <aside class="notes">
+    <p>AI는 멈춰도 소리를 내지 않습니다. 열심히 일하는 창과 내 답을 기다리는 창이 겉으로는 똑같아 보입니다. 다음 장에서 그 한 시간을 펼쳐 봅니다.</p>
+  </aside>
+</section>
 
-<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
-<script src="../vendor/reveal/reveal.js"></script>
-<!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
-<script src="../assets/core.js"></script>
-<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
-<script src="../assets/deck.js"></script>
-<script src="../vendor/reveal/notes.js"></script>
+<section id="lost">
+  <h2>멈춘 AI는 <em>조용해서</em> 늦게 발견합니다</h2>
+  <div class="stage c2 l mid">
+    <div class="stack" data-demo data-show="a">
+      <div class="seg"><button type="button" data-show="a">창을 하나씩 열어 볼 때</button><button type="button" data-show="b">기다리는 곳이 보일 때</button></div>
+      <figure class="fig lanes" data-when="a"><svg viewBox="0 0 622 258" role="img" aria-label="검색을 맡은 AI가 30분, 자료 정리를 맡은 AI가 23분 멈춰 있었다"><path class="s-1" stroke-width="1.5" d="M108.0 26V226"/><text class="td" x="108.0" y="252" text-anchor="middle">0</text><path class="s-1" stroke-width="1.5" d="M231.0 26V226"/><text class="td" x="231.0" y="252" text-anchor="middle">15</text><path class="s-1" stroke-width="1.5" d="M354.0 26V226"/><text class="td" x="354.0" y="252" text-anchor="middle">30</text><path class="s-1" stroke-width="1.5" d="M477.0 26V226"/><text class="td" x="477.0" y="252" text-anchor="middle">45</text><path class="s-1" stroke-width="1.5" d="M600.0 26V226"/><text class="td" x="600.0" y="252" text-anchor="middle">60분</text><text class="tx" x="0" y="68">화면</text><rect x="109.0" y="46" width="490.0" height="30" rx="4" class="run"/><text class="tx" x="0" y="134">검색</text><rect x="109.0" y="112" width="96.4" height="30" rx="4" class="run"/><rect x="207.4" y="112" width="244.0" height="30" rx="4" class="wait"/><rect x="453.4" y="112" width="145.6" height="30" rx="4" class="run"/><text class="on" x="329.4" y="134" text-anchor="middle">답을 기다림 30분</text><text class="tx" x="0" y="200">자료 정리</text><rect x="109.0" y="178" width="203.0" height="30" rx="4" class="run"/><rect x="314.0" y="178" width="186.6" height="30" rx="4" class="wait"/><rect x="502.6" y="178" width="96.4" height="30" rx="4" class="run"/><text class="on" x="407.3" y="200" text-anchor="middle">안 봄 23분</text><path class="s-me" stroke-width="3.5" stroke-linecap="round" d="M452.4 104v46"/><text class="me2" x="464.4" y="134">내가 봄</text><path class="s-me" stroke-width="3.5" stroke-linecap="round" d="M501.6 170v46"/><text class="me2" x="513.6" y="200">내가 봄</text></svg></figure>
+      <figure class="fig lanes" data-when="b"><svg viewBox="0 0 622 258" role="img" aria-label="두 AI 모두 2분 안에 다음 일을 받았다"><path class="s-1" stroke-width="1.5" d="M108.0 26V226"/><text class="td" x="108.0" y="252" text-anchor="middle">0</text><path class="s-1" stroke-width="1.5" d="M231.0 26V226"/><text class="td" x="231.0" y="252" text-anchor="middle">15</text><path class="s-1" stroke-width="1.5" d="M354.0 26V226"/><text class="td" x="354.0" y="252" text-anchor="middle">30</text><path class="s-1" stroke-width="1.5" d="M477.0 26V226"/><text class="td" x="477.0" y="252" text-anchor="middle">45</text><path class="s-1" stroke-width="1.5" d="M600.0 26V226"/><text class="td" x="600.0" y="252" text-anchor="middle">60분</text><text class="tx" x="0" y="68">화면</text><rect x="109.0" y="46" width="490.0" height="30" rx="4" class="run"/><text class="tx" x="0" y="134">검색</text><rect x="109.0" y="112" width="96.4" height="30" rx="4" class="run"/><rect x="207.4" y="112" width="14.4" height="30" rx="4" class="wait"/><rect x="223.8" y="112" width="375.2" height="30" rx="4" class="run"/><text class="tx" x="0" y="200">자료 정리</text><rect x="109.0" y="178" width="203.0" height="30" rx="4" class="run"/><rect x="314.0" y="178" width="14.4" height="30" rx="4" class="wait"/><rect x="330.4" y="178" width="268.6" height="30" rx="4" class="run"/><path class="s-me" stroke-width="3.5" stroke-linecap="round" d="M222.8 104v46"/><text class="me2" x="234.8" y="134">내가 봄</text><path class="s-me" stroke-width="3.5" stroke-linecap="round" d="M329.4 170v46"/><text class="me2" x="341.4" y="200">내가 봄</text></svg></figure>
+    </div>
+    <div class="stack loose">
+      <p data-when="a">셋을 띄웠지만 한 시간 가운데 <b>53분</b>은 누군가 놀고 있었습니다. 하나는 “이렇게 바꿔도 될까요?”라고 묻고 멈춰 있었습니다.</p>
+      <p data-when="b">같은 세 가지 일인데 멈춘 시간이 <b>4분</b>입니다. AI가 빨라진 것이 아니라 내가 제때 갔을 뿐입니다.</p>
+    </div>
+  </div>
+  <p class="foot">이해를 돕기 위해 만든 예입니다.</p>
+  <aside class="notes">
+    <p>AI가 여럿이면 느린 것은 AI가 아니라 나입니다. 창이 열 개쯤 되면 어느 창이 어느 일인지 찾는 데에도 시간이 듭니다.</p>
+    <p>AI가 더 똑똑해지면 묻는 횟수는 줄어듭니다. 그래도 정말 물어야 할 때는 멈춥니다. 필요한 것은 <b>지금 누가 나를 기다리는지 보여 주는 화면</b>입니다.</p>
+  </aside>
+</section>
+
+<section id="play">
+  <h2><em>빨간 점</em>을 누르면 물어본 곳으로 갑니다</h2>
+  <div class="stage">
+    <div>
+      <div class="hd" data-demo>
+        <nav aria-label="herdr 사이드바 모의 화면">
+          <p>workspaces</p>
+          <div class="sp" data-w="0"><i></i>수율 대시보드</div>
+          <p>agents</p>
+          <button type="button" class="ag" data-i="0"><i></i>claude 화면<em></em></button>
+          <button type="button" class="ag" data-i="1"><i></i>claude 검색<em></em></button>
+          <button type="button" class="ag" data-i="2"><i></i>codex 자료 정리<em></em></button>
+        </nav>
+        <div class="tui" aria-live="polite"></div>
+      </div>
+      <div class="under"><p></p><button type="button" class="again">처음으로</button></div>
+    </div>
+  </div>
+  <p class="foot">배우기 쉽게 줄인 모의 화면입니다. 실제 화면은 <a href="https://herdr.dev/tui/docs/">공식 문서</a>에서 볼 수 있습니다.</p>
+  <aside class="notes">
+    <p>프로젝트와 AI가 목록에 줄지어 있고, 하나를 고르면 그 AI의 <b>진짜 터미널</b>이 나옵니다. 한 명이라도 나를 기다리면 프로젝트의 점도 빨갛게 바뀌므로 접어 둔 곳도 놓치지 않습니다.</p>
+    <p>마우스로 눌러도 되고, 실제 herdr에서는 <kbd>Ctrl</kbd> <kbd>B</kbd> 다음 <kbd>G</kbd>를 눌러 기다리는 곳만 골라 갈 수도 있습니다. 소리나 PC 알림도 켤 수 있습니다.</p>
+  </aside>
+</section>
+
+<section id="states">
+  <h2>다섯 가지 상태 가운데 <em>둘만</em> 챙기면 됩니다</h2>
+  <div class="stage">
+    <table class="t">
+      <tr><th style="width:190px">상태</th><th style="width:480px">뜻</th><th>내가 할 일</th></tr>
+      <tr class="on"><td><code>blocked</code></td><td>내 답이나 허락을 기다린다</td><td><b>바로 갑니다</b></td></tr>
+      <tr class="on"><td><code>done</code></td><td>끝났는데 내가 아직 안 봤다</td><td><b>보고 다음 일을 줍니다</b></td></tr>
+      <tr><td><code>working</code></td><td>일하는 중</td><td>둡니다</td></tr>
+      <tr><td><code>idle</code></td><td>끝났고 내가 봤다</td><td>새 일을 줄 수 있습니다</td></tr>
+      <tr><td><code>unknown</code></td><td>판단할 수 없다</td><td>한번 들여다봅니다</td></tr>
+    </table>
+  </div>
+  <p class="foot">herdr는 화면 맨 아래를 읽어 상태를 짐작합니다. 처음 보는 모양의 질문은 idle로 보일 수 있으니, 오래 idle인 곳도 가끔 봅니다.</p>
+  <aside class="notes">
+    <p><code>done</code>은 AI가 보내는 신호가 아니라 herdr가 기억하는 것입니다. 끝난 뒤에 내가 그 화면을 열었는지 세어 두기 때문에 <b>다 된 일을 잊지 않습니다.</b></p>
+    <p>herdr 화면 안에서 tmux를 또 띄우면 그 속의 AI는 알아보지 못합니다. tmux를 쓰던 분은 herdr를 tmux 안에서 띄우세요.</p>
+  </aside>
+</section>
+
+<section id="keep" data-part="쓰는 법">
+  <h2>창을 닫아도 AI는 <em>계속 일합니다</em></h2>
+  <div class="stage">
+    <table class="t">
+      <tr><th style="width:400px">이렇게 하면</th><th style="width:220px">일하던 AI</th><th style="width:220px">창 배치</th><th>나눈 대화</th></tr>
+      <tr><td>창을 닫거나 <kbd>Ctrl</kbd> <kbd>B</kbd> 다음 <kbd>Q</kbd></td><td class="ai">계속 일함</td><td class="ai">그대로</td><td class="ai">그대로</td></tr>
+      <tr><td>PC를 다시 켜면</td><td class="bad">멈춤</td><td class="ai">그대로</td><td>연동해 두었으면 이어짐</td></tr>
+      <tr><td><code>herdr server stop</code></td><td class="bad">멈춤</td><td class="ai">그대로</td><td>연동해 두었으면 이어짐</td></tr>
+    </table>
+  </div>
+  <p class="foot"><code>herdr</code>를 다시 치면 떠난 자리로 돌아옵니다. 연동은 <code>herdr integration install claude</code> 한 번입니다.</p>
+  <aside class="notes">
+    <p>AI가 도는 곳과 내가 보는 화면이 나뉘어 있습니다. 화면은 <b>붙였다 뗐다 하는 창문</b>일 뿐이라, 회의에 들어가며 닫아도 일은 이어집니다. 노트북 뚜껑을 닫아 PC가 잠들면 함께 멈추는 것은 어쩔 수 없습니다.</p>
+    <p>연동을 하면 어떤 대화였는지 기억해 두었다가 재부팅 뒤에 이어서 엽니다. <code>~/.claude</code>의 설정 파일에 몇 줄이 더해지는데, <code>uninstall</code>로 되돌릴 수 있습니다.</p>
+  </aside>
+</section>
+
+<section id="which">
+  <h2>여럿에게 시키는 방법은 <em>셋</em>입니다</h2>
+  <div class="stage">
+    <table class="t">
+      <tr><th style="width:240px">방법</th><th style="width:310px">누가 나누고 챙기나</th><th>어울리는 일</th></tr>
+      <tr><td><a href="../context/#/sub">서브에이전트</a></td><td>AI가 나누고 모읍니다</td><td>큰 일 하나. 메모 150개를 셋이 나눠 읽기</td></tr>
+      <tr><td><a href="../context/#/far">claude agents</a></td><td>내가 시키고 목록으로 봅니다</td><td>Claude Code만 쓰면서 서로 다른 일 여러 개</td></tr>
+      <tr><td>herdr</td><td>내가 시키고 화면으로 봅니다</td><td>Claude Code와 Codex를 함께 쓰거나, 로그와 서버 화면까지 옆에 두고 볼 때</td></tr>
+    </table>
+  </div>
+  <p class="foot">Claude Code만 쓴다면 설치할 것이 없는 앞의 두 가지부터 써 보세요. claude agents는 아직 시험 공개 중입니다.</p>
+  <aside class="notes">
+    <p>새 도구를 하나 더 배우는 것은 비용입니다. 이미 가진 것으로 되는지 먼저 보고, 모자란 것이 분명할 때 herdr로 오면 됩니다.</p>
+    <p>이 자료를 만든 사람은 프로젝트마다 workspace를 나누고, 그 안에 AI 화면과 서버 화면을 탭으로 함께 둡니다. 멈춘 AI가 바로 보여서 <b>곧장 다음 일을 줄 수 있다</b>는 것이 herdr를 쓰는 이유입니다.</p>
+  </aside>
+</section>
+
+<section id="try">
+  <h2>오늘은 <em>둘만</em> 띄워 봅니다</h2>
+  <p class="when">해 보기 10분</p>
+  <div class="stage c2 mid">
+    <div class="stack loose">
+      <div class="term" data-copy><pre>brew install herdr
+herdr integration install claude
+herdr</pre></div>
+      <ol class="steps">
+        <li><b>첫 화면에서 claude를 띄웁니다</b>시간이 걸리는 일을 하나 시킵니다.</li>
+        <li><b>새 탭에 하나 더 띄웁니다</b>다른 폴더에서 다른 일을 시킵니다.</li>
+        <li><b>빨간 점이 뜨면 갑니다</b>답하고 나서 창을 닫았다 다시 엽니다.</li>
+      </ol>
+    </div>
+    <dl class="rows">
+      <div><dt><kbd>Shift</kbd> <kbd>N</kbd></dt><dd>새 workspace</dd></div>
+      <div><dt><kbd>C</kbd></dt><dd>새 탭</dd></div>
+      <div><dt><kbd>V</kbd> 또는 <kbd>-</kbd></dt><dd>옆으로, 아래로 나누기</dd></div>
+      <div><dt><kbd>G</kbd></dt><dd>기다리는 곳 찾기</dd></div>
+      <div><dt><kbd>Q</kbd></dt><dd>화면만 떼기</dd></div>
+      <div><dt><kbd>?</kbd></dt><dd>단축키 모두 보기</dd></div>
+    </dl>
+  </div>
+  <p class="foot">단축키는 모두 <kbd>Ctrl</kbd> <kbd>B</kbd>를 먼저 누릅니다. 마우스도 됩니다. Linux와 Windows는 <a href="https://herdr.dev/tui/docs/install/">설치 안내</a>를 보세요. 회사 PC라면 설치해도 되는지 먼저 확인합니다.</p>
+  <aside class="notes">
+    <p>처음부터 다섯을 띄우지 마세요. 셋이 넘으면 AI가 아니라 <b>결과를 읽는 내가</b> 막힙니다. 읽지 못한 결과는 쌓일수록 위험합니다.</p>
+    <p>둘이 같은 폴더를 고치면 서로 덮어씁니다. 폴더를 나누거나, Git을 쓴다면 “worktree로 따로 작업해 줘”라고 하세요. worktree는 저장소 하나를 여러 폴더로 펼쳐 쓰는 기능입니다.</p>
+  </aside>
+</section>
+
+<section class="flood" id="end" data-part="정리">
+  <h2>기다리는 곳부터 찾아가면 됩니다</h2>
+  <div class="stage c2 mid">
+    <div class="judge tall">
+      <div class="toy" data-toy="bot" data-arms="up"></div>
+      <div class="bubble">물어보는 저에게 먼저 답하고, 다 한 저를 보고, <b>노는 저에게 일을 주세요.</b></div>
+    </div>
+    <nav class="go">
+      <a href="../context/">하나를 오래 맡기고 싶다면<span>긴 작업을 맡기는 법</span></a>
+      <a href="../github/">서로 덮어쓸까 걱정된다면<span>최소한의 Git &amp; GitHub</span></a>
+      <a href="../trust/">읽을 결과가 너무 많아졌다면<span>AI에게 어디까지 맡길까</span></a>
+    </nav>
+  </div>
+  <aside class="notes">
+    <p>herdr는 빠르게 바뀌는 도구입니다. 이 덱은 0.9.5 버전 문서를 보고 썼습니다. 단축키나 명령이 다르면 <a href="https://herdr.dev/tui/docs/">공식 문서</a>가 맞습니다. 같은 이름의 데스크톱 앱과 폰 앱도 있는데, 터미널판과는 AI를 공유하지 않습니다.</p>
+  </aside>
+</section>
+
+</div></div>
 <script>
-  Reveal.initialize({
-    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
-    hash: true,
-    hashOneBasedIndex: true,
-    controls: true,
-    controlsLayout: 'edges',
-    progress: true,
-    slideNumber: 'c/t',
-    transition: 'fade',
-    backgroundTransition: 'fade',
-    width: 1280,
-    height: 800,
-    margin: 0.04,
-    minScale: 0.2,
-    maxScale: 2.0,
-    center: false,
+  /* 모의 화면: 답하면 일하고, 끝나면 done, 열어 보면 idle */
+  document.addEventListener('DOMContentLoaded', function () {
+    var box = document.querySelector('.hd'), pane = box.querySelector('.tui'), tip = document.querySelector('.under p');
+    var agents, now, timer;
+    var line = function (cls, text) { var p = document.createElement('p'); p.className = cls; p.textContent = text; pane.append(p); return p; };
+    var TEXT = [
+      function () { line('u', '설비별 수율 그래프를 넣어 줘'); line('d', 'chart.js를 고치는 중'); line('d', '브라우저로 열어 확인하는 중'); },
+      function (a) {
+        line('u', '검색을 더 빠르게 해 줘'); line('d', '검색이 느린 곳을 찾음');
+        if (a.s === 'blocked') {
+          line('a', '검색 방식을 바꾸면 빨라집니다. 대신 지난 기록을 한 번 다시 정리해야 합니다. 바꿀까요?');
+          // 키보드로 골랐으면(e.detail 0) 사라진 단추 대신 목록으로 초점을 돌려놓는다
+          var ask = document.createElement('div'); ask.className = 'ask';
+          ['1. 예, 바꿔 줘', '2. 아니오'].forEach(function (t, i) { var b = document.createElement('button'); b.type = 'button'; b.textContent = t; b.onclick = function (e) { answer(i); if (!e.detail) box.querySelectorAll('.ag')[1].focus(); }; ask.append(b); });
+          pane.append(ask);
+        } else {
+          line('u', a.no ? '아니오' : '예, 바꿔 줘');
+          if (a.s === 'working') line('d', a.no ? '다른 방법을 찾는 중' : '기록을 정리하는 중');
+          else line('a', a.no ? '지금 방식 그대로 0.9초로 줄였습니다' : '검색이 2.1초에서 0.2초가 됐습니다');
+        }
+      },
+      function () { line('u', '6월 측정 파일을 하나로 합쳐 줘'); line('d', '파일 5개, 225줄'); line('a', '225줄을 모두 옮겼습니다. 빈 값은 없습니다'); },
+    ];
+    var say = function (t) { tip.textContent = t; };
+    function draw() {
+      box.querySelectorAll('.ag').forEach(function (b, i) { b.dataset.s = agents[i].s; b.querySelector('em').textContent = agents[i].s; b.setAttribute('aria-pressed', String(i === now)); });
+      box.querySelector('.sp').dataset.s = ['blocked', 'done', 'working', 'idle'].find(function (s) { return agents.some(function (a) { return a.s === s; }); });
+      pane.textContent = '';
+      TEXT[now](agents[now]);
+    }
+    function open(i) {
+      now = i;
+      var a = agents[i], was = a.s;
+      if (was === 'done') a.s = 'idle';
+      draw();
+      say(was === 'blocked' ? '물어보고 멈춰 있었습니다. 답을 골라 주세요.' : was === 'done' ? '열어 봤으니 idle이 됐습니다. 이제 새 일을 줄 수 있습니다.' : was === 'working' ? '일하는 중입니다. 그냥 둬도 됩니다.' : '이미 확인한 일입니다. 새 일을 줄 수 있습니다.');
+    }
+    function answer(i) {
+      agents[1].s = 'working'; agents[1].no = i === 1; draw();
+      say('다시 일합니다. 그동안 done이라고 적힌 곳을 열어 보세요.');
+      timer = setTimeout(function () {
+        agents[1].s = now === 1 ? 'idle' : 'done'; draw();
+        say(now === 1 ? '보고 있는 동안 끝나서 바로 idle이 됐습니다.' : '검색도 끝났습니다. 아직 안 봤으니 done입니다.');
+      }, 4000);
+    }
+    function reset() { clearTimeout(timer); agents = [{ s: 'working' }, { s: 'blocked' }, { s: 'done' }]; now = 0; draw(); say('셋 가운데 하나가 나를 기다립니다. 빨간 점을 눌러 보세요.'); }
+    box.querySelectorAll('.ag').forEach(function (b, i) { b.onclick = function () { open(i); }; });
+    document.querySelector('.again').onclick = reset;
+    reset();
   });
 </script>
-
-
-<!-- 통합 발표 플랫폼: 질문·이모지·슬라이드 동기화는 모든 덱이 공유하는 assets/qa.js 하나가 담당한다. -->
-<link rel="stylesheet" href="../assets/qa.css">
+<script src="../vendor/reveal/reveal.js"></script>
+<script src="../vendor/reveal/notes.js"></script>
 <script src="../assets/qa.js" defer></script>
-
 </body>
 </html>

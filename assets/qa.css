@@ -1,131 +1,138 @@
+/*
+ * 실시간 질문·반응 화면 — assets/qa.js 와 짝. server.js 가 떠 있을 때만 보인다.
+ * 덱마다 색 변수 이름이 다르므로 이 파일은 자기 변수(--qa-*)만 쓴다.
+ */
+#qa-root, #qa-offline-hint {
+  --qa-bg: #15171D;
+  --qa-bg-2: #1F222B;
+  --qa-line: #2A2E38;
+  --qa-line-2: #444A58;
+  --qa-ink: #F4F5F7;
+  --qa-ink-2: #C6CAD4;
+  --qa-ink-3: #959CAB;
+  --qa-me: #B3A2FF;
+  --qa-on-me: #0C0D11;
+  --qa-ai: #4ADEC4;
+  --qa-shade: rgba(8, 9, 12, .72);
+  font-family: 'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  word-break: keep-all;
+}
+html[data-theme="light"] :is(#qa-root, #qa-offline-hint) {
+  --qa-bg: #FFFFFF;
+  --qa-bg-2: #F2F2F0;
+  --qa-line: #DFDFDB;
+  --qa-line-2: #B9B9B4;
+  --qa-ink: #16171B;
+  --qa-ink-2: #42454E;
+  --qa-ink-3: #696D78;
+  --qa-me: #5638D0;
+  --qa-on-me: #FFFFFF;
+  --qa-ai: #08715F;
+  --qa-shade: rgba(30, 31, 36, .45);
+}
+.qa-hidden, #qa-root.qa-hidden { display: none !important; }
+#qa-root { position: fixed; inset: 0; z-index: 9000; pointer-events: none; line-height: 1.4; }
+#qa-root :is(button, input, a) { font-family: inherit; letter-spacing: normal; }
+#qa-root :is(button, input, a):focus-visible { outline: 2px solid var(--qa-me); outline-offset: 2px; }
 
-  #qa-root.qa-hidden { display: none; }
-  #qa-root { position: fixed; inset: 0; z-index: 9000; pointer-events: none; font-family: 'Pretendard', system-ui, sans-serif; }
-  .qa-hidden { display: none !important; }
+/* ───────── 포스트잇 ───────── */
+#qa-note-layer, #qa-float-layer { position: fixed; inset: 0; pointer-events: none; }
+.qa-note {
+  position: absolute; width: max-content; max-width: min(340px, 78vw); padding: 16px 44px 14px 18px; border-radius: 4px;
+  color: #14181F; font-size: clamp(16px, 1.45vw, 24px); line-height: 1.42;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .32); transform: rotate(var(--rot, 0deg));
+  pointer-events: auto; animation: qaNoteIn .3s ease both;
+}
+.qa-note.qa-leaving { animation: qaNoteOut .4s ease both; }
+.qa-note.qa-draggable { cursor: grab; touch-action: none; }
+.qa-note.qa-dragging { cursor: grabbing; animation: none !important; z-index: 10; user-select: none; }
+@keyframes qaNoteIn { from { opacity: 0; transform: rotate(var(--rot, 0deg)) translateY(12px); } }
+@keyframes qaNoteOut { to { opacity: 0; transform: rotate(var(--rot, 0deg)) translateY(-12px); } }
+.qa-note-name { margin-bottom: 3px; font-size: 14px; opacity: .72; }
+.qa-note-text { font-weight: 650; overflow-wrap: anywhere; }
+.qa-vote { margin-top: 10px; padding: 4px 12px; border: 0; border-radius: 8px; background: rgba(0, 0, 0, .12); color: #14181F; font-size: 14px; font-weight: 650; cursor: pointer; }
+.qa-vote:hover, .qa-note-close:hover { background: rgba(0, 0, 0, .22); }
+.qa-note-close { position: absolute; top: 8px; right: 8px; width: 28px; height: 28px; display: grid; place-items: center; border: 0; border-radius: 8px; background: rgba(0, 0, 0, .12); color: #14181F; font-size: 19px; font-weight: 700; line-height: 1; cursor: pointer; }
 
-  #qa-note-layer, #qa-float-layer { position: fixed; inset: 0; pointer-events: none; }
+/* ───────── 청중: 질문 줄 ───────── */
+.qa-dock {
+  position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px; width: min(760px, 100vw - 16px); box-sizing: border-box; padding: 8px;
+  border: 1px solid var(--qa-line-2); border-radius: 14px; background: var(--qa-bg); pointer-events: auto;
+}
+.qa-dock button { flex: none; height: 38px; padding: 0 13px; border: 1px solid var(--qa-line-2); border-radius: 9px; background: transparent; color: var(--qa-ink-2); font-size: 15px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+.qa-dock button:hover { border-color: var(--qa-me); color: var(--qa-ink); }
+.qa-dock input { flex: 1 1 60px; min-width: 0; height: 38px; box-sizing: border-box; padding: 0 13px; border: 1px solid var(--qa-line); border-radius: 9px; background: var(--qa-bg-2); color: var(--qa-ink); font-size: 16px; }
+.qa-dock input::placeholder, .qa-modal-box input::placeholder { color: var(--qa-ink-3); opacity: 1; }
+.qa-dock .qa-react { border-color: transparent; background: var(--qa-bg-2); font-variant-numeric: tabular-nums; }
+.qa-follow::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--qa-ink-3); vertical-align: 1px; }
+.qa-follow.on { border-color: transparent !important; padding-inline: 5px !important; color: var(--qa-ink) !important; }
+.qa-follow.on::before { background: var(--qa-ai); }
+.qa-dock .qa-follow:not(.on) { border-color: var(--qa-me); color: var(--qa-ink); }
 
-  .qa-note {
-    position: absolute;
-    max-width: min(240px, 70vw);
-    padding: 16px 34px 14px 16px;
-    border-radius: 4px;
-    color: #14181f;
-    font-size: 14px;
-    line-height: 1.4;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
-    transform: rotate(var(--rot, 0deg));
-    pointer-events: auto;
-    animation: qaNoteIn .35s ease both;
-  }
-  .qa-note.qa-leaving { animation: qaNoteOut .5s ease both; }
-  .qa-note.qa-draggable { cursor: grab; }
-  .qa-note.qa-dragging { cursor: grabbing; animation: none !important; box-shadow: 0 18px 44px rgba(0,0,0,0.5); z-index: 10; user-select: none; }
-  @keyframes qaNoteIn { from { opacity: 0; transform: rotate(var(--rot,0deg)) translateY(12px) scale(.9); } to { opacity: 1; transform: rotate(var(--rot,0deg)) translateY(0) scale(1); } }
-  @keyframes qaNoteOut { to { opacity: 0; transform: rotate(var(--rot,0deg)) translateY(-12px) scale(.92); } }
-  .qa-note-name { font-weight: 800; font-size: 11px; opacity: .65; margin-bottom: 4px; }
-  .qa-note-text { font-weight: 600; word-break: break-word; }
-  .qa-vote { margin-top: 8px; border: 0; background: rgba(0,0,0,0.12); border-radius: 999px; padding: 3px 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
-  .qa-note-close {
-    position: absolute; top: 6px; right: 6px; width: 24px; height: 24px;
-    display: grid; place-items: center;
-    border: 0; border-radius: 50%; background: rgba(0,0,0,0.12); color: #14181f;
-    font-size: 17px; font-weight: 900; line-height: 1; cursor: pointer;
-  }
-  .qa-note-close:hover { background: rgba(0,0,0,0.22); }
+/* 새 템플릿에서는 떠 있는 상자가 아니라 메뉴 막대 바로 위의 한 줄이 된다. 본문과 해설을 가리지 않는다 */
+html[data-view] #qa-audience-dock { left: 0; bottom: calc(47px + env(safe-area-inset-bottom, 0px)); transform: none; width: 100%; height: 54px; justify-content: center; padding: 8px 14px; border: 0; border-top: 1px solid var(--qa-line); border-radius: 0; }
+html[data-view] #qa-audience-dock input { flex-basis: 320px; flex-grow: 0; }
+html[data-view="slides"] body:has(#qa-audience-dock:not(.qa-hidden)) .dock-bar { margin-top: 54px; }
+html[data-view="read"] body:has(#qa-audience-dock:not(.qa-hidden)) { padding-bottom: calc(118px + env(safe-area-inset-bottom, 0px)); }
+html[data-full] body:has(#qa-audience-dock:not(.qa-hidden)) .dock-bar { margin-top: 0; }
+html[data-full]:not([data-awake]) #qa-audience-dock:not(:focus-within) { opacity: 0; pointer-events: none; }
 
-  .qa-dock {
-    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
-    display: flex; gap: 8px; align-items: center;
-    flex-wrap: wrap; justify-content: center;
-    max-width: calc(100vw - 16px); box-sizing: border-box;
-    background: rgba(14,18,32,0.85); border: 1px solid rgba(155,130,255,0.35);
-    border-radius: 999px; padding: 8px 10px; pointer-events: auto; backdrop-filter: blur(8px);
-  }
-  .qa-dock input { border: 0; outline: none; background: rgba(255,255,255,0.08); color: #fff; border-radius: 999px; padding: 8px 14px; width: 200px; font-size: 13px; }
-  .qa-dock button { border: 0; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.08); color: #fff; }
-  .qa-follow.on { background: var(--accent); color: #06080F; }
-  /* 좁은 화면: 도크가 줄바꿈되도록 하고 입력창이 남는 폭을 채우게 한다 */
-  @media (max-width: 480px) {
-    .qa-dock { border-radius: 20px; row-gap: 6px; }
-    .qa-dock input { flex: 1 1 110px; width: auto; min-width: 0; }
-  }
-  /* 터치 기기: 탭 타깃을 44px 가이드라인에 가깝게 키운다 */
-  @media (pointer: coarse) {
-    .qa-dock input { padding: 11px 14px; font-size: 14px; }
-    .qa-dock button { padding: 11px 14px; font-size: 14px; }
-    .qa-vote { padding: 8px 16px; font-size: 13px; }
-    .qa-note-close { width: 32px; height: 32px; }
-    #qa-history-toggle { padding: 10px 16px; }
-  }
+@media (max-width: 620px) {
+  .qa-dock .qa-wide { display: none; }
+  .qa-dock { gap: 6px; }
+  .qa-dock button { padding: 0 10px; }
+  html[data-view] #qa-audience-dock { padding: 8px 10px; }
+  html[data-view] #qa-audience-dock input { flex: 1 1 60px; }
+  /* 좁은 화면: 쓰는 동안에는 '보내기'가, 아닐 때는 반응 단추가 자리를 쓴다 */
+  .qa-dock:has(input:placeholder-shown) #qa-question-send { display: none; }
+  .qa-dock:has(input:not(:placeholder-shown)) .qa-react { display: none; }
+}
+@media (pointer: coarse) {
+  .qa-vote { padding: 9px 16px; }
+  .qa-note-close { width: 36px; height: 36px; }
+}
 
-  .qa-modal { position: fixed; inset: 0; background: rgba(6,8,15,0.75); display: flex; align-items: center; justify-content: center; pointer-events: auto; }
-  .qa-modal-box { background: #0E1220; border: 1px solid rgba(155,130,255,0.4); border-radius: 16px; padding: 28px; width: min(320px, 86vw); text-align: center; }
-  .qa-modal-box h3 { color: #fff; margin: 0 0 14px; }
-  .qa-modal-box input { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.06); color: #fff; margin-bottom: 12px; }
-  .qa-modal-box button { width: 100%; padding: 10px; border-radius: 10px; border: 0; background: var(--accent); color: #06080F; font-weight: 800; cursor: pointer; }
+/* ───────── 청중: 이름 묻기 ───────── */
+.qa-modal { position: fixed; inset: 0; display: grid; place-items: center; background: var(--qa-shade); pointer-events: auto; }
+.qa-modal-box { width: min(360px, 100vw - 40px); box-sizing: border-box; padding: 26px 24px 24px; border: 1px solid var(--qa-line-2); border-radius: 16px; background: var(--qa-bg); }
+.qa-modal-box h3 { margin: 0; color: var(--qa-ink); font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.qa-modal-box p { margin: 6px 0 16px; color: var(--qa-ink-3); font-size: 15px; line-height: 1.55; }
+.qa-modal-box input { width: 100%; height: 46px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--qa-line-2); border-radius: 10px; background: var(--qa-bg-2); color: var(--qa-ink); font-size: 17px; }
+.qa-modal-box button { width: 100%; height: 46px; margin-top: 10px; border: 0; border-radius: 10px; background: var(--qa-me); color: var(--qa-on-me); font-size: 17px; font-weight: 700; cursor: pointer; }
 
-  #qa-presenter-bar { position: fixed; top: 14px; left: 14px; display: flex; align-items: center; gap: 8px; pointer-events: auto; }
-  .qa-dot { width: 8px; height: 8px; border-radius: 50%; background: #555; display: inline-block; }
-  .qa-dot.on { background: var(--accent-2); box-shadow: 0 0 8px var(--accent-2); }
-  #qa-history-toggle { border: 0; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; background: rgba(255,255,255,0.1); color: #fff; cursor: pointer; }
-  #qa-console-link { border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; background: rgba(155,130,255,0.25); color: #fff; text-decoration: none; }
-  #qa-console-link:hover { background: rgba(155,130,255,0.45); }
-  .qa-presenter-tally { display: inline-flex; align-items: center; gap: 8px; border-radius: 999px; padding: 6px 10px; font-size: 12px; font-weight: 800; color: #fff; background: rgba(255,255,255,0.1); }
+/* ───────── 발표자 ───────── */
+#qa-presenter-bar { position: fixed; top: 12px; left: 14px; display: flex; align-items: center; gap: 4px; pointer-events: auto; font-size: 14px; }
+.qa-dot { width: 8px; height: 8px; margin: 0 6px 0 2px; border-radius: 50%; background: var(--qa-ink-3); }
+.qa-dot.on { background: var(--qa-ai); }
+#qa-presenter-bar :is(a, button) { padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; color: var(--qa-ink-3); font-size: 14px; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; }
+#qa-presenter-bar :is(a, button):hover { background: var(--qa-bg-2); color: var(--qa-ink); }
+#qa-presenter-bar b { color: var(--qa-ink); font-weight: 700; }
+.qa-presenter-tally { display: inline-flex; gap: 6px; padding: 6px 10px; color: var(--qa-ink-2); font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  .qa-panel { position: fixed; top: 0; left: 0; bottom: 0; width: min(340px, 90vw); background: #0E1220; border-right: 1px solid rgba(155,130,255,0.3); pointer-events: auto; display: flex; flex-direction: column; }
-  .qa-panel-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.1); color: #fff; font-weight: 800; }
-  .qa-panel-head button { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 4px 10px; font-size: 12px; cursor: pointer; margin-left: 6px; }
-  #qa-history-list { overflow-y: auto; padding: 10px 16px; }
-  .qa-history-item { padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
-  .qa-history-meta { display: flex; justify-content: space-between; font-size: 12px; color: #B8BFD0; margin-bottom: 4px; }
-  .qa-history-text { color: #fff; font-size: 13px; }
-  .qa-history-empty { color: #B8BFD0; font-size: 13px; padding: 20px 0; text-align: center; }
+.qa-panel { position: fixed; inset: 0 auto 0 0; width: min(400px, 92vw); display: flex; flex-direction: column; border-right: 1px solid var(--qa-line-2); background: var(--qa-bg); color: var(--qa-ink); pointer-events: auto; }
+.qa-panel-head { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--qa-line); font-size: 18px; font-weight: 700; }
+.qa-panel-head button { margin-left: 6px; padding: 6px 12px; border: 1px solid var(--qa-line-2); border-radius: 8px; background: transparent; color: var(--qa-ink-2); font-size: 14px; font-weight: 600; cursor: pointer; }
+.qa-panel-head button:hover { border-color: var(--qa-me); color: var(--qa-ink); }
+#qa-history-list { overflow-y: auto; padding: 4px 18px 24px; }
+.qa-history-item { padding: 13px 0; border-bottom: 1px solid var(--qa-line); }
+.qa-history-meta { display: flex; justify-content: space-between; margin-bottom: 3px; color: var(--qa-ink-3); font-size: 14px; }
+.qa-history-text { font-size: 17px; line-height: 1.5; overflow-wrap: anywhere; }
+.qa-history-empty { padding: 20px 0; color: var(--qa-ink-3); font-size: 15px; }
 
-  .qa-float { position: fixed; bottom: 70px; font-size: 28px; animation: qaFloatUp 2.6s ease forwards; }
-  @keyframes qaFloatUp { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-60vh); } }
+.qa-float { position: fixed; bottom: 110px; font-size: 30px; animation: qaFloatUp 2.6s ease forwards; }
+@keyframes qaFloatUp { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translateY(-60vh); } }
+@media (prefers-reduced-motion: reduce) {
+  .qa-note, .qa-note.qa-leaving { animation: none; }
+  .qa-float { animation-name: qaFloatFade; }
+  @keyframes qaFloatFade { 0%, 100% { opacity: 0; } 20%, 70% { opacity: 1; } }
+}
 
 /* 서버가 없을 때 발표자에게만 잠깐 뜨는 안내 (청중 화면에는 나오지 않는다) */
 #qa-offline-hint {
-  position: fixed;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  z-index: 2147483000;
-  max-width: min(90vw, 560px);
-  padding: 12px 18px;
-  border-radius: 12px;
-  background: rgba(20, 18, 34, 0.94);
-  color: #F3F0FF;
-  border: 1px solid rgba(155, 130, 255, 0.5);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-  font-size: 14px;
-  line-height: 1.5;
-  text-align: center;
+  position: fixed; left: 50%; bottom: 66px; transform: translateX(-50%); z-index: 9500;
+  width: max-content; max-width: min(620px, 100vw - 32px); box-sizing: border-box; padding: 13px 18px;
+  border: 1px solid var(--qa-line-2); border-radius: 12px; background: var(--qa-bg); color: var(--qa-ink-2);
+  font-size: 16px; line-height: 1.55;
 }
-
-/* 라이트 테마 — 포스트잇은 원래 밝아서 그대로 두고, 어두운 면만 바꾼다 */
-html[data-theme="light"] .qa-dock { background: rgba(255,255,255,0.94); border-color: rgba(91,63,214,0.32); box-shadow: 0 8px 24px rgba(40,32,90,0.14); }
-html[data-theme="light"] .qa-dock input,
-html[data-theme="light"] .qa-dock button { background: #F1F0FA; color: #23243A; }
-html[data-theme="light"] .qa-dock .qa-follow.on,
-html[data-theme="light"] .qa-modal-box button { background: #5B3FD6; color: #fff; }
-html[data-theme="light"] .qa-modal { background: rgba(40,36,70,0.45); }
-html[data-theme="light"] .qa-modal-box,
-html[data-theme="light"] .qa-panel { background: #fff; border-color: rgba(91,63,214,0.3); }
-html[data-theme="light"] .qa-modal-box h3,
-html[data-theme="light"] .qa-panel-head,
-html[data-theme="light"] .qa-panel-head button,
-html[data-theme="light"] .qa-history-text { color: #1B1B30; }
-html[data-theme="light"] .qa-modal-box input { background: #F6F6FC; border-color: #CBCBE0; color: #1B1B30; }
-html[data-theme="light"] .qa-panel-head,
-html[data-theme="light"] .qa-history-item { border-bottom-color: #E4E4F0; }
-html[data-theme="light"] .qa-panel-head button { border-color: #CBCBE0; }
-html[data-theme="light"] .qa-history-meta,
-html[data-theme="light"] .qa-history-empty { color: #4A5068; }
-html[data-theme="light"] #qa-history-toggle,
-html[data-theme="light"] .qa-presenter-tally { background: rgba(255,255,255,0.92); color: #23243A; box-shadow: inset 0 0 0 1px rgba(91,63,214,0.22); }
-html[data-theme="light"] #qa-console-link { background: #E9E4FF; color: #3B2F78; }
-html[data-theme="light"] #qa-console-link:hover { background: #DAD1FF; }
-html[data-theme="light"] .qa-dot { background: #9A9AB0; }
-html[data-theme="light"] .qa-dot.on { background: #12A594; box-shadow: 0 0 8px rgba(18,165,148,0.5); }
+@media print { #qa-root, #qa-offline-hint { display: none !important; } }

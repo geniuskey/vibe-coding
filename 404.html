@@ -1,26 +1,45 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
-  <title>페이지를 찾을 수 없습니다 | 바이브 코딩 세미나</title>
-  <style>
-    :root { color-scheme: dark; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0E1220; color: #E8EAF2;
-           font-family: system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; text-align: center; padding: 0 16px; }
-    h1 { font-size: 2rem; margin: 0 0 .5rem; }
-    p { color: #A8AEC4; margin: 0 0 1.5rem; }
-    a { color: #2BEAD0; font-weight: 600; text-decoration: none; border: 1px solid currentColor; border-radius: 999px; padding: .6rem 1.2rem; }
-    a:hover { background: rgba(43,234,208,.1); }
-  </style>
-  <script src="/assets/theme.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>찾는 페이지가 없습니다 — 바이브 코딩 세미나</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/fonts/pretendard.css">
+<link rel="stylesheet" href="/assets/toys.css">
+<style>
+body { --c: #D8F24A; --c2: #6E8500; margin: 0; min-height: 100svh; display: grid; align-content: center; background: var(--c); color: #17130F;
+       font: 550 18px/1.6 'Pretendard', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; word-break: keep-all; -webkit-font-smoothing: antialiased; }
+main { width: min(680px, 100% - 40px); margin: 0 auto; padding: 32px 0 48px; }
+.toy { width: 190px; height: 190px; margin-left: -22px; }
+h1 { margin: 6px 0 0; font-size: clamp(36px, 8.4vw, 64px); font-weight: 930; line-height: 1.12; letter-spacing: -.06em; }
+p { margin: 16px 0 28px; text-wrap: pretty; }
+ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+li a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding: 13px 20px 15px; border-radius: 14px; background: #17130F; color: #FFFDF8; font-weight: 750; text-decoration: none; transition: transform .2s; }
+li a:hover { transform: translateX(6px); }
+li a:focus-visible { outline: 3px solid #17130F; outline-offset: 3px; }
+li span { color: #CFC9BF; font-size: 16px; font-weight: 450; }
+</style>
+<script src="/assets/toys.js"></script>
 </head>
 <body>
-  <main>
-    <h1>404 — 페이지를 찾을 수 없습니다</h1>
-    <p>주소가 바뀌었거나 없는 슬라이드입니다. 전체 세미나 목록에서 찾아보세요.</p>
-    <a href="/">바이브 코딩 세미나 홈으로</a>
-  </main>
+<main>
+  <div class="toy" data-toy="bot" data-mood="shy" data-arms="down"></div>
+  <h1 id="h">찾는 페이지가 없습니다</h1>
+  <p id="p">주소가 바뀌었거나 내린 자료입니다. 2026년 12월에 세미나를 20개에서 13개로 다시 묶었습니다.</p>
+  <ul>
+    <li><a href="/#path">처음부터 순서대로 <span>설치, 개념, 실습</span></a></li>
+    <li><a href="/#board">막힌 곳부터 고르기 <span>증상 아홉 가지와 바로 쓸 문장</span></a></li>
+    <li><a href="/use-cases/">5분 맛보기 <span>무엇까지 되는지 먼저 보기</span></a></li>
+  </ul>
+</main>
+<script>
+  Toys.mount(document.querySelector('.toy')).start();
+  if (/^\/forchildren/i.test(location.pathname)) {
+    document.getElementById('h').textContent = '어린이용 자료는 내렸습니다';
+    document.getElementById('p').textContent = '이 시리즈는 사무실에서 내 업무 도구를 만드는 이야기에 집중하기로 했습니다. 처음이라면 아래 순서로 보세요.';
+  }
+</script>
 </body>
 </html>

@@ -2,13 +2,11 @@
 <html lang="ko">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
 
   <meta charset="UTF-8" />
@@ -19,7 +17,7 @@
   <meta name="description" content="2026년 11월 기준 AI 업계 지도. Google DeepMind · Anthropic · OpenAI · 중국 AI 랩 · Meta · xAI, 그리고 얀 르쿤의 AMI Labs까지 — 누가 무엇을 왜 내놨는지 흐름 세 가지로 정리한 번외 세미나 슬라이드." />
   <meta name="keywords" content="AI 업계, AI 동향, 2026, Gemini 4, Claude 5.5, GPT-6, DeepSeek, Qwen, Meta Muse, Grok, 얀 르쿤, AMI Labs, 바이브 코딩" />
   <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://vibe-coding.euiyun.com/ai-map/" />
 
   <!-- Open Graph -->
@@ -460,6 +458,7 @@
 <script src="../assets/theme.js"></script>
 </head>
 <body>
+<a class="moved" href="../">2026년 11월에 쓴 자료이고 더 고치지 않습니다. <b>시리즈 홈</b>으로 가기</a>
 
 <div class="reveal">
   <div class="slides">

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex" />
-  <title>11월 랏 수율 리포트 (디버깅 실습용 — 일부러 고장 낸 파일)</title>
+  <title>11월 로트 수율 리포트 (디버깅 실습용 — 일부러 고장 낸 파일)</title>
   <!-- 디버깅 실습용 파일입니다. 일부러 버그를 심어 두었습니다. -->
   <style>
     body { font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', system-ui, sans-serif; margin: 32px; color: #1d2333; background: #f6f7fb; }
@@ -23,20 +23,20 @@
   <script src="lib/csv.js"></script>
 </head>
 <body>
-  <h1>11월 랏 수율 리포트</h1>
-  <p class="hint">엑셀에서 내보낸 <b>lots.csv</b> 를 고르면 표와 요약이 나옵니다. 수율 90% 미만 랏은 빨간색으로 표시됩니다.</p>
+  <h1>11월 로트 수율 리포트</h1>
+  <p class="hint">엑셀에서 내보낸 <b>lots.csv</b> 를 고르면 표와 요약이 나옵니다. 수율 90% 미만 로트는 빨간색으로 표시됩니다.</p>
 
   <label class="pick">📂 CSV 파일 고르기 <input type="file" id="file" accept=".csv" /></label>
 
   <div class="summary">
-    <div>랏 수 <b id="count">-</b></div>
+    <div>로트 수 <b id="count">-</b></div>
     <div>전체 수율 <b id="total">-</b></div>
-    <div>저수율 랏 (90% 미만) <b id="low">-</b></div>
+    <div>저수율 로트 (90% 미만) <b id="low">-</b></div>
   </div>
 
   <table>
     <thead>
-      <tr><th>랏번호</th><th>공정</th><th>장비</th><th>담당</th><th>투입칩</th><th>양품칩</th><th>수율</th><th>비고</th></tr>
+      <tr><th>로트번호</th><th>공정</th><th>장비</th><th>담당</th><th>투입칩</th><th>양품칩</th><th>수율</th><th>비고</th></tr>
     </thead>
     <tbody id="rows"></tbody>
   </table>
@@ -55,7 +55,7 @@
       const body = document.getElementById('rows');
       body.innerHTML = '';
       rows.forEach(function (r) {
-        const v = r; // 칸 순서: 랏번호, 공정, 장비, 담당, 투입칩, 양품칩, 비고
+        const v = r; // 칸 순서: 로트번호, 공정, 장비, 담당, 투입칩, 양품칩, 비고
         const total = toNumber(v[4]);
         const good = toNumber(v[5]);
         const yieldPct = good / total * 100;

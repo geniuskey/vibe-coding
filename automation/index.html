@@ -2,13 +2,11 @@
 <html lang="ko">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
 
   <meta charset="UTF-8" />
@@ -19,7 +17,7 @@
   <meta name="description" content="매번 내가 직접 돌리고, 데이터를 손으로 옮기고 있다면 — 바이브 코딩으로 만든 도구를 한 칸씩 올리는 법. 파일 하나 → 정적 공유 → 커넥터(MCP)·CLI·API 연결 → 예약 실행(headless + 스케줄러) → 서버·DB가 있는 팀 앱. 단계마다 언제 필요한지, 비용과 위험, 사내에서 먼저 확인할 것." />
   <meta name="keywords" content="바이브 코딩, vibe coding, MCP, 커넥터, 예약 실행, 스케줄러, cron, 작업 스케줄러, headless, claude -p, 자동화, 주간보고 자동화, 팀 대시보드, 사내 AI" />
   <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://vibe-coding.euiyun.com/automation/" />
 
   <!-- Open Graph -->
@@ -372,6 +370,7 @@
 <script src="../assets/theme.js"></script>
 </head>
 <body>
+<a class="moved" href="../trust/#/friday">새로 고쳐 쓴 덱이 있습니다. <b>AI에게 어디까지 맡길까</b> 보기</a>
 
 <div class="reveal">
   <div class="slides">

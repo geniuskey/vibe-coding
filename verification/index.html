@@ -2,13 +2,11 @@
 <html lang="ko">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
 
   <meta charset="UTF-8" />
@@ -19,7 +17,7 @@
   <meta name="description" content="AI 결과물은 그럴듯하게 틀린다. 돌아간다 ≠ 맞는다 — 검증의 사다리, 분석 숫자를 믿는 법(정답·개수·출처), 테스트와 보상 해킹, 리뷰, 신뢰 다이얼까지 바이브 코딩의 검증 전략." />
   <meta name="keywords" content="AI 코드 검증, 테스트, 평가, evals, 바이브 코딩, vibe coding, TDD, 보상 해킹, reward hacking, LLM-as-judge, 코드 리뷰, AI 에이전트" />
   <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://vibe-coding.euiyun.com/verification/" />
 
   <!-- Open Graph -->
@@ -571,6 +569,7 @@
 <script src="../assets/theme.js"></script>
 </head>
 <body>
+<a class="moved" href="../trust/">새로 고쳐 쓴 덱이 있습니다. <b>AI에게 어디까지 맡길까</b> 보기</a>
 
 <div class="reveal">
   <div class="slides">

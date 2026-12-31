@@ -1,126 +1,39 @@
-# 바이브 코딩을 위한 최소한의 Git & GitHub
+# 최소한의 Git & GitHub — 발표하기 전에
 
-비개발자 임직원을 위한 Git & GitHub 세미나 슬라이드 (reveal.js, 단일 `index.html`).
-**명령어 암기 0개** — 모든 사용법을 Claude Code, OpenCode 같은 에이전트 플랫폼의
-**프롬프트(말로 시키기)** 로 배우고, 수동 명령어는 참고용으로만 작게 소개합니다.
+[덱](https://vibe-coding.euiyun.com/github/)은 16장이고 혼자 읽으면 15분쯤 걸린다.
+발표할 때 바꿀 것과 확인할 것만 여기에 적는다. 자주 쓰는 문장은 덱의 [마지막 카드](https://vibe-coding.euiyun.com/github/#/card)에 모아 두었다.
 
-## 무엇을 다루나
+## 사내 GitHub 주소 바꾸기
 
-| 챕터 | 내용 | 형식 |
-| --- | --- | --- |
-| CH 1 · Git, 딱 필요한 만큼 | 왜 버전 관리인가(파일명의 비극), 바이브 코딩의 세이브 포인트, 개념 6개(저장소·커밋·브랜치·푸시·풀·PR), Git vs GitHub | 이론 |
-| CH 2 · 사내 GitHub | **github.com vs 사내 GitHub Enterprise의 차이**, 어디에 올릴지 3초 판단법, 실습 0~5 (설정 → 첫 커밋 → 푸시 → 일상 루프 → 되돌리기 → 브랜치/PR), 상황별 처방전 | 이론 + 실습 |
-| CH 3 · 내 웹앱 배포 | GitHub Pages 개념, **branch 방식 배포만** (사내 Actions 사용이 까다로운 환경 전제), 실습 6(정적 앱)·실습 7(빌드가 필요한 SPA), 배포가 깨지는 여섯 가지 원인 | 이론 + 실습 |
-| 부록 | 시리즈 공통 보안 약속 3가지 + 이 덱의 수칙 하나, 프롬프트 치트시트 | — |
-
-총 25장(핵심 모드에서는 일부 접힘), 약 90분 (이론 30% + 실습 70%) 구성입니다.
-이 덱은 시리즈에서 **GitHub Pages 배포의 정본**입니다 — 다른 덱은 배포를 1장 요약 + 이 덱 링크로 다룹니다.
-각 실습 장에는 **배우는 것 · 완료 기준(눈으로 확인할 것) · 막히면**이 함께 있습니다.
-
-## ⚙️ 우리 회사에 맞게 바꾸기 (재사용 가이드)
-
-슬라이드에 나오는 사내 GitHub 주소·회사명은 하드코딩이 아니라 **변수**입니다.
-`index.html` 상단(`<body>` 바로 아래)의 설정 블록만 수정하면 모든 슬라이드에 반영됩니다:
+덱에 나오는 사내 주소는 변수다. `index.html` 머리 부분의 설정만 고치면 화면과 복사되는 문장이 모두 바뀐다.
 
 ```js
 window.SEMINAR_CONFIG = {
-  COMPANY_NAME: '우리 회사',            // 회사 이름 표기
-  GHE_DOMAIN:   'github.company.net',  // 사내 GitHub Enterprise 도메인
-  PAGES_HOST:   'pages.company.net',   // 사내 GitHub Pages 호스트
+  GHE_DOMAIN: 'github.company.net',        // 사내 GitHub Enterprise 주소
+  PAGES_HOST: 'pages.github.company.net',  // 사내 GitHub Pages 주소
 };
 ```
 
-파일을 고치지 않고 **URL 파라미터로 즉석에서 덮어쓸 수도** 있습니다 (발표 당일 유용):
+파일을 고치지 않고 주소 뒤에 붙여도 된다.
 
 ```
-index.html?ghe=github.acme.net&pages=pages.acme.net&company=ACME
+https://vibe-coding.euiyun.com/github/?ghe=git.acme.io&pages=pages.git.acme.io
 ```
 
-발표 전 체크리스트:
+실제 회사 주소를 넣은 파일은 공개 저장소에 올리지 않는다.
 
-- [ ] `SEMINAR_CONFIG`를 회사 값으로 수정 (또는 URL 파라미터 준비)
-- [ ] 사내 GitHub의 인증 방식(PAT / SSH / 자격증명 관리자) 확인 — 실습 2에서 시연
-- [ ] 사내 GHE에서 **Pages 기능이 켜져 있는지**, Pages URL 형태 확인 — 실습 6~7 전제
-- [ ] 참석자 준비물 공지: 에이전트 플랫폼 설치 + 사내 GitHub 로그인 + 실습용 폴더
+## 확인할 것
 
-## 실행
+- [ ] 참가자가 AI 코딩 도구를 설치하고 로그인까지 했다.
+- [ ] 사내 GitHub에 로그인하는 방식을 안다. 덱은 `gh auth login --web`을 쓴다. 막혀 있으면 담당 부서가 안내하는 방식으로 바꿔 말한다.
+- [ ] 사내 GitHub Pages가 켜져 있는지, 주소가 어떤 모양인지 하나 열어 봤다.
+- [ ] 공개해도 되는 연습 폴더가 있다. 회사 자료로 연습하지 않는다.
 
-- **정적 열람**: `index.html`을 브라우저로 열거나 정적 호스팅(GitHub Pages 등)하면 슬라이드만 동작합니다.
-- **실제 발표 (실시간 Q&A 포함)**: 저장소 루트에서
+## 발표
 
-  ```bash
-  npm run dev
-  # 발표자: http://localhost:8080/github/?present
-  # 청중:   http://localhost:8080/github/
-  ```
+```bash
+npm run dev   # 저장소 맨 위 폴더에서
+```
 
-  질문·반응은 발표 세션 하나로 이어집니다 — 다른 덱으로 넘어가도 끊기지 않습니다(루트 README 참고).
-
-## 프롬프트 치트시트 (배포용)
-
-실습에서 쓰는 프롬프트 모음입니다. 아래에서 `github.company.net`은 사내 GitHub 도메인으로 바꿔 읽으세요.
-
-| 상황 | 에이전트에게 이렇게 말하세요 |
-| --- | --- |
-| 시작 | 이 폴더를 git 저장소로 만들고 "첫 버전"으로 커밋해줘 |
-| 연결 + 업로드 | 이 주소를 원격으로 연결하고 푸시해줘: `https://github.company.net/내아이디/저장소` |
-| 일상 저장 | 지금까지 변경사항을 보기 좋게 커밋하고 푸시해줘 |
-| 상태 확인 | 지금 커밋 안 된 변경이 뭐가 있는지 요약해줘 |
-| 되돌리기 | 마지막 커밋 이후의 변경을 전부 버리고 마지막 커밋 상태로 되돌려줘 |
-| 과거로 이동 | 최근 커밋 목록 보여줘. 어제 오후에 잘 되던 버전으로 돌아가고 싶어 |
-| 받아오기 | 원격 저장소의 최신 내용을 받아와줘 (pull) |
-| 복제 | 이 저장소를 클론해줘: `https://github.company.net/팀/저장소` |
-| 브랜치 | 새 기능은 feature/○○ 브랜치를 만들어서 거기서 작업해줘 |
-| PR | 작업 끝났어. 푸시하고 main으로 Pull Request 만들어줘. 설명도 채워줘 |
-| 충돌 | 충돌 났어. 안전하게 해결해줘. 판단이 애매한 부분은 나한테 물어봐 |
-| 배포(정적) | 이 앱을 GitHub Pages(branch 방식)에 올릴 거야. 경로 문제 점검해서 고치고 커밋·푸시해줘 |
-| 배포(SPA) | base 경로를 `/저장소이름/`으로 설정하고, 빌드 결과물(dist)을 gh-pages 브랜치로 푸시해줘 |
-| 배포 갱신 | 수정한 내용으로 다시 배포해줘 |
-| SPA 404 | Pages에서 새로고침하면 404가 떠. 해시 라우팅으로 바꾸거나 404.html 우회를 적용해줘 |
-| 보안 | 커밋하기 전에 시크릿(키·비밀번호)이 들어있는지 검사해줘 |
-| 배움 | 방금 네가 한 git 작업을 초보자에게 설명하듯 알려줘 |
-
-## GitHub Pages — branch 방식 배포 요약
-
-사내 GitHub Actions 사용이 까다로운 환경을 전제로, **Deploy from a branch** 방식만 사용합니다.
-
-**정적 앱 (index.html이 저장소 루트에 있는 경우)**
-
-1. 저장소 → `Settings` → `Pages`
-2. Source: **Deploy from a branch**
-3. Branch: `main` + `/(root)` → **Save**
-4. 1~2분 뒤 표시되는 URL 접속
-
-**SPA (React/Vite 등 빌드가 필요한 앱)**
-
-1. base 경로를 `/저장소이름/`으로 설정 (에이전트에게 맡기세요)
-2. 빌드 결과물(`dist`)을 `gh-pages` 브랜치로 푸시
-   (수동: `npm run build && npx gh-pages -d dist`)
-3. Pages 설정에서 Branch를 `gh-pages` + `/(root)`로 변경
-
-**배포가 깨질 때 — 원인은 대개 이 여섯 중 하나**
-
-| 증상 | 원인 · 해결 |
-| --- | --- |
-| 주소에서 404 | 진입 파일이 `index.html`이 아님, 또는 Pages가 보는 브랜치·폴더가 다름 |
-| 화면이 하얗다 · 스타일 없음 | `/style.css` 같은 절대 경로 → `./style.css` (앱은 `/저장소이름/` 아래에서 열림). Vite면 `base: '/저장소이름/'` |
-| 새로고침하면 404 (SPA) | `index.html`을 `404.html`로 복사하거나 해시 라우팅 |
-| `_`로 시작하는 폴더가 안 보임 | 루트에 빈 `.nojekyll` 파일 |
-| 고쳤는데 그대로 | 반영에 1~2분 + 강력 새로고침 `Ctrl+Shift+R` |
-| 동료가 못 엶 (사내) | 사내 Pages는 저장소 권한을 따름 — 초대하거나 Internal로 |
-
-**URL 규칙**
-
-- github.com: `https://아이디.github.io/저장소/` (무료 계정은 Public 저장소에서만 — 전 세계 공개)
-- 사내 GHE: `https://pages.<사내도메인>/아이디/저장소/`
-  (회사 설정에 따라 `https://<사내도메인>/pages/아이디/저장소/` 형태일 수도 있습니다)
-
-## 보안 약속 (시리즈 공통)
-
-1. 회사 기밀·실데이터는 사내 승인 도구에서만 — 애매하면 넣지 않는다.
-2. API 키·비밀번호는 코드·대화·커밋에 남기지 않는다 — 새어 나갔다면 삭제가 아니라 재발급.
-3. 회사 정책이 이 자료보다 우선한다.
-
-자세한 내용은 [`../security/`](../security/).
-
-**이 덱에서 하나 더**: `.env`·키 파일은 첫 커밋 전에 `.gitignore`로 빼고, Public 저장소·Pages는 "게시"라는 점을 기억합니다 — 올리기 전에 고객 정보·미공개 수치가 없는지 확인.
+발표자는 `http://localhost:8080/present/`에서 시작하고, 청중에게는 거기 적힌 주소를 알려 준다.
+회사 자료를 다루는 기준은 [AI에게 어디까지 맡길까](https://vibe-coding.euiyun.com/trust/)에 있다.

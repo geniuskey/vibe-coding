@@ -1,1515 +1,508 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <!-- head:start — assets/decks.js 로 만든 부분. 고치려면 그 파일을 고치고 npm run heads -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>최소한의 Git &amp; GitHub — 저장하고, 되돌리고, 주소로 공유하기</title>
+  <meta name="description" content="커밋을 게임의 세이브 포인트로 이해하고, AI에게 말로 시켜 저장과 되돌리기, GitHub Pages 공개까지 해 봅니다.">
+  <meta name="author" content="geniuskey">
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/github/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="바이브 코딩 세미나">
+  <meta property="og:title" content="최소한의 Git &amp; GitHub — 저장하고, 되돌리고, 주소로 공유하기">
+  <meta property="og:description" content="커밋을 게임의 세이브 포인트로 이해하고, AI에게 말로 시켜 저장과 되돌리기, GitHub Pages 공개까지 해 봅니다.">
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/github/">
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/github.png?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#A8E05A" data-fixed>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"PresentationDigitalDocument","name":"최소한의 Git & GitHub","headline":"최소한의 Git & GitHub — 저장하고, 되돌리고, 주소로 공유하기","description":"커밋을 게임의 세이브 포인트로 이해하고, AI에게 말로 시켜 저장과 되돌리기, GitHub Pages 공개까지 해 봅니다.","url":"https://vibe-coding.euiyun.com/github/","image":"https://vibe-coding.euiyun.com/og/github.png?v=6","inLanguage":"ko","timeRequired":"PT15M","author":{"@type":"Person","name":"geniuskey","url":"https://github.com/geniuskey"},"publisher":{"@type":"Organization","name":"Euiyun Lab","url":"https://euiyun.com"},"license":"https://creativecommons.org/licenses/by-nc/4.0/","isPartOf":{"@type":"WebSite","name":"바이브 코딩 세미나","url":"https://vibe-coding.euiyun.com/"}}</script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>바이브 코딩을 위한 최소한의 Git &amp; GitHub | 바이브 코딩 세미나</title>
-
-  <!-- SEO -->
-  <meta name="description" content="비개발자 임직원을 위한 최소한의 Git & GitHub 세미나. github.com과 사내 GitHub Enterprise의 차이, 에이전트 프롬프트로 하는 깃 사용법, branch 방식 GitHub Pages 배포까지 — 명령어 암기 없이." />
-  <meta name="keywords" content="git, github, github enterprise, 사내 깃허브, 바이브 코딩, vibe coding, github pages, 배포, 비개발자, Claude Code, OpenCode, 프롬프트" />
-  <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://vibe-coding.euiyun.com/github/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="바이브 코딩 세미나" />
-  <meta property="og:title" content="바이브 코딩을 위한 최소한의 Git &amp; GitHub" />
-  <meta property="og:description" content="명령어를 외우지 않는 Git 입문. 사내 GitHub 사용법과 branch 방식 GitHub Pages 배포를 에이전트 프롬프트로 배웁니다." />
-  <meta property="og:url" content="https://vibe-coding.euiyun.com/github/" />
-  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/github.png?v=3" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:locale" content="ko_KR" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="바이브 코딩을 위한 최소한의 Git &amp; GitHub" />
-  <meta name="twitter:description" content="명령어 암기 0개. 프롬프트로 배우는 사내 GitHub 사용법과 Pages 배포." />
-  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/github.png?v=3" />
-
-  <meta name="theme-color" content="#06080F" />
-
-  <!-- Structured Data -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "PresentationDigitalDocument",
-    "name": "바이브 코딩을 위한 최소한의 Git & GitHub",
-    "headline": "바이브 코딩을 위한 최소한의 Git & GitHub | 바이브 코딩 세미나",
-    "description": "비개발자 임직원을 위한 Git & GitHub 입문 세미나. github.com과 사내 GitHub Enterprise의 차이, 에이전트 프롬프트로 하는 깃 사용법, branch 방식 GitHub Pages 배포.",
-    "url": "https://vibe-coding.euiyun.com/github/",
-    "image": "https://vibe-coding.euiyun.com/og/github.png?v=3",
-    "inLanguage": "ko",
-    "author": { "@type": "Person", "name": "geniuskey" },
-    "isPartOf": { "@type": "WebSite", "name": "바이브 코딩 세미나", "url": "https://vibe-coding.euiyun.com/" }
-  }
-  </script>
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-  <!-- reveal.js 5.1.0 reset.css + reveal.css — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
   <link rel="stylesheet" href="../vendor/reveal/reveal.css">
   <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
-
-  <!-- 리셋 CSS + 인라인 폰트 + reveal.js 라이브러리는 원본 index.html에서 그대로 재사용 -->
+  <link rel="stylesheet" href="../assets/qa.css">
+  <link rel="stylesheet" href="../assets/toys.css">
+  <style data-theme-skip>html:root { --c: #A8E05A; --c2: #3C8A10; }</style>
+  <script src="../assets/toys.js" defer></script>
+  <!-- head:end -->
+  <link rel="stylesheet" href="../assets/slides.css">
+  <script>
+    /* 회사에 맞게 바꾸는 곳. 이 두 줄만 고치면 모든 장의 주소와 복사되는 문장이 함께 바뀝니다.
+       파일을 고치지 않고 주소로 바꿔도 됩니다: /github/?ghe=github.acme.net&pages=pages.acme.net */
+    window.SEMINAR_CONFIG = {
+      GHE_DOMAIN: 'github.company.net',          // 사내 GitHub 주소
+      PAGES_HOST: 'pages.github.company.net',    // 사내 GitHub Pages 주소. 비우면 사내 주소 앞에 pages. 를 붙인다
+    };
+  </script>
   <style>
-    :root {
-      --bg-0: #06080F;
-      --bg-1: #0E1220;
-      --bg-2: #161B30;
-      --fg: #FFFFFF;
-      --fg-dim: #E2E6F0;
-      --fg-soft: #B8BFD0;
-      --accent: #9B82FF;
-      --accent-2: #2BEAD0;
-      --accent-3: #FF7A95;
-      --accent-4: #FFD46B;
-      --danger: #FF4D5E;
-    }
+    /* 저장 지점을 눌러 보는 시간선 */
+    .seg.time { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); justify-self: stretch; gap: 0; padding: 0; border-radius: 0; background: none; }
+    .seg.time button { position: relative; padding: 38px 16px 6px 0; border-radius: 6px; text-align: left; font-size: 24px; line-height: 1.4; color: var(--ink-2); }
+    .seg.time button::after { content: ""; position: absolute; left: 0; right: 0; top: 12px; border-top: 2.5px solid var(--line-2); }
+    .seg.time button:nth-child(2)::after { border-top-style: dashed; } .seg.time button:last-child::after { display: none; }
+    .seg.time button::before { content: ""; position: absolute; z-index: 1; left: 0; top: 2px; width: 22px; height: 22px; border-radius: 50%; background: var(--line-2); box-shadow: 0 0 0 6px var(--bg); }
+    .seg.time button:last-child::before { box-sizing: border-box; border: 2.5px dashed var(--ink-3); background: var(--bg); }
+    .seg.time button[aria-pressed="true"] { background: none; color: var(--ink); } .seg.time button[aria-pressed="true"]::before { background: var(--me); border-style: solid; border-color: var(--me); }
+    .seg.time small { display: block; font-size: 19px; font-weight: 500; color: var(--ink-3); }
+    .app > div { height: 226px; } .app h3 { margin-bottom: 14px; }
+    .app dl { display: grid; gap: 10px; } .app dl > div { display: grid; grid-template-columns: 74px 128px minmax(0, 1fr); align-items: center; gap: 16px; font-size: 23px; } .app dt { color: var(--ink-3); }
+    .app dd { margin: 0; color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; } .app dd:nth-of-type(1) { padding: 7px 12px; border: 1px solid var(--line-2); border-radius: 8px; font-weight: 500; }
+    .app .broke { display: grid; place-content: center; justify-items: center; gap: 8px; height: 100%; color: var(--ink-3); } .app .broke b { font: 700 44px/1.2 var(--mono); color: var(--bad); }
 
-    html { color-scheme: dark; }
-    html, body { background: var(--bg-0) !important; }
-    /* gradient mesh background — 원본 데크와 동일한 분위기 */
-    body::before {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background:
-        radial-gradient(circle at 15% 20%, rgba(124,92,255,0.13), transparent 45%),
-        radial-gradient(circle at 85% 80%, rgba(0,224,199,0.10), transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(255,94,126,0.04), transparent 60%);
-    }
-    body::after {
-      content: "";
-      position: fixed; inset: 0; pointer-events: none; z-index: 0;
-      background-image:
-        linear-gradient(rgba(124,92,255,0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(124,92,255,0.05) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-      -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,0.85), transparent 75%);
-    }
-    .reveal { background: transparent; position: relative; z-index: 1; }
+    #words .rows > div { grid-template-columns: 116px minmax(0, 1fr); padding: 15px 0; }
 
-    .reveal { font-family: 'Pretendard', system-ui, sans-serif; color: #FFFFFF; }
-    .reveal .slides { text-align: left; }
-    .reveal section { padding: 16px 52px; box-sizing: border-box; height: 100%; word-break: keep-all; }
+    /* 지금 파일과 어제 커밋 */
+    .past pre { min-height: 206px; } .past .leak { display: block; margin-inline: -.6em; padding: .12em .6em; border-radius: 6px; background: var(--bad-bg); color: var(--bad); }
 
-    /* HARD RULE: every text descendant defaults to pure white. */
-    .reveal section,
-    .reveal section p,
-    .reveal section li,
-    .reveal section span,
-    .reveal section em,
-    .reveal section strong,
-    .reveal section h1,
-    .reveal section h2,
-    .reveal section h3,
-    .reveal section h4 {
-      color: #FFFFFF;
-    }
+    /* 바뀐 줄 */
+    .diff pre { padding: .7em 0; white-space: pre; } .diff span { display: block; padding: .12em 1.1em; } .diff .del { background: var(--bad-bg); color: var(--bad); } .diff .add { background: var(--ai-bg); color: var(--ai); }
 
-    .reveal h1, .reveal h2, .reveal h3, .reveal h4 {
-      font-family: 'Pretendard', system-ui, sans-serif;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: none;
-      margin: 0 0 0.4em 0;
-      line-height: 1.15;
-      color: #FFFFFF !important;
-      text-shadow:
-        0 1px 0 rgba(0,0,0,0.85),
-        0 2px 4px rgba(0,0,0,0.55);
-    }
-    .reveal section p,
-    .reveal section li {
-      text-shadow: 0 1px 2px rgba(0,0,0,0.75);
-    }
-    .reveal .quote, .reveal .quote * {
-      text-shadow: 0 1px 1px rgba(0,0,0,0.6);
-    }
-    .reveal .grad {
-      text-shadow: none !important; /* background-clip:text 위 그림자는 그라데이션을 탁하게 만든다 */
-    }
-    .reveal h1 { font-size: 4.2rem; }
-    .reveal h2 { font-size: 2.9rem; }
-    .reveal h3 { font-size: 2.0rem; }
-    .reveal p, .reveal li { font-size: 1.45rem; line-height: 1.6; }
+    /* 똑같이 생긴 두 화면 */
+    .twins { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; width: 100%; }
+    .twins .win > header { font-size: 18px; letter-spacing: -.02em; white-space: nowrap; } .twins .win > header::before { display: none; } .twins .win > div { display: grid; gap: 12px; padding: 18px 20px 20px; }
+    .twins .who { display: flex; align-items: center; gap: 10px; font-size: 20px; color: var(--ink-2); } .twins .who::before { content: ""; width: 26px; height: 26px; border-radius: 50%; background: var(--line-2); }
+    .twins h3 { display: flex; align-items: center; gap: 12px; font-size: 24px; } .twins h3 span { padding: 1px 10px; border: 1px solid var(--line-2); border-radius: 99px; font-size: 18px; font-weight: 500; color: var(--ink-2); }
+    .twins ul { display: grid; gap: 7px; font: 400 19px/1.5 var(--mono); color: var(--ink-3); }
+    .twins mark { background: none; color: inherit; padding: 1px 5px; margin: -1px -5px; border-radius: 5px; }
+    .hunt[data-open] .twins mark { background: var(--warn-bg); color: var(--warn); }
 
-    .reveal a { color: #5BFFE0 !important; }
+    .pr h3 { margin-bottom: 6px; } .pr .talk2 { display: grid; gap: 10px; margin-top: 14px; } .pr .talk2 p { padding: 12px 16px; border-radius: 10px; background: var(--bg-2); font-size: 21px; line-height: 1.45; } .pr .talk2 b { display: block; font-size: 18px; color: var(--ink-3); }
+    .pr .go-in { display: inline-block; margin-top: 16px; padding: 8px 18px; border-radius: 9px; background: var(--ai-bg); color: var(--ai); font-size: 20px; font-weight: 700; }
 
+    html[data-view="slides"] #undo td { padding-block: 17px; }
+    #pages .t td { padding-block: 16px; } #pages .t code { background: none; padding: 0; white-space: normal; overflow-wrap: anywhere; font-size: 20px; }
 
-    /* utility */
-    .reveal .accent  { color: #B5A1FF !important; }
-    .reveal .accent2 { color: #5BFFE0 !important; }
-    .reveal .accent3 { color: #FF94AC !important; }
-    .reveal .accent4 { color: #FFE08A !important; }
-    .reveal .muted   { color: #E6D9FF !important; }
-    .reveal .danger  { color: #FF8A96 !important; }
-    .reveal em       { color: #FFE08A !important; font-style: italic; }
-    .mono { font-family: 'JetBrains Mono', monospace; }
-    .center { text-align: center; }
-    .stack { display: flex; flex-direction: column; gap: 1.2rem; }
-    .row { display: flex; gap: 2rem; align-items: center; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; align-items: center; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-    .small { font-size: 1.18rem; }
-    .tiny  { font-size: 1.0rem; }
-    .reveal p.small, .reveal li.small, .reveal span.small { font-size: 1.18rem; }
-    .reveal p.tiny, .reveal span.tiny { font-size: 1.0rem; }
-    .vfill { height: 100%; display: flex; flex-direction: column; justify-content: center; }
-    /* flex 컨테이너에서 chip이 가로로 늘어나지 않도록 */
-    .vfill > .chip { align-self: flex-start; }
-    .vfill.center > .chip { align-self: center; }
+    /* GitHub 설정 화면 */
+    .set > div { display: grid; gap: 14px; font-size: 21px; } .set b { font-size: 24px; } .set .row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .set .sel { padding: 7px 14px; border: 1px solid var(--line-2); border-radius: 8px; color: var(--ink); font: 500 19px/1.4 var(--mono); } .set .sel.go2 { background: var(--bg-3); } .set .live { padding: 12px 16px; border-radius: 10px; background: var(--ai-bg); color: var(--ink); overflow-wrap: anywhere; font-size: 20px; } .set .live b { display: block; color: var(--ai); font-size: 20px; }
+    #broken .quiz > summary { padding: 14px 0; } #broken .quiz > :not(summary) { padding-bottom: 15px; font-size: 23px; }
+    .sums { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 20px; } .sums .say { font-size: 22px; padding-block: .62em .68em; } .sums .say::before { top: .98em; } .sums .tag { margin-bottom: 6px; font-size: 19px; }
 
-    /* gradient text (정적) */
-    .reveal .grad, .reveal section .grad {
-      background: linear-gradient(120deg, #B5A1FF 0%, #5BFFE0 50%, #FF94AC 100%) !important;
-      background-size: 100% 100% !important;
-      -webkit-background-clip: text !important;
-      background-clip: text !important;
-      color: transparent !important;
-      font-weight: 800;
-      filter: drop-shadow(0 0 22px rgba(155,130,255,0.28));
-    }
-
-    .chip {
-      display:inline-block; padding: .35em 1em;
-      border-radius: 6px; font-family: 'JetBrains Mono', monospace;
-      font-size: .95rem; color: #FFFFFF !important;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      background: #2A2150;
-      border: 1px solid rgba(155, 130, 255, 0.8);
-      margin-bottom: 1.5rem;
-    }
-
-    .pill {
-      display: inline-block;
-      padding: 0.35em 0.9em;
-      border-radius: 999px;
-      background: #2A2150;
-      border: 1px solid rgba(155,130,255,0.8);
-      color: #E1D9FF !important;
-      font-size: 1.02rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .pill.green { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
-    .pill.pink  { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
-    .pill.amber { background: #463817; border-color: rgba(255,212,107,0.85); color: #FFEFC2 !important; }
-
-    /* card — glassmorphism */
-    .card {
-      background: linear-gradient(160deg, rgba(40, 30, 80, 0.55), rgba(20, 50, 60, 0.45));
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(155,130,255,0.45);
-      border-radius: 18px;
-      padding: 1.6rem 1.8rem;
-      box-shadow:
-        0 30px 60px -20px rgba(0,0,0,0.6),
-        inset 0 1px 0 rgba(255,255,255,0.10);
-      transition: border-color .25s ease-out;
-    }
-    .card:hover { border-color: rgba(155,130,255,0.9); }
-    .card h3 { font-size: 1.5rem; margin: 0 0 0.8rem 0; color: #FFFFFF !important; }
-    .card p { font-size: 1.15rem; line-height: 1.6; margin: 0; color: #E8ECF5 !important; }
-    .card p + p { margin-top: 0.5rem; }
-    .card.bad  { border-color: rgba(255,122,149,0.55); background: linear-gradient(160deg, rgba(80,25,45,0.5), rgba(45,18,35,0.45)); }
-    .card.good { border-color: rgba(43,234,208,0.6); background: linear-gradient(160deg, rgba(15,60,55,0.55), rgba(12,42,48,0.45)); }
-
-    .quote {
-      font-size: 1.7rem;
-      line-height: 1.5;
-      padding: 1.4rem 1.8rem;
-      border-left: 4px solid #2BEAD0;
-      background: #131829;
-      border-radius: 0 12px 12px 0;
-      color: #FFFFFF !important;
-      font-style: italic;
-    }
-    .quote * { color: #FFFFFF !important; }
-    .quote .grad { color: transparent !important; }
-
-    .big {
-      font-size: 7.5rem;
-      font-weight: 900;
-      letter-spacing: -0.04em;
-      line-height: 1;
-    }
-
-    /* code / chat block */
-    pre.code {
-      background: #131829;
-      border: 1px solid rgba(255,255,255,0.16);
-      border-radius: 14px;
-      padding: 1.1rem 1.3rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.02rem;
-      line-height: 1.6;
-      overflow-x: auto;
-      color: #FFFFFF;
-      margin: 0;
-      white-space: pre-wrap;
-      font-variant-ligatures: none;
-    }
-    .code .kw { color: var(--accent); font-weight: 600; }
-    .code .st { color: var(--accent-2); }
-    .code .cm { color: #E6D9FF; font-style: italic; }
-    .code .nm { color: var(--accent-4); }
-    pre.code.bad  { border-color: rgba(255,122,149,0.55); }
-    pre.code.good { border-color: rgba(43,234,208,0.6); }
-
-    kbd.key {
-      display: inline-block;
-      padding: 0.2em 0.65em;
-      margin: 0 0.1em;
-      border-radius: 7px;
-      background: #201A3D;
-      border: 1px solid rgba(155,130,255,0.6);
-      border-bottom: 3px solid rgba(155,130,255,0.6);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.92em;
-      font-weight: 700;
-      color: #E1D9FF;
-    }
-
-    /* ========= 순서를 돕는 짧은 등장 — 300ms ease-out, 한 장 안에서 최대 0.3s 지연 ========= */
-    .autoshow { opacity: 0; }
-    section.present .autoshow { animation: asFadeUp .32s cubic-bezier(.2,.7,.3,1) forwards; }
-    section.present .autoshow.fade-in { animation-name: asFadeIn; }
-    @keyframes asFadeUp { from { opacity:0; transform: translateY(8px); } to { opacity:1; transform:none; } }
-    @keyframes asFadeIn { from { opacity:0; } to { opacity:1; } }
-    .autoshow:nth-child(2) { animation-delay: .06s; }
-    .autoshow:nth-child(3) { animation-delay: .12s; }
-    .autoshow:nth-child(4) { animation-delay: .18s; }
-    .autoshow:nth-child(5) { animation-delay: .24s; }
-    .autoshow:nth-child(n+6) { animation-delay: .3s; }
-
-    /* ========= 리스트 유틸 ========= */
-    .list-clean { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: .55rem; }
-    .list-clean li { font-size: 1.22rem !important; line-height: 1.5; }
-
-    /* ========= 사다리(단계 목록) ========= */
-    .ladder { display: flex; flex-direction: column; gap: .45rem; }
-    .ladder .rung {
-      display: flex; align-items: center; gap: 1rem;
-      padding: .55rem 1.2rem; border-radius: 10px;
-      border: 1px solid rgba(155,130,255,0.35);
-      background: rgba(40,30,80,0.28);
-      font-size: 1.18rem; font-weight: 700;
-    }
-    .ladder .rung .no {
-      font-family: 'JetBrains Mono', monospace; font-weight: 800; font-size: 1rem;
-      color: #B5A1FF !important; width: 1.6em; flex: 0 0 auto;
-    }
-    .ladder .rung .w {
-      margin-left: auto; font-family: 'JetBrains Mono', monospace;
-      font-size: .9rem; color: #C9D2E4 !important; white-space: nowrap; padding-left: 1rem;
-    }
-
-    /* ========= 4단계 루프 ========= */
-    .loop-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .7rem; }
-    .loop-step {
-      display: flex; flex-direction: column; gap: .25rem; align-items: flex-start;
-      padding: .7rem .9rem; border-radius: 12px;
-      border: 1px solid rgba(190,200,224,0.4);
-      background: rgba(230,236,249,0.06);
-    }
-    .loop-step .no { font-family: 'JetBrains Mono', monospace; font-size: .8rem; font-weight: 800; color: #B5A1FF !important; }
-    .loop-step .nm2 { font-size: 1.12rem; font-weight: 800; }
-    .loop-step.hot { border-color: rgba(43,234,208,.65); background: rgba(43,234,208,.08); }
-    .loop-step.hot .no { color: #5BFFE0 !important; }
-
-    /* ========= SVG 글자 가독성 ========= */
-    .reveal section svg text { paint-order: stroke fill; stroke: #06080F; stroke-width: 1.2px; stroke-linejoin: round; }
-
-    /* ========= 슬라이드 하단 레퍼런스 링크 ========= */
-    .slide-refs {
-      position: absolute; left: 56px; bottom: 12px; z-index: 3;
-      display: flex; gap: 1.1rem; align-items: center; flex-wrap: wrap;
-      max-width: 40%;
-      font-family: 'JetBrains Mono', monospace; font-size: .78rem;
-      opacity: .8;
-    }
-    .slide-refs .rl { color: #9BA6C0 !important; font-weight: 800; letter-spacing: .12em; }
-    .slide-refs a {
-      color: #8FF5E2 !important; text-decoration: none !important;
-      border-bottom: 1px dotted rgba(91,255,224,.45); white-space: nowrap;
-    }
-    .slide-refs a:hover { color: #5BFFE0 !important; border-bottom-color: #5BFFE0; }
-
-    /* ========= 참고자료 슬라이드 ========= */
-    .ref-col h3 { font-size: 1.3rem; }
-    .ref-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .6rem; }
-    .ref-col li { font-size: 1.02rem !important; line-height: 1.45; }
-    .ref-col li a { font-weight: 700; }
-    .ref-col li .rd { display: block; font-size: .88rem; color: #B8BFD0 !important; }
-
-    /* ========= 실습 박스 — 배우는 것 · 완료 기준 · 막히면 ========= */
-    .lab-learn { font-size: 1.12rem !important; color: #E2E6F0 !important; margin: 0 0 .7rem; }
-    .lab-learn b { color: #C5FFF5 !important; }
-    .done-box, .stuck-box {
-      border-radius: 12px; padding: .7rem 1rem .8rem;
-      display: flex; flex-direction: column; gap: .3rem;
-    }
-    .done-box  { border: 1.5px solid rgba(43,234,208,.75); background: rgba(13,61,56,.45); }
-    .stuck-box { border: 1px dashed rgba(255,212,107,.6); background: rgba(70,56,23,.18); }
-    .done-box .bx-t, .stuck-box .bx-t {
-      font-family: 'JetBrains Mono', monospace; font-size: .85rem; font-weight: 800; letter-spacing: .05em; margin: 0;
-    }
-    .done-box .bx-t  { color: #8FF5E2 !important; }
-    .stuck-box .bx-t { color: #FFE08A !important; }
-    .done-box p, .stuck-box p, .done-box li, .stuck-box li { font-size: 1rem !important; line-height: 1.45; margin: 0; color: #E8ECF5 !important; }
-    .done-box ul, .stuck-box ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: .2rem; }
-
-    /* ========= 보안 약속 (시리즈 공통) ========= */
-    .promise-list { display: flex; flex-direction: column; gap: .6rem; }
-    .promise {
-      display: grid; grid-template-columns: 2.4rem 1fr; gap: .2rem 1rem; align-items: baseline;
-      padding: .75rem 1.2rem; border-radius: 14px;
-      border: 1px solid rgba(255,122,149,.55); background: rgba(80,25,45,.32);
-    }
-    .promise .pn { font-family: 'JetBrains Mono', monospace; font-size: 1.4rem; font-weight: 900; color: #FF94AC !important; grid-row: span 2; }
-    .promise b { font-size: 1.28rem; line-height: 1.4; }
-    .promise span.why { font-size: 1rem; color: #D6DCEA !important; line-height: 1.45; }
-    .plus-one {
-      margin-top: .7rem; padding: .6rem 1.1rem; border-radius: 12px;
-      border: 1px dashed rgba(155,130,255,.6); background: rgba(40,30,80,.3);
-      font-size: 1.05rem;
-    }
-    .plus-one .po-t { font-family: 'JetBrains Mono', monospace; font-size: .82rem; font-weight: 800; color: #CBBDFF !important; margin-right: .6rem; }
-
-    /* ========= fallbacks: overview / print / reduced-motion ========= */
-    .reveal.overview .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
-    .reveal.overview .slides section {
-      display: block !important;
-      cursor: pointer;
-      outline: 1px solid rgba(181, 161, 255, 0.28);
-      outline-offset: -1px;
-      border-radius: 6px;
-    }
-    .reveal.overview .slides section:hover { outline: 2px solid #B5A1FF; }
-    .reveal.overview .slides section.present { outline: 3px solid #5BFFE0; }
-    @media print {
-      .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .reveal .autoshow { opacity: 1 !important; animation: none !important; transform: none !important; }
-      .reveal .fragment { transition: none !important; }
-      .card, .copy-btn { transition: none !important; }
-    }
+    html[data-view="read"] .seg.time button { padding: 30px 8px 4px 0; font-size: 15px; } html[data-view="read"] .seg.time small { font-size: 13px; } html[data-view="read"] .seg.time button::before { width: 16px; height: 16px; top: 4px; } html[data-view="read"] .seg.time button::after { top: 11px; }
+    html[data-view="read"] .app > div { height: 170px; } html[data-view="read"] .app dl > div { grid-template-columns: 38px 84px minmax(0, 1fr); gap: 10px; font-size: 16px; } html[data-view="read"] .app dd:nth-of-type(1) { padding: 5px 9px; } html[data-view="read"] .app .broke b { font-size: 30px; }
+    html[data-view="read"] #words .rows > div { grid-template-columns: 74px minmax(0, 1fr); padding: 11px 0; } html[data-view="read"] #words .fig { max-width: 420px; }
+    html[data-view="read"] .past pre { min-height: 150px; } html[data-view="read"] .diff pre { overflow-x: auto; }
+    html[data-view="read"] .twins { grid-template-columns: minmax(0, 1fr); gap: 14px; } html[data-view="read"] .twins .win > header { font-size: 13.5px; } html[data-view="read"] .twins .who { font-size: 15px; } html[data-view="read"] .twins .who::before { width: 20px; height: 20px; } html[data-view="read"] .twins h3 { font-size: 17px; } html[data-view="read"] .twins h3 span { font-size: 13px; } html[data-view="read"] .twins ul { font-size: 14px; gap: 3px; } html[data-view="read"] .twins .win > div { padding: 13px 15px; gap: 8px; }
+    html[data-view="read"] .pr .talk2 p { font-size: 15.5px; } html[data-view="read"] .pr .talk2 b { font-size: 13px; } html[data-view="read"] .pr .go-in { font-size: 15px; }
+    html[data-view="read"] #pages .t code { font-size: 13px; }
+    html[data-view="read"] .set > div { font-size: 15.5px; } html[data-view="read"] .set b { font-size: 17px; } html[data-view="read"] .set .sel { font-size: 14px; } html[data-view="read"] .set .live, html[data-view="read"] .set .live b { font-size: 14.5px; }
+    html[data-view="read"] #broken .quiz > :not(summary) { font-size: 16px; }
+    html[data-view="read"] .sums { grid-template-columns: minmax(0, 1fr); } html[data-view="read"] .sums .say { font-size: 16.5px; } html[data-view="read"] .sums .tag { font-size: 14.5px; }
+    /* 두 창 가운데 하나를 고른다 */
+    .twins [data-opt] { position: relative; cursor: pointer; transition: transform .16s cubic-bezier(.3, 1.6, .5, 1), opacity .3s; }
+    .twins [data-opt]:hover { transform: translateY(-4px); }
+    .twins [data-mine] { box-shadow: 0 0 0 4px var(--c); }
+    .twins .v { position: absolute; right: 18px; bottom: 16px; font-size: 21px; font-weight: 750; color: var(--key); }
+    [data-told] .twins [data-opt] { transform: none; cursor: default; }
+    [data-told] .twins [data-yes] { box-shadow: 0 0 0 5px var(--c); }
+    [data-told] .twins [data-opt]:not([data-yes]) { opacity: .62; }
+    [data-told] .twins mark { background: var(--warn-bg); color: var(--warn); }
   </style>
-  <!-- Git & GitHub 세미나 전용 컴포넌트 -->
-  <style>
-    /* 실습 배지 — 기본 chip의 초록 변형 */
-    .chip.live { background: #0D3D38; border-color: rgba(43,234,208,0.85); color: #C5FFF5 !important; }
-    .chip.warn { background: #4A1A26; border-color: rgba(255,122,149,0.85); color: #FFD0DA !important; }
-
-    /* ===== 프롬프트 카드 — "에이전트에게 이렇게 말하세요" (크게) ===== */
-    .prompt-card {
-      position: relative;
-      background: linear-gradient(160deg, rgba(38,30,82,0.72), rgba(16,22,44,0.72));
-      border: 1.5px solid rgba(155,130,255,0.65);
-      border-radius: 16px;
-      padding: 1.0rem 1.25rem 1.1rem;
-      margin: .7rem 0;
-      box-shadow: 0 24px 48px -22px rgba(0,0,0,0.6);
-    }
-    .prompt-card .pc-label {
-      display: flex; align-items: center; gap: .5rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .92rem; font-weight: 800; letter-spacing: .06em;
-      color: #CBBDFF !important;
-      margin-bottom: .5rem;
-    }
-    .prompt-card pre.code {
-      margin: 0;
-      border: 0;
-      background: rgba(6,8,15,0.55);
-      font-family: 'Pretendard', system-ui, sans-serif;
-      font-size: 1.32rem;
-      font-weight: 600;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: keep-all;
-    }
-    .prompt-card.mini pre.code { font-size: 1.1rem; padding: .8rem 1rem; }
-    .prompt-card.mini { padding: .75rem 1rem .85rem; margin: .45rem 0; }
-    .copy-btn {
-      position: absolute; top: 10px; right: 12px;
-      border: 1px solid rgba(155,130,255,0.55);
-      background: rgba(20,22,44,0.85);
-      color: #E1D9FF; border-radius: 999px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .78rem; font-weight: 700;
-      padding: 4px 12px; cursor: pointer;
-      opacity: .7; transition: opacity .25s ease, transform .25s ease;
-    }
-    .copy-btn:hover { opacity: 1; transform: translateY(-1px); }
-
-    /* ===== 수동 방법 박스 — 작게, 참고용 ===== */
-    .manual-box {
-      border: 1px dashed rgba(255,255,255,0.30);
-      border-radius: 12px;
-      padding: .55rem .9rem .65rem;
-      margin-top: .55rem;
-      opacity: .82;
-    }
-    .manual-box .mb-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: .82rem; font-weight: 800; letter-spacing: .05em;
-      color: #9BA6C0 !important; margin: 0 0 .35rem;
-    }
-    .manual-box pre.code {
-      font-size: .9rem; line-height: 1.55;
-      padding: .55rem .8rem; margin: 0;
-      background: rgba(6,8,15,0.4);
-      border-color: rgba(255,255,255,0.10);
-      color: #C9D2E4;
-    }
-    .manual-box .mb-note { font-size: .85rem; color: #9BA6C0 !important; margin: .35rem 0 0; }
-
-    /* ===== 경고 배너 ===== */
-    .warn-banner {
-      display: flex; gap: .9rem; align-items: center;
-      background: linear-gradient(90deg, rgba(120,20,35,0.5), rgba(70,18,40,0.35));
-      border: 1.5px solid rgba(255,77,94,0.7);
-      border-radius: 14px;
-      padding: .7rem 1.1rem;
-      font-size: 1.22rem; font-weight: 700;
-    }
-    .warn-banner .wb-icon { font-size: 1.8rem; flex: 0 0 auto; }
-
-    /* ===== URL 알약 ===== */
-    .url-pill {
-      display: inline-block;
-      font-family: 'JetBrains Mono', monospace;
-      background: rgba(6,8,15,0.6);
-      border: 1px solid rgba(91,255,224,0.5);
-      color: #8FF5E2 !important;
-      border-radius: 999px;
-      padding: .28rem .95rem;
-      font-size: 1.02rem;
-      white-space: nowrap;
-    }
-
-    /* ===== 단계 흐름 ===== */
-    .step-flow { display: flex; align-items: stretch; gap: .55rem; margin: .6rem 0; }
-    .step-flow .sf-step {
-      flex: 1; display: flex; flex-direction: column; gap: .3rem;
-      background: rgba(14,18,32,0.72);
-      border: 1px solid rgba(155,130,255,0.4);
-      border-radius: 14px;
-      padding: .75rem .9rem;
-    }
-    .step-flow .sf-step.hot { border-color: rgba(43,234,208,0.7); background: rgba(15,60,55,0.35); }
-    .step-flow .sf-no {
-      display: inline-grid; place-items: center;
-      width: 1.65rem; height: 1.65rem; border-radius: 50%;
-      background: var(--accent); color: #06080F;
-      font-family: 'JetBrains Mono', monospace; font-weight: 900; font-size: .95rem;
-    }
-    .step-flow .sf-step.hot .sf-no { background: var(--accent-2); }
-    .step-flow .sf-step b { font-size: 1.08rem; line-height: 1.35; }
-    .step-flow .sf-step p { font-size: .95rem !important; line-height: 1.45; margin: 0; color: #C9D2E4 !important; }
-    .step-flow .sf-arrow { align-self: center; color: #B5A1FF !important; font-size: 1.5rem; flex: 0 0 auto; }
-
-    /* ===== 처방전(상황 → 프롬프트) 행 ===== */
-    .rx-list { display: flex; flex-direction: column; gap: .5rem; }
-    .rx-item {
-      display: flex; align-items: center; gap: 1rem;
-      padding: .55rem 1rem;
-      border-radius: 12px;
-      border: 1px solid rgba(155,130,255,0.3);
-      background: rgba(20,22,44,0.55);
-    }
-    .rx-item .rx-q { font-weight: 800; font-size: 1.08rem; flex: 0 0 17.5em; }
-    .rx-item .rx-a {
-      font-size: 1.05rem; color: #E8ECF5 !important;
-      background: rgba(6,8,15,0.5);
-      border: 1px solid rgba(155,130,255,0.35);
-      border-radius: 10px; padding: .3rem .8rem; flex: 1;
-    }
-    .rx-item .rx-a::before { content: "💬 "; }
-
-    /* ===== 파일명의 비극 ===== */
-    .vfiles { display: flex; flex-direction: column; gap: .45rem; }
-    .vfiles .vf {
-      display: flex; align-items: center; gap: .8rem;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.18rem; font-weight: 600;
-      padding: .5rem 1.1rem; border-radius: 10px;
-      border: 1px solid rgba(255,212,107,0.35);
-      background: rgba(70,56,23,0.18);
-    }
-    .vfiles .vf .vfd { margin-left: auto; font-size: .85rem; color: #9BA6C0 !important; white-space: nowrap; font-weight: 500;}
-    .vfiles .vf.doom { border-color: rgba(255,77,94,0.6); background: rgba(120,20,35,0.25); }
-
-    /* ===== 치트시트 ===== */
-    .cheat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem 1rem; }
-    .cheat {
-      display: flex; align-items: baseline; gap: .7rem;
-      font-size: .98rem; line-height: 1.4;
-      padding: .42rem .8rem; border-radius: 10px;
-      background: rgba(20,22,44,0.5);
-      border: 1px solid rgba(155,130,255,0.28);
-    }
-    .cheat .ct { flex: 0 0 7.2em; font-weight: 800; color: #CBBDFF !important; font-size: .9rem; }
-    .cheat .cp { color: #E8ECF5 !important; }
-    .cheat .cp::before { content: "💬 "; }
-
-    /* 회사 설정 값 표시 — SEMINAR_CONFIG가 치환하는 자리 */
-    .cfg { color: #FFE08A !important; font-weight: 700; }
-    .ph  { color: #FF94AC !important; font-style: normal; }
-
-    /* 비교 테이블 */
-    .gh-table { width: 100%; border-collapse: collapse; }
-    .gh-table th, .gh-table td {
-      padding: .5rem .9rem; text-align: left;
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      font-size: 1.08rem; line-height: 1.45;
-    }
-    .gh-table th { font-family: 'JetBrains Mono', monospace; font-size: .9rem; letter-spacing: .05em; color: #B5A1FF !important; }
-  </style>
-  <link rel="stylesheet" href="../assets/core.css">
-<link rel="stylesheet" href="../assets/deck.css">
-<!-- 라이트 테마는 위 <style> 을 읽어 만든다 — 반드시 마지막 <style> 다음 -->
-<script src="../assets/theme.js"></script>
+  <script src="../assets/theme.js"></script>
+  <script src="../assets/slides.js"></script>
 </head>
 <body>
+<div class="reveal"><div class="slides">
 
-<script>
-// ═══════════════════════════════════════════════════════════════════════
-//  ⚙️ 회사별 설정 — 다른 회사에서 재사용할 때 "이 블록만" 수정하면 됩니다.
-//
-//  슬라이드 곳곳의 사내 GitHub 주소·회사명 표기가 아래 값으로 자동 치환됩니다.
-//  발표 당일 URL 파라미터로도 덮어쓸 수 있습니다 (파일 수정 불필요):
-//    index.html?ghe=github.acme.net&pages=pages.acme.net&company=ACME
-// ═══════════════════════════════════════════════════════════════════════
-window.SEMINAR_CONFIG = {
-  COMPANY_NAME: '우리 회사',            // 회사 이름 표기
-  GHE_DOMAIN:   'github.company.net',  // 사내 GitHub Enterprise 도메인
-  PAGES_HOST:   'pages.company.net',   // 사내 GitHub Pages 호스트 (모르면 GHE 도메인 앞에 pages. 를 붙인 값이 흔한 기본값)
-};
-</script>
+<section class="cover" id="start" data-part="저장하고 되돌리기">
+  <h1>최소한의<br>Git &amp; GitHub</h1>
+  <p class="sub">무너져도 됩니다.<br>돌아올 자리만 있다면.</p>
+  <p class="hint">손잡이를 끌어 시간 되돌리기</p>
+  <p class="meta">바이브 코딩 세미나 · 15분 · 2026년 12월 고쳐 씀</p>
+  <div class="toy" data-toy="github"></div>
+  <aside class="notes">
+    <p>AI와 일하면 파일이 빠르게 바뀝니다. 그만큼 잘 되던 것을 잃기도 쉽습니다. Git은 <b>되돌아올 자리를 만들어 두는 도구</b>이고, GitHub는 그것을 올려 두고 나누는 곳입니다.</p>
+    <p>터미널 명령은 AI가 대신 칩니다. 실습 세 번을 모두 하면 워크숍에서 만든 단위 변환기가 동료에게 보낼 수 있는 주소가 됩니다. 만들어 둔 것이 없다면 “단위 변환기를 HTML 파일 하나로 만들어 줘”로 시작하세요.</p>
+  </aside>
+</section>
 
-<div class="reveal">
-  <div class="slides">
+<section class="flood shout" id="lost">
+  <h2>아까까지는<br>됐는데…</h2>
+  <p class="sub">AI가 1분 만에 만든 것은 1분 만에 망가지기도 합니다.</p>
+  <aside class="notes">
+    <p>“디자인만 조금 예쁘게”라고 했을 뿐인데 계산이 멈췄습니다. 어디를 고쳤는지 AI도 나도 다 기억하지 못합니다. 이때 필요한 것은 실력이 아니라 <b>돌아갈 자리</b>입니다.</p>
+  </aside>
+</section>
 
-    <!-- ============= 1. 타이틀 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="grid-2" style="align-items:center; gap:3rem;">
-          <div>
-            <div class="chip">SEMINAR · 01 기본기 · GIT &amp; GITHUB</div>
-            <h1 style="font-size:3.9rem;">
-              최소한의<br/><span class="grad">Git &amp; GitHub</span>
-            </h1>
-            <p style="font-size:1.45rem; margin-top:1.1rem; max-width:560px;">
-              만든 것을 잃어버리지 않고,<br/><em>링크 하나로 공유하는 법.</em>
-            </p>
-            <p class="small muted" style="margin-top:1.4rem;">
-              명령어는 외우지 않습니다. 에이전트에게 말로 시킵니다.<br/>
-              첫 커밋 → 사내 GitHub에 올리기 → 웹 주소로 공개 · 90분
-            </p>
-          </div>
-          <div>
-            <div class="prompt-card">
-              <div class="pc-label">💬 오늘 가장 많이 쓸 문장</div>
-              <pre class="code">지금까지 작업한 것 커밋하고,
-사내 깃헙에 올려줘.</pre>
-            </div>
-            <p class="center tiny muted" style="margin-top:.7rem;">준비(실습 0) 뒤 실습 1·2·6을 끝내면 내 앱이 사내 URL로 열립니다.</p>
-          </div>
-        </div>
+<section id="save">
+  <h2>커밋은 게임의 <em>저장 지점</em>입니다</h2>
+  <div class="stage" style="gap:30px 48px">
+    <div class="seg time"><button type="button" data-show="a">첫 버전<small>10:12 커밋</small></button><button type="button" data-show="b">길이 단위 추가<small>11:30 커밋</small></button><button type="button" data-show="c">디자인 바꾸는 중<small>14:05 저장 안 함</small></button></div>
+    <div class="c2 l" style="display:grid;gap:48px;align-items:center">
+      <div class="win app" data-demo data-show="c"><header>unit.html</header><div>
+        <div data-when="a"><h3>단위 변환기</h3><dl><div><dt>압력</dt><dd>760 Torr</dd><dd>101,325 Pa</dd></div></dl></div>
+        <div data-when="b"><h3>단위 변환기</h3><dl><div><dt>압력</dt><dd>760 Torr</dd><dd>101,325 Pa</dd></div><div><dt>길이</dt><dd>1 mil</dd><dd>25.4 µm</dd></div></dl></div>
+        <div class="broke" data-when="c"><b>NaN</b><span>숫자를 넣어도 바뀌지 않음</span></div>
+      </div></div>
+      <div>
+        <p data-when="a"><b>더 옛날로도 갑니다.</b> 저장한 지점이면 몇 달 전이라도 그때 파일을 꺼낼 수 있습니다.</p>
+        <p data-when="b"><b>“마지막 커밋으로 되돌려 줘”</b> 한마디면 이 화면입니다. 점심 뒤에 망가뜨린 것은 없던 일이 됩니다.</p>
+        <p data-when="c"><b>예쁘게 바꾸려다 망가졌습니다.</b> 11시 30분 지점을 눌러 되돌려 보세요.</p>
       </div>
-      <aside class="notes">
-        인사와 대상 소개 — 개발이 본업이 아닌 분들. 오늘의 약속: 터미널 명령어를 외우지 않는다.
-        에이전트로 뭔가 만들어 본 경험이 있다는 전제. 오늘의 주제는 그 결과물을 "잃어버리지 않고, 공유하는" 방법.
-        끝날 때 각자 손에 남는 것: 사내 GitHub 저장소 하나와, 동료에게 보낼 수 있는 Pages 주소 하나.
-      </aside>
-    </section>
-
-    <!-- ============= 3분 요약 (핵심 모드 전용 — assets/core.js) ============= -->
-    <section class="tldr" data-depth="summary">
-      <div class="chip">3분 요약 · TL;DR</div>
-      <h2>결론부터 — 이 세 줄이면 됩니다</h2>
-      <p class="tldr-lede">Git은 세이브 포인트입니다. 명령어는 외우지 말고 에이전트에게 말로 시키세요.</p>
-      <ol class="tldr-points">
-        <li><span class="n">1</span><div><strong>잘 될 때마다 "커밋해줘" — 망가지면 한 문장으로 되돌립니다</strong><span class="sub">"_진짜최종_v3" 파일 대신 이력이 남습니다. AI가 빨리 고칠수록 더 자주.</span></div></li>
-        <li><span class="n">2</span><div><strong>업무 코드는 사내 GitHub에만</strong><span class="sub">github.com은 개인 실험용입니다. 헷갈리면 사내 쪽이 정답.</span></div></li>
-        <li><span class="n">3</span><div><strong>GitHub Pages — 저장소가 곧 웹사이트</strong><span class="sub">Settings → Pages → main · /(root) → Save. 진입 파일은 index.html, 경로는 상대 경로로.</span></div></li>
-      </ol>
-      <div class="tldr-bottom">
-        <div class="tldr-prompt">
-          <div class="tldr-label">지금 바로 써 보는 프롬프트</div>
-          <pre>이 폴더를 git 저장소로 만들고, 지금 상태를 "첫 버전"으로 커밋해줘.
-.env나 키 같은 민감한 파일이 있으면 커밋하기 전에 .gitignore에 넣고 알려줘.</pre>
-        </div>
-        <div class="tldr-when">
-          <div class="tldr-label">이럴 때 이 덱을 다시 펼치세요</div>
-          <ul>
-            <li>AI가 고친 뒤로 오히려 망가져서 되돌리고 싶을 때</li>
-            <li>만든 도구를 링크 하나로 공유하고 싶을 때</li>
-            <li>배포했는데 화면이 하얗거나 404가 뜰 때</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============= 오늘의 순서 ============= -->
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">오늘의 순서 · 이론 30% + 실습 70%</div>
-        <h2>90분 뒤, 내 앱이 사내 URL로 열립니다</h2>
-        <div class="grid-3" style="margin-top:.4rem;">
-          <div class="card">
-            <h3>🧠 CH 1 · 단어 6개</h3>
-            <p>저장소 · 커밋 · 브랜치 · 푸시 · 풀 · PR. 이 여섯 개면 오늘 내용이 다 읽힙니다.</p>
-          </div>
-          <div class="card">
-            <h3>🏢 CH 2 · 사내 GitHub</h3>
-            <p>첫 커밋 → 사내 GitHub에 올리기 → 되돌리기. 끝나면 내 저장소 페이지가 생깁니다.</p>
-          </div>
-          <div class="card good">
-            <h3>🚀 CH 3 · Pages 배포</h3>
-            <p>Pages를 켜서 <strong>URL 한 줄</strong>로 공유. 화면이 깨질 때 보는 체크리스트까지.</p>
-          </div>
-        </div>
-        <p class="small muted" style="margin-top:1.2rem;">모든 사용법은 <strong class="accent">프롬프트(말로 시키기)</strong>가 먼저입니다. 명령어는 각 장 아래 점선 상자에 참고용으로만 둡니다.</p>
-      </div>
-      <aside class="notes">
-        진행 안내: 실습은 각자 노트북에서 코딩 에이전트(Claude Code 등)로 따라 한다.
-        실습 장마다 "완료 기준"이 있다 — 그 화면이 보이면 다음으로 넘어간다. 놓치면 화면 아래 질문창으로.
-        프롬프트 카드 오른쪽 위의 "복사" 버튼을 쓰면 오타 걱정이 없다.
-      </aside>
-    </section>
-
-    <!-- ============= CH1 왜 버전 관리인가 ============= -->
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 1 · GIT, 딱 필요한 만큼</div>
-        <h2>파일명에 "_최종"을 붙이는 대신, Git이 이력을 남깁니다</h2>
-        <div class="grid-2" style="align-items:start; gap:2.5rem; margin-top:.3rem;">
-          <div class="vfiles">
-            <div class="vf">📄 보고서_v1.pptx <span class="vfd">3월 2일</span></div>
-            <div class="vf">📄 보고서_최종.pptx <span class="vfd">3월 9일</span></div>
-            <div class="vf">📄 보고서_진짜최종.pptx <span class="vfd">3월 10일</span></div>
-            <div class="vf doom">📄 보고서_진짜최종_수정2.pptx <span class="vfd">3월 11일 새벽 2시</span></div>
-          </div>
-          <div class="stack">
-            <div class="card good">
-              <h3>Git을 쓰면</h3>
-              <p>파일은 <strong>하나</strong>. 바꿀 때마다 "언제·무엇을·왜"가 기록됩니다.</p>
-              <p>"3월 9일 버전으로 돌아가줘"가 언제든 됩니다.</p>
-            </div>
-            <p class="small muted">코드만이 아니라 폴더 안의 모든 파일에 쓸 수 있습니다.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        "버전 관리"라는 말이 어렵게 들려도, 다들 이미 파일 이름으로 손수 버전 관리를 하고 있다.
-        Git은 그걸 파일 하나 + 자동 기록으로 바꿔 주는 도구일 뿐이다. 이 비유에 충분히 머문다.
-      </aside>
-    </section>
-
-    <!-- ============= CH1 세이브 포인트 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 1 · GIT, 딱 필요한 만큼</div>
-        <h2>AI가 빨리 고칠수록 <span class="grad">세이브 포인트</span>는 촘촘해야 합니다</h2>
-        <div class="grid-3" style="margin-top:.4rem;">
-          <div class="card autoshow">
-            <h3>🎮 잘 될 때 저장</h3>
-            <p>게임에서 보스전 전에 저장하듯, <strong>기능 하나가 잘 될 때마다</strong> 커밋합니다.</p>
-          </div>
-          <div class="card autoshow">
-            <h3>🕰 한 문장으로 되감기</h3>
-            <p>"아까 잘 되던 걸로 돌려줘"면 복구됩니다. 그래서 <strong>실험이 두렵지 않습니다.</strong></p>
-          </div>
-          <div class="card good autoshow">
-            <h3>🤖 조작은 에이전트가</h3>
-            <p>코딩 에이전트는 git을 잘 다룹니다. 여러분은 <strong>원하는 결과</strong>만 말하면 됩니다.</p>
-          </div>
-        </div>
-        <div class="quote" style="margin-top:1.2rem;">
-          AI는 한 번에 파일 여러 개를 고칩니다. 잘 되던 상태를 잃기도 그만큼 쉽습니다.<br/><strong class="accent2">"기능 하나 = 커밋 하나"</strong>로 저장합니다.
-        </div>
-      </div>
-      <aside class="notes">
-        바이브 코딩에서 특히 중요한 이유: 사람이 손으로 짤 때보다 한 번의 변경이 크고 빠르다. 잘 되는 상태를 잃어버리기도 쉽다.
-        권장 리듬은 "기능 하나 = 커밋 하나". 하루 끝에 한 번 몰아서 하는 게 아니다.
-        "AI에게 고쳐 달라고 했다가 더 망가진 적 있나요?" 하고 묻고, 그 기록이 어디에 남는지로 다음 장에 넘어간다.
-      </aside>
-    </section>
-
-    <!-- ============= CH1 Git vs GitHub ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 1 · GIT, 딱 필요한 만큼</div>
-        <h2>Git은 내 컴퓨터의 기록, GitHub는 그 기록을 올려 두는 곳</h2>
-        <div class="grid-2" style="margin-top:.4rem; align-items:stretch;">
-          <div class="card">
-            <h3>📷 Git — 프로그램</h3>
-            <p>내 폴더의 커밋을 만들고, 되돌리고, 브랜치를 나눕니다.</p>
-            <p class="tiny muted">인터넷이 없어도 동작합니다.</p>
-          </div>
-          <div class="card">
-            <h3>☁️ GitHub — 웹 서비스</h3>
-            <p>저장소를 보관·공유하고, 동료와 리뷰(PR)하고, 웹사이트(Pages)로 내보냅니다.</p>
-            <p class="tiny muted">사진(Git)과 사진 앨범 서비스(GitHub)의 관계.</p>
-          </div>
-        </div>
-        <p class="small" style="margin-top:1.1rem;">GitLab·Bitbucket도 같은 역할의 서비스입니다. 오늘은 회사가 쓰는 <strong class="accent2">GitHub</strong> 기준으로 설명합니다.</p>
-      </div>
-      <aside class="notes">
-        둘을 같은 것으로 아는 사람이 많다. "지금 인터넷이 끊기면 커밋은 될까요, 푸시는 될까요?" 하고 묻는다(커밋은 되고 푸시는 안 된다).
-        이 구분을 알면 다음 장의 푸시·풀이 바로 이해된다.
-      </aside>
-    </section>
-
-    <!-- ============= CH1 개념 6개 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 1 · GIT, 딱 필요한 만큼</div>
-        <h2>단어 <span class="accent">6개</span>면 오늘 내용이 다 읽힙니다</h2>
-        <div class="ladder" style="margin-top:.3rem;">
-          <div class="rung"><span class="no">1</span>📦 저장소 <span class="mono tiny">repository</span><span class="w">프로젝트 폴더 + 그 폴더의 모든 기록</span></div>
-          <div class="rung"><span class="no">2</span>💾 커밋 <span class="mono tiny">commit</span><span class="w">세이브 포인트 — 지금 상태를 기록</span></div>
-          <div class="rung"><span class="no">3</span>🌿 브랜치 <span class="mono tiny">branch</span><span class="w">본편을 건드리지 않는 작업용 사본</span></div>
-          <div class="rung"><span class="no">4</span>⬆️ 푸시 <span class="mono tiny">push</span><span class="w">내 기록을 GitHub에 올리기</span></div>
-          <div class="rung"><span class="no">5</span>⬇️ 풀 <span class="mono tiny">pull</span><span class="w">GitHub의 최신 내용을 내려받기</span></div>
-          <div class="rung"><span class="no">6</span>🙏 PR <span class="mono tiny">pull request</span><span class="w">"내 작업을 본편에 합쳐 주세요" + 리뷰</span></div>
-        </div>
-        <p class="small muted" style="margin-top:.9rem;">
-          rebase, stash 같은 다른 용어가 나오면? — 에이전트가 압니다. 궁금하면 "쉬운 말로 설명해줘"라고 물으면 됩니다.
-        </p>
-      </div>
-      <aside class="notes">
-        각 단어는 비유 한 줄로만. 깊이 들어가지 않는다 — 실습에서 몸으로 익힌다.
-        이 장은 설명하며 하나씩 짚는다. 나머지 용어는 "에이전트가 아는 단어"라고 안심시킨다.
-        다음 장 예고: "그런데 우리에겐 GitHub가 두 개 있습니다."
-      </aside>
-    </section>
-
-    <!-- ============= CH2 두 개의 GitHub ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 2 · 사내 GITHUB</div>
-        <h2>GitHub는 두 개 — 업무 코드는 <span class="grad">사내 GitHub</span>에만</h2>
-        <div class="grid-2" style="margin-top:.3rem;">
-          <div class="card">
-            <h3>🌍 github.com</h3>
-            <p><strong>인터넷의 GitHub</strong> · 개인 이메일로 만든 개인 계정</p>
-            <p class="small">· 오픈소스, 개인 공부, 토이 프로젝트용<br/>
-            · Public 저장소는 <strong class="accent3">전 세계 누구나</strong> 봅니다</p>
-          </div>
-          <div class="card good">
-            <h3>🏢 <span class="mono cfg cfg-ghe">github.company.net</span></h3>
-            <p><strong>회사가 관리하는</strong> GitHub Enterprise · 회사 계정(SSO)</p>
-            <p class="small">· 업무 코드·문서는 <strong class="accent2">반드시 여기</strong><br/>
-            · 회사 설정에 따라 사내망에서만 열립니다</p>
-          </div>
-        </div>
-        <div class="warn-banner" style="margin-top:1rem;">
-          <span class="wb-icon">🚨</span>
-          <span>둘은 화면이 거의 똑같습니다. 올리기 전에 <strong>주소창</strong>을 보세요 — 다른 것은 주소, 계정, 그리고 "누가 볼 수 있는가"입니다.</span>
-        </div>
-      </div>
-      <aside class="notes">
-        오늘 가장 중요한 장 중 하나. GitHub Enterprise = 회사가 직접 설치해 운영하거나 계약해 관리하는 GitHub.
-        생김새가 같아서 사고가 난다 — 주소창을 확인하는 습관이 핵심.
-        발표 전에 상단 SEMINAR_CONFIG(또는 ?ghe= 파라미터)로 회사 도메인을 맞춰 둘 것. 사내망 전용 여부도 회사마다 다르다.
-      </aside>
-    </section>
-
-    <!-- ============= CH2 어디에 올리지 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 2 · 사내 GITHUB</div>
-        <h2>어디에 올릴지는 <span class="accent2">질문 하나</span>로 정합니다</h2>
-        <div class="quote" style="margin-top:.2rem;">"회사의 코드·데이터·문서가 <strong class="accent2">조금이라도</strong> 들어 있나?"</div>
-        <div class="ladder" style="margin-top:.9rem;">
-          <div class="rung"><span class="no">1</span>예<span class="w">→ 🏢 사내 GitHub</span></div>
-          <div class="rung"><span class="no">2</span>잘 모르겠다<span class="w">→ 🏢 사내 GitHub</span></div>
-          <div class="rung"><span class="no">3</span>아니오 — 전혀 없는 개인 공부·취미<span class="w">→ 🌍 github.com (개인 계정)</span></div>
-        </div>
-        <div class="grid-2" style="margin-top:1rem;">
-          <div class="card">
-            <h3>💡 브라우저를 나누기</h3>
-            <p>업무용 브라우저에는 <span class="mono cfg cfg-ghe">github.company.net</span>만 로그인해 둡니다. 계정이 섞이면 실수가 시작됩니다.</p>
-          </div>
-          <div class="card">
-            <h3>🔍 에이전트에게도 알려 주기</h3>
-            <p>"이 프로젝트의 원격 저장소는 <strong>사내 GitHub</strong>야" 한 번이면 주소를 헷갈리지 않습니다.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        질문을 소리 내어 읽고, 각자 최근에 만든 것 하나로 답하게 한다. 섞였거나 애매하면 사내.
-        외부 공개 절차·오픈소스 기여 절차 같은 세부 규정은 사내 문서 링크로 안내한다.
-      </aside>
-    </section>
-
-    <!-- ============= CH2 조작법 ============= -->
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 2 · 사내 GITHUB</div>
-        <h2>실습 장은 모두 같은 모양 — <span class="grad">말로 시키고, 눈으로 확인</span></h2>
-        <div class="grid-2" style="align-items:start; gap:1.6rem; margin-top:.3rem;">
-          <div>
-            <div class="prompt-card" style="margin-top:0;">
-              <div class="pc-label">💬 이렇게 말하세요</div>
-              <pre class="code">하고 싶은 일을 한국어로 그대로.
-정확한 용어가 아니어도 됩니다.</pre>
-            </div>
-            <div class="manual-box">
-              <p class="mb-title">🔧 수동으로 하려면 — 참고용</p>
-              <pre class="code">$ 직접 치는 명령어. 몰라도 됩니다.</pre>
-            </div>
-          </div>
-          <div class="stack" style="gap:.6rem;">
-            <div class="done-box"><p class="bx-t">✅ 완료 기준</p><p>이 화면이 보이면 성공 — 다음 장으로.</p></div>
-            <div class="stuck-box"><p class="bx-t">🧯 막히면</p><p>에러 메시지를 통째로 복사해 에이전트에게 붙여 넣기.</p></div>
-          </div>
-        </div>
-        <p class="small muted" style="margin-top:1rem;">에이전트가 "기록을 지울까요?", "강제로 올릴까요?"라고 되물으면 — <strong>읽고 나서</strong> 답하세요.</p>
-      </div>
-      <aside class="notes">
-        실습 장의 읽는 법 안내. 위험한 작업(강제 푸시, 기록 삭제)은 에이전트가 되묻는다 — 그 확인 메시지는 꼭 읽는다.
-        프롬프트 카드의 "복사" 버튼을 한 번 시연.
-      </aside>
-    </section>
-
-    <!-- ============= 실습 0 준비 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip live">🖐 실습 0 · 준비 (5분)</div>
-        <h2>git이 내 이름으로 기록하게 설정합니다</h2>
-        <p class="lab-learn"><b>배우는 것</b> — 커밋에는 "누가 했는지"가 남습니다. 처음 한 번만 이름과 회사 이메일을 알려 주면 됩니다.</p>
-        <div class="grid-2" style="align-items:start; gap:1.6rem;">
-          <div>
-            <div class="prompt-card" style="margin-top:0;">
-              <div class="pc-label">💬 에이전트에게 이렇게 말하세요</div>
-              <pre class="code">git이 설치돼 있는지 확인해줘. 없으면 설치 방법을 알려주고,
-커밋에 쓸 이름은 "홍길동", 이메일은 회사 메일로 설정해줘.</pre>
-            </div>
-            <div class="manual-box">
-              <p class="mb-title">🔧 수동으로 하려면</p>
-              <pre class="code">git --version
-git config --global user.name  "홍길동"
-git config --global user.email "hong@company.com"</pre>
-            </div>
-          </div>
-          <div class="stack" style="gap:.6rem;">
-            <div class="done-box">
-              <p class="bx-t">✅ 완료 기준</p>
-              <ul>
-                <li>에이전트가 <span class="mono">git version 2.x</span>처럼 버전 번호를 보여 준다</li>
-                <li>설정된 이름·이메일이 화면에 출력된다</li>
-                <li>브라우저에서 <span class="mono cfg cfg-ghe">github.company.net</span>에 로그인된다</li>
-              </ul>
-            </div>
-            <div class="stuck-box">
-              <p class="bx-t">🧯 막히면</p>
-              <p>설치 권한이 없다는 메시지 → 사내 소프트웨어 설치 절차로. 사내 GitHub 계정이 없다면 오늘은 짝꿍 화면으로 따라갑니다.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        사내 GitHub 계정 발급·최초 로그인 절차는 회사마다 다르다 — 사내 온보딩 문서 링크를 여기서 안내.
-        시간을 아끼려면 세미나 공지에 준비물(에이전트 설치, git, 사내 GitHub 로그인)로 미리 보내 둔다.
-        실습 폴더가 없는 사람: "간단한 index.html 하나 만들어줘"로 바로 만든다 — 오늘 끝에 이 파일이 웹 주소로 열린다.
-      </aside>
-    </section>
-
-    <!-- ============= 실습 1 첫 커밋 ============= -->
-    <section style="--fit: 1.08">
-      <div class="vfill">
-        <div class="chip live">🖐 실습 1 · 첫 세이브 포인트 (5분)</div>
-        <h2>내 폴더를 저장소로 만들고 첫 커밋을 남깁니다</h2>
-        <p class="lab-learn"><b>배우는 것</b> — 커밋 한 번 = 되돌아올 수 있는 지점 하나. 민감한 파일은 처음부터 기록에서 뺍니다.</p>
-        <div class="grid-2" style="align-items:start; gap:1.6rem;">
-          <div>
-            <div class="prompt-card" style="margin-top:0;">
-              <div class="pc-label">💬 에이전트에게 이렇게 말하세요</div>
-              <pre class="code">이 폴더를 git 저장소로 만들고 "첫 버전"으로 커밋해줘.
-.env·키·개인 데이터 파일이 있으면 커밋 전에
-.gitignore에 넣고 무엇을 뺐는지 알려줘.</pre>
-            </div>
-            <div class="manual-box">
-              <p class="mb-title">🔧 수동으로 하려면</p>
-              <pre class="code">git init &amp;&amp; git add -A &amp;&amp; git commit -m "첫 버전"</pre>
-            </div>
-          </div>
-          <div class="stack" style="gap:.6rem;">
-            <div class="done-box">
-              <p class="bx-t">✅ 완료 기준</p>
-              <ul>
-                <li>"커밋 목록 보여줘" → <span class="mono">첫 버전</span> 한 줄이 보인다</li>
-                <li>"커밋 안 된 변경 있어?" → <strong>없다</strong>고 답한다</li>
-                <li>제외한 파일이 있으면 그 목록을 들었다</li>
-              </ul>
-            </div>
-            <div class="stuck-box">
-              <p class="bx-t">🧯 막히면</p>
-              <p>"Author identity unknown" → 실습 0의 이름·이메일 설정을 다시. 폴더 안의 숨은 <span class="mono">.git</span>은 기록 보관함이니 지우지 않습니다.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        방금 일어난 일: 폴더 안에 숨은 .git(기록 보관함)이 생기고 세이브 포인트 1호가 기록됐다. .git을 지우면 기록이 통째로 사라진다.
-        커밋 메시지도 맡길 수 있다 — "적당한 메시지로 커밋해줘"라고 하면 변경 내용을 요약해 쓴다.
-        .gitignore를 첫 커밋부터 챙기는 이유: 한 번 커밋된 파일은 지워도 기록에 남는다.
-      </aside>
-    </section>
-
-    <!-- ============= 실습 2 push ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip live">🖐 실습 2 · 사내 GitHub에 올리기 (10분)</div>
-        <h2>push 한 번이면 내 기록이 사내 GitHub에 백업됩니다</h2>
-        <div class="grid-2" style="align-items:start; gap:1.6rem; margin-top:.2rem;">
-          <div>
-            <div class="step-flow" style="margin-top:0;">
-              <div class="sf-step"><span class="sf-no">1</span><b>웹에서 저장소 만들기</b><p><strong>New repository</strong> → 이름 <span class="mono">my-first-app</span> → 공개 범위 <strong>Private</strong> 또는 <strong>Internal</strong> → Create</p></div>
-            </div>
-            <div class="prompt-card">
-              <div class="pc-label">💬 2 · 에이전트에게 이렇게 말하세요</div>
-              <pre class="code">사내 깃헙에 저장소를 만들었어:
-https://<span class="cfg cfg-ghe">github.company.net</span>/<span class="ph">내아이디</span>/my-first-app
-여기를 원격으로 연결하고 지금까지 커밋을 푸시해줘.</pre>
-            </div>
-            <div class="manual-box">
-              <p class="mb-title">🔧 수동으로 하려면</p>
-              <pre class="code">git remote add origin https://<span class="cfg cfg-ghe">github.company.net</span>/<span class="ph">내아이디</span>/my-first-app.git
-git push -u origin main</pre>
-            </div>
-          </div>
-          <div class="stack" style="gap:.6rem;">
-            <div class="done-box">
-              <p class="bx-t">✅ 완료 기준 — 3 · 브라우저 새로고침</p>
-              <ul>
-                <li>저장소 페이지에 내 파일 목록이 보인다</li>
-                <li>맨 위에 커밋 메시지 <span class="mono">첫 버전</span>이 보인다</li>
-                <li><span class="mono">.env</span> 같은 제외 파일은 <strong>안 보인다</strong></li>
-              </ul>
-            </div>
-            <div class="stuck-box">
-              <p class="bx-t">🧯 막히면</p>
-              <ul>
-                <li>비밀번호·토큰을 묻는다 → "사내 깃헙 인증 방법 알려줘". 보통 Personal access token이나 SSO 승인입니다.</li>
-                <li>토큰을 <strong>대화창에 붙여 넣지 마세요</strong> — 로그인 창이나 자격 증명 관리자에 넣습니다.</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        가장 많이 막히는 곳은 인증이다. 회사 인증 방식(PAT, SSH, 자격 증명 관리자, SSO 승인)을 발표 전에 확인해 여기서 직접 시연한다.
-        공개 범위: Private(나와 초대한 사람) / Internal(사내 전원). 회사 정책에 맞게 안내.
-        토큰을 채팅에 붙여 넣는 실수가 잦다 — 보안 약속 2번(키는 대화에 남기지 않는다)과 연결해 짚는다.
-      </aside>
-    </section>
-
-    <!-- ============= 실습 3 일상 루프 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip live">🖐 실습 3 · 매일의 리듬 (5분)</div>
-        <h2>고치고 → 확인하고 → <span class="grad">커밋·푸시</span>, 이 네 박자를 반복합니다</h2>
-        <div class="loop-grid" style="margin-top:.4rem;">
-          <div class="loop-step"><span class="no">STEP 1</span><span class="nm2">🎨 고치기</span><p class="tiny" style="margin:0;">에이전트와 기능 수정</p></div>
-          <div class="loop-step"><span class="no">STEP 2</span><span class="nm2">👀 확인</span><p class="tiny" style="margin:0;">브라우저에서 내 눈으로</p></div>
-          <div class="loop-step"><span class="no">STEP 3</span><span class="nm2">💾 커밋</span><p class="tiny" style="margin:0;">잘 되는 상태를 저장</p></div>
-          <div class="loop-step hot"><span class="no">STEP 4</span><span class="nm2">⬆️ 푸시</span><p class="tiny" style="margin:0;">사내 GitHub에 백업</p></div>
-        </div>
-        <div class="grid-2" style="align-items:start; gap:1.6rem; margin-top:.8rem;">
-          <div class="prompt-card" style="margin:0;">
-            <div class="pc-label">💬 STEP 3+4를 한 번에</div>
-            <pre class="code">제목 글자색을 파란색으로 바꿔줘.
-잘 되면 변경사항을 커밋하고 푸시해줘.</pre>
-          </div>
-          <div class="done-box">
-            <p class="bx-t">✅ 완료 기준</p>
-            <ul>
-              <li>사내 GitHub 저장소의 커밋 수가 <strong>2</strong>가 된다</li>
-              <li>두 번째 커밋을 눌러 바뀐 줄(초록·빨강)을 본다</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        STEP 2(확인)를 강조한다 — 잘 되는 상태에서 커밋해야 세이브 포인트에 의미가 있다.
-        두 번째 커밋 화면에서 초록(추가)·빨강(삭제) 줄을 보여 주면 "기록이 남는다"가 눈으로 이해된다.
-        커밋 타이밍은 하루의 끝이 아니라 기능 하나가 잘 될 때마다.
-      </aside>
-    </section>
-
-    <!-- ============= 실습 4 되돌리기 ============= -->
-    <section>
-      <div class="vfill">
-        <div class="chip live">🖐 실습 4 · 되돌리기 (5분)</div>
-        <h2>망했다? <span class="accent2">한 문장</span>이면 마지막 커밋으로 돌아갑니다</h2>
-        <div class="grid-2" style="align-items:start; gap:1.6rem; margin-top:.2rem;">
-          <div class="stack" style="gap:.5rem;">
-            <div class="prompt-card mini" style="margin:0;">
-              <div class="pc-label">💬 방금 AI가 망쳤을 때</div>
-              <pre class="code">마지막 커밋 이후의 변경을 버리고 마지막 커밋 상태로 되돌려줘.</pre>
-            </div>
-            <div class="prompt-card mini" style="margin:0;">
-              <div class="pc-label">💬 예전에 잘 되던 버전으로</div>
-              <pre class="code">최근 커밋 목록을 보여줘. 어제 오후에 잘 되던 버전으로 돌아가고 싶어.</pre>
-            </div>
-            <div class="manual-box">
-              <p class="mb-title">🔧 수동으로 하려면</p>
-              <pre class="code">git log --oneline   <span class="cm"># 세이브 포인트 목록</span>
-git restore .       <span class="cm"># 커밋 안 한 변경 버리기</span>
-git revert HEAD     <span class="cm"># 마지막 커밋을 취소하는 커밋</span></pre>
-            </div>
-          </div>
-          <div class="stack" style="gap:.6rem;">
-            <div class="done-box">
-              <p class="bx-t">✅ 완료 기준 — 일부러 망가뜨려 보기</p>
-              <ul>
-                <li>"index.html 내용을 전부 지워줘" → 브라우저에서 빈 화면 확인</li>
-                <li>첫 번째 프롬프트로 복구 → 새로고침하면 <strong>원래 화면</strong></li>
-              </ul>
-            </div>
-            <div class="stuck-box">
-              <p class="bx-t">⚠️ 되돌리기 전에</p>
-              <p>커밋하지 않은 변경은 버리면 git으로 되살릴 수 없습니다. 남길 것이 있으면 <strong>먼저 커밋</strong>합니다.</p>
-            </div>
-            <div class="stuck-box">
-              <p class="bx-t">🧯 되돌려도 같은 에러가 반복되면</p>
-              <p>되돌리기는 응급처치입니다. 원인을 찾는 법은 → <a href="../debugging/">고칠수록 꼬일 때 — AI와 함께 디버깅하기</a></p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        실습: 일부러 파일을 망가뜨리고 한 문장으로 복구한다. "커밋 = 세이브 포인트"가 몸으로 느껴지는 순간.
-        이미 푸시한 커밋을 되돌릴 때는 기록을 남기며 취소하는 revert가 안전하다 — 에이전트가 상황에 맞게 고른다.
-        "전부 삭제", "강제로" 같은 요청엔 에이전트가 되묻는다. 그 메시지는 읽고 답한다.
-        같은 에러가 되돌려도 반복된다면 디버깅 덱으로.
-      </aside>
-    </section>
-
-    <!-- ============= 실습 5 브랜치 & PR ============= -->
-    <section data-depth="extra">
-      <div class="vfill">
-        <div class="chip live">🖐 실습 5 · 브랜치 &amp; PR — 팀 작업이 시작될 때 (10분)</div>
-        <h2>본편(main)은 그대로 두고, 새 기능은 <span class="grad">브랜치</span>에서 만듭니다</h2>
-        <div class="grid-2" style="align-items:start; gap:1.6rem; margin-top:.2rem;">
-          <div class="stack" style="gap:.5rem;">
-            <div class="prompt-card mini" style="margin:0;">
-              <div class="pc-label">💬 브랜치에서 작업 시작</div>
-              <pre class="code">feature/dark-mode 브랜치를 만들어서 거기서 다크 모드를 추가해줘.</pre>
-            </div>
-            <div class="prompt-card mini" style="margin:0;">
-              <div class="pc-label">💬 끝나면 PR</div>
-              <pre class="code">푸시하고 main으로 Pull Request를 만들어줘. 제목과 설명도 채워줘.</pre>
-            </div>
-            <div class="manual-box">
-              <p class="mb-title">🔧 수동으로 하려면</p>
-              <pre class="code">git switch -c feature/dark-mode
-<span class="cm"># 작업 후 push → 웹에서 "Compare &amp; pull request"</span></pre>
-            </div>
-          </div>
-          <div class="stack" style="gap:.6rem;">
-            <div class="done-box">
-              <p class="bx-t">✅ 완료 기준</p>
-              <ul>
-                <li>사내 GitHub의 <strong>Pull requests</strong> 탭에 내 PR이 열려 있다</li>
-                <li><strong>Files changed</strong>에서 바뀐 줄이 보인다</li>
-                <li>Merge 후 main에 다크 모드가 들어온다</li>
-              </ul>
-            </div>
-            <p class="tiny muted">혼자 하는 프로젝트라면 당분간 main에 바로 커밋해도 됩니다. 동료와 같은 저장소를 쓰기 시작하면 이 장으로 돌아오세요.</p>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        PR 리뷰 화면을 웹에서 잠깐 시연(코멘트 달기, Merge 버튼). 사내 협업의 실제 모습이 여기서 보인다.
-        AI가 쓴 코드를 PR로 받아 리뷰하는 법은 verification 덱에서 더 다룬다. Merge 후 정리는 "합쳐진 브랜치 정리해줘".
-      </aside>
-    </section>
-
-    <!-- ============= CH2 상황별 처방전 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 2 · 사내 GITHUB</div>
-        <h2>막히면 상황을 그대로 말하세요 — 용어는 몰라도 됩니다</h2>
-        <div class="rx-list" style="margin-top:.4rem;">
-          <div class="rx-item"><span class="rx-q">⚔️ "충돌(conflict)이 났대요"</span><span class="rx-a">충돌 났어. 안전하게 해결해줘. 판단이 애매한 부분은 나한테 물어봐.</span></div>
-          <div class="rx-item"><span class="rx-q">🕵️ "뭐가 바뀌었는지 모르겠어요"</span><span class="rx-a">어제 이후 변경사항을 쉬운 말로 요약해줘.</span></div>
-          <div class="rx-item"><span class="rx-q">🤝 "동료의 최신 코드를 받고 싶어요"</span><span class="rx-a">원격의 최신 내용을 받아와줘(pull). 내 작업과 겹치면 알려줘.</span></div>
-          <div class="rx-item"><span class="rx-q">🚫 "푸시가 거부됐어요"</span><span class="rx-a">푸시가 거부됐어. 원인을 설명하고 안전하게 해결해줘. 강제 푸시는 하지 마.</span></div>
-          <div class="rx-item"><span class="rx-q">📥 "동료 저장소를 받고 싶어요"</span><span class="rx-a">이 주소를 클론해줘: https://<span class="cfg cfg-ghe">github.company.net</span>/<span class="ph">팀</span>/<span class="ph">저장소</span></span></div>
-          <div class="rx-item"><span class="rx-q">🔑 "API 키를 커밋해 버렸어요"</span><span class="rx-a">키를 <strong class="accent3">먼저 재발급</strong>하고, 그다음 "코드에서 키를 빼고 .gitignore 처리해줘".</span></div>
-        </div>
-        <p class="tiny muted" style="margin-top:.7rem;">에러 메시지는 요약하지 말고 <strong>통째로 붙여 넣기</strong> — 비개발자가 쓸 수 있는 가장 강한 기술입니다.</p>
-      </div>
-      <aside class="notes">
-        실전에서 가장 자주 펼칠 장. "에러 메시지를 통째로 붙여 넣기"를 강조한다.
-        푸시 거부 때 "강제 푸시는 하지 마"를 붙이는 이유: 동료의 작업을 덮어쓸 수 있다.
-        키 유출은 기록에서 지우는 것보다 재발급이 먼저 — 한 번 푸시된 키는 누군가 봤다고 가정한다(보안 약속 2번).
-      </aside>
-    </section>
-
-    <!-- ============= CH3 GitHub Pages란 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 3 · 내 웹앱 배포</div>
-        <h2>GitHub Pages — 저장소가 곧 <span class="grad">웹사이트</span>가 됩니다</h2>
-        <div class="step-flow" style="margin-top:.4rem;">
-          <div class="sf-step"><span class="sf-no">1</span><b>내 저장소</b><p>html · css · js 파일들 (진입 파일은 <span class="mono">index.html</span>)</p></div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step"><span class="sf-no">2</span><b>Pages 켜기</b><p>저장소 Settings에서 클릭 몇 번</p></div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step hot"><span class="sf-no">3</span><b>URL 완성</b><p>서버 없이 · 푸시하면 자동 반영</p></div>
-        </div>
-        <div class="grid-2" style="margin-top:.9rem;">
-          <div class="card good">
-            <h3>🏢 사내 GitHub</h3>
-            <p><span class="url-pill">https://<span class="cfg cfg-pages">pages.company.net</span>/<span class="ph">아이디</span>/<span class="ph">저장소</span>/</span></p>
-            <p class="tiny muted">회사 설정에 따라 주소 형태가 다를 수 있습니다. 보는 사람 범위는 저장소 권한을 따릅니다.</p>
-          </div>
-          <div class="card">
-            <h3>🌍 github.com (개인)</h3>
-            <p><span class="url-pill">https://<span class="ph">아이디</span>.github.io/<span class="ph">저장소</span>/</span></p>
-            <p class="tiny muted">무료 계정은 Public 저장소에서만 Pages가 됩니다 — 즉 <strong>전 세계 공개</strong>.</p>
-          </div>
-        </div>
-        <p class="small" style="margin-top:.8rem;">되는 것: 계산기·대시보드·소개 페이지처럼 <strong class="accent2">브라우저에서만 도는 앱</strong>. 안 되는 것: DB·로그인 같은 서버 기능.</p>
-      </div>
-      <aside class="notes">
-        Pages = 정적 호스팅. 서버 코드(DB, 로그인 처리)는 못 돌리고 브라우저에서 도는 것(html/css/js)만 된다.
-        바이브 코딩 결과물의 대부분(단일 HTML 앱, 대시보드, 문서)이 정확히 이 범주라 궁합이 좋다.
-        사내 Pages URL 형태와 공개 범위는 GHE 설정에 따라 다르다 — 발표 전 확인. 팀이 함께 쓰는 서버형 앱은 automation 덱에서.
-      </aside>
-    </section>
-
-    <!-- ============= CH3 branch 방식 ============= -->
-    <section data-depth="extra" style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">CH 3 · 내 웹앱 배포</div>
-        <h2>배포 방식은 두 가지 — 오늘은 설정이 없는 <span class="accent2">branch 방식</span></h2>
-        <div class="grid-2" style="margin-top:.4rem;">
-          <div class="card">
-            <h3>⚙️ GitHub Actions 방식</h3>
-            <p>푸시하면 자동으로 빌드·배포합니다. 강력하지만 사내에서는 <strong>러너·권한 설정</strong>이 필요한 경우가 많습니다.</p>
-            <p><span class="pill amber">오늘은 다루지 않음</span></p>
-          </div>
-          <div class="card good">
-            <h3>🌿 Deploy from a branch</h3>
-            <p>"<strong>이 브랜치의 파일을 그대로 웹에 내보내</strong>"라고 정해 두는 것. 설정 파일도 서버 지식도 필요 없습니다.</p>
-            <p><span class="pill green">오늘의 방법</span></p>
-          </div>
-        </div>
-        <p class="small muted" style="margin-top:1.1rem;">branch 방식으로 안 되는 일이 생기는 날, 그때 Actions를 배워도 늦지 않습니다.</p>
-      </div>
-      <aside class="notes">
-        왜 branch 방식만? 사내 GHE에서 Actions는 러너 구축·보안 승인 등 관리 절차가 필요한 경우가 많아 첫 배포에 부적합.
-        branch 방식은 저장소 설정만으로 끝난다(사내 Pages 기능이 켜져 있다는 전제 — 발표 전 확인).
-      </aside>
-    </section>
-
-    <!-- ============= 실습 6 첫 배포 ============= -->
-    <section style="--fit: 1.1">
-      <div class="vfill">
-        <div class="chip live">🖐 실습 6 · 첫 배포 (10분)</div>
-        <h2>Pages에서 main을 고르면, 1~2분 뒤 URL이 생깁니다</h2>
-        <div class="step-flow" style="margin-top:.2rem;">
-          <div class="sf-step"><span class="sf-no">1</span><b>점검 맡기기</b><p>아래 프롬프트로 진입 파일·경로 확인</p></div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step"><span class="sf-no">2</span><b>Settings → Pages</b><p>저장소 위쪽 Settings, 왼쪽 메뉴 Pages</p></div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step"><span class="sf-no">3</span><b>Branch 선택</b><p>Deploy from a branch · <span class="mono">main</span> · <span class="mono">/(root)</span> → Save</p></div>
-          <span class="sf-arrow">→</span>
-          <div class="sf-step hot"><span class="sf-no">4</span><b>접속</b><p>같은 화면 위쪽에 뜨는 URL 클릭</p></div>
-        </div>
-        <div class="grid-2" style="align-items:start; gap:1.6rem; margin-top:.5rem;">
-          <div class="prompt-card" style="margin:0;">
-            <div class="pc-label">💬 1 · 배포 전 점검</div>
-            <pre class="code">이 앱을 GitHub Pages(branch 방식)로 올릴 거야.
-루트에 index.html이 있는지, css·js·이미지가
-/저장소이름/ 아래에서도 열리는 상대 경로인지
-점검해서 고치고 커밋·푸시해줘.</pre>
-          </div>
-          <div class="stack" style="gap:.5rem;">
-            <div class="done-box">
-              <p class="bx-t">✅ 완료 기준</p>
-              <ul>
-                <li>URL을 열면 내 앱이 <strong>로컬에서와 똑같이</strong> 보인다</li>
-                <li>글자 하나 고쳐 푸시 → 1~2분 뒤 새로고침하면 반영된다</li>
-                <li>옆자리 동료가 그 URL을 연다</li>
-              </ul>
-            </div>
-            <div class="stuck-box">
-              <p class="bx-t">🧯 막히면</p>
-              <p>Settings에 Pages 메뉴가 없다 → 사내에서 기능이 꺼져 있을 수 있습니다. 사내 GitHub 담당 조직에 문의. 화면이 깨지면 다음 장.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        한 명의 저장소로 라이브 시연한다. 첫 반영은 몇 분 걸릴 수 있음을 미리 말해 불안을 막는다.
-        진입 파일 이름이 index.html이 아니면(예: fab.html) 루트 주소에서 404가 난다 — 점검 프롬프트가 이걸 잡는다.
-        일부만 공개하고 싶으면 Branch: main + /docs 옵션도 있다.
-        사내 GHE는 Pages 기능이 관리자 설정으로 꺼져 있을 수 있다 — 발표 전 반드시 확인.
-      </aside>
-    </section>
-
-    <!-- ============= CH3 배포 문제 해결 ============= -->
-    <section style="--fit: 1.16">
-      <div class="vfill">
-        <div class="chip">CH 3 · 내 웹앱 배포</div>
-        <h2>배포 화면이 이상하면, 원인은 대개 이 여섯 중 하나입니다</h2>
-        <div class="rx-list" style="margin-top:.3rem;">
-          <div class="rx-item"><span class="rx-q">🔍 주소에서 404</span><span class="rx-a">진입 파일이 <span class="mono">index.html</span>이 아니거나, Pages가 보는 브랜치·폴더가 다릅니다.</span></div>
-          <div class="rx-item"><span class="rx-q">⬜ 화면이 하얗다 · 스타일이 없다</span><span class="rx-a"><span class="mono">/style.css</span> 같은 절대 경로 → <span class="mono">./style.css</span>. 앱은 <span class="mono">/저장소이름/</span> 아래에서 열립니다.</span></div>
-          <div class="rx-item"><span class="rx-q">🔁 새로고침하면 404 (SPA)</span><span class="rx-a">주소 기반 라우터 때문입니다. <span class="mono">index.html</span>을 <span class="mono">404.html</span>로 복사하거나 해시 라우팅으로.</span></div>
-          <div class="rx-item"><span class="rx-q">📁 <span class="mono">_</span>로 시작하는 폴더가 안 보인다</span><span class="rx-a">루트에 빈 <span class="mono">.nojekyll</span> 파일을 둡니다.</span></div>
-          <div class="rx-item"><span class="rx-q">⏳ 고쳤는데 그대로다</span><span class="rx-a">반영에 1~2분. 강력 새로고침 <span class="mono">Ctrl+Shift+R</span>.</span></div>
-          <div class="rx-item"><span class="rx-q">🔒 동료가 못 연다 (사내)</span><span class="rx-a">사내 Pages는 저장소 권한을 따릅니다. 동료를 초대하거나 Internal로.</span></div>
-        </div>
-        <div class="prompt-card mini" style="margin-top:.7rem;">
-          <div class="pc-label">💬 어느 것인지 모르겠으면</div>
-          <pre class="code">Pages에 올린 페이지가 깨져. 브라우저 콘솔 에러를 붙여 줄게 — 진입 파일·상대 경로·base 경로·404.html 중 원인을 찾아 고쳐줘.</pre>
-        </div>
-      </div>
-      <aside class="notes">
-        workshop 덱의 Pages 실습에서 실제로 가장 많이 걸린 함정을 모은 표.
-        단일 HTML 앱은 대부분 위 두 줄(진입 파일, 상대 경로)로 끝난다. 새로고침 404는 React·Vue처럼 주소 기반 라우터를 쓸 때만.
-        .nojekyll: Pages가 기본으로 돌리는 Jekyll이 _로 시작하는 폴더를 무시하기 때문.
-        사내 Pages는 사내망 밖에서는 안 열리는 경우가 많다 — 자주 나오는 질문.
-      </aside>
-    </section>
-
-    <!-- ============= 실습 7 SPA 배포 ============= -->
-    <section data-depth="extra" style="--fit: 1.08">
-      <div class="vfill">
-        <div class="chip live">🖐 실습 7 · 빌드가 필요한 앱(React·Vite) 배포 (10분)</div>
-        <h2>React·Vite 앱은 소스가 아니라 <span class="accent">빌드 결과물</span>을 올립니다</h2>
-        <p class="lab-learn"><b>배우는 것</b> — 소스는 <span class="mono">main</span>에, 완성품(<span class="mono">dist</span>)은 <span class="mono">gh-pages</span> 브랜치에. 공장과 진열대를 나누는 것입니다.</p>
-        <div class="grid-2" style="align-items:start; gap:1.6rem;">
-          <div>
-            <div class="prompt-card" style="margin-top:0;">
-              <div class="pc-label">💬 에이전트에게 이렇게 말하세요</div>
-              <pre class="code">이 앱을 GitHub Pages에 branch 방식으로 배포하고 싶어.
-1) base 경로를 /<span class="ph">저장소이름</span>/ 으로 설정하고
-2) 빌드해서 dist를 gh-pages 브랜치로 올려줘.
-3) Pages 설정에서 뭘 골라야 하는지 알려줘.</pre>
-            </div>
-            <div class="manual-box">
-              <p class="mb-title">🔧 수동으로 하려면</p>
-              <pre class="code">npm run build
-npx gh-pages -d dist   <span class="cm"># Pages 설정: gh-pages · /(root)</span></pre>
-            </div>
-          </div>
-          <div class="stack" style="gap:.5rem;">
-            <div class="done-box">
-              <p class="bx-t">✅ 완료 기준</p>
-              <ul>
-                <li>저장소 브랜치 목록에 <span class="mono">gh-pages</span>가 생긴다</li>
-                <li>URL에서 앱이 뜨고, 다른 화면으로 이동한 뒤 새로고침해도 404가 없다</li>
-              </ul>
-            </div>
-            <div class="prompt-card mini" style="margin:0;">
-              <div class="pc-label">💬 다음부터는</div>
-              <pre class="code">수정한 내용으로 다시 배포해줘.</pre>
-            </div>
-          </div>
-        </div>
-      </div>
-      <aside class="notes">
-        빌드 없는 단일 HTML 앱이라면 실습 6으로 충분하다 — 이 장은 Vite·React로 만든 사람만.
-        base 경로 문제(Pages는 /저장소이름/ 하위 경로에서 열림)가 SPA 배포 실패 원인 1위라 프롬프트에 미리 넣어 두었다.
-        gh-pages는 dist 폴더를 별도 브랜치로 올려 주는 npm 도구. 에이전트에게 맡기면 알아서 고른다.
-      </aside>
-    </section>
-
-    <!-- ============= 보안 약속 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip warn">⚠️ 시리즈 공통 · 보안 약속</div>
-        <h2>보안 약속 3가지 — 모든 덱에서 같습니다</h2>
-        <div class="promise-list" style="margin-top:.3rem;">
-          <div class="promise"><span class="pn">1</span><b>회사 기밀·실데이터는 사내 승인 도구에서만 — 애매하면 넣지 않는다.</b><span class="why">저장소도 같습니다. 업무 코드는 <span class="mono cfg cfg-ghe">github.company.net</span>, github.com이 아닙니다.</span></div>
-          <div class="promise"><span class="pn">2</span><b>API 키·비밀번호는 코드·대화·커밋에 남기지 않는다 — 새어 나갔다면 삭제가 아니라 재발급.</b><span class="why">한 번 푸시된 키는 기록을 지워도 누군가 봤다고 가정합니다.</span></div>
-          <div class="promise"><span class="pn">3</span><b>회사 정책이 이 자료보다 우선한다.</b><span class="why">공개 범위·외부 게시 절차는 사내 규정을 따릅니다.</span></div>
-        </div>
-        <div class="plus-one"><span class="po-t">이 덱에서 하나 더</span>
-          <strong>.env·키 파일은 첫 커밋 전에 .gitignore로</strong>, 그리고 <strong>Public 저장소·Pages는 "게시"</strong>입니다 — 올리기 전에 고객 정보·미공개 수치가 없는지 한 번 봅니다.
-        </div>
-        <p class="tiny muted" style="margin-top:.7rem;">왜 이 세 가지인지는 → <a href="../security/">사내 환경에서의 AI — 보안과 거버넌스</a></p>
-      </div>
-      <aside class="notes">
-        시리즈 전체가 같은 문구·같은 개수로 쓰는 보안 약속 3가지. 이 덱에서는 git에 맞게 예시만 바꿨다.
-        "이 덱에서 하나 더": .gitignore와 공개 범위. 에이전트가 만든 코드에 키가 그대로 박히는 사고가 실제로 잦다 — "커밋 전에 시크릿이 들어 있는지 검사해줘" 한 줄을 습관으로.
-        사내 Pages도 설정에 따라 전 임직원이 볼 수 있다. 회사 보안 신고 채널이 있다면 여기서 안내.
-      </aside>
-    </section>
-
-    <!-- ============= 치트시트 ============= -->
-    <section style="--fit: 1.18">
-      <div class="vfill">
-        <div class="chip">정리 · 프롬프트 치트시트</div>
-        <h2>자주 쓰는 문장 14개 — 이 장만 찍어 가세요</h2>
-        <div class="cheat-grid" style="margin-top:.4rem;">
-          <div class="cheat"><span class="ct">시작</span><span class="cp">이 폴더를 git 저장소로 만들고 "첫 버전"으로 커밋해줘</span></div>
-          <div class="cheat"><span class="ct">연결+업로드</span><span class="cp">이 주소를 원격으로 연결하고 푸시해줘: https://<span class="cfg cfg-ghe">github.company.net</span>/…</span></div>
-          <div class="cheat"><span class="ct">일상 저장</span><span class="cp">변경사항 보기 좋게 커밋하고 푸시해줘</span></div>
-          <div class="cheat"><span class="ct">상태 확인</span><span class="cp">커밋 안 된 변경이 뭐가 있는지 요약해줘</span></div>
-          <div class="cheat"><span class="ct">되돌리기</span><span class="cp">커밋 안 한 변경을 버리고 마지막 커밋 상태로 되돌려줘</span></div>
-          <div class="cheat"><span class="ct">받아오기</span><span class="cp">원격의 최신 내용을 받아와줘 (pull)</span></div>
-          <div class="cheat"><span class="ct">복제</span><span class="cp">이 저장소를 클론해줘: https://<span class="cfg cfg-ghe">github.company.net</span>/…</span></div>
-          <div class="cheat"><span class="ct">브랜치</span><span class="cp">feature/○○ 브랜치 만들어서 거기서 작업해줘</span></div>
-          <div class="cheat"><span class="ct">PR</span><span class="cp">푸시하고 main으로 Pull Request 만들어줘. 설명도 채워줘</span></div>
-          <div class="cheat"><span class="ct">충돌</span><span class="cp">충돌 났어. 안전하게 해결해줘. 애매하면 물어봐</span></div>
-          <div class="cheat"><span class="ct">배포 점검</span><span class="cp">Pages에 올릴 거야. index.html·상대 경로 점검하고 커밋·푸시해줘</span></div>
-          <div class="cheat"><span class="ct">배포 깨짐</span><span class="cp">Pages 화면이 깨져. 콘솔 에러 보고 경로·404 문제 고쳐줘</span></div>
-          <div class="cheat"><span class="ct">보안</span><span class="cp">커밋 전에 키·비밀번호가 들어 있는지 검사해줘</span></div>
-          <div class="cheat"><span class="ct">배우기</span><span class="cp">방금 네가 한 git 작업을 초보자에게 설명하듯 알려줘</span></div>
-        </div>
-        <p class="tiny muted" style="margin-top:.6rem;">예전 버전으로 이동, 빌드 앱 배포까지 담은 17문장 표는 저장소의 <span class="mono">github/README.md</span>에 있습니다.</p>
-      </div>
-      <aside class="notes">
-        여기서 사진 찍을 시간을 준다. 강조할 것은 마지막 "배우기" — 시키면서 배우는 방법이다.
-        "내일 가장 먼저 쓸 문장은 어느 것인가요?" 하고 하나를 고르게 한 뒤 마무리로 넘어간다.
-      </aside>
-    </section>
-
-    <!-- ============= 마무리 ============= -->
-    <section style="--fit: 1.3">
-      <div class="vfill">
-        <div class="chip">마무리</div>
-        <h2>커밋은 자주, 업무는 사내에, 공유는 URL로</h2>
-        <div class="grid-2" style="align-items:start; gap:2rem; margin-top:.3rem;">
-          <div class="ladder">
-            <div class="rung"><span class="no">1</span>기능이 잘 될 때마다 "커밋해줘"</div>
-            <div class="rung"><span class="no">2</span>업무 코드는 <span class="mono cfg cfg-ghe">github.company.net</span></div>
-            <div class="rung"><span class="no">3</span>만든 것은 Pages로 — URL 한 줄로 공유</div>
-          </div>
-          <div class="card ref-col">
-            <h3>🔗 다음에 펼칠 덱</h3>
-            <ul>
-              <li><a href="../debugging/">고칠수록 꼬일 때 — AI와 함께 디버깅하기</a><span class="rd">되돌려도 같은 에러가 반복될 때</span></li>
-              <li><a href="../verification/">AI가 쓴 코드를 믿는 법</a><span class="rd">PR로 받은 코드를 검토하는 법</span></li>
-              <li><a href="../automation/">내 도구가 혼자 돌게</a><span class="rd">Pages로 부족할 때 — 연결·예약 실행·팀 공유</span></li>
-              <li><a href="../security/">보안과 거버넌스</a><span class="rd">보안 약속 3가지의 이유</span></li>
-            </ul>
-          </div>
-        </div>
-        <p class="tiny muted" style="margin-top:1.2rem;">
-          다른 회사에서도 쓸 수 있습니다 — 사내 주소 표기는 <span class="mono">github/index.html</span> 상단 <span class="mono">SEMINAR_CONFIG</span> 또는 <span class="mono">?ghe=</span> 파라미터로 바꿉니다.
-        </p>
-      </div>
-      <aside class="notes">
-        마무리와 Q&A. 실시간 질문은 발표 모드(npm run dev)에서만 동작한다.
-        오늘 손에 남은 것을 확인: 사내 저장소 하나, Pages 주소 하나. 아직 못 만든 사람은 치트시트의 "시작"부터 다시.
-      </aside>
-    </section>
-
+    </div>
   </div>
-</div>
+  <aside class="notes">
+    <p>게임에서 어려운 곳에 들어가기 전에 저장하는 것과 같습니다. 저장해 두면 과감하게 시도할 수 있습니다. 파일 이름에 “_최종_진짜최종”을 붙이던 일을 <b>기록이 대신</b>합니다. 언제, 무엇을, 왜 바꿨는지도 함께 남습니다.</p>
+    <p><code>/rewind</code>로도 되돌릴 수 있지만 그것은 대화 안에서만 통하는 되감기입니다. 명령으로 바꾼 파일은 돌아오지 않고, 한 달쯤 지나면 사라집니다. 오래 지킬 것은 커밋합니다.</p>
+  </aside>
+</section>
 
-<!-- reveal.js 5.1.0 — inlined for offline/self-contained deck (MIT, Hakim El Hattab) -->
-<script src="../vendor/reveal/reveal.js"></script>
-<!-- 핵심만 보기: data-depth="extra" 장 접기 + 3분 요약 (Reveal.initialize 보다 먼저) -->
-<script src="../assets/core.js"></script>
-<!-- 공용 툴바: 목차 · 시리즈 홈 · 테마 · 전체화면 (Reveal.initialize 보다 먼저) -->
-<script src="../assets/deck.js"></script>
-<script src="../vendor/reveal/notes.js"></script>
+<section id="words">
+  <h2>이 <em>여섯 단어</em>만 알면 됩니다</h2>
+  <div class="stage c2 r mid">
+    <figure class="fig"><svg viewBox="0 0 470 436" role="img" aria-label="내 PC의 저장소와 GitHub의 저장소에 같은 기록이 있다. 점 하나가 커밋이고, 옆으로 갈라졌다 돌아오는 선이 브랜치다. 푸시는 올리기, 풀은 내려받기, PR은 갈라진 선을 합치자고 묻는 일이다"><rect x="1" y="1" width="468" height="172" rx="14" class="f-2"/><text class="td" x="20" y="34">내 PC의 저장소</text><path class="s-n f-0" stroke-width="2.5" d="M44 128H426"/><path class="s-me f-0" stroke-width="2.5" d="M150 128C176 128 172 76 200 76H282C310 76 306 128 332 128"/><circle cx="44" cy="128" r="8" class="f-n"/><circle cx="150" cy="128" r="8" class="f-n"/><circle cx="332" cy="128" r="8" class="f-n"/><circle cx="426" cy="128" r="8" class="f-n"/><circle cx="206" cy="76" r="8" class="f-me"/><circle cx="276" cy="76" r="8" class="f-me"/><text class="tx" x="44" y="160" text-anchor="middle">커밋</text><text class="tx" x="241" y="58" text-anchor="middle">브랜치</text><rect x="1" y="263" width="468" height="172" rx="14" class="f-2"/><text class="td" x="20" y="296">GitHub의 저장소</text><path class="s-n f-0" stroke-width="2.5" d="M44 390H426"/><path class="s-me f-0" stroke-width="2.5" d="M150 390C176 390 172 338 200 338H282C310 338 306 390 332 390"/><circle cx="44" cy="390" r="8" class="f-n"/><circle cx="150" cy="390" r="8" class="f-n"/><circle cx="332" cy="390" r="8" class="f-n"/><circle cx="426" cy="390" r="8" class="f-n"/><circle cx="206" cy="338" r="8" class="f-me"/><circle cx="276" cy="338" r="8" class="f-me"/><text class="tx" x="346" y="344">PR</text><path class="s-ai f-0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M120 192V244M112 235L120 244L128 235"/><text class="tx" x="140" y="225">푸시</text><path class="s-ai f-0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M300 192V244M292 201L300 192L308 201"/><text class="tx" x="320" y="225">풀</text></svg></figure>
+    <dl class="rows">
+      <div><dt>저장소</dt><dd>폴더와 그 폴더의 모든 기록</dd></div>
+      <div><dt>커밋</dt><dd>지금 상태를 저장한 지점 하나</dd></div>
+      <div><dt>푸시</dt><dd>내 기록을 GitHub에 올리기</dd></div>
+      <div><dt>풀</dt><dd>GitHub의 새 기록을 내려받기</dd></div>
+      <div><dt>브랜치</dt><dd>본편은 그대로 두고 따로 고치는 갈래</dd></div>
+      <div><dt>PR</dt><dd>갈래를 본편에 합쳐도 되는지 보여 주고 묻기</dd></div>
+    </dl>
+  </div>
+  <aside class="notes">
+    <p>Git은 내 PC에서 돌아가는 프로그램이고, GitHub는 웹 서비스입니다. 그래서 인터넷이 끊겨도 커밋은 되고 푸시는 안 됩니다. 커밋만 하고 올리지 않았다면 <b>PC가 고장 났을 때 함께 사라집니다.</b></p>
+    <p>혼자 쓸 때는 위의 네 단어면 충분합니다. 브랜치와 PR은 같이 고치는 사람이 생겼을 때 필요합니다. 모르는 말이 나오면 “쉬운 말로 설명해 줘”라고 하세요.</p>
+  </aside>
+</section>
+
+<section id="first">
+  <h2>첫 저장은 <em>이 한마디로</em> 끝납니다</h2>
+  <p class="when">해 보기 5분</p>
+  <div class="stage c2 mid">
+    <div class="stack loose">
+      <div class="say" data-copy>이 폴더를 git 저장소로 만들고 “첫 버전”으로 커밋해 줘. 올리면 안 되는 파일이 있으면 커밋하기 전에 알려 줘</div>
+      <ul class="check">
+        <li>“커밋 목록 보여 줘”에 첫 버전이 나온다</li>
+        <li>무엇을 뺐는지 들었다</li>
+        <li>“저장 안 된 것 있어?”에 없다고 답한다</li>
+      </ul>
+    </div>
+    <div class="term tui">
+      <p class="d">폴더의 파일 6개를 살펴봄</p>
+      <p class="a">.env와 고객명단.xlsx는 빼는 편이 좋습니다. 앞으로도 계속 빠지게 .gitignore에 적어 둘까요?</p>
+      <p class="u">응, 그렇게 해 줘</p>
+      <p class="d">.gitignore를 만듦</p>
+      <p class="a">나머지 5개를 “첫 버전”으로 커밋했습니다</p>
+    </div>
+  </div>
+  <p class="foot">git이 없다고 하면 “설치해 줘”, 이름과 이메일을 물으면 커밋에 남을 이름과 회사 메일을 알려 줍니다. 처음 한 번뿐입니다.</p>
+  <aside class="notes">
+    <p>커밋은 폴더에 있는 것을 통째로 담습니다. 그래서 첫 커밋 전에 한 번 거르는 것이 중요합니다. <b>.gitignore</b>는 앞으로도 담지 않을 파일의 목록입니다.</p>
+    <p>폴더 안에 숨은 <code>.git</code> 폴더가 생깁니다. 모든 기록이 거기 들어 있으니 지우지 마세요. 커밋에 붙일 말이 떠오르지 않으면 “알맞은 말을 붙여서 커밋해 줘”라고 맡기면 됩니다.</p>
+  </aside>
+</section>
+
+<section class="ask" id="ignore">
+  <h2>비밀번호를 <em>지우고</em> 다시 커밋했습니다. 안전할까요?</h2>
+  <div class="stage c2 mid">
+    <div class="stack past" data-demo data-show="a">
+      <div class="seg"><button type="button" data-show="a">지금 파일</button><button type="button" data-show="b">어제 커밋</button></div>
+      <figure class="file"><figcaption>mail.js</figcaption>
+        <pre data-when="a">// 메일 보내기
+// 열쇠는 설정에서 읽는다
+
+const key = process.env.MAIL_KEY</pre>
+        <pre data-when="b">// 메일 보내기
+
+
+<span class="leak">const key = "비밀-7f2c-91e0-b4d8"</span></pre>
+      </figure>
+    </div>
+    <div class="stack loose">
+      <div class="opts">
+        <button class="opt">안전하다. 파일에 없다</button>
+        <button class="opt" data-yes>아니다. 어제 기록에 있다</button>
+      </div>
+      <p class="late"><b>재발급이 먼저입니다.</b> 옛 열쇠를 못 쓰게 한 다음, 파일에서 빼고 <code>.gitignore</code>에 적습니다.</p>
+    </div>
+  </div>
+  <p class="tell" data-lead="깨끗하게 지웠습니다. ‘어제 커밋’도 한번 눌러 보시겠어요?">저는 <b>아무것도 안 잊습니다.</b> 저장소를 볼 수 있는 사람은 누구나 어제를 열어 볼 수 있어요.</p>
+  <p class="foot">GitHub는 공개 저장소에 올라오는 열쇠를 알아보면 막아 줍니다. 알려진 모양만 걸러집니다. <a href="https://docs.github.com/en/code-security/secret-scanning/introduction/about-push-protection">푸시 보호</a></p>
+  <aside class="notes">
+    <p>커밋은 과거를 지우지 않습니다. 되돌릴 때는 고마운 성질이지만 비밀번호 앞에서는 위험합니다. GitHub의 공식 안내도 기록을 고치기 전에 <b>먼저 재발급하라</b>고 합니다. 이미 누가 복사해 갔는지는 알 수 없기 때문입니다.</p>
+    <p>이 시리즈의 두 번째 약속과 같습니다. API 키·비밀번호는 코드·대화·커밋에 남기지 않는다. 새어 나갔다면 삭제가 아니라 재발급.</p>
+  </aside>
+</section>
+
+<section id="rhythm">
+  <h2><em>눈으로 확인한 다음에</em> 저장합니다</h2>
+  <div class="stage" style="gap:34px 48px">
+    <ol class="steps h">
+      <li><b>고치기</b>한 번에 한 가지만 부탁합니다.</li>
+      <li class="on"><b>열어 보기</b>브라우저에서 직접 눌러 봅니다.</li>
+      <li><b>커밋</b>잘 되는 상태를 저장합니다.</li>
+      <li><b>푸시</b>GitHub에도 올려 둡니다.</li>
+    </ol>
+    <div class="c2" style="display:grid;gap:48px;align-items:center">
+      <div class="say" data-copy><u>압력 이름 옆에 단위도 적어 줘.</u> 내가 열어 보고 됐다고 하면 그때 커밋하고 푸시해 줘</div>
+      <figure class="file diff"><figcaption>커밋을 열면 바뀐 줄만 보입니다</figcaption><pre><span>  &lt;h1&gt;단위 변환기&lt;/h1&gt;</span><span class="del">- &lt;label&gt;압력&lt;/label&gt;</span><span class="add">+ &lt;label&gt;압력 (Torr)&lt;/label&gt;</span><span>  &lt;input type="number"&gt;</span></pre></figure>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>망가진 상태를 저장하면 되돌아갈 곳도 망가져 있습니다. 그래서 순서는 언제나 <b>확인이 먼저</b>입니다. “됐다고 하면 커밋해 줘”라고 미리 말해 두면 순서가 뒤집히지 않습니다.</p>
+    <p>하루가 끝날 때 한꺼번에 저장하지 말고, 기능 하나가 될 때마다 저장하세요. 나중에 “그 기능만 빼 줘”라고 말할 수 있습니다. 분홍 줄은 지운 것, 초록 줄은 더한 것입니다. 코드를 몰라도 엉뚱한 곳이 바뀌었는지는 보입니다.</p>
+  </aside>
+</section>
+
+<section id="undo">
+  <h2>되돌리는 말은 <em>세 가지</em>입니다</h2>
+  <div class="stage">
+    <table class="t">
+      <tr><th style="width:310px">언제</th><th style="width:430px">이렇게 말합니다</th><th>일어나는 일</th></tr>
+      <tr><td>방금 고친 것이 싫다</td><td>마지막 커밋 상태로 되돌려 줘</td><td>저장하지 않은 변경이 모두 사라집니다</td></tr>
+      <tr><td>어제까지는 잘 됐다</td><td>커밋 목록을 보여 줘. 어제 오후 것으로 돌아갈래</td><td>그때 파일로 바꾸고, 그 뒤의 기록도 남깁니다</td></tr>
+      <tr><td>이미 GitHub에 올렸다</td><td>그 커밋을 취소하는 커밋을 만들어 줘</td><td>반대로 고친 기록이 하나 더 생깁니다</td></tr>
+    </table>
+    <div class="box warn-box" style="padding:18px 24px"><p><b>저장하지 않은 변경은 버리면 끝입니다.</b> 조금이라도 아까우면 “지금 것부터 커밋해 줘”라고 먼저 말하세요.</p></div>
+  </div>
+  <p class="foot">연습: “index.html 내용을 모두 지워 줘”로 일부러 망가뜨리고 첫 번째 말로 살려 보세요.</p>
+  <aside class="notes">
+    <p>일부러 한 번 망가뜨려 보면 그다음부터 부탁이 과감해집니다. 되돌아오는 것을 <b>눈으로 본 사람</b>과 말로만 들은 사람은 다르게 일합니다.</p>
+    <p>셋째 줄이 조금 다릅니다. 이미 올린 기록을 지워 버리면 받아 간 동료의 기록과 어긋납니다. 그래서 지우는 대신 취소하는 기록을 하나 더 만듭니다. AI가 “강제로 올릴까요?”라고 물으면 일단 아니라고 하고 이유부터 물어보세요.</p>
+  </aside>
+</section>
+
+<section class="ask" id="two" data-part="GitHub에 올리기">
+  <h2>회사 데이터가 든 폴더입니다. <em>어느 창에 올려야</em> 할까요?</h2>
+  <div class="stage c2 l mid">
+    <div class="twins">
+      <div class="win" data-opt role="button" tabindex="0"><header><span><mark>github.com</mark>/yield</span></header><div>
+        <p class="who"><mark>yk.kim@gmail.com</mark></p><h3>yield <span><mark>Public</mark></span></h3><ul><li>index.html</li><li>README.md</li><li>lots.csv</li></ul>
+      </div></div>
+      <div class="win" data-opt data-yes role="button" tabindex="0"><header><span><mark class="cfg-ghe">github.company.net</mark>/yield</span></header><div>
+        <p class="who"><mark>yk.kim@company.net</mark></p><h3>yield <span><mark>Private</mark></span></h3><ul><li>index.html</li><li>README.md</li><li>lots.csv</li></ul>
+      </div></div>
+    </div>
+    <div class="stack">
+      <p class="tag">회사의 코드, 데이터, 문서가 조금이라도 들어 있나?</p>
+      <dl class="rows tight late">
+        <div><dt>예</dt><dd>사내 GitHub</dd></div>
+        <div><dt>모르겠다</dt><dd>사내 GitHub</dd></div>
+        <div><dt>전혀 없다</dt><dd>github.com도 괜찮습니다</dd></div>
+      </dl>
+    </div>
+  </div>
+  <p class="tell" data-lead="똑같이 생겼다고요? 세 군데가 다릅니다. 창을 눌러 고르세요.">왼쪽은 <b>온 세상이 봅니다.</b> 올리기 전에 주소, 계정, 공개 여부. 이 셋만 보세요.</p>
+  <p class="foot">사내 주소 <span class="cfg-ghe">github.company.net</span>은 예시입니다. 우리 회사 주소로 바꿔 읽으세요.</p>
+  <aside class="notes">
+    <p>GitHub Enterprise를 쓰는 회사에는 GitHub가 두 개입니다. 화면이 거의 같아서 <b>주소창을 보지 않으면</b> 구분하기 어렵습니다. 업무용 브라우저에는 사내 계정만 로그인해 두면 실수가 크게 줄어듭니다.</p>
+    <p>AI에게도 알려 두세요. CLAUDE.md에 “이 폴더의 저장소는 사내 GitHub다. github.com에는 올리지 않는다”라고 적으면 됩니다. 사내 GitHub가 없는 회사라면 어디에 올려도 되는지 먼저 물어봐야 합니다.</p>
+  </aside>
+</section>
+
+<section id="push">
+  <h2>만들기부터 올리기까지 <em>말로</em> 합니다</h2>
+  <p class="when">해 보기 10분</p>
+  <div class="stage c2 mid">
+    <div class="stack loose">
+      <div class="say" data-copy><span class="cfg-ghe">github.company.net</span>에 <u>unit-converter</u>라는 비공개 저장소를 만들고, 지금까지 커밋한 것을 올려 줘. 로그인이 필요하면 내가 할 일을 알려 줘</div>
+      <ul class="check">
+        <li>알려 준 주소를 열면 내 파일이 보인다</li>
+        <li>이름 옆에 Private이라고 적혀 있다</li>
+        <li>뺀 파일은 목록에 없다</li>
+      </ul>
+    </div>
+    <div class="term tui">
+      <p class="a">GitHub 로그인이 필요합니다. 아래를 그대로 입력하고, 나온 주소를 열어 코드를 넣어 주세요</p>
+      <p class="u">! gh auth login --web --hostname <span class="cfg-ghe">github.company.net</span></p>
+      <p class="d">브라우저에서 코드를 넣고 로그인함</p>
+      <p class="a">비공개 저장소를 만들고 커밋 3개를 올렸습니다</p>
+      <p class="d">https://<span class="cfg-ghe">github.company.net</span>/yk-kim/unit-converter</p>
+    </div>
+  </div>
+  <p class="foot">개인 계정에 올릴 때는 주소만 github.com으로 바꿉니다. 토큰이나 비밀번호는 대화창에 붙여 넣지 말고 브라우저에서 직접 입력합니다.</p>
+  <aside class="notes">
+    <p>예전에는 웹에서 저장소를 만들고 주소를 복사해 왔습니다. 지금은 GitHub의 공식 도구 <code>gh</code>가 있으면 AI가 끝까지 합니다. 없다고 하면 “gh를 설치해 줘”라고 하세요. 입력창에 <code>!</code>를 먼저 치면 그 줄은 AI가 아니라 <b>내가 직접 실행하는 명령</b>이 됩니다.</p>
+    <p>가장 많이 막히는 곳은 로그인입니다. 회사마다 방식이 달라서 사내 안내 문서가 있는지 먼저 찾아보세요. 설치가 막힌 PC라면 웹에서 빈 저장소를 만들고 그 주소를 AI에게 주면 됩니다.</p>
+  </aside>
+</section>
+
+<section id="team">
+  <h2>함께 고칠 때는 <em>갈래를 내고</em>, 물어본 뒤 합칩니다</h2>
+  <div class="stage c2 mid">
+    <div class="stack loose">
+      <div class="stack"><p class="tag">시작할 때</p><div class="say" data-copy><u>temp-unit</u> 브랜치를 만들어서 거기서 <u>온도 단위</u>를 추가해 줘</div></div>
+      <div class="stack"><p class="tag">다 됐을 때</p><div class="say" data-copy>PR을 만들어 줘. 무엇을 왜 바꿨는지, 어떻게 확인했는지 세 줄로 적어 줘</div></div>
+    </div>
+    <div class="win pr"><header>Pull request #12</header><div>
+      <h3>온도 단위 추가</h3>
+      <p class="sm">바뀐 파일 1개, 더한 줄 14, 지운 줄 2</p>
+      <div class="talk2">
+        <p><b>나</b>°C와 K를 넣었습니다. 0 °C가 273.15 K로 나오는 것을 확인했습니다.</p>
+        <p><b>동료</b>켈빈은 소수점 둘째 자리까지만 보여 주세요.</p>
+      </div>
+      <span class="go-in">Merge</span>
+    </div></div>
+  </div>
+  <p class="foot">혼자 쓰는 도구라면 이 장은 건너뛰어도 됩니다. 같이 고치는 사람이 생기면 돌아오세요.</p>
+  <aside class="notes">
+    <p>갈래에서 고치는 동안 본편은 멀쩡합니다. 다 되면 PR로 <b>바뀐 것만 보여 주고</b> 의견을 받습니다. Merge를 누르기 전까지는 아무것도 합쳐지지 않습니다.</p>
+    <p>동료의 의견은 그대로 AI에게 전하면 됩니다. “PR 12번에 달린 의견을 읽고 고쳐 줘”라고 하면 직접 읽고 고칩니다. 코드를 읽지 못해도 “어떻게 확인했는지” 줄은 검토할 수 있습니다.</p>
+  </aside>
+</section>
+
+<section id="stuck">
+  <h2>막히면 <em>화면에 나온 말</em>을 그대로 넘깁니다</h2>
+  <div class="stage">
+    <table class="t">
+      <tr><th style="width:400px">이런 일이 생기면</th><th>이렇게 말합니다</th></tr>
+      <tr><td>충돌(conflict)이 났다고 한다</td><td>충돌을 풀어 줘. 어느 쪽이 맞는지 애매하면 나에게 물어봐</td></tr>
+      <tr><td>푸시가 거부됐다</td><td>왜 거부됐는지 쉬운 말로 알려 줘. 강제로 올리지는 마</td></tr>
+      <tr><td>동료가 고친 것을 받고 싶다</td><td>최신 내용을 받아 줘. 내가 고치던 것과 겹치면 먼저 알려 줘</td></tr>
+      <tr><td>무엇이 바뀌었는지 모르겠다</td><td>어제 이후로 바뀐 것을 코드 없이 설명해 줘</td></tr>
+      <tr><td>다른 PC에서 이어서 하고 싶다</td><td>이 주소의 저장소를 받아 줘. <u>저장소 주소</u></td></tr>
+    </table>
+  </div>
+  <p class="foot">빨간 글자는 줄이지 말고 통째로 붙여 넣으세요. AI에게는 그것이 가장 정확한 설명입니다.</p>
+  <aside class="notes">
+    <p>충돌은 고장이 아닙니다. 두 사람이 같은 줄을 다르게 고쳤으니 <b>어느 쪽을 쓸지 정해 달라</b>는 질문입니다. AI가 양쪽을 보여 주면 업무를 아는 사람이 고릅니다.</p>
+    <p>“강제로 올리지는 마”는 습관처럼 붙이세요. 강제로 올리면 동료의 기록이 덮어써질 수 있습니다. 끝나고 “방금 한 일을 초보자에게 설명하듯 알려 줘”라고 하면 조금씩 배우게 됩니다.</p>
+  </aside>
+</section>
+
+<section class="ask" id="who" data-part="주소로 공유하기">
+  <h2>github.com의 <em>비공개</em> 저장소를 웹 주소로 열었습니다. 그 주소는 누가 볼 수 있을까요?</h2>
+  <div class="stage opts">
+    <button class="opt">나만. 비공개니까</button>
+    <button class="opt">저장소에 초대한 사람만</button>
+    <button class="opt" data-yes>주소를 아는 누구나</button>
+  </div>
+  <p class="tell" data-lead="자물쇠 그림까지 있으니까 안심하셔도… 될까요?">비공개인 건 <b>저장소</b>이고, 웹 주소는 <b>공개</b>입니다. 자물쇠는 창고에만 달려 있었어요.</p>
+  <aside class="notes">
+    <p>GitHub Pages에 올리는 것은 게시판에 붙이는 것과 같습니다. 올리기 전에 고객 이름, 공개하지 않은 수치, 사내 주소가 화면과 파일에 없는지 봅니다.</p>
+    <p>볼 사람을 정해 공개하는 기능은 Enterprise Cloud 조직에만 있습니다. 사내 GitHub는 회사 설정에 따라 다르니 담당 부서에 먼저 물어보세요.</p>
+  </aside>
+</section>
+
+<section id="pages">
+  <h2>HTML은 저장소가 <em>그대로 웹 주소</em>가 됩니다</h2>
+  <div class="stage" style="gap:26px">
+    <p>GitHub Pages를 켜면 됩니다. 계산기, 보고서, 대시보드처럼 <b>브라우저 안에서만 도는 것</b>은 모두 됩니다. 로그인이나 데이터베이스가 필요한 앱은 안 됩니다.</p>
+    <table class="t">
+      <tr><th style="width:170px"></th><th style="width:480px">사내 GitHub</th><th>github.com</th></tr>
+      <tr><td>주소</td><td><code><span class="cfg-pages">pages.github.company.net</span>/아이디/저장소/</code></td><td><code>아이디.github.io/저장소/</code></td></tr>
+      <tr><td>누가 보나</td><td>회사 설정에 따라 다릅니다. 담당 부서에 먼저 물어보세요.</td><td class="bad"><b>누구나 봅니다.</b> 비공개 저장소여도 주소는 공개입니다.</td></tr>
+      <tr><td>쓸 수 있나</td><td>관리자가 기능을 켜 두었어야 합니다.</td><td>무료 계정은 공개 저장소만 됩니다.</td></tr>
+    </table>
+  </div>
+  <p class="foot">github.com에서 볼 사람을 정해 공개하는 기능은 Enterprise Cloud 조직에만 있습니다. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/changing-the-visibility-of-your-github-pages-site">공식 안내</a></p>
+  <aside class="notes">
+    <p>파일을 메일로 보내면 고칠 때마다 다시 보내야 합니다. 주소로 보내면 푸시할 때마다 <b>같은 주소의 내용이 바뀝니다.</b> 서버를 따로 둘 필요도 없습니다.</p>
+    <p>대신 Pages에 올리는 것은 게시판에 붙이는 것과 같습니다. 올리기 전에 고객 이름, 공개하지 않은 수치, 사내 주소가 화면과 파일에 없는지 봅니다. 회사 정책이 이 자료보다 우선한다는 약속도 여기에 그대로 적용됩니다.</p>
+  </aside>
+</section>
+
+<section id="deploy">
+  <h2><em>점검시키고, 켜고,</em> 잠깐 기다립니다</h2>
+  <p class="when">해 보기 10분</p>
+  <div class="stage c2 mid">
+    <div class="stack loose">
+      <div class="say" data-copy>이 저장소를 GitHub Pages로 공개하고 주소를 알려 줘. main 브랜치의 맨 위 폴더를 쓰면 돼. 공개하기 전에 첫 화면이 index.html인지, 경로가 ./로 시작하는지, 공개하면 안 되는 내용이 없는지 먼저 봐 줘</div>
+      <ul class="check">
+        <li>주소를 열면 내 PC에서 보던 그대로다</li>
+        <li>글자 하나를 고쳐 푸시하면 바뀐다</li>
+        <li>옆자리 동료도 열 수 있다</li>
+      </ul>
+    </div>
+    <div class="win set"><header>Settings › Pages</header><div>
+      <b>Build and deployment</b>
+      <div class="row"><span class="sel">Deploy from a branch</span></div>
+      <div class="row"><span class="sel">main</span><span class="sel">/ (root)</span><span class="sel go2">Save</span></div>
+      <p class="live"><b>Your site is live at</b>https://<span class="cfg-pages">pages.github.company.net</span>/yk-kim/unit-converter/</p>
+    </div></div>
+  </div>
+  <p class="foot">AI가 켜지 못하면 저장소의 Settings, Pages에서 이렇게 고릅니다. 주소가 열리기까지 보통 1~2분, 길면 10분 걸립니다.</p>
+  <aside class="notes">
+    <p>워크숍에서 만든 파일은 이름이 unit.html입니다. Pages는 <b>index.html</b>을 첫 화면으로 찾기 때문에 그대로 올리면 주소가 열리지 않습니다. 점검을 먼저 시키는 이유입니다.</p>
+    <p>Settings에 Pages가 보이지 않는다면 회사에서 꺼 둔 것입니다. 사내 GitHub 담당자에게 물어보세요. 파일이 하나뿐이라면 메일이나 공유 폴더로 보내는 것도 여전히 좋은 방법입니다.</p>
+  </aside>
+</section>
+
+<section id="broken">
+  <h2>주소를 열었는데 이상하다면, <em>여섯 가지</em></h2>
+  <div class="stage">
+    <div>
+      <details class="quiz" name="b"><summary>404라고 나온다</summary><p>첫 화면 파일이 index.html이 아니거나 맨 위 폴더에 없습니다.</p></details>
+      <details class="quiz" name="b"><summary>글자만 나오고 모양이 없다</summary><p>경로가 <code>/style.css</code>처럼 /로 시작합니다. <code>./style.css</code>로 바꿉니다. 내 파일은 /저장소/ 아래에 있기 때문입니다.</p></details>
+      <details class="quiz" name="b"><summary>고쳤는데 그대로다</summary><p>길면 10분까지 기다립니다. 그다음 <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>R</kbd>로 새로 불러옵니다. 맥은 Ctrl 대신 Cmd입니다.</p></details>
+      <details class="quiz" name="b"><summary>React나 Vite로 만들었는데 하얀 화면이다</summary><p>소스가 아니라 완성된 파일을 올려야 합니다. “base 경로를 /저장소/로 맞추고 dist를 gh-pages 브랜치로 올려 줘”라고 합니다.</p></details>
+      <details class="quiz" name="b"><summary>다른 화면에서 새로고침하면 404다</summary><p>주소를 스스로 바꾸는 앱입니다. “index.html을 404.html로도 복사해 줘”라고 합니다.</p></details>
+      <details class="quiz" name="b"><summary>나는 되는데 동료가 못 연다</summary><p>사내라면 권한 문제일 때가 많습니다. 저장소에 초대하거나 Internal로 바꿔도 되는지 확인합니다.</p></details>
+    </div>
+  </div>
+  <p class="foot">모르겠으면 주소와 화면을 찍어 주고 “Pages에 올린 뒤로 깨졌어. 원인을 찾아 고쳐 줘”라고 하세요.</p>
+  <aside class="notes">
+    <p>HTML 파일 하나로 만든 도구는 위의 셋에서 거의 끝납니다. 내 PC에서는 되는데 올리면 깨지는 이유는 대개 <b>파일이 놓인 자리가 달라져서</b>입니다.</p>
+    <p>밑줄(_)로 시작하는 폴더가 사라지는 일도 있습니다. GitHub가 기본으로 거치는 변환 과정이 그런 폴더를 건너뛰기 때문이고, 맨 위에 <code>.nojekyll</code>이라는 빈 파일을 두면 됩니다. 이름까지 외울 필요는 없고 AI에게 증상만 말하면 됩니다.</p>
+  </aside>
+</section>
+
+<section id="card" data-part="정리">
+  <h2>명령어 대신 쓰는 <em>여덟 문장</em></h2>
+  <div class="stage">
+    <div class="sums">
+      <div><p class="tag">처음</p><div class="say" data-copy>저장소로 만들고 “첫 버전”으로 커밋해 줘</div></div>
+      <div><p class="tag">될 때마다</p><div class="say" data-copy>알맞은 말을 붙여서 커밋하고 푸시해 줘</div></div>
+      <div><p class="tag">커밋 전에</p><div class="say" data-copy>비밀번호나 개인정보가 들어 있는지 검사해 줘</div></div>
+      <div><p class="tag">망가졌을 때</p><div class="say" data-copy>마지막 커밋 상태로 되돌려 줘</div></div>
+      <div><p class="tag">더 앞으로</p><div class="say" data-copy>커밋 목록을 보여 줘. <u>어제 오후</u> 것으로 돌아갈래</div></div>
+      <div><p class="tag">받을 때</p><div class="say" data-copy>최신 내용을 받아 줘. 겹치면 먼저 알려 줘</div></div>
+      <div><p class="tag">공개할 때</p><div class="say" data-copy>GitHub Pages로 공개하고 주소를 알려 줘</div></div>
+      <div><p class="tag">배우고 싶을 때</p><div class="say" data-copy>방금 한 git 작업을 초보자에게 설명하듯 알려 줘</div></div>
+    </div>
+  </div>
+  <aside class="notes">
+    <p>매일 쓰는 것은 둘째와 넷째뿐입니다. 나머지는 필요할 때 이 장으로 돌아와 복사하세요. 사내 GitHub 주소처럼 늘 같은 것은 <a href="../agent-skills/#/memo">CLAUDE.md</a>에 적어 두면 말이 더 짧아집니다.</p>
+  </aside>
+</section>
+
+<section class="flood" id="end">
+  <h2>오늘 만든 것 하나를 커밋하고 퇴근하세요</h2>
+  <div class="stage c2 mid">
+    <div class="judge tall">
+      <div class="toy" data-toy="bot" data-arms="up"></div>
+      <div class="bubble"><b>“첫 버전으로 커밋해 줘.”</b> 그 말만 해 두시면 제가 내일 뭘 망가뜨려도 오늘 저녁으로 돌아옵니다.</div>
+    </div>
+    <nav class="go">
+      <a href="../context/">한나절 걸리는 일을 맡기고 싶다면<span>긴 작업을 맡기는 법</span></a>
+      <a href="../prompt/#/loop">되돌려도 같은 오류가 나온다면<span>AI에게 일 시키는 법</span></a>
+      <a href="../trust/#/six">팀이 함께 쓰는 도구로 키운다면<span>AI에게 어디까지 맡길까</span></a>
+    </nav>
+  </div>
+  <aside class="notes">
+    <p>되돌아올 자리가 있는 사람이 더 크게 맡깁니다. 여기까지 했다면 잃어버리지 않는 폴더 하나와 동료에게 보낼 수 있는 주소 하나가 남습니다. 다음에 무언가를 만들 때는 <b>시작하자마자 첫 커밋</b>부터 하세요.</p>
+  </aside>
+</section>
+
+</div></div>
 <script>
-  Reveal.initialize({
-    plugins: typeof RevealNotes !== 'undefined' ? [RevealNotes] : [],
-    hash: true,
-    hashOneBasedIndex: true,
-    controls: true,
-    controlsLayout: 'edges',
-    progress: true,
-    slideNumber: 'c/t',
-    transition: 'fade',
-    backgroundTransition: 'fade',
-    width: 1280,
-    height: 800,
-    margin: 0.04,
-    minScale: 0.2,
-    maxScale: 2.0,
-    center: false,
-  });
-
-  // ===== 회사별 설정 적용 =====
-  // 표기 우선순위: URL 파라미터(?ghe=&pages=&company=) > SEMINAR_CONFIG > 마크업의 기본값.
-  // 마크업에는 기본값이 그대로 적혀 있으므로 JS가 없어도(인쇄·PDF) 자료가 성립한다.
+  /* 회사 주소 채우기: 주소창의 ?ghe= 와 ?pages= 가 가장 먼저, 그다음 위의 SEMINAR_CONFIG */
   (function () {
-    const cfg = Object.assign({}, window.SEMINAR_CONFIG || {});
-    const params = new URLSearchParams(location.search);
-    if (params.get('ghe')) cfg.GHE_DOMAIN = params.get('ghe');
-    if (params.get('pages')) cfg.PAGES_HOST = params.get('pages');
-    if (params.get('company')) cfg.COMPANY_NAME = params.get('company');
-    // PAGES_HOST를 안 정했으면 GHE 도메인 앞에 pages.를 붙인 흔한 기본값을 사용
-    if (!cfg.PAGES_HOST && cfg.GHE_DOMAIN) cfg.PAGES_HOST = 'pages.' + cfg.GHE_DOMAIN;
-
-    const fill = (sel, value) => {
-      if (!value) return;
-      document.querySelectorAll(sel).forEach((el) => { el.textContent = value; });
-    };
-    fill('.cfg-ghe', cfg.GHE_DOMAIN);
-    fill('.cfg-pages', cfg.PAGES_HOST);
-    fill('.cfg-co', cfg.COMPANY_NAME);
-  })();
-
-  // ===== 프롬프트 카드 복사 버튼 =====
-  // 설정 치환 이후에 붙어야 복사되는 텍스트에도 회사 값이 반영된다.
-  (function () {
-    document.querySelectorAll('.prompt-card').forEach((card) => {
-      const pre = card.querySelector('pre');
-      if (!pre) return;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'copy-btn';
-      btn.textContent = '복사';
-      btn.setAttribute('aria-label', '프롬프트 복사');
-      btn.addEventListener('click', async () => {
-        try {
-          await navigator.clipboard.writeText(pre.innerText.trim());
-          btn.textContent = '복사됨 ✓';
-        } catch {
-          // 클립보드 권한이 없으면 선택이라도 해 준다
-          const range = document.createRange();
-          range.selectNodeContents(pre);
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-          btn.textContent = 'Ctrl+C로 복사';
-        }
-        setTimeout(() => { btn.textContent = '복사'; }, 1600);
+    var cfg = window.SEMINAR_CONFIG || {}, q = new URLSearchParams(location.search);
+    var ghe = q.get('ghe') || cfg.GHE_DOMAIN;
+    var pages = q.get('pages') || (q.get('ghe') ? '' : cfg.PAGES_HOST) || (ghe && 'pages.' + ghe);
+    var fill = function (sel, v) {
+      if (v) document.querySelectorAll(sel).forEach(function (el) {
+        el.textContent = '';
+        v.split(/(?<=\.)/).forEach(function (part) { el.append(part, document.createElement('wbr')); });   // 좁은 화면에서는 점 뒤에서 줄을 바꾼다
       });
-      card.appendChild(btn);
-    });
+    };
+    fill('.cfg-ghe', ghe);
+    fill('.cfg-pages', pages);
   })();
 </script>
-
-
-<!-- 통합 발표 플랫폼: 질문·이모지·슬라이드 동기화는 모든 덱이 공유하는 assets/qa.js 하나가 담당한다. -->
-<link rel="stylesheet" href="../assets/qa.css">
+<script src="../vendor/reveal/reveal.js"></script>
+<script src="../vendor/reveal/notes.js"></script>
 <script src="../assets/qa.js" defer></script>
-
 </body>
 </html>

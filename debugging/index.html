@@ -2,13 +2,11 @@
 <html lang="ko">
 <head>
   <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
 
   <meta charset="UTF-8" />
@@ -19,7 +17,7 @@
   <meta name="description" content="고쳐 달라고 해도 같은 에러가 반복되고, 고칠수록 더 꼬일 때. 재현 → 전달 → 가설 → 한 번에 하나 → 확인의 디버깅 루프, 로그 심기·입력 줄이기·되돌리기·새 세션 리셋, AI의 말을 알아듣는 최소 용어, 사내에서 자주 보는 에러 처방까지 — 비개발자를 위한 AI 디버깅 세미나." />
   <meta name="keywords" content="AI 디버깅, 바이브 코딩, vibe coding, 같은 에러 반복, 에러 해결, 재현, 가설, 로그, 인코딩, cp949, UTF-8, ModuleNotFoundError, 포트 사용 중, FileNotFoundError, 프록시, 인증서, 권한 거부, DRM, Claude Code" />
   <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
+  <meta name="robots" content="noindex, follow" />
   <link rel="canonical" href="https://vibe-coding.euiyun.com/debugging/" />
 
   <!-- Open Graph -->
@@ -473,6 +471,7 @@
 <script src="../assets/theme.js"></script>
 </head>
 <body>
+<a class="moved" href="../prompt/#/loop">새로 고쳐 쓴 덱이 있습니다. <b>AI에게 일 시키는 법</b> 보기</a>
 
 <div class="reveal">
   <div class="slides">
@@ -607,7 +606,7 @@
           <div class="recap-row autoshow">
             <span class="rd">증상별 복구 문장<small>prompt</small></span>
             <span class="rs">에러는 원문 그대로 · 더 나빠지면 직전 버전으로 · 두 번 실패하면 다른 접근 두 가지를 받아 보기</span>
-            <a href="../prompt/#/rescue">../prompt/ →</a>
+            <a href="../prompt/#/loop">../prompt/ →</a>
           </div>
           <div class="recap-row autoshow">
             <span class="rd">복구 3단계<small>workshop</small></span>
@@ -1090,10 +1089,10 @@ debug-notes.md 와 관련 파일을 읽고
         <div class="chip live">🖐 실습 · 15분</div>
         <h2>고장 난 랏 수율 리포트를 루프대로 살려 봅니다</h2>
         <div class="dl-row">
-          <a class="dl-chip" href="lab.zip" download>📦 lab.zip 받기</a>
-          <a class="dl-chip plain" href="lab/lot_report.html" download>lot_report.html</a>
-          <a class="dl-chip plain" href="lab/csv.js" download>csv.js</a>
-          <a class="dl-chip plain" href="lab/lots.csv" download>lots.csv</a>
+          <a class="dl-chip" href="../prompt/lab.zip" download>📦 lab.zip 받기</a>
+          <a class="dl-chip plain" href="../prompt/lab/lot_report.html" download>lot_report.html</a>
+          <a class="dl-chip plain" href="../prompt/lab/csv.js" download>csv.js</a>
+          <a class="dl-chip plain" href="../prompt/lab/lots.csv" download>lots.csv</a>
           <span class="tiny muted">전부 합성 데이터 · 버그 3개가 숨어 있습니다</span>
         </div>
         <div class="lab-cols">
@@ -1118,7 +1117,7 @@ debug-notes.md 와 관련 파일을 읽고
           </div>
         </div>
         <aside class="notes">
-          실습 파일: debugging/lab/ (lot_report.html · csv.js · lots.csv) 또는 debugging/lab.zip. 브라우저에서 파일을 직접 여는 방식이라 서버가 필요 없다.
+          실습 파일: prompt/lab/ (lot_report.html · csv.js · lots.csv) 또는 prompt/lab.zip. 브라우저에서 파일을 직접 여는 방식이라 서버가 필요 없다.
           숨은 버그 3개(청중에게는 말하지 않는다):
           (1) 경로 — HTML이 lib/csv.js 를 부르지만 파일은 같은 폴더에 있다. 증상: 파일을 골라도 아무 반응 없음, 콘솔에 ERR_FILE_NOT_FOUND와 "parseCSV is not defined".
           (2) 인코딩 — lots.csv 는 엑셀식 CP949인데 UTF-8로 읽는다. 증상: 공정·담당·비고의 한글이 � 로 깨진다(숫자는 영향 없음).

@@ -1,0 +1,154 @@
+/* 표지 장난감의 모양과 움직임 — assets/toys.js 와 짝. 덱, 홈 카드, 공유 그림이 함께 쓴다.
+ * 색은 여기서 정하지 않는다. 감싼 요소가 덱 색 --c 와 짙은 색 --c2 를 준다 */
+.toy {
+  --k: #17130F; --w: #FFFDF8; --hot: #E8371F;
+  --c3: color-mix(in oklab, var(--c) 58%, #FFFDF8);
+}
+.toy svg { display: block; width: 100%; height: 100%; overflow: visible; font-family: 'Pretendard', system-ui, sans-serif; -webkit-user-select: none; user-select: none; }
+.toy text { font-weight: 800; font-size: 24px; fill: var(--k); }
+.toy .k { fill: var(--k); } .toy .w { fill: var(--w); } .toy .c { fill: var(--c); } .toy .c2 { fill: var(--c2); } .toy .c3 { fill: var(--c3); } .toy .hot { fill: var(--hot); }
+.toy [role] { cursor: pointer; outline: none; }
+.toy [role]:focus-visible > * { filter: drop-shadow(0 0 0 var(--w)) drop-shadow(0 0 5px var(--w)); }
+
+/* 등장인물 */
+.b-body { fill: var(--body, var(--k)); }
+.b-box { transition: rx .35s; }
+.b-w { fill: var(--w); }
+.b-p { fill: var(--k); transition: transform .12s ease-out; }
+.b-arm { fill: none; stroke: var(--body, var(--k)); stroke-width: 20; stroke-linecap: round; }
+.b-shut, .b-joy, .b-x, .b-mouth { fill: none; stroke: var(--w); stroke-width: 7.5; stroke-linecap: round; stroke-linejoin: round; }
+.b-mouth { stroke-width: 6; }
+.b-shut, .b-joy, .b-x { display: none; }
+.bot[data-mood="sleep"] :is(.b-open, .b-mouth), .bot[data-mood="joy"] .b-open, .bot[data-mood="dizzy"] :is(.b-open, .b-mouth) { display: none; }
+.bot[data-mood="sleep"] .b-shut, .bot[data-mood="joy"] .b-joy, .bot[data-mood="dizzy"] .b-x { display: inline; }
+.bot.nolegs .b-in > rect:not(.b-box) { display: none; }
+.b-in, .b-lid, .t-size, .t-dance, .t-junk > g, .t-file, .t-note, .t-tag > g, .t-part > g, .t-arrow, .t-jump, .t-ask, .t-orbit > g { transform-box: fill-box; }
+.b-in { transform-origin: 50% 100%; }
+.b-lid { transform-origin: 50% 50%; }
+.run .b-lid { animation: blink 5.4s var(--d, 0s) infinite; }
+@keyframes blink { 0%, 95.5%, 100% { transform: none; } 97.5% { transform: scaleY(.06); } }
+.hop > .b-in, .hop .t-jump { animation: hop .62s cubic-bezier(.3, .6, .4, 1); }
+@keyframes hop { 0% { transform: scale(1.12, .84); } 34% { transform: translateY(-46px) scale(.94, 1.07); } 70% { transform: scale(1.1, .88); } 100% { transform: none; } }
+.no > .b-in { animation: shake .5s; }
+@keyframes shake { 20%, 60% { transform: rotate(-7deg); } 40%, 80% { transform: rotate(7deg); } }
+.nod > .b-in { animation: nod .4s; }
+@keyframes nod { 50% { transform: translateY(14px) scale(1.05, .93); } }
+.pop { animation: pop .42s cubic-bezier(.3, 1.6, .5, 1); transform-origin: 50% 50%; }
+@keyframes pop { 0% { transform: scale(.86); } 60% { transform: scale(1.06); } }
+
+/* 이름표 */
+.t-tag rect { fill: var(--w); stroke: var(--k); stroke-width: 5; }
+.t-tag.hot rect { fill: var(--hot); }
+.t-tag.hot text { fill: var(--w); }
+.t-top .t-tag > g { animation: tag .3s cubic-bezier(.3, 1.7, .5, 1); transform-origin: 50% 100%; }
+@keyframes tag { 0% { transform: scale(.4); opacity: 0; } }
+
+/* 일 시키는 법 */
+.t-arrow path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.t-arrow .o { stroke: var(--k); stroke-width: 20; } .t-arrow .i { stroke: var(--c); stroke-width: 8; }
+.t-arrow { animation: fly .34s calc(var(--i) * 55ms) cubic-bezier(.2, .8, .3, 1) backwards; }
+@keyframes fly { 0% { transform: translate(-520px, 520px); } 86% { transform: translate(5px, -5px); } }
+.t-chip rect { fill: none; stroke: var(--k); stroke-width: 5; transition: fill .15s; }
+.t-chip rect { fill: var(--c); }
+.t-chip[aria-pressed="true"] rect { fill: var(--k); }
+.t-chip[aria-pressed="true"] text { fill: var(--w); }
+
+/* 바이브 코딩이란 */
+.t-word rect { transition: fill .15s; }
+.t-word[aria-pressed="true"] rect { fill: var(--k); }
+.t-word[aria-pressed="true"] text { fill: var(--w); }
+.t-star :is(.t-side, .t-hat) { visibility: hidden; opacity: 0; }
+.t-star.three .t-side, .t-star.hat .t-hat { visibility: visible; opacity: 1; }
+.t-star.three .t-side .b-in, .t-star.hat .t-hat { animation: drop .4s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes drop { 0% { transform: translateY(-120px); } }
+.t-size { transform-origin: 50% 100%; }
+.t-star.big .t-size > .t-dance { scale: 1.2; }
+.t-dance { transform-origin: 50% 100%; transition: scale .35s cubic-bezier(.3, 1.6, .5, 1); }
+.t-star.round .b-box { rx: 60px; }
+.t-star.red { --body: var(--hot); }
+.t-star.dance .t-dance, .t-star.dance .t-side .b-in { animation: groove .8s infinite ease-in-out; }
+@keyframes groove { 0%, 100% { transform: rotate(-9deg); } 25%, 75% { transform: translateY(-22px); } 50% { transform: rotate(9deg); } }
+.t-hatline { fill: none; stroke: var(--w); stroke-width: 9; }
+
+/* 설치 */
+.t-cap { transition: transform .1s; }
+.t-key.down .t-cap { animation: press .3s; }
+@keyframes press { 35% { transform: translateY(30px); } }
+.t-enter { fill: none; stroke: var(--k); stroke-width: 20; stroke-linecap: round; stroke-linejoin: round; }
+.t-rider.hop { animation: ride .62s; }
+@keyframes ride { 12% { transform: translateY(30px); } 45% { transform: translateY(-86px); } 80% { transform: translateY(4px); } }
+.toy .t-file text { font-size: 25px; }
+.t-file { transform-origin: 50% 50%; animation: file .5s cubic-bezier(.2, 1.2, .4, 1) backwards; }
+@keyframes file { 0% { transform: translateY(300px) scale(.2); } }
+.t-zzz text { font-size: 46px; font-weight: 900; }
+.run .t-zzz text { animation: zzz 2.4s infinite; }
+.t-zzz text:nth-child(2) { animation-delay: .3s !important; font-size: 58px; } .t-zzz text:nth-child(3) { animation-delay: .6s !important; font-size: 72px; }
+@keyframes zzz { 0% { opacity: 0; transform: translateY(12px); } 30%, 70% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+
+/* 워크숍 */
+.t-die { fill: var(--c); transform-box: fill-box; transform-origin: 50% 50%; transition: fill .2s, transform .34s cubic-bezier(.3, 1.6, .5, 1); }
+.t-die.bad { fill: var(--hot); transform: rotate(90deg) scale(.86); }
+
+/* UI/UX */
+.t-ring { fill: none; stroke: var(--k); stroke-width: 13; }
+.t-sw { fill: #B9B2AA; transition: fill .2s; }
+.t-knob { transition: transform .2s; }
+.t-part.on .t-sw { fill: var(--k); } .t-part.on .t-knob { transform: translateX(50px); }
+.t-track, .t-fill { fill: none; stroke: #CFC8C0; stroke-width: 18; stroke-linecap: round; }
+.t-fill { stroke: var(--k); stroke-dasharray: 120 999; }
+.toy .t-badge { fill: var(--w); font-size: 36px; } .toy .t-btn { fill: var(--w); font-size: 32px; }
+
+/* 슬라이드 */
+.t-junk > g { transition: transform .34s cubic-bezier(.5, -.4, .8, .6), opacity .3s; transform-origin: 50% 50%; }
+.t-junk:hover > g { transform: rotate(-4deg) scale(1.06); }
+.t-junk.gone { pointer-events: none; }
+.t-junk.gone > g { transform: scale(0) rotate(50deg); opacity: 0; }
+.toy .t-wow { fill: var(--w); font-size: 27px; }
+.t-tbl path { fill: none; stroke: var(--w); stroke-width: 6; }
+.t-one { opacity: 0; transition: opacity .3s .2s; } .t-one.on { opacity: 1; }
+.toy .t-one text { font-size: 78px; font-weight: 900; letter-spacing: -.05em; }
+
+/* Git */
+.t-ground { stroke: var(--k); stroke-width: 8; }
+.t-blk { transition: transform .55s cubic-bezier(.3, 1.3, .5, 1), opacity .2s; transform-box: fill-box; transform-origin: 50% 50%; }
+.t-blk.no { opacity: 0; transform: translateY(-60px); }
+.t-rail { stroke: var(--k); stroke-width: 10; stroke-linecap: round; }
+.t-stop { fill: var(--c); stroke: var(--k); stroke-width: 9; }
+.t-time { cursor: grab; touch-action: none; }
+.t-grab { transition: transform .15s; } .t-grab path { fill: none; stroke: var(--w); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+
+/* 긴 작업 */
+.t-note rect { fill: var(--c3); stroke: var(--k); stroke-width: 5; }
+.t-note.first rect { fill: var(--w); }
+.t-note { animation: land .34s cubic-bezier(.3, 1.3, .5, 1) backwards; transform-origin: 50% 50%; }
+@keyframes land { 0% { transform: translateY(-260px) rotate(9deg); opacity: 0; } }
+.t-note.fly { transform: translateX(var(--x)) rotate(30deg); transition: transform .5s cubic-bezier(.6, 0, .9, .5); }
+
+/* 노하우 */
+.run .t-m .b-in { animation: groove 1.1s infinite ease-in-out; }
+.run .t-m:nth-child(1) .b-in { animation-duration: 1.32s; } .run .t-m:nth-child(2) .b-in { animation-duration: .86s; animation-name: sway; } .run .t-m:nth-child(3) .b-in { animation-duration: 1.7s; animation-delay: -.5s; animation-name: hopper; }
+.run .t-crew.sync .t-m .b-in { animation: march .92s infinite ease-in-out; animation-delay: 0s; }
+@keyframes sway { 0%, 100% { transform: translateX(-18px) rotate(5deg); } 50% { transform: translateX(18px) rotate(-5deg); } }
+@keyframes hopper { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(-64px); } }
+@keyframes march { 0%, 50%, 100% { transform: none; } 25% { transform: translate(-26px, -34px) rotate(-10deg); } 75% { transform: translate(26px, -34px) rotate(10deg); } }
+.toy .t-sheet text { font: 800 27px/1 'JetBrains Mono', monospace; }
+.t-steps { stroke: var(--k); stroke-width: 12; stroke-linecap: round; }
+.t-sheet > g { transform-box: fill-box; transform-origin: 50% 0; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); transform: rotate(-7deg); }
+.t-sheet:hover > g, .t-sheet.on > g { transform: none; }
+
+/* herdr */
+.t-hill { fill: #7FB04A; }
+.run .t-walk { animation: graze 7s calc(var(--i) * -1.3s) infinite ease-in-out alternate; }
+@keyframes graze { 0% { transform: translateX(-16px); } 50% { transform: translate(2px, -5px); } 100% { transform: translateX(18px); } }
+.t-ask { transform-origin: 20% 100%; animation: tag .3s cubic-bezier(.3, 1.7, .5, 1); }
+.toy .t-ask text { fill: var(--w); font-size: 54px; font-weight: 900; }
+
+/* 맛보기 · 필름 */
+.t-l, .t-lw { fill: none; stroke: var(--k); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; } .t-lw { stroke: var(--w); }
+.t-orbit { transform: translate(344px, 350px) rotate(calc(var(--i) * 72deg - 90deg)) translateX(276px) rotate(calc(90deg - var(--i) * 72deg)); }
+.run .t-orbit { animation: orbit 9s linear infinite; animation-delay: calc(var(--i) * -1.8s); }
+@keyframes orbit { 0% { transform: translate(344px, 350px) rotate(-90deg) translateX(276px) rotate(90deg); } 100% { transform: translate(344px, 350px) rotate(270deg) translateX(276px) rotate(-270deg); } }
+.run .t-act { animation: groove 1.2s infinite ease-in-out; transform-box: fill-box; transform-origin: 50% 100%; }
+
+/* 움직임을 끈 사람에게는 결과만 보인다 (홈과 덱 아래의 단추, 저장 이름 vibe-motion) */
+.still *, .still { animation: none !important; transition: none !important; }

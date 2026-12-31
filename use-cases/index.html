@@ -1,62 +1,36 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP"></script>
+  <!-- head:start — assets/decks.js 로 만든 부분. 고치려면 그 파일을 고치고 npm run heads -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>이것도 바이브 코딩으로 됩니다 — 5분 만에 보는 활용 장면</title>
+  <meta name="description" content="보고서, 엑셀 정리, 사내 도구, 자동화까지. 어떤 일을 AI에게 말로 시킬 수 있는지 내레이션과 함께 5분 동안 보여 줍니다.">
+  <meta name="author" content="geniuskey">
+  <link rel="canonical" href="https://vibe-coding.euiyun.com/use-cases/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="바이브 코딩 세미나">
+  <meta property="og:title" content="이것도 바이브 코딩으로 됩니다 — 5분 만에 보는 활용 장면">
+  <meta property="og:description" content="보고서, 엑셀 정리, 사내 도구, 자동화까지. 어떤 일을 AI에게 말로 시킬 수 있는지 내레이션과 함께 5분 동안 보여 줍니다.">
+  <meta property="og:url" content="https://vibe-coding.euiyun.com/use-cases/">
+  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/use-cases.png?v=6">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0C0D11">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"PresentationDigitalDocument","name":"이것도 바이브 코딩으로 됩니다","headline":"이것도 바이브 코딩으로 됩니다 — 5분 만에 보는 활용 장면","description":"보고서, 엑셀 정리, 사내 도구, 자동화까지. 어떤 일을 AI에게 말로 시킬 수 있는지 내레이션과 함께 5분 동안 보여 줍니다.","url":"https://vibe-coding.euiyun.com/use-cases/","image":"https://vibe-coding.euiyun.com/og/use-cases.png?v=6","inLanguage":"ko","timeRequired":"PT5M","author":{"@type":"Person","name":"geniuskey","url":"https://github.com/geniuskey"},"publisher":{"@type":"Organization","name":"Euiyun Lab","url":"https://euiyun.com"},"license":"https://creativecommons.org/licenses/by-nc/4.0/","isPartOf":{"@type":"WebSite","name":"바이브 코딩 세미나","url":"https://vibe-coding.euiyun.com/"}}</script>
   <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-
-    gtag('config', 'G-DXE9T8VSVP');
+    window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-DXE9T8VSVP');
+    if (location.hostname === 'vibe-coding.euiyun.com') { // 로컬과 미리보기에서 연 것은 방문으로 세지 않는다
+      const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-DXE9T8VSVP'; document.head.append(s);
+    }
   </script>
-
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>이것도 바이브 코딩으로 됩니다 — 0단계 · 5분 맛보기 | 바이브 코딩 세미나</title>
-
-  <!-- SEO -->
-  <meta name="description" content="코딩 에이전트(Claude Code · Codex · OpenCode)로 어디까지 할 수 있을까. 경품 추첨기, 엑셀→실시간 대시보드, 리더의 주간보고 초안, 개발자 주간 활동 공유까지 — 보통 사람들이 매주 겪는 일을 바이브 코딩으로 바꾸는 상황별 가이드. 내레이션이 있는 캠페인형 슬라이드." />
-  <meta name="keywords" content="바이브 코딩, vibe coding, 코딩 에이전트, Claude Code, Codex, OpenCode, 비개발자, 업무 자동화, 주간보고, 대시보드, 경품 추첨, 활용 사례" />
-  <meta name="author" content="geniuskey" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://vibe-coding.euiyun.com/use-cases/" />
-
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="바이브 코딩 세미나" />
-  <meta property="og:title" content="이것도 바이브 코딩으로 됩니다 — 상황별 활용 가이드" />
-  <meta property="og:description" content="경품 추첨기 10분 · 엑셀→실시간 대시보드 · 주간보고 3시간→15분 · 개발자 주간 활동 자동 공유. 코드를 몰라도, 일은 바꿀 수 있습니다." />
-  <meta property="og:url" content="https://vibe-coding.euiyun.com/use-cases/" />
-  <meta property="og:image" content="https://vibe-coding.euiyun.com/og/use-cases.png?v=3" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
-  <meta property="og:locale" content="ko_KR" />
-
-  <!-- Twitter Card -->
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="이것도 바이브 코딩으로 됩니다" />
-  <meta name="twitter:description" content="코딩 에이전트로 어디까지 할 수 있을까 — 보통 사람들의 일주일을 바꾸는 상황별 가이드." />
-  <meta name="twitter:image" content="https://vibe-coding.euiyun.com/og/use-cases.png?v=3" />
-
-  <meta name="theme-color" content="#06080F" />
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "PresentationDigitalDocument",
-    "name": "이것도 바이브 코딩으로 됩니다 — 상황별 활용 가이드",
-    "description": "코딩 에이전트로 경품 추첨기, 실시간 대시보드, 주간보고 초안, 개발자 주간 활동 공유를 만드는 상황별 바이브 코딩 가이드. 비개발자가 바이브 코딩을 해야 하는 이유.",
-    "inLanguage": "ko",
-    "author": { "@type": "Person", "name": "geniuskey" },
-    "url": "https://vibe-coding.euiyun.com/use-cases/"
-  }
-  </script>
-
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOUI4MkZGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMkJFQUQwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3QgeD0iMS41IiB5PSIxLjUiIHdpZHRoPSIyOSIgaGVpZ2h0PSIyOSIgcng9IjgiIGZpbGw9IiMwRTEyMjAiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTkgMTFsNiA1LTYgNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ1cmwoI2cpIiBzdHJva2Utd2lkdGg9IjIuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTE3IDIxaDYiIHN0cm9rZT0idXJsKCNnKSIgc3Ryb2tlLXdpZHRoPSIyLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvc3ZnPgo=" />
-  <!-- reveal.js 5.1.0 reset.css + reveal.css — vendor 공유본 재사용 (MIT, Hakim El Hattab) -->
   <link rel="stylesheet" href="../vendor/reveal/reveal.css">
   <link rel="stylesheet" href="../vendor/fonts/pretendard.css">
+  <link rel="stylesheet" href="../assets/qa.css">
+  <!-- head:end -->
 
   <style>
     /* ────────────────────────────────────────────────────────────
@@ -627,7 +601,8 @@
       transition: opacity .6s;
     }
     #gate.hide { opacity: 0; pointer-events: none; }
-    #gate .box { text-align: center; padding: 24px; }
+    #gate .box { text-align: center; padding: 24px; word-break: keep-all; text-wrap: balance; }
+    @media (hover: none) { #gate .keys { display: none; } } /* 폰에는 글쇠가 없다 */
     #gate .eye { font-family: var(--mono); letter-spacing: .3em; color: var(--a2); font-size: 14px; }
     #gate h1 { font: 900 clamp(34px, 5vw, 64px)/1.15 'Pretendard', sans-serif; letter-spacing: -.03em; margin: 14px 0 12px; color: #fff; }
     #gate p { font: 500 clamp(15px, 1.6vw, 19px)/1.6 'Pretendard', sans-serif; color: #B8BFD0; margin: 0 0 30px; }
@@ -664,11 +639,11 @@
 
 <div id="gate" role="dialog" aria-label="재생 방식 선택">
   <div class="box">
-    <div class="eye">VIBE CODING · 0단계 · 5분 맛보기</div>
+    <div class="eye">VIBE CODING · 5분 맛보기</div>
     <h1>이것도, <span class="grad">바이브 코딩</span>으로 됩니다</h1>
-    <p>내레이션과 함께 영상처럼 흘러갑니다 — 약 5분, 16장.<br/>발표 중이라면 “소리 없이 보기”를 고르고 방향키로 넘기세요.</p>
+    <p>내레이션과 함께 영상처럼 흘러갑니다. 5분, 16장입니다.<br/>발표 중이라면 소리 없이 열고 방향키로 넘기세요.</p>
     <button class="go" id="gateGo">▶ 내레이션과 함께 재생</button>
-    <button class="quiet" id="gateQuiet">소리 없이 직접 넘기며 보기</button>
+    <button class="quiet" id="gateQuiet">소리 없이 직접 넘기기</button>
     <div class="keys">M 소리 · A 자동 재생 · C 자막 · R 다시 재생 · ← → 이동</div>
   </div>
 </div>
@@ -698,7 +673,7 @@
         <div class="hero">
           <div class="k pop" data-b="3" data-d="0.7"><span class="prompt">이거, 해줘.<span class="caret"></span></span></div>
           <h1 class="k blur" data-b="3" data-d="1.4">이것도, <span class="grad">바이브 코딩</span>으로 됩니다</h1>
-          <p class="sub k" data-b="3" data-d="2.0">0단계 · 5분 맛보기 — 코딩 에이전트에게 맡길 수 있는 일주일의 일들</p>
+          <p class="sub k" data-b="3" data-d="2.0">5분 맛보기 — 코딩 에이전트에게 맡길 수 있는 일주일의 일들</p>
           <div class="tools k" data-b="3" data-d="2.4">
             <span class="chip">Claude Code</span><span class="chip teal">Codex</span><span class="chip pink">OpenCode</span>
           </div>
@@ -1139,10 +1114,10 @@
         <div class="tbl">
           <div class="tr th k" data-b="0" data-d="0.3"><span>이런 상황이라면</span><span>이걸 만든다</span><span>첫 마디는 이렇게</span><span style="text-align:right">더 보기</span></div>
           <div class="tr card k left" data-b="1"><div class="sit">🎉 한 번 쓰는 이벤트<small>추첨 · 퀴즈 · 타이머 · 투표</small></div><div class="make"><span>📄</span>HTML 파일 하나</div><div class="say">“명단으로 추첨기 만들어줘. 파일 하나로, 더블클릭하면 열리게.”</div><a class="time" href="../workshop/">10분<small>실습 워크숍 →</small></a></div>
-          <div class="tr card k left" data-b="2"><div class="sit">📊 매주 반복되는 취합<small>엑셀 메일 · 복붙 · PPT 차트</small></div><div class="make"><span>🌐</span>팀이 같이 쓰는 웹 앱</div><div class="say">“팀별로 실적을 입력하면 대시보드가 바로 바뀌는 웹 앱 만들어줘. 먼저 계획부터.”</div><a class="time" href="../automation/">하루<small>팀 공유 →</small></a></div>
-          <div class="tr card k left" data-b="3"><div class="sit">🗂️ 흩어진 기록 정리<small>메일 · 메신저 · Confluence · Jira</small></div><div class="make"><span>🔌</span>커넥터(MCP) 연결</div><div class="say">“이번 주 Jira와 Confluence 기록 읽고, 주간보고 초안 써줘. 출처 달아서.”</div><a class="time" href="../automation/">1시간<small>연결 →</small></a></div>
+          <div class="tr card k left" data-b="2"><div class="sit">📊 매주 반복되는 취합<small>엑셀 메일 · 복붙 · PPT 차트</small></div><div class="make"><span>🌐</span>팀이 같이 쓰는 웹 앱</div><div class="say">“팀별로 실적을 입력하면 대시보드가 바로 바뀌는 웹 앱 만들어줘. 먼저 계획부터.”</div><a class="time" href="../trust/#/six">하루<small>팀 공유 →</small></a></div>
+          <div class="tr card k left" data-b="3"><div class="sit">🗂️ 흩어진 기록 정리<small>메일 · 메신저 · Confluence · Jira</small></div><div class="make"><span>🔌</span>커넥터(MCP) 연결</div><div class="say">“이번 주 Jira와 Confluence 기록 읽고, 주간보고 초안 써줘. 출처 달아서.”</div><a class="time" href="../trust/#/trio">1시간<small>연결 →</small></a></div>
           <div class="tr card k left" data-b="4"><div class="sit">📂 반복 파일 작업<small>이름 바꾸기 · 변환 · 병합</small></div><div class="make"><span>⚙️</span>스크립트 한 개</div><div class="say">“이 폴더 사진 300장, 촬영 날짜_행사명_번호로 이름 바꿔줘. 바꾸기 전 목록부터.”</div><a class="time" href="../workshop/">20분<small>실습 워크숍 →</small></a></div>
-          <div class="tr card k left" data-b="5"><div class="sit">⏰ 정해진 때마다 반복<small>주간 요약 · 일일 점검 · 알림</small></div><div class="make"><span>🗓️</span>예약 실행</div><div class="say">“매주 금요일 5시에 GitHub·Jira 활동 요약해서 팀 채널에 올려줘.”</div><a class="time" href="../automation/">반나절<small>예약 실행 →</small></a></div>
+          <div class="tr card k left" data-b="5"><div class="sit">⏰ 정해진 때마다 반복<small>주간 요약 · 일일 점검 · 알림</small></div><div class="make"><span>🗓️</span>예약 실행</div><div class="say">“매주 금요일 5시에 GitHub·Jira 활동 요약해서 팀 채널에 올려줘.”</div><a class="time" href="../trust/#/friday">반나절<small>예약 실행 →</small></a></div>
         </div>
       </div>
       <aside class="notes">
@@ -1162,9 +1137,9 @@
         <div class="rules">
           <div class="rule card k pop" data-b="1"><span class="n">1</span><span class="ic">🔐</span><b>기밀·실데이터는<br/>사내 승인 도구에서만</b><p>회사 자료를 넣어도 되는 도구인지 먼저 확인합니다. 애매하면 넣지 않습니다.</p></div>
           <div class="rule card k pop" data-b="2"><span class="n">2</span><span class="ic">🔑</span><b>API 키·비밀번호는<br/>남기지 않는다</b><p>코드·대화·커밋 어디에도. 새어 나갔다면 지우는 것으로는 부족합니다 — 재발급합니다.</p></div>
-          <div class="rule card k pop" data-b="3"><span class="n">3</span><span class="ic">📜</span><b>회사 정책이<br/>이 자료보다 우선</b><p>도구·연결·공유 범위는 사내 규정을 따릅니다. 자세한 내용은 <a href="../security/">보안과 거버넌스 →</a></p></div>
+          <div class="rule card k pop" data-b="3"><span class="n">3</span><span class="ic">📜</span><b>회사 정책이<br/>이 자료보다 우선</b><p>도구·연결·공유 범위는 사내 규정을 따릅니다. 자세한 내용은 <a href="../trust/#/data">데이터 지키는 법 →</a></p></div>
         </div>
-        <div class="plus card k" data-b="4"><span class="chip yel">이 덱에서 하나 더</span><span>에이전트가 만든 보고서·숫자는 <b>초안</b>입니다. 출처를 확인하고, 판단은 사람이 합니다.</span><a href="../verification/">검증과 테스트 →</a></div>
+        <div class="plus card k" data-b="4"><span class="chip yel">이 덱에서 하나 더</span><span>에이전트가 만든 보고서·숫자는 <b>초안</b>입니다. 출처를 확인하고, 판단은 사람이 합니다.</span><a href="../trust/#/three">결과 확인하는 법 →</a></div>
       </div>
       <aside class="notes">
         <p>단, 세 가지는 꼭 지켜 주세요.</p>
@@ -1213,8 +1188,8 @@
           <div class="tag k" data-b="3">여러분의 일주일을, 다시 여러분에게.</div>
         </div>
         <div class="links k" data-b="3" data-d="1.2">
-          <a href="../setup/"><span class="chip teal">① 0교시 — 설치와 기본 조작</span></a>
-          <a href="../intro/"><span class="chip">② 바이브 코딩이란?</span></a>
+          <a href="../setup/"><span class="chip teal">① 설치와 기본 조작</span></a>
+          <a href="../intro/"><span class="chip">② 바이브 코딩이란 무엇인가</span></a>
           <a href="../workshop/"><span class="chip yel">③ 실습 워크숍</span></a>
           <button class="chip pink" id="restartBtn" type="button">↺ 처음부터 다시</button>
         </div>
@@ -1663,7 +1638,6 @@
 </script>
 
 <!-- 통합 발표 플랫폼: 질문·이모지·슬라이드 동기화는 모든 덱이 공유하는 assets/qa.js 하나가 담당한다. -->
-<link rel="stylesheet" href="../assets/qa.css">
 <script src="../assets/qa.js" defer></script>
 </body>
 </html>
