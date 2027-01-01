@@ -9,7 +9,7 @@
 - 발음을 바꾸고 싶으면 <p data-say="피피티">PPT</p> 처럼 data-say 에 읽을 문장을 둔다(자막은 원문).
 - 결과: <덱>/audio/<장>-<번호>-<해시>.mp3 와 <덱>/audio/manifest.js (window.NARRATION).
   해시는 읽는 문장 + 목소리 설정이라, 그대로인 문장은 다시 요청하지 않는다. 쓰이지 않는 mp3 는 지운다.
-- 키: 환경변수 GEMINI_API_KEY → <저장소>/.env → ../bookcast/.env 순서로 찾는다. 키는 어디에도 복사하지 않는다.
+- 키: 환경변수 GEMINI_API_KEY → <저장소>/.env → bookcast/.env(../bookcast 또는 ../../book-series/bookcast) 순서로 찾는다. 키는 어디에도 복사하지 않는다.
 - 요청 간격: 분당 한도가 낮아 요청 사이를 12초 띄운다. bookcast 의 work/tts.gate 가 있으면
   같은 잠금 파일을 써서, 두 저장소가 동시에 돌아도 한도를 넘지 않게 한다.
 """
@@ -37,7 +37,8 @@ STYLE = ('한국어 표준어. 메인 뉴스를 진행하는 30대 여성 아나
          '전달력이 강하다. 기업 브랜드 캠페인 영상의 내레이션처럼 리듬감 있게, 핵심 단어에 힘을 주어 읽는다. '
          '쉼표에서 짧게 끊고, 문장 끝을 흐리지 않고 단단하게 맺는다. 과장된 광고 톤이나 감정 과잉은 피한다.')
 MIN_GAP = 12.0
-GATES = [ROOT.parent / 'bookcast' / 'work' / 'tts.gate', ROOT / '.tts.gate']
+BOOKCAST = next((p for p in (ROOT.parent / 'bookcast', ROOT.parent.parent / 'book-series' / 'bookcast') if p.exists()), ROOT.parent / 'bookcast')
+GATES = [BOOKCAST / 'work' / 'tts.gate', ROOT / '.tts.gate']
 
 
 class Notes(html.parser.HTMLParser):
@@ -78,7 +79,7 @@ def norm(t):
 def api_key():
     if os.environ.get('GEMINI_API_KEY'):
         return os.environ['GEMINI_API_KEY']
-    for env in (ROOT / '.env', ROOT.parent / 'bookcast' / '.env'):
+    for env in (ROOT / '.env', BOOKCAST / '.env'):
         if env.exists():
             for line in env.read_text().splitlines():
                 if line.startswith('GEMINI_API_KEY='):
@@ -105,10 +106,10 @@ def throttle():
     return fd
 
 
-def tts(text):
-    payload = {'contents': [{'role': 'user', 'parts': [{'text': text, 'speech_metadata': {'style': STYLE}}]}],
+def tts(text, voice=VOICE, style=STYLE):
+    payload = {'contents': [{'role': 'user', 'parts': [{'text': text, 'speech_metadata': {'style': style}}]}],
                'generationConfig': {'responseModalities': ['AUDIO'],
-                                    'speechConfig': {'voiceConfig': {'voice': VOICE}}}}
+                                    'speechConfig': {'voiceConfig': {'voice': voice}}}}
     body = json.dumps(payload).encode()
     for attempt in range(8):
         gate = throttle()

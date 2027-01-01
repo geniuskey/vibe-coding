@@ -55,6 +55,7 @@ reveal.js 슬라이드이고, 덱마다 폴더 하나에 `index.html` 하나다.
 | 홈 첫 화면의 큰 글씨 (`data-display`) | `python3 scripts/build-fonts.py` (`pip install fonttools brotli`) |
 | `use-cases/` 의 발표자 노트 | `python3 scripts/build-narration.py use-cases` |
 | 필름의 대사와 박자 (`film/script.js`) | `node film/make/page.mjs`, `film/make/score.py`, `python3 scripts/build-fonts.py` |
+| 유튜브 세미나 영상의 대본 (`video/<덱>.txt`) | `video/make/voice.py`, `video/make/render.mjs`. 순서는 [`video/README.md`](video/README.md) |
 | 무엇이든 | `npm test` |
 
 `assets/decks.js` 가 목록의 원본이다. 홈의 찾기, 발표자 콘솔, 각 덱의 `<head>`, 공유 카드, 사이트맵이 모두 여기서 읽는다.
@@ -101,7 +102,7 @@ python3 scripts/build-narration.py use-cases --dry   # 무엇을 만들지 목�
 python3 scripts/build-narration.py use-cases         # 바뀐 문장만 생성 → use-cases/audio/
 ```
 
-Gemini TTS 를 쓴다. 키는 환경변수 `GEMINI_API_KEY`, 루트 `.env`, `../bookcast/.env` 순서로 찾고, 커밋하지 않는다.
+Gemini TTS 를 쓴다. 키는 환경변수 `GEMINI_API_KEY`, 루트 `.env`, bookcast 저장소의 `.env` 순서로 찾고, 커밋하지 않는다.
 
 ## 발표하기
 

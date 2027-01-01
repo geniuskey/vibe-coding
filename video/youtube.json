@@ -1,0 +1,102 @@
+{
+ "film": {
+  "channel": "euiyunlab",
+  "video": "aM4xOKcTJ8Y",
+  "url": "https://youtu.be/aM4xOKcTJ8Y",
+  "privacy": "private",
+  "publish_at": "2027-01-02T19:00:00+09:00",
+  "uploaded": "2027-01-01T20:14:50+09:00",
+  "captions": "AUieDab1081PhTNxBPPqeC1SfmIwSKbtcG-9Al3g0Rsl",
+  "playlist": "UExXUWZObVFPS0dpdy41NkI0NEY2RDEwNTU3Q0M2"
+ },
+ "use-cases": {
+  "channel": "euiyunlab",
+  "video": "ZPCkD2dMIks",
+  "url": "https://youtu.be/ZPCkD2dMIks",
+  "privacy": "private",
+  "publish_at": "2027-01-03T19:00:00+09:00",
+  "uploaded": "2027-01-01T20:15:00+09:00",
+  "captions": "AUieDaY_Lo-AAMnj1GuKAdtwE9Bw0pNd4FbsWc4cjxas",
+  "playlist": "UExXUWZObVFPS0dpdy4yODlGNEE0NkRGMEEzMEQy"
+ },
+ "setup": {
+  "channel": "euiyunlab",
+  "video": "qS3xBMdrb3M",
+  "url": "https://youtu.be/qS3xBMdrb3M",
+  "privacy": "private",
+  "publish_at": "2027-01-04T19:00:00+09:00",
+  "uploaded": "2027-01-01T20:15:08+09:00",
+  "captions": "AUieDaZJWxFCR1v6U27HzY4SD2hnZg3hY7iUQ0-3eyTW",
+  "playlist": "UExXUWZObVFPS0dpdy4wMTcyMDhGQUE4NTIzM0Y5"
+ },
+ "intro": {
+  "channel": "euiyunlab",
+  "video": "K684rI7FK6E",
+  "url": "https://youtu.be/K684rI7FK6E",
+  "privacy": "private",
+  "publish_at": "2027-01-05T19:00:00+09:00",
+  "uploaded": "2027-01-01T20:15:17+09:00",
+  "captions": "AUieDaYNHpZ2WguPozca6193EREMCtzJgsurUntSqwB-",
+  "playlist": "UExXUWZObVFPS0dpdy41MjE1MkI0OTQ2QzJGNzNG"
+ },
+ "workshop": {
+  "channel": "euiyunlab",
+  "video": "9q3nWtXwrnA",
+  "url": "https://youtu.be/9q3nWtXwrnA",
+  "privacy": "private",
+  "publish_at": "2027-01-06T19:00:00+09:00",
+  "uploaded": "2027-01-01T20:15:26+09:00",
+  "captions": "AUieDaYoGP2uIMnBuE8kW_Up2cQ6AGTzWq_2HLEs7TiX",
+  "playlist": "UExXUWZObVFPS0dpdy4wOTA3OTZBNzVEMTUzOTMy"
+ },
+ "prompt": {
+  "channel": "euiyunlab",
+  "video": "jK1dofxDQls",
+  "url": "https://youtu.be/jK1dofxDQls",
+  "privacy": "private",
+  "publish_at": "2027-01-07T19:00:00+09:00",
+  "uploaded": "2027-01-01T20:15:34+09:00",
+  "captions": "AUieDaYJDfwLOdyMK8E80uPXgOxaFZpxMWTU3v0U7lEP",
+  "playlist": "UExXUWZObVFPS0dpdy4xMkVGQjNCMUM1N0RFNEUx"
+ },
+ "ui-ux": {
+  "channel": "euiyunlab",
+  "video": "Rvf_5upBLl0",
+  "url": "https://youtu.be/Rvf_5upBLl0",
+  "privacy": "private",
+  "publish_at": "2027-01-08T19:00:00+09:00",
+  "uploaded": "2027-01-01T20:15:43+09:00",
+  "captions": "AUieDaZttSNbyoyGUYI6KRqS6uC7NK4HJX_0fYe4JkrO",
+  "playlist": "UExXUWZObVFPS0dpdy41MzJCQjBCNDIyRkJDN0VD"
+ },
+ "making-slides": {
+  "channel": "euiyunlab",
+  "video": "_GXdtlJReFY",
+  "url": "https://youtu.be/_GXdtlJReFY",
+  "privacy": "private",
+  "publish_at": "2027-01-09T19:00:00+09:00",
+  "uploaded": "2027-01-01T20:15:51+09:00",
+  "captions": "AUieDabuqsVYwta8ZOwYRDjOZM_3zjCIBBhM0i5F5eWv",
+  "playlist": "UExXUWZObVFPS0dpdy5DQUNERDQ2NkIzRUQxNTY1"
+ },
+ "github": {
+  "channel": "euiyunlab",
+  "video": "ZFd-7Gf89vQ",
+  "url": "https://youtu.be/ZFd-7Gf89vQ",
+  "privacy": "private",
+  "publish_at": "2027-01-10T19:00:00+09:00",
+  "uploaded": "2027-01-01T20:15:59+09:00",
+  "captions": "AUieDabL6QvyBkCQyHE-k_ulpJaXS-98gBmsK5yBcaxY",
+  "playlist": "UExXUWZObVFPS0dpdy45NDk1REZENzhEMzU5MDQz"
+ },
+ "context": {
+  "channel": "euiyunlab",
+  "video": "EokjMKdH1hc",
+  "url": "https://youtu.be/EokjMKdH1hc",
+  "privacy": "private",
+  "publish_at": "2027-01-11T19:00:00+09:00",
+  "uploaded": "2027-01-01T20:16:08+09:00",
+  "captions": "AUieDaYU4zoV6O1XDkifqeAMOgXgVOE0wmMml6DpJFTO",
+  "playlist": "UExXUWZObVFPS0dpdy5GNjNDRDREMDQxOThCMDQ2"
+ }
+}
