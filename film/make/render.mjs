@@ -10,11 +10,12 @@ import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chrome, ROOT, serve } from './chrome.mjs';
 import { clock } from './page.mjs';
+import { thumb } from '../../video/make/thumb.mjs';
 
 const { FILM } = globalThis, FPS = 60, W = 3840, H = 2160;
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i < 0 ? d : Number(process.argv[i + 1]); };
 const OUT = join(ROOT, '.cache/film/out'), TMP = join(ROOT, '.cache/film/parts'), WAV = join(ROOT, '.cache/film/video.wav');
-const NAME = 'friday-five', TITLE = '금요일 다섯 시 — 4분 만에 보는 바이브 코딩 이야기';
+const NAME = 'friday-five', TITLE = '두 시간 걸리던 일이 10초에 끝났다. 그런데 7호기가 없다';
 const from = arg('from', 0), to = arg('to', FILM.beats + 3), part = from > 0 || to < FILM.beats; // 끝의 3박은 마지막 화음이 잦아드는 동안
 mkdirSync(OUT, { recursive: true });
 
@@ -83,7 +84,7 @@ ${TITLE}
 
 ## 설명
 
-매주 두 시간씩 복사하고 붙여 넣던 사람이 AI에게 말을 걸었습니다.
+4분짜리 이야기 〈금요일 다섯 시〉. 매주 두 시간씩 복사하고 붙여 넣던 사람이 AI에게 말을 걸었습니다.
 말 몇 마디가 기계가 되고, 그 기계가 틀리고, 고쳐지는 이야기입니다. 바이브 코딩이 무엇인지 4분 안에 볼 수 있습니다.
 
 끝나면 직접 해 보세요. 웹에서 보면 마지막 빈칸에 내 일을 적고, AI에게 건넬 첫 문장을 받을 수 있습니다.
@@ -111,9 +112,7 @@ ${chapters()}
 `;
 async function words() {
   writeFileSync(join(OUT, 'captions.ko.srt'), captions()); writeFileSync(join(OUT, 'upload.md'), notes());
-  const site = await serve(), b = await chrome({ width: 1920, height: 1080 }); await b.open(`${site.url}/film/?lab`);
-  const png = await b.run(`(async () => { await F.ready(); const c = document.createElement('canvas'); c.width = 1920; c.height = 1080; F.frame(c.getContext('2d'), 1920, 1080, FILM.scene('open').pic); return c.toDataURL('image/png').split(',')[1]; })()`);
-  writeFileSync(join(OUT, 'thumbnail.png'), Buffer.from(png, 'base64')); await b.close(); site.close();
+  await thumb('film', join(OUT, 'thumbnail.png'));
   console.log('→ .cache/film/out/ captions.ko.srt, upload.md, thumbnail.png');
 }
 

@@ -53,7 +53,7 @@ def parse(name):
             if cur:
                 cur['after'], cur['hold'] = acts, pause
             sid, _, chapter = t[2:].partition('|')
-            cur = dict(id=sid.strip(), chapter=chapter.strip(), lines=[])
+            cur = dict(id=sid.strip(), chapter=chapter.strip(), lines=[], prep=[])
             slides.append(cur)
             acts, pause = [], 0.0
         elif cur is None:
@@ -66,6 +66,8 @@ def parse(name):
             off, word, verb, arg = m.groups()
             if verb == 'pause':
                 pause += float(arg)
+            elif verb in ('title', 'set'):   # 쇼츠: 장이 나오기 전에 제목을 바꾸거나 화면을 손본다
+                cur['prep'].append([verb, arg.strip()])
             elif verb in ('next', 'click', 'point', 'drag', 'type', 'hide', 'js'):
                 acts.append(dict(off=float(off or 0), word=word, do=verb, arg=arg.strip(), no=no))
             else:
@@ -239,7 +241,13 @@ def main():
     meta, slides = parse(name)
     if name == 'use-cases':
         return recorded(name, meta, slides, out)
-    html = (ROOT / name / 'index.html').read_text()
+    short = name.startswith('shorts/')
+    if short:
+        global GAP, TAIL
+        LEAD.update({'cover': .12, 'flood': .2, '': .2})
+        GAP, TAIL = .26, .3
+    own = ROOT / 'video' / f'{name}.html'   # 쇼츠만의 화면이 따로 있으면 그것을 쓴다
+    html = (own if own.exists() else ROOT / name.split('/')[-1] / 'index.html').read_text()
     kinds = {}
     for m in re.finditer(r'<section([^>]*)>', html):
         i = re.search(r'\bid="([^"]+)"', m[1])
@@ -250,10 +258,10 @@ def main():
     for s in slides:
         if s['id'] not in kinds:
             raise SystemExit(f'{name}/ 에 없는 장: {s["id"]}')
-    if [order.index(s['id']) for s in slides] != sorted(order.index(s['id']) for s in slides):
+    if not short and [order.index(s['id']) for s in slides] != sorted(order.index(s['id']) for s in slides):
         raise SystemExit('장의 차례가 덱과 다릅니다')
     skipped = [i for i in order if i not in {s['id'] for s in slides}]
-    if skipped:
+    if skipped and not short:
         print('영상에서 뺀 장:', ', '.join(skipped))
     if not dry:
         voices(slides, out / 'voice')
@@ -299,9 +307,9 @@ def main():
             u += d
         for a in s['after']:
             place(a, u, 0, '')
-        u += s['hold'] + TAIL + (2.6 if s is slides[-1] else 0)
+        u += s['hold'] + TAIL + ((.5 if short else 2.6) if s is slides[-1] else 0)
         u = round(u * 30) / 30
-        plan.append(dict(id=s['id'], n=order.index(s['id']), chapter=s['chapter'], start=round(t, 4), dur=u, lines=lines, acts=sorted(acts, key=lambda a: a['t'])))
+        plan.append(dict(id=s['id'], n=order.index(s['id']), chapter=s['chapter'], start=round(t, 4), dur=u, lines=lines, prep=s['prep'], acts=sorted(acts, key=lambda a: a['t'])))
         t += u
     out.mkdir(parents=True, exist_ok=True)
     (out / 'plan.json').write_text(json.dumps(dict(deck=name, meta=meta, dry=dry, total=t, slides=plan), ensure_ascii=False, indent=1))
@@ -310,7 +318,7 @@ def main():
     if odd:
         print(f'들어 볼 문장 {len(odd)}개:\n' + '\n'.join(odd))
     if not dry:
-        mix(pieces, plan, t, out)
+        mix(pieces, plan, t, out, short)
 
 
 def recorded(name, meta, slides, out):
@@ -336,7 +344,7 @@ def recorded(name, meta, slides, out):
     mix(pieces, plan, t, out)
 
 
-def mix(pieces, plan, total, out):
+def mix(pieces, plan, total, out, short=False):
     """말소리에 단추 누르는 소리와 처음·끝의 화음(필름의 마지막 화음)을 얹는다"""
     rate = 48000
     track = np.zeros((int((total + .5) * rate), 2), np.float32)
@@ -358,8 +366,8 @@ def mix(pieces, plan, total, out):
         x, r = sf.read(chord, dtype='float32', always_2d=True)
         x = np.stack([np.interp(np.arange(0, len(x), r / rate), np.arange(len(x)), x[:, c]) for c in range(x.shape[1])], 1).astype(np.float32)
         x = x if x.shape[1] == 2 else np.repeat(x, 2, 1)
-        add(.0, x, .28)
-        add(max(0, total - 3.4), x, .4)
+        add(.0, x, .16 if short else .28)
+        add(max(0, total - (1.6 if short else 3.4)), x, .22 if short else .4)
     sf.write(out / 'mix.wav', np.clip(track, -1, 1), rate, subtype='PCM_16')
 
 

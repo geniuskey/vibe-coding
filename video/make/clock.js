@@ -52,7 +52,7 @@
           const m = a.do === 'drag' || a.do === 'type' ? /^(.*?)\s*=>\s*(.*)$/.exec(a.arg) : null; a.val = m && m[2]; a.el = find(m ? m[1] : a.arg);
           if (!a.el) { a.skip = a.done = true; continue; }
           if (a.do === 'drag') { const r = a.el.getBoundingClientRect(), lo = +a.el.min || 0, hi = +a.el.max || 100; a.r = r; a.v0 = +a.el.value; a.px = (v) => r.left + 11 + (r.width - 22) * (v - lo) / (hi - lo); }
-          if (!seen) { const [tx, ty] = a.do === 'drag' ? [a.px(a.v0), a.r.top + a.r.height / 2] : spot(a.el, a.do); x = Math.min(1180, tx + 190); y = Math.min(690, ty + 150); a.from = [x, y]; }
+          if (!seen) { const [tx, ty] = a.do === 'drag' ? [a.px(a.v0), a.r.top + a.r.height / 2] : spot(a.el, a.do); x = Math.min(innerWidth - 100, tx + 190); y = Math.min(innerHeight - 30, ty + 150); a.from = [x, y]; }
           mark = null;
         }
       }

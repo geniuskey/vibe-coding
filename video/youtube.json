@@ -29,16 +29,6 @@
   "captions": "AUieDaZJWxFCR1v6U27HzY4SD2hnZg3hY7iUQ0-3eyTW",
   "playlist": "UExXUWZObVFPS0dpdy4wMTcyMDhGQUE4NTIzM0Y5"
  },
- "intro": {
-  "channel": "euiyunlab",
-  "video": "K684rI7FK6E",
-  "url": "https://youtu.be/K684rI7FK6E",
-  "privacy": "private",
-  "publish_at": "2027-01-05T19:00:00+09:00",
-  "uploaded": "2027-01-01T20:15:17+09:00",
-  "captions": "AUieDaYNHpZ2WguPozca6193EREMCtzJgsurUntSqwB-",
-  "playlist": "UExXUWZObVFPS0dpdy41MjE1MkI0OTQ2QzJGNzNG"
- },
  "workshop": {
   "channel": "euiyunlab",
   "video": "9q3nWtXwrnA",
@@ -98,5 +88,15 @@
   "uploaded": "2027-01-01T20:16:08+09:00",
   "captions": "AUieDaYU4zoV6O1XDkifqeAMOgXgVOE0wmMml6DpJFTO",
   "playlist": "UExXUWZObVFPS0dpdy5GNjNDRDREMDQxOThCMDQ2"
+ },
+ "intro-old": {
+  "channel": "euiyunlab",
+  "video": "K684rI7FK6E",
+  "url": "https://youtu.be/K684rI7FK6E",
+  "privacy": "private",
+  "uploaded": "2027-01-01T20:15:17+09:00",
+  "captions": "AUieDaYNHpZ2WguPozca6193EREMCtzJgsurUntSqwB-",
+  "playlist": "UExXUWZObVFPS0dpdy41MjE1MkI0OTQ2QzJGNzNG",
+  "note": "출처 문구가 화면에 있어 새로 올린 것으로 바꿈. 비공개로 남김"
  }
 }
