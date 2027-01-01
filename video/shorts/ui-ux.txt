@@ -1,0 +1,31 @@
+제목: “그 왜, 떴다 사라지는 거” 이름이 뭐였죠? #shorts
+설명: 이름을 알면 AI에게 한 단어로 시킬 수 있습니다. 토스트, 필터 칩, 상세 패널. 이름이 생각나지 않을 때 묻는 법까지.
+태그: UI 용어, UX, 디자인 용어, 토스트, 화면 디자인
+
+# name
+> title 저장하면 아래에\n*떴다 사라지는 거*
+저장하면 아래에 떴다가, 사라지는 거. 이거, 이름이 뭘까요?
+> pause 1.6
+> -0.2 click .opt[data-yes]
+AI: 빵이 톡 튀어나오듯 떠서, 토스트입니다.
+
+# compare
+> title “예쁘게 만들어 줘”
+> set off('.stage > .stack:nth-child(2), .sm')
+이름을 모르면 이렇게 말하게 되죠. 예쁘게 만들어 줘.
+> @찾을 point .stage > .stack:nth-child(1) .win
+그럴듯하지만, 장비가 {육십 대면|60대면} 찾을 수가 없습니다.
+> -0.15 js off('.stage > .stack:nth-child(1)'); on('.stage > .stack:nth-child(2)'); root.querySelector('h2').innerHTML = '<em>이름 세 개</em>로<br>말했더니'
+표로 보여 주고, 위에 필터 칩, 오른쪽에 상세 패널.
+> @배치와 point .stage > .stack:nth-child(2) .win
+이름 세 개로, 배치와 동작이 정해졌습니다.
+
+# point
+> title 이름을 모르면\n*번호를 적어* 물어보기
+> set off('.stack > .say:last-child, .stage .res')
+> @번호를 point .shot [data-n="1"]
+이름이 생각 안 나면요? 화면을 찍고, 번호를 적어서 물어보세요.
+> @뭐라고 point .stack .say
+이거, 뭐라고 불러?
+> +0.5 js on('.stage .res')
+> pause 2.2

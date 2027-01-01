@@ -19,7 +19,7 @@ window.SEMINAR_DECKS = [
   { track: '핵심 경로', id: 'setup', color: '#5CC8FF', deep: '#0B78CC', title: '설치와 기본 조작', line: '40분 만에 첫 파일까지', min: 40,
     desc: 'Claude Code를 설치하고 로그인해서 첫 파일을 만드는 데까지 따라 합니다. 멈추기, 되돌리기, 권한 모드처럼 마음 놓고 맡기는 데 필요한 조작만 골랐습니다.',
     find: '설치 로그인 시작 명령어 권한 터미널 Claude Code' },
-  { track: '핵심 경로', id: 'intro', color: '#C4A6FF', deep: '#6B3FE4', title: '바이브 코딩이란 무엇인가', line: '코드는 AI가, 방향은 내가', min: 20, basedOn: 'https://syngha.com/vibe-coding-2605/',
+  { track: '핵심 경로', id: 'intro', color: '#C4A6FF', deep: '#6B3FE4', title: '바이브 코딩이란 무엇인가', line: '코드는 AI가, 방향은 내가', min: 20,
     desc: 'AI가 다음 단어를 고르는 원리에서 출발해, 말로 시키고 눈으로 확인하는 일의 방식과 사람이 맡아야 할 몫을 설명합니다.',
     find: '입문 원리 LLM 에이전트 챗봇' },
   { track: '핵심 경로', id: 'workshop', color: '#FFB83A', deep: '#C26A00', title: '바이브 코딩 실습 워크숍', line: '내 업무 도구를 직접 만드는 하루', min: 90,

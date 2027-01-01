@@ -1,0 +1,27 @@
+제목: “너는 20년 차 전문가야” 이제 별로 안 통합니다 #shorts
+설명: 한때 유행한 프롬프트 비법 셋과, 지금도 통하는 한마디. 같은 수율표가 한 줄로 어떻게 달라지는지 보여 드립니다.
+태그: 프롬프트, 챗GPT 프롬프트, 프롬프트 작성법, AI 활용법
+
+# forget
+> title 아직도 *이 말* 쓰세요?
+“너는 {이십 년|20년} 차 전문가야.” 아직도 이렇게 시작하세요?
+넷 중에, 지금도 통하는 말은 하나입니다. 뭘까요?
+> pause 1.6
+> -0.2 click .opt[data-yes]
+AI: 누가 읽을지 알려 주시는 말이요. 팁은 받아도, 쓸 데가 없습니다.
+
+# compare
+> title 수율 데이터\n*좀 정리해 줘*
+> set off('.stage > .stack:nth-child(2), .sm')
+데이터 좀 정리해 줘. 그러면, 열두 줄이 전부 나옵니다.
+> @쓸 point .stage > .stack:nth-child(1) .win
+틀린 곳은 없는데, 쓸 수가 없죠.
+> -0.15 js off('.stage > .stack:nth-child(1)'); on('.stage > .stack:nth-child(2)'); root.querySelector('h2').innerHTML = '<em>어디에 쓸지</em><br>말했더니'
+내일 회의에서, 어느 로트부터 볼지 정하려고 해.
+> @급한 point .stage > .stack:nth-child(2) .win
+이 한마디에, 급한 세 줄만 남았습니다.
+
+# blank
+> set off('.sub')
+말 안 한 것은, 짐작으로 채워집니다.
+주문을 외우지 말고, 어디에 쓸지 말해 주세요.

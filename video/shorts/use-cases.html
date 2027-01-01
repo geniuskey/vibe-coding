@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- use-cases 덱은 세로 화면이 없는 옛 템플릿이라, 쇼츠에 쓸 장만 따로 만들었다. render.mjs 가 쓴다. 세미나가 아니다 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>쇼츠 화면: 이것도 바이브 코딩으로 됩니다</title>
+  <link rel="stylesheet" href="../../vendor/reveal/reveal.css">
+  <link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+  <link rel="stylesheet" href="../../assets/toys.css">
+  <style data-theme-skip>html:root { --c: #A9B6FF; --c2: #4A58E0; }</style>
+  <script src="../../assets/theme.js"></script>
+  <script src="../../assets/toys.js" defer></script>
+  <link rel="stylesheet" href="../../assets/slides.css">
+  <style>
+    .xl { position: relative; height: 380px; }
+    .xl div { position: absolute; left: 50%; width: 340px; margin-left: -170px; padding: 20px 22px; border-radius: 14px; background: #FFFDF8; color: #17130F; font-size: 24px; font-weight: 800; letter-spacing: -.04em; box-shadow: 0 0 0 4px #17130F; animation: drop .3s cubic-bezier(.2, 1.4, .4, 1) backwards; }
+    .xl div::before { content: "X"; display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 12px; border-radius: 7px; background: #1D7B47; color: #fff; font-size: 20px; }
+    .xl div:nth-child(1) { top: 10px; rotate: -4deg; } .xl div:nth-child(2) { top: 104px; rotate: 3deg; animation-delay: .75s; } .xl div:nth-child(3) { top: 198px; rotate: -2deg; animation-delay: 1.7s; } .xl div:nth-child(4) { top: 292px; rotate: 4deg; animation-delay: 3s; }
+    @keyframes drop { from { opacity: 0; translate: 0 -70px; } }
+    .panel { padding: 20px; border-radius: 14px; background: var(--w); color: var(--k); }
+    .link { display: block; padding: 9px 14px; border-radius: 99px; background: #ECE9FF; color: #3B2FA0; font: 600 16px "JetBrains Mono", monospace; }
+    .cols { display: flex; align-items: flex-end; gap: 12px; height: 168px; margin-top: 18px; }
+    .cols i { flex: 1; border-radius: 7px 7px 0 0; background: #4A58E0; transform-origin: 50% 100%; animation: grow 2.4s calc(var(--k2) * .18s + .3s) cubic-bezier(.3, 1.2, .4, 1) backwards; }
+    @keyframes grow { from { transform: scaleY(.12); } 45% { transform: scaleY(.62); } 60% { transform: scaleY(.55); } }
+    .big { margin: 22px 0 0 !important; font-size: 44px !important; font-weight: 850; letter-spacing: -.05em; color: var(--c) !important; line-height: 1.2 !important; } .big s { color: #8d8a99; font-size: 30px; }
+    .slot { overflow: hidden; height: 108px; margin: 14px 0 0; border-radius: 12px; background: #17130F; color: #FFFDF8; text-align: center; }
+    .slot p { height: 108px; margin: 0; font-size: 52px; font-weight: 850; line-height: 108px; color: inherit; } .slot div { animation: spin 2.5s .2s cubic-bezier(.12, .7, .2, 1) both; } @keyframes spin { to { translate: 0 -972px; } }
+  </style>
+  <script src="../../assets/slides.js" defer></script>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section class="flood" id="files">
+  <h2>이 엑셀, 아직<br>손으로 합치세요?</h2>
+  <div class="stage"><div class="xl"><div>실적취합.xlsx</div><div>실적취합_최종.xlsx</div><div>실적_진짜최종.xlsx</div><div>_진짜진짜최종.xlsx</div></div></div>
+</section>
+<section id="board">
+  <h2>숫자는 웹에서 받고<br><em>보고는 링크 하나</em></h2>
+  <div class="stage"><div>
+    <div class="panel"><span class="link">사내주소/실적-대시보드</span><div class="cols"><i style="height:52%;--k2:0"></i><i style="height:70%;--k2:1"></i><i style="height:61%;--k2:2"></i><i style="height:84%;--k2:3"></i><i style="height:77%;--k2:4"></i><i style="height:96%;--k2:5"></i></div></div>
+    <p class="big"><s>매주 4시간</s> → 0</p>
+  </div></div>
+</section>
+<section id="weekly">
+  <h2>주간보고도<br><em>말로 시킵니다</em></h2>
+  <div class="stage"><div>
+    <div class="say">이번 주 메일, 메신저, 문서 기록을 모아서 주간보고 초안을 써 줘. 출처도 달아 줘</div>
+    <div class="res" style="margin-top:16px"><b>성과</b> 대시보드 공개 [메일 3]<br><b>이슈</b> 데이터 지연 1건 [메신저 7]<br><b>다음 주</b> 자동 점검 추가 [문서 2]</div>
+    <p class="big"><s>3시간</s> → 15분</p>
+  </div></div>
+</section>
+<section id="raffle">
+  <h2>경품 추첨기는<br><em>10분이면 됩니다</em></h2>
+  <div class="stage"><div>
+    <div class="say">참석자 명단을 붙여 넣으면 슬롯머신처럼 돌아가는 추첨기 만들어 줘</div>
+    <div class="panel" style="margin-top:18px"><b style="color:#17130F;font-size:20px">올해의 1등은</b><div class="slot"><div><p>하윤슬</p><p>김민준</p><p>이서아</p><p>박도현</p><p>최지우</p><p>정하람</p><p>윤시우</p><p>한가을</p><p>오예준</p><p>김민준</p></div></div></div>
+  </div></div>
+</section>
+<section class="flood" id="last">
+  <h2>코드를 몰라도<br>일은 바꿀 수 있습니다</h2>
+  <div class="stage"><div class="judge tall"><div class="toy" data-toy="bot" data-arms="up"></div><div class="bubble">이번 주에 <b>되풀이한 일</b>, 하나만 저한테 말해 보세요.</div></div></div>
+</section>
+</div></div>
+<script src="../../vendor/reveal/reveal.js"></script>
+</body>
+</html>

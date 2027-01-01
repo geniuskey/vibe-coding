@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- 유튜브 섬네일 한 장 (1280×720). thumb.mjs 가 ?deck=…&text=… 로 열어 찍는다. 세미나가 아니다 -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>섬네일</title>
+<link rel="stylesheet" href="../../vendor/fonts/pretendard.css">
+<link rel="stylesheet" href="../../assets/toys.css">
+<style>
+  html, body { margin: 0; } body { position: relative; width: 1280px; height: 720px; overflow: hidden; background: var(--c); color: #17130F; font-family: Pretendard, sans-serif; }
+  h1 { position: absolute; z-index: 2; left: 54px; top: 50%; margin: 0; transform: translateY(-50%); font-size: 190px; font-weight: 900; line-height: 1.08; letter-spacing: -.065em; white-space: pre; }
+  #art { position: absolute; right: 10px; top: 20px; width: 642px; height: 680px; }
+  .hide { position: absolute; left: -2000px; width: 680px; height: 720px; }
+  .film { --c: #17130F; color: #FFE14A; } .film h1 { top: 44px; font-size: 170px; transform: none; }
+</style>
+<script src="../../assets/decks.js"></script>
+<script src="../../assets/toys.js"></script>
+</head>
+<body>
+<h1></h1><div id="art" class="toy"></div>
+<script>
+  const q = new URLSearchParams(location.search), deck = q.get('deck'), art = document.getElementById('art'), h1 = document.querySelector('h1'), root = document.documentElement;
+  const info = SEMINAR_DECKS.find((d) => d.id === deck) || {};
+  root.style.setProperty('--c', deck === 'film' ? '#17130F' : info.color); root.style.setProperty('--c2', info.deep); h1.textContent = q.get('text').replace(/\\n/g, '\n');
+  const svg = (s) => { art.innerHTML = '<svg viewBox="0 0 680 720">' + s + '</svg>'; };
+  /** 다른 표지의 등장인물을 빌려 온다 */
+  function borrow(x, y, s, mood) { const d = document.createElement('div'); d.className = 'toy hide'; d.dataset.toy = 'intro'; document.body.append(d); Toys.mount(d, { mini: true }); const b = d.querySelector('.bot').cloneNode(true); b.dataset.mood = mood; b.setAttribute('transform', `translate(${x} ${y}) scale(${s})`); art.querySelector('svg').append(b); }
+  if (deck === 'film') {   // 열두 막대에서 일곱째가 비었다. 온도는 필름에 나오는 값
+    document.body.className = 'film'; Object.assign(art.style, { left: '54px', top: '0', width: '1172px', height: '720px' });
+    const v = [61, 64, 72, 58, 66, 63, 0, 60, 69, 57, 65, 62], w = 82, g = 17;
+    art.innerHTML = '<svg viewBox="0 0 1172 720">' + v.map((n, i) => { const h = n ? (n - 30) * 8.2 : 350, x = i * (w + g), y = 690 - h; return n ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="#FFFDF8" opacity=".92"/>` : `<rect x="${x + 4}" y="${y}" width="${w - 8}" height="${h - 4}" rx="12" fill="none" stroke="#FF5A3C" stroke-width="9" stroke-dasharray="24 16"/><text x="${x + w / 2}" y="${y + h / 2 + 30}" text-anchor="middle" style="font-size:96px;font-weight:900;fill:#FF5A3C">?</text>`; }).join('') + '</svg>';
+  } else if (deck === 'use-cases') {
+    svg([['실적취합', 60, -5], ['실적취합_최종', 185, 4], ['진짜최종', 310, -3]].map(([t, y, r]) => `<g transform="translate(130 ${y}) rotate(${r} 240 55)"><rect width="500" height="112" rx="18" fill="#FFFDF8" stroke="#17130F" stroke-width="7"/><rect x="22" y="26" width="60" height="60" rx="11" fill="#1D7B47"/><text x="52" y="71" text-anchor="middle" style="font-size:42px;font-weight:900;fill:#fff">X</text><text x="104" y="73" style="font-size:50px;font-weight:850">${t}</text></g>`).join(''));
+    borrow(400, 555, 1.35, 'dizzy');
+  } else { art.dataset.toy = deck; Toys.mount(art, { mini: !['github', 'prompt', 'trust', 'workshop'].includes(deck) }); }
+  if (deck === 'setup') { const cap = art.querySelector('.t-cap'), T = document.createElementNS('http://www.w3.org/2000/svg', 'text'); cap.querySelectorAll('path').forEach((e) => e.remove()); T.textContent = 'Esc'; T.setAttribute('x', 360); T.setAttribute('y', 592); T.setAttribute('text-anchor', 'middle'); T.style.cssText = 'font-size:130px;font-weight:900'; cap.append(T); art.querySelector('.bot').dataset.mood = 'joy'; }
+  document.fonts.load('900 100px Pretendard', h1.textContent).then(() => document.fonts.ready).then(() => { let f = parseFloat(getComputedStyle(h1).fontSize); if (deck === 'setup') h1.style.fontSize = (f = 250) + 'px'; if (deck === 'github') h1.style.top = '33%'; const max = { film: 1100, trust: 545, setup: 560 }[deck] || 660; while (h1.offsetWidth > max) h1.style.fontSize = (f -= 4) + 'px'; window.ready = true; });
+</script>
+</body>
+</html>
